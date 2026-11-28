@@ -1172,3 +1172,5 @@ html.tel-cnx-page #auth .formulaire .bouton-r { min-height: 53px; border-radius:
 html.tel-cnx-page #auth .auth-lien .bouton-texte { color: #17191d !important; font-weight: 600; }
 html.tel-cnx body { background-color: #f6f4ef !important; }
 html.tel-cnx main#contenu, html.tel-cnx #espace-compte { background: transparent !important; }
+body > .tc-voile .tc-note { text-align: center; margin-top: -6px; }
+body > .tc-voile .tc-social svg { width: 23px; height: 23px; }

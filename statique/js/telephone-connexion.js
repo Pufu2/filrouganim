@@ -13,11 +13,11 @@
   IC.x = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>';
   IC.building = '<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>';
   IC.check = '<path d="M20 6 9 17l-5-5"/>';
-  function svg(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[n] || "") + "</svg>"; }
+  function svg(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[n] || "") + "</svg>"; }
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
   function ligne(ic, texte, href, action) {
     var a = el(href ? "a" : "button", "tc-ligne", svg(ic) + "<span>" + texte + "</span>" + svg("chevron-right"));
-    if (href) a.href = href; else { a.type = "button"; a.addEventListener("click", action); }
+    if (href) { a.href = href; a.setAttribute("data-sortie", ""); } else { a.type = "button"; a.addEventListener("click", action); }
     return a;
   }
   function liste(items) { var u = el("ul", "tc-liste"); items.forEach(function (x) { var li = el("li"); li.appendChild(x); u.appendChild(li); }); return u; }
@@ -34,12 +34,11 @@
   p.appendChild(el("p", "tc-intro", "Connectez-vous pour retrouver vos candidatures, vos offres, vos demandes et vos séjours."));
   var bloc = el("div", "tc-cta"), bp = el("button", "tc-bouton", "Connexion ou inscription"); bp.type = "button"; bp.addEventListener("click", ouvrir);
   bloc.appendChild(bp);
-  var ls = el("a", "tc-lien-s", "Vous êtes une structure ?"); ls.href = "/recruter/"; bloc.appendChild(ls);
   p.appendChild(bloc);
   var l1 = liste([ligne("settings", "Paramètres", null, function () { aller("parametres"); }), ligne("circle-question-mark", "Obtenir de l'aide", null, function () { aller("aide"); }), ligne("hand", "Confidentialité", null, function () { aller("confidentialite"); })]);
   l1.classList.add("tc-liste-1"); p.appendChild(l1);
   p.appendChild(liste([ligne("notebook-text", "Juridique", null, function () { aller("juridique"); })]));
-  var pied = el("div", "tc-pied"), bi = el("button", "tc-bouton-c", svg("download") + " Ajouter à l'écran d'accueil"); bi.type = "button"; bi.addEventListener("click", ouvrirInstaller);
+  var pied = el("div", "tc-pied"), bi = el("button", "tc-bouton-c", svg("download") + " Télécharger l'application"); bi.type = "button"; bi.addEventListener("click", ouvrirInstaller);
   pied.appendChild(bi); p.appendChild(pied);
   ecrans[""] = p;
 
@@ -50,7 +49,7 @@
   var sd = el("section", "tc-section"); sd.appendChild(el("h2", null, "Mes données sur cet appareil")); var sdc = el("div", "tc-donnees"); sd.appendChild(sdc); pac.appendChild(sd);
   var sp = el("section", "tc-section"); sp.appendChild(el("h2", "tc-h2-ic", svg("map-pin") + " Position"));
   sp.appendChild(el("p", "tc-doux", "Votre position n'est jamais demandée ni enregistrée : vous choisissez vous-même une ville ou un département pour chercher une session, un poste ou une place."));
-  var sl = el("a", "tc-lien-b", "En savoir plus sur la confidentialité"); sl.href = "/confidentialite/"; sp.appendChild(sl); pac.appendChild(sp);
+  var sl = el("a", "tc-lien-b", "En savoir plus sur la confidentialité"); sl.href = "/confidentialite/"; sl.setAttribute("data-sortie", ""); sp.appendChild(sl); pac.appendChild(sp);
   pa.appendChild(pac); ecrans.parametres = pa;
   var CLES = [["fra-favoris", function (v) { var n = 0; try { n = JSON.parse(v).length; } catch (e) {} return n ? n + " offre" + (n > 1 ? "s" : "") + " gardée" + (n > 1 ? "s" : "") + " pour comparer" : ""; }],
               ["fra-parcours", function () { return "Vos dates de « Mon parcours BAFA »"; }],
@@ -73,15 +72,15 @@
   aih.appendChild(el("h1", "tc-titre-2", "Bonjour, comment pouvons-nous vous aider\u00a0?"));
   var ab = el("button", "tc-bouton", "Me connecter ou m'inscrire"); ab.type = "button"; ab.addEventListener("click", ouvrir); var abw = el("div", "tc-cta"); abw.appendChild(ab); aih.appendChild(abw);
   aih.appendChild(el("h2", "tc-h2", "Guides pour démarrer"));
-  var la = liste([ligne("search", "Trouver une session BAFA, BAFD…", "/se-former/sessions/"), ligne("users", "Trouver un poste ou un stage pratique", "/trouver-un-poste/offres/"),
+  var la = liste([ligne("search", "Trouver une session BAFA, BAFD…", "/se-former/sessions/"), ligne("users", "Trouver un job d'animateur ou un stage BAFA", "/trouver-un-poste/offres/"),
                   ligne("building", "Vous êtes une structure : créer votre page", "/recruter/"), ligne("map-pin", "Trouver une colo ou un accueil pour mon enfant", "/enfants/")]);
   la.classList.add("tc-liste-sep"); aih.appendChild(la); ai.appendChild(aih);
   var plus = el("section", "tc-plus"); plus.appendChild(el("h2", "tc-h2", "En savoir plus"));
   [["book-open", "Comment ça marche", "Le site expliqué, pour chacun des quatre usages.", "/comment-ca-marche/"], ["search", "Comment les sessions sont classées", "D'où viennent les sessions, et dans quel ordre elles s'affichent.", "/classement-des-sessions/"], ["users", "Qui fait Fil Roug'Anim", "Pourquoi ce site existe, et comment il est fait.", "/a-propos/"]].forEach(function (x) {
-    var a = el("a", "tc-carte", '<span class="tc-carte-ic">' + svg(x[0]) + '</span><span><b>' + x[1] + "</b><span>" + x[2] + "</span></span>"); a.href = x[3]; plus.appendChild(a);
+    var a = el("a", "tc-carte", '<span class="tc-carte-ic">' + svg(x[0]) + '</span><span><b>' + x[1] + "</b><span>" + x[2] + "</span></span>"); a.href = x[3]; a.setAttribute("data-sortie", ""); plus.appendChild(a);
   });
   var joindre = el("div", "tc-joindre", '<p class="tc-joindre-t">Besoin de nous joindre ?</p><p>Une question, une erreur sur une session ou une fiche : écrivez-nous, une personne vous répond.</p>');
-  var cj = el("a", null, "Contactez-nous"); cj.href = "/contact/"; joindre.appendChild(cj); plus.appendChild(joindre);
+  var cj = el("a", null, "Contactez-nous"); cj.href = "/contact/"; cj.setAttribute("data-sortie", ""); joindre.appendChild(cj); plus.appendChild(joindre);
   ai.appendChild(plus); ecrans.aide = ai;
 
   /* ---------- Confidentialité ---------- */
@@ -89,7 +88,7 @@
   co.appendChild(barreTitre("Votre vie privée"));
   var coc = el("div", "tc-page-corps tc-texte");
   coc.appendChild(el("p", null, "Quand vous utilisez Fil Roug'Anim, quelques informations peuvent être enregistrées sur votre appareil, uniquement pour que le site fonctionne : rester connecté, se souvenir de vos choix (offres gardées, parcours BAFA). Fil Roug'Anim ne dépose aucun cookie, n'utilise aucun traceur publicitaire et ne vend aucune donnée."));
-  coc.appendChild(el("p", null, 'Pour tout savoir sur les informations utilisées et vos droits, consultez la <a href="/confidentialite/">politique de confidentialité</a>.'));
+  coc.appendChild(el("p", null, 'Pour tout savoir sur les informations utilisées et vos droits, consultez la <a href="/confidentialite/" data-sortie>politique de confidentialité</a>.'));
   coc.appendChild(el("div", "tc-interrupteur", '<p>Strictement nécessaires</p><span aria-label="Toujours actifs"><span>' + svg("check") + "</span></span>"));
   coc.appendChild(el("p", "tc-doux tc-sous-inter", "Indispensables au fonctionnement du site (connexion, sécurité, vos choix) : ils ne peuvent pas être désactivés. Ce sont les seuls que Fil Roug'Anim utilise."));
   co.appendChild(coc);
@@ -150,27 +149,32 @@
   var g0 = vcx.querySelector("[data-google]");
   var gs = el("div", "tc-sociaux"), gb = el("button", "tc-social"); gb.type = "button"; gb.setAttribute("aria-label", "Continuer avec Google");
   var gsvg = g0 && g0.querySelector("svg"); if (gsvg) gb.appendChild(gsvg.cloneNode(true));
-  gb.addEventListener("click", function () { if (g0) g0.click(); }); gs.appendChild(gb); fc.appendChild(gs);
+  gb.addEventListener("click", function () { if (g0) g0.click(); }); gs.appendChild(gb);
+  var ab2 = el("button", "tc-social", '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#111" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>');
+  ab2.type = "button"; ab2.setAttribute("aria-label", "Continuer avec Apple (bientôt disponible)"); gs.appendChild(ab2);
+  var noteApple = el("p", "tc-doux tc-note", "La connexion avec Apple arrive bientôt : en attendant, utilisez votre e-mail ou Google."); noteApple.hidden = true;
+  ab2.addEventListener("click", function () { noteApple.hidden = false; });
+  fc.appendChild(gs); fc.appendChild(noteApple);
   var nouveau = el("div", "tc-nouveau"); nouveau.appendChild(el("div", "tc-ou", "<span></span>Nouveau sur Fil Roug'Anim ?<span></span>"));
-  var cc = el("a", "tc-bouton-c", "Créer un compte"); cc.href = "/compte/?inscription=1"; nouveau.appendChild(cc); fc.appendChild(nouveau);
+  var cc = el("a", "tc-bouton-c", "Créer un compte"); cc.href = "/compte/?inscription=1"; cc.setAttribute("data-sortie", ""); nouveau.appendChild(cc); fc.appendChild(nouveau);
   feuille.appendChild(fc); voile.appendChild(feuille); document.body.appendChild(voile);
   voile.addEventListener("click", function (e) { if (e.target === voile) fermer(); });
 
   /* ---------- la feuille « Ajouter à l'écran d'accueil » ---------- */
   var invite = null; window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); invite = e; });
-  var voile2 = el("div", "tc-voile"); voile2.setAttribute("role", "dialog"); voile2.setAttribute("aria-modal", "true"); voile2.setAttribute("aria-label", "Ajouter à l'écran d'accueil"); voile2.hidden = true;
+  var voile2 = el("div", "tc-voile"); voile2.setAttribute("role", "dialog"); voile2.setAttribute("aria-modal", "true"); voile2.setAttribute("aria-label", "Télécharger l'application"); voile2.hidden = true;
   var f2 = el("div", "tc-feuille tc-feuille-courte"), f2h = el("div", "tc-feuille-haut"), f2x = el("button", "tc-fermer", svg("x")); f2x.type = "button"; f2x.setAttribute("aria-label", "Fermer");
   f2x.addEventListener("click", function () { fermerVoile(voile2); }); f2h.appendChild(el("span")); f2h.appendChild(f2x); f2.appendChild(f2h);
   var f2c = el("div", "tc-feuille-corps tc-installer");
   var im2 = el("img"); im2.src = "/marque-sombre.png"; im2.alt = ""; im2.width = 72; im2.height = 60; f2c.appendChild(im2);
-  f2c.appendChild(el("h2", null, "Fil Roug'Anim sur votre écran d'accueil"));
-  f2c.appendChild(el("p", "tc-doux", "Une icône comme une application, pour ouvrir le site en un geste."));
+  f2c.appendChild(el("h2", null, "Télécharger l'application"));
+  f2c.appendChild(el("p", "tc-doux", "Fil Roug'Anim s'installe depuis votre navigateur : une icône sur votre écran d'accueil, qui s'ouvre comme une application."));
   var etapesI = el("ol", "tc-etapes");
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
   (ios ? ["Touchez le bouton Partager de Safari (le carré avec une flèche)", "Choisissez « Sur l'écran d'accueil »", "Touchez « Ajouter »"]
        : ["Ouvrez le menu du navigateur (les trois points)", "Choisissez « Ajouter à l'écran d'accueil »", "Confirmez avec « Ajouter »"]).forEach(function (t) { etapesI.appendChild(el("li", null, t)); });
   f2c.appendChild(etapesI);
-  var inst = el("button", "tc-bouton", "Ajouter maintenant"); inst.type = "button"; inst.hidden = true;
+  var inst = el("button", "tc-bouton", "Installer maintenant"); inst.type = "button"; inst.hidden = true;
   inst.addEventListener("click", function () { if (invite) { invite.prompt(); invite = null; fermerVoile(voile2); } });
   f2c.appendChild(inst);
   f2.appendChild(f2c); voile2.appendChild(f2); document.body.appendChild(voile2);
