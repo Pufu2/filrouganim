@@ -226,7 +226,6 @@
   }
   // les pages vides : un bouton qui dit quoi faire (le texte reste celui du site)
   var VIDES = [
-    { v: "v-parent", sel: ".og-vide", si: /^Rien de gardé/, b: "Voir les offres", u: "/enfants/" },
     { v: "v-organisme", sel: ".og-vide", si: /Mes départements/, b: "Mes départements", o: "zones" }
   ];
   function boutonsVides(v) {
@@ -475,12 +474,33 @@
     var corps = c.closest(".tel-gr-corps"), b = corps.previousElementSibling;
     if (corps.hidden && b) { corps.hidden = false; b.setAttribute("aria-expanded", "true"); }
   }
+  /* ---------- pas de doublon avec l'accueil : un bouton d'en-tête qui fait la même chose qu'un bouton de l'accueil est masqué ---------- */
+  function sansDoublonEntete(v) {
+    var acc = v.querySelector(".tel-esp-accueil"), e = v.querySelector(".co-entete .co-e-actions"); if (!acc || !e) return;
+    var hrefs = {}, textes = {};
+    Array.prototype.forEach.call(acc.querySelectorAll(".tel-action, .tel-fm-b"), function (b) { if (b.getAttribute("href")) hrefs[b.getAttribute("href")] = 1; textes[b.textContent.trim().toLowerCase()] = 1; });
+    Array.prototype.forEach.call(e.children, function (b) {
+      if (b.classList.contains("co-e-guide")) return;
+      var d = (b.getAttribute("href") && hrefs[b.getAttribute("href")]) || textes[b.textContent.trim().toLowerCase()];
+      b.classList.toggle("tel-doublon-acc", !!d);
+    });
+  }
+  // Demandes reçues (structure) : « Comment ça marche » ouvre l'explication du guide de l'espace, dans la fenêtre de lecture
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("#v-structure .co-entete .co-e-guide");
+    if (!a || racine.dataset.espOnglet !== "demandes" || !window.FRA_ESPACE || !window.FRA_ESPACE.ouvrirFiche) return;
+    var sec = Array.prototype.filter.call(document.querySelectorAll('#v-structure [data-onglet="guide"] .gd-r'), function (x) { var h = x.querySelector("h3"); return h && /Demandes reçues/.test(h.textContent); })[0];
+    if (!sec) return;
+    ev.preventDefault(); ev.stopPropagation();
+    var page = el("div", "esp-lecture tel-lecture-guide"); var t = el("div", "esp-lecture-tete"); t.appendChild(el("p", "fs-sur", "Comment ça marche")); page.appendChild(t);
+    page.appendChild(sec.cloneNode(true)); window.FRA_ESPACE.ouvrirFiche(page);
+  }, true);
   function regarder() {
     var v = vueVisible();
     if (!v || !document.body.classList.contains("en-app")) { racine.classList.remove("tel-espace"); var d = document.getElementById("tel-dock-admin"); if (d) d.hidden = true; return; }
     racine.classList.add("tel-espace");
     racine.dataset.espace = v.id;
-    construire(v); majPastilles(v); boutonsVides(v); etiqueterTableaux(v); alerteParent(v); tableauAffilae(v); maFiche(v); etapesOffre(); groupesMenu(v); tableauEnTete(v); ouvrirGroupeCourant(v);
+    construire(v); majPastilles(v); boutonsVides(v); etiqueterTableaux(v); alerteParent(v); tableauAffilae(v); maFiche(v); etapesOffre(); groupesMenu(v); tableauEnTete(v); ouvrirGroupeCourant(v); sansDoublonEntete(v);
     var cour = v.querySelector(".co-nav [data-onglet-vers][aria-current]");
     racine.dataset.espOnglet = cour ? cour.dataset.ongletVers : "";
     racine.classList.toggle("tel-esp-tableau", !!(cour && cour.dataset.ongletVers === accueilDe(v)));

@@ -1627,7 +1627,6 @@ html.tel-espace #v-parent [data-onglet="tableau"] .pa-k:has(form):not(:has(.pa-a
 /* Mes offres : pas de « Nouvelle offre » / « Écrire mon annonce » en haut (le bouton est dans la liste, le formulaire juste dessous) */
 html.tel-espace[data-esp-onglet="offres"] #v-structure .co-entete .co-e-actions > :is(.bouton-r, .bouton-blanc) { display: none !important; }
 /* Demandes reçues : « Comment ça marche » ouvrait le formulaire des animateurs ; le cadenas explique déjà tout */
-html.tel-espace[data-esp-onglet="demandes"] #v-structure .co-entete .co-e-guide { display: none !important; }
 html.tel-espace #v-structure #bloc-offres .titre-et-bouton { display: flex !important; align-items: center; justify-content: space-between; gap: 10px; }
 html.tel-espace #v-structure #bloc-offres .titre-et-bouton .bouton-r { min-height: 40px !important; padding: 0 16px !important; border-radius: 99px !important; font-size: 13.5px !important; }
 /* le formulaire d'offre en étapes : la frise en pastilles, une étape à la fois, Retour / Continuer en bas */
@@ -1675,3 +1674,18 @@ html.tel-espace body #espace-compte .compte-vue :is(.bouton-r, .bouton-blanc, .t
 html.tel-espace body #espace-compte .compte-vue :is(.bouton-r, .bouton-blanc) { min-height: 42px !important; border-radius: 99px !important; }
 html.tel-espace body #espace-compte .compte-vue :is(input, select, textarea) { font-size: 16px !important; }
 html.tel-espace body #espace-compte .compte-vue :is(.carte-compte, .tb2-carte, .tb-carte) { padding: 16px !important; border-radius: 20px !important; }
+
+/* pas de doublon avec l'accueil */
+html.tel-espace .co-e-actions > .tel-doublon-acc { display: none !important; }
+/* la barre du bas : l'onglet ouvert bien visible (un fond rouge pâle sous l'icône rouge, comme l'icône violette d'Affilae) */
+html.tel-espace .app-dock-b { position: relative; }
+html.tel-espace .app-dock-b[aria-current]::before, html.tel-espace .app-dock-menu.tel-actif::before { content: ""; position: absolute; left: 50%; top: 50%; width: 46px; height: 38px; margin: -19px 0 0 -23px; border-radius: 99px; background: rgba(214, 31, 53, .12); }
+html.tel-espace .app-dock-b[aria-current] svg, html.tel-espace .app-dock-menu.tel-actif svg { position: relative; color: #d61f35 !important; stroke: #d61f35 !important; stroke-width: 2.2 !important; }
+html.tel-espace .app-dock-logo[aria-current]::before { display: none; }
+html.tel-espace .app-dock-logo:not([aria-current]) img { filter: grayscale(1) opacity(.55) !important; }
+html.tel-espace .app-dock-logo[aria-current] img { filter: none !important; }
+/* les boutons importants en avant : la première action de l'accueil en rouge plein, l'action principale de chaque page en rouge */
+.tel-actions > :first-child { background: #d61f35 !important; border-color: #d61f35 !important; color: #fff !important; }
+.tel-actions > :first-child img { filter: brightness(0) invert(1); }
+html.tel-espace .co-e-actions > .bouton-r { min-height: 44px !important; box-shadow: 0 8px 18px -10px rgba(214, 31, 53, .6) !important; }
+.tel-lecture-guide .gd-r { padding: 4px 0; } .tel-lecture-guide .gd-r h3 { font: 900 1.3rem/1.2 "Satoshi", sans-serif !important; }
