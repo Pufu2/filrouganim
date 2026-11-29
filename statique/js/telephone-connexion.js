@@ -177,10 +177,12 @@
 
   /* étape 3 : « Vous êtes… » ; étape 4 : le lien de confirmation (si la base en demande un) */
   var sessionOuverte = false;
-  var ROLES = [["candidat", "animateur", "Animateur ou directeur", "Je cherche un poste ou mon stage BAFA"], ["structure", "structure", "Une structure", "Je recrute, je remplis mes séjours"],
-               ["parent", "enfant", "Un parent", "J'inscris mon enfant"], ["organisme", "bafa", "Un organisme de formation", "BAFA, BAFD, BSB, PSC"]];
+  var ROLES = [["candidat", "animateur", "Animateur ou directeur", "Je cherche un poste ou mon stage BAFA"], ["parent", "enfant", "Un parent", "J'inscris mon enfant"],
+               ["structure", "structure", "Une structure", "Je recrute, je remplis mes séjours"], ["organisme", "bafa", "Un organisme de formation", "BAFA, BAFD, BSB, PSC"]];
   var choixRole = el("div", "tc-roles");
-  ROLES.forEach(function (x) {
+  ROLES.forEach(function (x, i) {
+    if (i === 0) choixRole.appendChild(el("p", "tc-groupe tc-groupe-gratuit", "<b>Gratuit, toujours</b><span>Pour trouver un poste ou inscrire son enfant</span>"));
+    if (i === 2) choixRole.appendChild(el("p", "tc-groupe tc-groupe-pro", "<b>Pour les professionnels</b><span>Une base gratuite, des options payantes</span>"));
     var b = el("button", "tc-role", '<img src="/illus/icones/' + x[1] + '.png" alt="" width="40" height="40"><span><b>' + x[2] + "</b><small>" + x[3] + "</small></span>" + svg("chevron-right"));
     b.type = "button";
     b.addEventListener("click", function () {
@@ -217,7 +219,7 @@
   voile.addEventListener("click", function (e) { if (e.target === voile) fermer(); });
 
   /* ---------- la feuille « Ajouter à l'écran d'accueil » ---------- */
-  var invite = null; window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); invite = e; });
+  var invite = window.fraInstallation || null; window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); invite = e; });
   var voile2 = el("div", "tc-voile"); voile2.setAttribute("role", "dialog"); voile2.setAttribute("aria-modal", "true"); voile2.setAttribute("aria-label", "Télécharger l'application"); voile2.hidden = true;
   var f2 = el("div", "tc-feuille tc-feuille-courte"), f2h = el("div", "tc-feuille-haut"), f2x = el("button", "tc-fermer", svg("x")); f2x.type = "button"; f2x.setAttribute("aria-label", "Fermer");
   f2x.addEventListener("click", function () { fermerVoile(voile2); }); f2h.appendChild(el("span")); f2h.appendChild(f2x); f2.appendChild(f2h);
@@ -256,7 +258,17 @@
   window.addEventListener("appinstalled", function () { installee = true; majInstaller(); });
   f2.appendChild(f2c); voile2.appendChild(f2); document.body.appendChild(voile2);
   voile2.addEventListener("click", function (e) { if (e.target === voile2) fermerVoile(voile2); });
-  function ouvrirInstaller() { majInstaller(); ouvrirVoile(voile2); }
+  // Android : la fenêtre d'installation du téléphone s'ouvre directement ; ailleurs (iPhone…) : les gestes à faire
+  async function ouvrirInstaller() {
+    invite = invite || window.fraInstallation || null;
+    if (invite && !installee) {
+      var x = invite; invite = null; window.fraInstallation = null;
+      x.prompt();
+      try { var c = await x.userChoice; if (c && c.outcome === "accepted") installee = true; } catch (e) {}
+      return;
+    }
+    majInstaller(); ouvrirVoile(voile2);
+  }
 
   // les effets : le voile apparaît en 200 ms, la feuille monte en 300 ms (et l'inverse en fermant)
   function ouvrirVoile(v) { v.hidden = false; R.classList.add("tc-bloque"); void v.offsetWidth; v.classList.add("tc-ouvert"); }
@@ -271,6 +283,16 @@
 
   // après Google ou le lien de confirmation, compte.js demande « Vous êtes… » (#v-choix) : les mêmes lignes que dans la feuille
   var ICR = { candidat: "animateur", structure: "structure", parent: "enfant", organisme: "bafa" };
+  var cr = document.querySelector("#v-choix .choix-role");
+  if (cr && !cr.querySelector(".tc-groupe")) {
+    var q = function (r) { return cr.querySelector('.role[data-role="' + r + '"]'); };
+    var g1 = el("div", "tc-choix-groupe"), g2 = el("div", "tc-choix-groupe");
+    g1.appendChild(el("p", "tc-groupe tc-groupe-gratuit", "<b>Gratuit, toujours</b><span>Pour trouver un poste ou inscrire son enfant</span>"));
+    g2.appendChild(el("p", "tc-groupe tc-groupe-pro", "<b>Pour les professionnels</b><span>Une base gratuite, des options payantes</span>"));
+    ["candidat", "parent"].forEach(function (r) { if (q(r)) g1.appendChild(q(r)); });
+    ["structure", "organisme"].forEach(function (r) { if (q(r)) g2.appendChild(q(r)); });
+    cr.appendChild(g1); cr.appendChild(g2); cr.classList.add("tc-choix");
+  }
   Array.prototype.forEach.call(document.querySelectorAll("#v-choix .role"), function (b) {
     if (b.querySelector(".tc-role-ic")) return;
     var im3 = el("img", "tc-role-ic"); im3.src = "/illus/icones/" + (ICR[b.dataset.role] || "profil") + ".png"; im3.alt = ""; im3.width = 40; im3.height = 40;
