@@ -365,6 +365,11 @@
     var cour = v.querySelector(".co-nav [data-onglet-vers][aria-current]");
     racine.classList.toggle("tel-esp-tableau", !!(cour && cour.dataset.ongletVers === accueilDe(v)));
     dockAdmin(v, cour);
+    // l'administrateur dans un autre espace : le retour à l'administration, dans le menu ☰ (à la place du gros bandeau)
+    if (document.body.classList.contains("est-admin") && v.id !== "v-admin") {
+      var nv = v.querySelector(".co-nav");
+      if (nv && !nv.querySelector(".tel-retour-admin")) { var ra = el("a", "tel-retour-admin", "← Revenir à l'administration"); ra.href = "?role=admin"; nv.insertBefore(ra, nv.firstChild); }
+    }
     // l'accueil en tuiles suit l'onglet ouvert, même s'il est né après le premier affichage
     var acc = v.querySelector(".tel-esp-accueil");
     if (acc && cour) acc.classList.toggle("hors-onglet", cour.dataset.ongletVers !== accueilDe(v));
