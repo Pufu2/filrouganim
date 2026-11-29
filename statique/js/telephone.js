@@ -318,3 +318,48 @@
   });
   document.documentElement.classList.add("tel-a-deplier");
 })();
+
+// Téléphone, les fiches (séjour, structure, animateur) : plus faciles à lire et à utiliser.
+//  · une rangée de raccourcis collée en haut (Dates, Programme, Prix… / Travailler, Inscrire, Où…) ;
+//  · les longs textes coupés à 5 lignes, « Lire la suite » pour le reste ;
+//  · fiche animateur : ce qu'il cherche en pastilles plutôt qu'en longue phrase.
+(function () {
+  "use strict";
+  if (!window.matchMedia("(max-width: 700px)").matches) return;
+  var R = document.documentElement;
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  var sejour = document.querySelector("main .sjf"), structure = document.querySelector("main #propose") && document.querySelector("main #presentation");
+  var RACC = sejour ? [["#reserver", "Dates"], ["#programme", "Programme"], ["#vie", "Sur place"], ["#prix", "Prix et aides"], ["#infos", "Infos pratiques"], ["#equipe", "L'équipe"]]
+           : structure ? [["#travailler", "Travailler ici"], ["#familles", "Inscrire mon enfant"], ["#presentation", "Qui sommes-nous"], ["#lieux", "Où"], ["#questions", "Questions"]] : null;
+  if (RACC) {
+    R.classList.add("tel-fiche");
+    var nav = el("nav", "tel-racc"); nav.setAttribute("aria-label", "Aller à");
+    RACC.forEach(function (x) {
+      var cible = document.querySelector("main " + x[0]); if (!cible || !cible.offsetParent) return;
+      var a = el("a", null, x[1]); a.href = x[0];
+      a.addEventListener("click", function (e) { e.preventDefault(); window.scrollTo({ top: cible.getBoundingClientRect().top + window.scrollY - 64, behavior: "smooth" }); });
+      nav.appendChild(a);
+    });
+    var tete = document.querySelector("main .fs-haut");
+    if (tete && nav.children.length > 1) tete.parentNode.insertBefore(nav, tete.nextSibling);
+    // les longs textes : 5 lignes, puis « Lire la suite »
+    Array.prototype.forEach.call(document.querySelectorAll("main #le-sejour .fs-carte, main .fs-pres .fs-texte, main #vie .fs-carte, main #equipe .fs-carte > p:first-child"), function (t) {
+      if (t.scrollHeight < 170) return;
+      t.classList.add("tel-coupe");
+      var b = el("button", "tel-suite", "Lire la suite"); b.type = "button";
+      b.addEventListener("click", function () { t.classList.remove("tel-coupe"); b.remove(); });
+      t.parentNode.insertBefore(b, t.nextSibling);
+    });
+  }
+  // la fiche animateur (fenêtre) : « Cherche » en pastilles
+  function pastilles() {
+    Array.prototype.forEach.call(document.querySelectorAll("dl.an-lignes dt"), function (dt) {
+      if (!/^Cherche/.test(dt.textContent) || dt.nextElementSibling.classList.contains("tel-puces")) return;
+      var dd = dt.nextElementSibling, l = dd.textContent.split(/,\s*(?![^(]*\))/);
+      if (l.length < 2) return;
+      dd.textContent = ""; dd.classList.add("tel-puces");
+      l.forEach(function (x) { dd.appendChild(el("span", null, x.trim())); });
+    });
+  }
+  new MutationObserver(pastilles).observe(document.body, { childList: true, subtree: true });
+})();

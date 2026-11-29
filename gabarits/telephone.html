@@ -3,7 +3,7 @@
    La recherche elle-même reste celle de la page : telephone.js déplace son formulaire dans la feuille, rien n'est refait. #}
 {% from "menu.html" import ico with context %}
 {% set u = page.url or '/' %}
-{% set rub = 'accueil' if u == '/' else 'former' if u.startswith('/se-former/') else 'poste' if (u.startswith('/trouver-un-poste/')) else 'recruter' if u.startswith('/recruter/') else 'enfants' if u.startswith('/enfants/') else '' %}
+{% set rub = 'accueil' if u == '/' else 'former' if u.startswith('/se-former/') else 'recruter' if u.startswith('/trouver-un-poste/structures/') else 'poste' if (u.startswith('/trouver-un-poste/')) else 'recruter' if u.startswith('/recruter/') else 'enfants' if u.startswith('/enfants/') else '' %}
 {% set PILULES = {
   'former': ("Trouver une session", "Partout en France · BAFA, BAFD, PSC…", "/se-former/sessions/"),
   'poste': ("Trouver un poste", "Stages, jobs d'été, postes à l'année", "/trouver-un-poste/offres/"),
