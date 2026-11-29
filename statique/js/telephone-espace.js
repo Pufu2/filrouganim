@@ -336,7 +336,7 @@
         v.classList.add("tel-a-chiffres");
       }
     }
-    // 2. les rubriques (tuiles) après tout le tableau de bord, sous « Tout votre espace »
+    // 2. les rubriques (tuiles) : plus affichées sur le téléphone (le menu ☰ les donne toutes)
     var rub = v.querySelector(".tel-esp-rubriques");
     if (!rub) {
       rub = el("section", "tel-esp-rubriques"); rub.dataset.onglet = acc.dataset.onglet;
@@ -366,9 +366,9 @@
   var ACTIONS = {
     "v-structure": [["annonce", "Publier une offre", function (v) { clicOnglet(v, "offres", function () { var b = document.getElementById("nouvelle-offre"); if (b) b.click(); }); }],
                     ["sejours", "Publier un séjour ou un accueil", function (v) { clicOnglet(v, "sejours", function () { var b = boutonTexte(document.getElementById("sj-liste"), /Créer un séjour/); if (b) b.click(); }); }]],
-    "v-candidat": [["envoi", "Décrire ce que je cherche", "/trouver-un-poste/demande/"], ["offres", "Voir les offres pour moi", function (v) { clicOnglet(v, "offres"); }]],
+    "v-candidat": [["envoi", "Décrire ce que je cherche", "/trouver-un-poste/demande/"]],
     "v-parent": [["envoi", "Décrire mon besoin", "/enfants/demande/"], ["chercher", "Trouver une colo ou un accueil", "/enfants/"]],
-    "v-organisme": [["carte", "Choisir mes départements", function (v) { clicOnglet(v, "zones"); }], ["chiffres", "Mes clics et factures", function (v) { clicOnglet(v, "factures"); }]]
+    "v-organisme": []
   };
   function initiales(n) { var m = (n || "").replace(/^(L'|Le |La |Les )/i, "").split(/\s+/).filter(function (w) { return w && !/^(de|des|du|la|le|les|et|d'|l')$/i.test(w); }); return ((m[0] || "?")[0] + (m[1] ? m[1][0] : "")).toUpperCase(); }
   function maFiche(v) {
@@ -423,6 +423,11 @@
     var cour = v.querySelector(".co-nav [data-onglet-vers][aria-current]");
     racine.classList.toggle("tel-esp-tableau", !!(cour && cour.dataset.ongletVers === accueilDe(v)));
     dockAdmin(v, cour);
+    // la page ouverte n'a pas d'icône dans la barre (ouverte depuis le menu) : c'est le ☰ qui s'allume
+    Array.prototype.forEach.call(document.querySelectorAll(".app-dock:not([hidden])"), function (dk) {
+      var m = dk.querySelector(".app-dock-menu"); if (!m) return;
+      m.classList.toggle("tel-actif", !dk.querySelector("[data-dock][aria-current]"));
+    });
     // l'administrateur dans un autre espace : le retour à l'administration, dans le menu ☰ (à la place du gros bandeau)
     if (document.body.classList.contains("est-admin") && v.id !== "v-admin") {
       var nv = v.querySelector(".co-nav");

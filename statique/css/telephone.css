@@ -1605,3 +1605,13 @@ html.tel-espace body.en-app .co-nav .tel-retour-admin { display: flex; align-ite
   color: #17191d !important; text-decoration: none !important; text-align: left; font: 700 13px/1.25 "Satoshi", sans-serif; }
 .tel-action img { flex: none; width: 30px; height: 30px; }
 .tel-action:active { transform: scale(.97); }
+/* simple : pas de « Tout votre espace » (le menu ☰ donne toutes les rubriques) */
+html.tel-espace .tel-esp-rubriques { display: none !important; }
+html.tel-espace .app-dock-menu.tel-actif svg { stroke: #d61f35 !important; stroke-width: 2.2 !important; }
+.tel-actions:has(> :only-child) { grid-template-columns: 1fr; }
+/* l'accueil sans doublon : ce que « Ma fiche », les chiffres et les actions disent déjà n'est pas répété plus bas */
+html.tel-espace .tel-a-chiffres [data-onglet="tableau"] .tb-carte:has(.tb-tuiles), /* animateur : « À faire aujourd'hui » (tuiles = chiffres, état = Ma fiche) */
+html.tel-espace .tel-a-chiffres [data-onglet="tableau"] .tb-carte:has(.tb-progres), /* animateur : « Votre profil 5 sur 6 » = Ma fiche */
+html.tel-espace #v-parent [data-onglet="tableau"] .pa-duo > .pa-k:has(.pa-enfant, .og-vide):first-child, /* parent : « Mes enfants » = Ma famille */
+html.tel-espace #v-structure [data-onglet="tableau"] .tb2-ligne:has(.tb2-lien[data-onglet-vers="page"]) /* structure : « Votre page est remplie » = Ma page */
+{ display: none !important; }
