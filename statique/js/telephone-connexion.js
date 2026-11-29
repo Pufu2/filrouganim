@@ -138,15 +138,73 @@
   champEmail.addEventListener("input", function () { continuer.disabled = !emailOk(); });
   function etape(n) {
     feuille.dataset.etape = n;
-    fh2.textContent = n === 2 ? "Connexion" : "Connexion ou inscription";
+    fh2.textContent = n === 2 ? "Votre mot de passe" : n === 3 ? "Vous êtes…" : n === 4 ? "Plus qu'un clic" : "Connexion ou inscription";
+    erreur("");
     if (n === 2 && champMdp) setTimeout(function () { champMdp.focus(); }, 50);
   }
   continuer.addEventListener("click", function () { if (emailOk()) etape(2); });
   form.addEventListener("keydown", function (e) { if (e.key === "Enter" && feuille.dataset.etape !== "2" && e.target === champEmail) { e.preventDefault(); if (emailOk()) etape(2); } });
-  if (envoyer) envoyer.innerHTML = "Se connecter";
+  if (envoyer) envoyer.innerHTML = "Continuer";
+  var aide2 = el("p", "tc-doux tc-aide2", "Déjà inscrit : votre mot de passe. Nouveau : choisissez-en un (8 caractères au moins), votre compte est créé.");
+  if (blocMdp) blocMdp.parentNode.insertBefore(aide2, blocMdp.nextSibling);
+  var zoneErreur = el("p", "tc-erreur"); zoneErreur.setAttribute("role", "alert"); zoneErreur.hidden = true;
+  form.appendChild(zoneErreur);
+  function erreur(t) { zoneErreur.textContent = t || ""; zoneErreur.hidden = !t; }
+
+  /* se connecter, ou créer le compte si l'adresse est nouvelle (avant compte.js, qui ne fait que la connexion) */
+  var emailNouveau = "";
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault(); e.stopImmediatePropagation();
+    var E = window.FRA_ESPACE; if (!E || !E.sb) return;
+    var email = (champEmail.value || "").trim(), mdp = champMdp ? champMdp.value : "";
+    erreur(""); envoyer.disabled = true; envoyer.textContent = "Un instant…";
+    var fin = function () { envoyer.disabled = false; envoyer.textContent = "Continuer"; };
+    var r = await E.sb.auth.signInWithPassword({ email: email, password: mdp });
+    if (!r.error) { location.replace("/compte/"); return; }
+    if (!/invalid login credentials/i.test(r.error.message || "")) { fin(); erreur(E.erreur(r.error)); return; }
+    if (mdp.length < 8) { fin(); erreur("Mot de passe incorrect. Pour créer un compte, choisissez-en un de 8 caractères au moins."); return; }
+    var c = await E.sb.auth.signUp({ email: email, password: mdp, options: { emailRedirectTo: location.origin + "/compte/" } });
+    fin();
+    if (c.error) { erreur(E.erreur(c.error)); return; }
+    if (c.data && c.data.user && c.data.user.identities && !c.data.user.identities.length) {
+      erreur("Mot de passe incorrect pour ce compte. Touchez « Mot de passe oublié ? », ou « Google » si vous vous êtes inscrit avec.");
+      return;
+    }
+    emailNouveau = email;
+    sessionOuverte = !!(c.data && c.data.session);
+    etape(3);
+  }, true);
+
+  /* étape 3 : « Vous êtes… » ; étape 4 : le lien de confirmation (si la base en demande un) */
+  var sessionOuverte = false;
+  var ROLES = [["candidat", "animateur", "Animateur ou directeur", "Je cherche un poste ou mon stage BAFA"], ["structure", "structure", "Une structure", "Je recrute, je remplis mes séjours"],
+               ["parent", "enfant", "Un parent", "J'inscris mon enfant"], ["organisme", "bafa", "Un organisme de formation", "BAFA, BAFD, BSB, PSC"]];
+  var choixRole = el("div", "tc-roles");
+  ROLES.forEach(function (x) {
+    var b = el("button", "tc-role", '<img src="/illus/icones/' + x[1] + '.png" alt="" width="40" height="40"><span><b>' + x[2] + "</b><small>" + x[3] + "</small></span>" + svg("chevron-right"));
+    b.type = "button";
+    b.addEventListener("click", function () {
+      try { localStorage.setItem("fra-inscription", JSON.stringify({ role: x[0] })); } catch (e) {}
+      if (sessionOuverte) { location.replace("/compte/?role=" + x[0]); return; }
+      envoye.innerHTML = "Nous avons envoyé un lien à <b></b>. Touchez-le : votre espace s'ouvre, déjà prêt.";
+      envoye.querySelector("b").textContent = emailNouveau;
+      etape(4);
+    });
+    choixRole.appendChild(b);
+  });
+  fc.insertBefore(choixRole, null);
+  var etape4 = el("div", "tc-etape4"), envoye = el("p", "tc-envoye");
+  var renvoyer = el("button", "tc-bouton-c", "Renvoyer l'e-mail"); renvoyer.type = "button";
+  renvoyer.addEventListener("click", async function () {
+    var E = window.FRA_ESPACE; if (!E) return;
+    var r = await E.sb.auth.resend({ type: "signup", email: emailNouveau, options: { emailRedirectTo: location.origin + "/compte/" } });
+    erreur(""); envoye.appendChild(el("span", "tc-doux tc-renvoye", r.error ? " " + E.erreur(r.error) : " C'est renvoyé."));
+  });
+  etape4.appendChild(envoye); etape4.appendChild(renvoyer); fc.appendChild(etape4);
   fc.appendChild(form);
   var ou = el("div", "tc-ou", "<span></span>ou<span></span>"); fc.appendChild(ou);
-  var g0 = vcx.querySelector("[data-google]");
+  // Google crée le compte s'il n'existe pas : on passe par le bouton de l'inscription (celui de la connexion refuse un compte neuf)
+  var g0 = document.querySelector("#v-inscription [data-google]") || vcx.querySelector("[data-google]");
   var gs = el("div", "tc-sociaux"), gb = el("button", "tc-social"); gb.type = "button"; gb.setAttribute("aria-label", "Continuer avec Google");
   var gsvg = g0 && g0.querySelector("svg"); if (gsvg) gb.appendChild(gsvg.cloneNode(true));
   gb.addEventListener("click", function () { if (g0) g0.click(); }); gs.appendChild(gb);
@@ -155,8 +213,6 @@
   var noteApple = el("p", "tc-doux tc-note", "La connexion avec Apple arrive bientôt : en attendant, utilisez votre e-mail ou Google."); noteApple.hidden = true;
   ab2.addEventListener("click", function () { noteApple.hidden = false; });
   fc.appendChild(gs); fc.appendChild(noteApple);
-  var nouveau = el("div", "tc-nouveau"); nouveau.appendChild(el("div", "tc-ou", "<span></span>Nouveau sur Fil Roug'Anim ?<span></span>"));
-  var cc = el("a", "tc-bouton-c", "Créer un compte"); cc.href = "/compte/?inscription=1"; cc.setAttribute("data-sortie", ""); nouveau.appendChild(cc); fc.appendChild(nouveau);
   feuille.appendChild(fc); voile.appendChild(feuille); document.body.appendChild(voile);
   voile.addEventListener("click", function (e) { if (e.target === voile) fermer(); });
 
@@ -168,18 +224,39 @@
   var f2c = el("div", "tc-feuille-corps tc-installer");
   var im2 = el("img"); im2.src = "/marque-sombre.png"; im2.alt = ""; im2.width = 72; im2.height = 60; f2c.appendChild(im2);
   f2c.appendChild(el("h2", null, "Télécharger l'application"));
-  f2c.appendChild(el("p", "tc-doux", "Fil Roug'Anim s'installe depuis votre navigateur : une icône sur votre écran d'accueil, qui s'ouvre comme une application."));
+  f2c.appendChild(el("p", "tc-doux", "Une icône sur votre écran d'accueil, qui s'ouvre comme une application. Gratuit, sans passer par un magasin d'applications."));
+  // Android (Chrome, Samsung…) : le navigateur propose l'installation, un seul bouton suffit ;
+  // iPhone : Safari ne permet pas de bouton, on montre les trois gestes avec ses icônes
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var installee = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  var PARTAGE = '<svg viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M8 11H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-2"/></svg>';
+  var PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="#17191d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>';
+  var MENU = '<svg viewBox="0 0 24 24" fill="#17191d" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
   var etapesI = el("ol", "tc-etapes");
-  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  (ios ? ["Touchez le bouton Partager de Safari (le carré avec une flèche)", "Choisissez « Sur l'écran d'accueil »", "Touchez « Ajouter »"]
-       : ["Ouvrez le menu du navigateur (les trois points)", "Choisissez « Ajouter à l'écran d'accueil »", "Confirmez avec « Ajouter »"]).forEach(function (t) { etapesI.appendChild(el("li", null, t)); });
-  f2c.appendChild(etapesI);
-  var inst = el("button", "tc-bouton", "Installer maintenant"); inst.type = "button"; inst.hidden = true;
-  inst.addEventListener("click", function () { if (invite) { invite.prompt(); invite = null; fermerVoile(voile2); } });
-  f2c.appendChild(inst);
+  (ios ? [[PARTAGE, "Touchez <b>Partager</b>, en bas de Safari (ou en haut à droite)"], [PLUS, "Faites défiler et touchez <b>Sur l'écran d'accueil</b>"], ["<b class=\"tc-etape-ok\">Ajouter</b>", "Touchez <b>Ajouter</b> : l'icône Fil Roug'Anim apparaît"]]
+       : [[MENU, "Ouvrez le menu du navigateur (les trois points)"], [PLUS, "Touchez <b>Installer l'application</b> ou <b>Ajouter à l'écran d'accueil</b>"], ["<b class=\"tc-etape-ok\">Installer</b>", "Confirmez : l'icône Fil Roug'Anim apparaît"]]).forEach(function (t, i) {
+    etapesI.appendChild(el("li", null, '<span class="tc-etape-n">' + (i + 1) + '</span><span class="tc-etape-ic">' + t[0] + "</span><span>" + t[1] + "</span>"));
+  });
+  var dejaI = el("p", "tc-doux tc-deja", "L'application est déjà installée sur ce téléphone : ouvrez-la depuis votre écran d'accueil.");
+  var inst = el("button", "tc-bouton", "Installer l'application"); inst.type = "button";
+  inst.addEventListener("click", async function () {
+    if (!invite) return;
+    invite.prompt();
+    try { var c = await invite.userChoice; if (c && c.outcome === "accepted") fermerVoile(voile2); } catch (e) {}
+    invite = null; majInstaller();
+  });
+  var ouManuel = el("p", "tc-doux tc-ou-manuel", "Ou, à la main :");
+  f2c.appendChild(dejaI); f2c.appendChild(inst); f2c.appendChild(ouManuel); f2c.appendChild(etapesI);
+  function majInstaller() {
+    dejaI.hidden = !installee;
+    inst.hidden = installee || !invite;
+    ouManuel.hidden = installee || !invite;
+    etapesI.hidden = installee;
+  }
+  window.addEventListener("appinstalled", function () { installee = true; majInstaller(); });
   f2.appendChild(f2c); voile2.appendChild(f2); document.body.appendChild(voile2);
   voile2.addEventListener("click", function (e) { if (e.target === voile2) fermerVoile(voile2); });
-  function ouvrirInstaller() { inst.hidden = !invite; ouvrirVoile(voile2); }
+  function ouvrirInstaller() { majInstaller(); ouvrirVoile(voile2); }
 
   // les effets : le voile apparaît en 200 ms, la feuille monte en 300 ms (et l'inverse en fermant)
   function ouvrirVoile(v) { v.hidden = false; R.classList.add("tc-bloque"); void v.offsetWidth; v.classList.add("tc-ouvert"); }
@@ -191,6 +268,14 @@
   function fermer() { fermerVoile(voile); }
 
   auth.insertBefore(racine, auth.firstChild);
+
+  // après Google ou le lien de confirmation, compte.js demande « Vous êtes… » (#v-choix) : les mêmes lignes que dans la feuille
+  var ICR = { candidat: "animateur", structure: "structure", parent: "enfant", organisme: "bafa" };
+  Array.prototype.forEach.call(document.querySelectorAll("#v-choix .role"), function (b) {
+    if (b.querySelector(".tc-role-ic")) return;
+    var im3 = el("img", "tc-role-ic"); im3.src = "/illus/icones/" + (ICR[b.dataset.role] || "profil") + ".png"; im3.alt = ""; im3.width = 40; im3.height = 40;
+    b.insertBefore(im3, b.firstChild); b.insertAdjacentHTML("beforeend", svg("chevron-right"));
+  });
 
   // la page « Profil » n'existe que tant que la connexion est l'écran affiché (pas l'inscription, ni « mot de passe oublié »)
   function regarder() {

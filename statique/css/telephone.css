@@ -1174,3 +1174,38 @@ html.tel-cnx body { background-color: #f6f4ef !important; }
 html.tel-cnx main#contenu, html.tel-cnx #espace-compte { background: transparent !important; }
 body > .tc-voile .tc-note { text-align: center; margin-top: -6px; }
 body > .tc-voile .tc-social svg { width: 23px; height: 23px; }
+/* la feuille de connexion : 1 l'e-mail, 2 le mot de passe (connexion ou création), 3 « Vous êtes… », 4 le lien envoyé */
+.tc-roles, .tc-etape4 { display: none; }
+.tc-feuille[data-etape="3"] .tc-roles { display: flex; flex-direction: column; }
+.tc-feuille[data-etape="4"] .tc-etape4 { display: flex; flex-direction: column; gap: 18px; text-align: center; }
+.tc-feuille:is([data-etape="3"], [data-etape="4"]) :is(.tc-form, .tc-ou, .tc-sociaux, .tc-note) { display: none !important; }
+.tc-feuille:not([data-etape="1"]) .tc-feuille-tete img { display: none; }
+.tc-feuille:not([data-etape="2"]) .tc-aide2 { display: none; }
+body > .tc-voile .tc-aide2 { margin-top: -6px; font-size: 13.1px; line-height: 18.8px; }
+body > .tc-voile .tc-erreur { margin: 0; padding: 11px 14px; border-radius: 14px; background: #fdecee; color: #a8162a; font-size: 14px; line-height: 20px; }
+.tc-role { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 72px; padding: 14px 4px; border: 0; border-bottom: 1px solid #ddd7cc; background: none; color: #17191d; text-align: left; cursor: pointer; }
+.tc-role:last-child { border-bottom: 0; }
+.tc-role img { flex: none; width: 40px; height: 40px; }
+.tc-role span { flex: 1; display: flex; flex-direction: column; }
+.tc-role b { font: 600 15.3px/22px "Inter", system-ui, sans-serif; }
+.tc-role small { font-size: 13px; line-height: 18px; color: #5d636b; }
+body > .tc-voile .tc-role > svg { width: 19px; height: 19px; color: #5d636b; }
+.tc-envoye { margin: 0; font-size: 15.3px; line-height: 24px; color: #17191d; }
+/* « Télécharger l'application » : un bouton sur Android, les trois gestes avec les icônes sur iPhone */
+body > .tc-voile .tc-etapes { list-style: none; align-self: stretch; margin: 4px 0 0; padding: 0; text-align: left; }
+body > .tc-voile .tc-etapes li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #ddd7cc; font-size: 15px; line-height: 21px; }
+body > .tc-voile .tc-etapes li:last-child { border-bottom: 0; }
+.tc-etape-n { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #17191d; color: #fff; font-size: 13px; font-weight: 600; }
+.tc-etape-ic { flex: none; display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0 8px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px #e4ded2; }
+body > .tc-voile .tc-etape-ic svg { width: 22px; height: 22px; }
+.tc-etape-ok { color: #0a84ff; font-size: 14px; }
+.tc-ou-manuel { align-self: stretch; text-align: left; margin-top: 6px !important; }
+/* « Vous êtes… » après Google ou le lien e-mail : des lignes avec icône, comme dans la feuille */
+html.tel-cnx-page #v-choix .choix-role { display: flex !important; flex-direction: column; gap: 0 !important; border-radius: 20px; background: #fffdf9; border: 1px solid #ddd7cc; overflow: hidden; }
+html.tel-cnx-page #v-choix .role { display: grid !important; grid-template-columns: 40px 1fr 19px; grid-template-rows: auto auto; column-gap: 14px; align-items: center; min-height: 76px; margin: 0 !important; padding: 14px 16px !important;
+  border: 0 !important; border-bottom: 1px solid #ddd7cc !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; text-align: left; }
+html.tel-cnx-page #v-choix .role:last-child { border-bottom: 0 !important; }
+html.tel-cnx-page #v-choix .role .tc-role-ic { grid-row: 1 / 3; width: 40px; height: 40px; }
+html.tel-cnx-page #v-choix .role b { grid-column: 2; font: 600 15.3px/22px "Inter", system-ui, sans-serif !important; color: #17191d !important; }
+html.tel-cnx-page #v-choix .role span { grid-column: 2; font-size: 13px !important; line-height: 18px !important; color: #5d636b !important; }
+html.tel-cnx-page #v-choix .role > svg { grid-column: 3; grid-row: 1 / 3; width: 19px; height: 19px; color: #5d636b; }
