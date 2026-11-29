@@ -1363,3 +1363,18 @@ html.tel-annuaire .tel-pilule span { align-items: flex-start !important; }
 .tel-deplier-in .le-faq, .tel-deplier-in .le-cartes, .tel-deplier-in .fs-porte { box-shadow: none !important; }
 /* Parents : sans les 4 petits blocs du haut */
 html.tel-parents main .en3 .fs-ruban { display: none !important; }
+/* Parents (maquette A) : « En 3 étapes » en une carte, une ligne par étape ; les aides en une carte cochée */
+html.tel-parents main .en2 #comment .rc2-etapes > li > span { display: none !important; }
+html.tel-parents main .en2 #comment .rc2-etapes { padding: 8px 18px !important; }
+html.tel-parents main .en2 #comment .rc2-etapes > li { grid-template-columns: 24px 1fr; padding: 11px 0 !important; border-bottom: 0 !important; align-items: center; }
+html.tel-parents main .en2 #comment .rc2-etapes > li > i { width: 24px; height: 24px; font-size: 12px; background: #e7f3ea !important; color: #2f7a4b !important; grid-row: auto; }
+html.tel-parents main .en2 #comment .rc2-etapes > li > b { font-size: 15.5px !important; font-weight: 500 !important; }
+html.tel-parents main #aides .en2-aides[hidden] { display: none !important; }
+.tel-aides-a { padding: 18px; border-radius: 20px; background: #fffdf9; border: 1px solid rgba(23, 25, 29, .07); box-shadow: 0 8px 20px -16px rgba(23, 25, 29, .4); }
+.tel-aides-a-t { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 6px; }
+.tel-aides-a-t img { flex: none; width: 34px; height: 34px; }
+.tel-aides-a-t b { display: block; font: 600 1.1rem/1.25 "Fraunces", Georgia, serif; color: #17191d; }
+.tel-aides-a-t small { font-size: 13px; color: #5d636b; }
+.tel-aides-a .tel-ok { display: flex; gap: 10px; align-items: center; margin: 0; padding: 9px 0; font-size: 15px; color: #17191d; }
+.tel-aides-a .tel-ok i { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e7f3ea; color: #2f7a4b; font-style: normal; font-size: 12px; font-weight: 700; }
+.tel-aides-a-b { display: flex; justify-content: center; align-items: center; min-height: 46px; margin-top: 12px; border-radius: 14px; background: #fff; border: 1px solid rgba(23, 25, 29, .16); font-weight: 600; font-size: 15px; color: #17191d !important; text-decoration: none; }

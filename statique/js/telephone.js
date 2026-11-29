@@ -289,10 +289,22 @@
   if (!window.matchMedia("(max-width: 700px)").matches) return;
   var dossier = (document.querySelector(".tel-barre") || { dataset: {} }).dataset.icones || "/illus/icones/";
   var PAGES = {
-    "/enfants/": [["#comment", "guide", "Comment ça marche"], ["#aides", "argent", "Les aides pour partir"], [".en2 .le-suite", "fiche", "Les guides des parents"], ["#questions", "bulle", "Les questions des parents"]],
+    "/enfants/": [[".en2 .le-suite", "fiche", "Les guides des parents"], ["#questions", "bulle", "Les questions des parents"]],
     "/recruter/": [["#guides .le-suite", "fiche", "Les guides des structures"], ["#questions", "bulle", "Vos questions"]]
   };
   var liste = PAGES[location.pathname]; if (!liste) return;
+  // Parents : les aides en une carte (maquette A) : les noms des aides cochés, puis le calculateur en bouton
+  var aides = document.querySelector("main #aides .en2-aides");
+  if (aides && !document.querySelector(".tel-aides-a")) {
+    var k = document.createElement("div"); k.className = "tel-aides-a";
+    k.innerHTML = '<div class="tel-aides-a-t"><img src="' + dossier + 'argent.png" alt="" width="34" height="34"><div><b>Elles se déduisent du prix</b><small>Pass Colo, CAF, CSE</small></div></div>';
+    Array.prototype.forEach.call(aides.querySelectorAll(".fs-carte:not(.en2-calc) .fs-sur"), function (x) {
+      var l = document.createElement("p"); l.className = "tel-ok"; l.innerHTML = "<i>✓</i>"; l.appendChild(document.createTextNode(x.textContent.trim())); k.appendChild(l);
+    });
+    var calc = aides.querySelector(".en2-calc");
+    if (calc) { var a = document.createElement("a"); a.className = "tel-aides-a-b"; a.href = calc.getAttribute("href"); var q = calc.querySelector("b"); a.textContent = (q ? q.textContent.trim() : "Calculer") + " →"; k.appendChild(a); }
+    aides.parentNode.insertBefore(k, aides); aides.hidden = true;
+  }
   var secs = liste.map(function (x) { return [document.querySelector("main " + x[0]), x[1], x[2]]; }).filter(function (x) { return x[0]; });
   if (!secs.length) return;
   var carte = document.createElement("div"); carte.className = "tel-deplier";
