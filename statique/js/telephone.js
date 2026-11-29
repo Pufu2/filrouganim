@@ -318,3 +318,81 @@
   });
   document.documentElement.classList.add("tel-a-deplier");
 })();
+
+// Téléphone, les fiches séjour et structure (maquettes validées) : l'essentiel d'abord, moins de texte à la fois.
+(function () {
+  "use strict";
+  if (!window.matchMedia("(max-width: 700px)").matches) return;
+  var R = document.documentElement;
+  var dossier = (document.querySelector(".tel-barre") || { dataset: {} }).dataset.icones || "/illus/icones/";
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function txt(sel, racine) { var e = (racine || document).querySelector(sel); return e ? e.textContent.trim() : ""; }
+  function couper(t, lignes) {
+    if (!t || t.dataset.telCoupe) return; t.dataset.telCoupe = "1";
+    t.style.setProperty("--l", lignes); t.classList.add("tel-coupe");
+    requestAnimationFrame(function () {
+      if (t.scrollHeight <= t.clientHeight + 4) { t.classList.remove("tel-coupe"); return; }
+      var b = el("button", "tel-suite", "Lire la suite"); b.type = "button";
+      b.addEventListener("click", function () { t.classList.remove("tel-coupe"); b.remove(); });
+      t.parentNode.insertBefore(b, t.nextSibling);
+    });
+  }
+
+  /* ---------- la fiche d'un séjour ---------- */
+  var sj = document.querySelector("main .sjf");
+  if (sj) {
+    R.classList.add("tel-fiche-sj");
+    var ruban = sj.querySelectorAll(".sjf-ruban li");
+    function rub(nom) { var r = null; Array.prototype.forEach.call(ruban, function (li) { if (txt("small", li) === nom) r = li; }); return r; }
+    // une ligne de pastilles : âges, durée, prix (à la place de la grille de 5 cases)
+    var p = el("div", "tel-sj-puces"), ages = rub("Âges"), prix = rub("Prix");
+    var duree = null; Array.prototype.forEach.call(sj.querySelectorAll(".fs-puces li"), function (li) { if (/jours$/.test(li.textContent.trim())) { duree = li.textContent.trim(); li.hidden = true; } else if (/ans$/.test(li.textContent.trim())) li.hidden = true; });
+    if (ages) p.appendChild(el("span", null, txt("b", ages)));
+    if (duree) p.appendChild(el("span", null, duree));
+    if (prix) p.appendChild(el("span", null, txt("b", prix)));
+    var qui = sj.querySelector(".sjf-qui"); if (qui && p.children.length) qui.parentNode.insertBefore(p, qui.nextSibling);
+    // « En confiance » : la vérification, l'encadrement et l'équipe ensemble (dans la section de l'équipe)
+    var eq = sj.querySelector("#equipe .fs-carte"), enc = rub("Encadrement");
+    var lignes = [];
+    var verif = Array.prototype.map.call(sj.querySelectorAll(".sjf-qui .fs-verifiee"), function (v) { return v.textContent.trim(); });
+    if (verif.length) lignes.push(verif.join(" · "));
+    if (enc) lignes.push(txt("b", enc) + (txt("em", enc) ? " · " + txt("em", enc) : ""));
+    if (lignes.length) {
+      var conf = el("div", "tel-confiance");
+      lignes.forEach(function (l) { var x = el("p", "tel-ok"); x.appendChild(el("i", null, "✓")); x.appendChild(el("span", null, l)); conf.appendChild(x); });
+      if (eq) { eq.insertBefore(conf, eq.firstChild); var h = sj.querySelector("#t-sj-equipe"); if (h) h.textContent = "En confiance"; }
+      else { var sp = sj.querySelector("#prix"); if (sp) { var s2 = el("section", "fs-s tel-confiance-s"); s2.appendChild(el("h2", null, "En confiance")); var c2 = el("div", "fs-carte"); c2.appendChild(conf); s2.appendChild(c2); sp.parentNode.insertBefore(s2, sp.nextSibling); } }
+    }
+    if (eq) couper(eq.querySelector(".fs-texte"), 3);
+    couper(sj.querySelector("#le-sejour .fs-texte"), 4);
+    couper(sj.querySelector("#prix .fs-texte"), 3);
+  }
+
+  /* ---------- la fiche d'une structure ---------- */
+  var tr = document.querySelector("main #travailler"), pres = document.querySelector("main #presentation");
+  if (tr && pres) {
+    R.classList.add("tel-fiche-st");
+    // juste sous le nom : les deux portes, en grandes cartes
+    var portes = el("div", "tel-portes");
+    [["#travailler", "animateur"], ["#familles", "enfant"]].forEach(function (x) {
+      var a = document.querySelector("main " + x[0]); if (!a) return;
+      var c = el("a", "tel-porte"); c.href = x[0];
+      var i = el("img"); i.src = dossier + x[1] + ".png"; i.alt = ""; i.width = 34; i.height = 34; c.appendChild(i);
+      c.appendChild(el("b", null, txt(".fs-porte-t h3", a))); c.appendChild(el("small", null, txt(".fs-porte-t small", a)));
+      c.addEventListener("click", function (e) { e.preventDefault(); window.scrollTo({ top: a.getBoundingClientRect().top + window.scrollY - 16, behavior: "smooth" }); });
+      portes.appendChild(c);
+    });
+    var haut = document.querySelector("main .fs-haut");
+    if (haut && portes.children.length) haut.parentNode.insertBefore(portes, haut.nextSibling);
+    // « Qui nous sommes » : 3 lignes, et ses repères en pastilles
+    couper(pres.querySelector(".fs-texte"), 3);
+    var dl = pres.querySelector("dl.fs-bref");
+    if (dl) {
+      var pu = el("div", "tel-sj-puces tel-st-puces");
+      Array.prototype.forEach.call(dl.querySelectorAll("dd"), function (dd) {
+        dd.textContent.split(/,\s*(?![^(]*\))/).forEach(function (x) { if (x.trim()) pu.appendChild(el("span", null, x.trim())); });
+      });
+      dl.parentNode.insertBefore(pu, dl); dl.hidden = true;
+    }
+  }
+})();

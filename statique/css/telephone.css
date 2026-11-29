@@ -1378,3 +1378,62 @@ html.tel-parents main #aides .en2-aides[hidden] { display: none !important; }
 .tel-aides-a .tel-ok { display: flex; gap: 10px; align-items: center; margin: 0; padding: 9px 0; font-size: 15px; color: #17191d; }
 .tel-aides-a .tel-ok i { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e7f3ea; color: #2f7a4b; font-style: normal; font-size: 12px; font-weight: 700; }
 .tel-aides-a-b { display: flex; justify-content: center; align-items: center; min-height: 46px; margin-top: 12px; border-radius: 14px; background: #fff; border: 1px solid rgba(23, 25, 29, .16); font-weight: 600; font-size: 15px; color: #17191d !important; text-decoration: none; }
+/* ===== les fiches sur téléphone (maquettes validées) ===== */
+.tel-coupe { display: -webkit-box !important; -webkit-line-clamp: var(--l, 3); -webkit-box-orient: vertical; overflow: hidden; }
+.tel-coupe > * { margin-top: 0 !important; }
+.tel-suite { display: inline-block; margin: 6px 0 0; padding: 0; border: 0; background: none; font: 600 14.5px/1.4 "Inter", system-ui, sans-serif; color: #a8162a; text-decoration: underline; text-underline-offset: 3px; }
+.tel-sj-puces { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+.tel-sj-puces span { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 99px; background: #fff; border: 1px solid rgba(23, 25, 29, .08); font-size: 13.5px; font-weight: 500; color: #17191d; }
+.tel-ok { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 7px 0; font-size: 15px; line-height: 1.45; }
+.tel-ok i { flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: #e7f3ea; color: #2f7a4b; font-style: normal; font-size: 12px; font-weight: 700; }
+/* séjour : la photo (ou le dessin) en haut, une ligne de pastilles, les dates d'abord, le reste dans l'ordre des maquettes */
+html.tel-fiche-sj main .sjf .fs-haut { padding-top: 0 !important; }
+html.tel-fiche-sj main .sjf .fs-haut-fond { position: relative !important; inset: auto !important; display: block !important; height: 260px; margin: 0 0 16px; opacity: 1 !important; filter: none !important;
+  background-size: cover !important; background-position: center !important; -webkit-mask-image: none !important; mask-image: none !important; }
+html.tel-fiche-sj main .sjf .fs-haut:not(.fs-haut-photo) .fs-haut-fond { height: 200px; background: url("/illus/haut-camping.svg") center / auto 160px no-repeat,
+  radial-gradient(240px 200px at 15% 30%, rgba(214, 31, 53, .18), transparent 70%), radial-gradient(260px 220px at 90% 20%, rgba(245, 158, 11, .22), transparent 70%), #efe9df !important; }
+html.tel-fiche-sj main .sjf .fs-haut-fond::before, html.tel-fiche-sj main .sjf .fs-haut-fond::after { display: none !important; }
+html.tel-fiche-sj main .sjf .fs-haut-in { padding-top: 0 !important; }
+html.tel-fiche-sj main .sjf .sjf-qui .fs-verifiee, html.tel-fiche-sj main .sjf .fs-partenaire { display: none !important; }
+html.tel-fiche-sj main .sjf .sjf-ruban, html.tel-fiche-sj main .sjf .fs-sections, html.tel-fiche-sj main .sjf .sjf-loi,
+html.tel-fiche-sj main .sjf .sjf-r-prix, html.tel-fiche-sj main .sjf #reserver > .fs-btn, html.tel-fiche-sj main .sjf .sjf-r-rassure,
+html.tel-fiche-sj main .sjf .sjf-orga, html.tel-fiche-sj main .sjf #t-sj-st, html.tel-fiche-sj #contenu > section.bande { display: none !important; }
+html.tel-fiche-sj main .sjf .sjf-grille { display: flex !important; flex-direction: column; }
+html.tel-fiche-sj main .sjf #reserver { order: -1; margin: 6px 0 4px !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; position: static !important; }
+html.tel-fiche-sj main .sjf .sjf-r-t { margin: 18px 0 12px !important; font: 600 1.3rem/1.2 "Fraunces", Georgia, serif !important; color: #17191d; }
+html.tel-fiche-sj main .sjf .sjf-r-liens { display: flex; justify-content: center; gap: 18px; margin-top: 10px; }
+html.tel-fiche-sj main .sjf .sjf-principal { display: flex; flex-direction: column; }
+html.tel-fiche-sj main .sjf #le-sejour { order: 1; } html.tel-fiche-sj main .sjf #programme { order: 2; } html.tel-fiche-sj main .sjf #prix { order: 3; }
+html.tel-fiche-sj main .sjf #equipe, html.tel-fiche-sj main .sjf .tel-confiance-s { order: 4; } html.tel-fiche-sj main .sjf #vie { order: 5; } html.tel-fiche-sj main .sjf #infos { order: 6; } html.tel-fiche-sj main .sjf #organisateur { order: 7; }
+html.tel-fiche-sj main .sjf .sjf-principal > section:last-child:not(#organisateur) { order: 8; }
+html.tel-fiche-sj main .sjf #organisateur .fs-bon { font-size: 12.5px; color: #8a8e95; }
+html.tel-fiche-sj main .sjf .tel-confiance { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(23, 25, 29, .07); }
+/* structure : les deux portes en haut, sans le ruban, la barre des sections, la vérification et les questions */
+.tel-portes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 16px 4px; }
+.tel-porte { display: flex; flex-direction: column; gap: 2px; padding: 14px; border-radius: 18px; background: #fffdf9; border: 1px solid rgba(23, 25, 29, .07); box-shadow: 0 8px 20px -16px rgba(23, 25, 29, .4); color: #17191d !important; text-decoration: none !important; }
+.tel-porte img { width: 34px; height: 34px; margin-bottom: 6px; }
+.tel-porte b { font-size: 15.5px; line-height: 1.3; }
+.tel-porte small { font-size: 13px; line-height: 1.35; color: #5d636b; }
+html.tel-fiche-st main .fs-ruban, html.tel-fiche-st main .fs-sections, html.tel-fiche-st main #equipe, html.tel-fiche-st main #questions .fs-tt, html.tel-fiche-st main #questions .fs-faq,
+html.tel-fiche-st main #propose > .fs-tt, html.tel-fiche-st main .fs-liens a:first-child { display: none !important; }
+html.tel-fiche-st main .fs-qui .fs-verifiee { display: inline-flex !important; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 99px; background: #eaf5ee; color: #2f7a4b !important; font-size: 12.5px; }
+html.tel-fiche-st main #propose .fs-portes { display: flex !important; flex-direction: column; gap: 12px !important; }
+html.tel-fiche-st main #lieux .fs-map { height: 130px !important; pointer-events: none; }
+html.tel-fiche-st main #lieux .leaflet-control-container { display: none !important; }
+html.tel-fiche-st main .tel-st-puces { margin: 12px 0 0; }
+html.tel-fiche-st main .fs-bon { font-size: 12.5px; color: #8a8e95; }
+/* animateur : la note du compte gratuit sous les boutons, la date de mise à jour en petit */
+.an-bulle dl.an-lignes dd.tel-puces { display: flex; flex-wrap: wrap; gap: 6px; }
+.an-bulle dl.an-lignes dd.tel-puces span { padding: 4px 10px; border-radius: 99px; background: #f4f1ec; font-size: 13px; line-height: 18px; color: #17191d; }
+.an-bulle .tel-gratuit { margin: 8px 0 0 !important; padding: 0 !important; background: none !important; border: 0 !important; text-align: center; font-size: 12.5px !important; color: #5d636b !important; }
+.an-bulle .tel-gratuit svg { display: none !important; }
+.an-bulle .tel-maj { margin: 12px 0 0; text-align: center; font-size: 12.5px; color: #8a8e95; }
+html.tel-fiche-sj body main .sjf header.fs-haut > .fs-haut-fond { display: block !important; }
+html.tel-fiche-sj main .sjf #reserver { align-self: stretch; width: auto !important; }
+html.tel-fiche-sj main .sjf .sjf-dates { display: flex !important; flex-direction: column; gap: 8px; width: 100% !important; }
+html.tel-fiche-sj main .sjf .sjf-dates li, html.tel-fiche-sj main .sjf .sjf-date { width: 100% !important; }
+html.tel-fiche-sj main .sjf .sjf-r-liens { flex-direction: row !important; }
+html.tel-fiche-sj main .sjf .sjf-r-liens .sjf-question { width: auto !important; display: inline-block !important; margin: 0 !important; }
+html.tel-fiche-st body main #lieux .fs-lx .fp-carte.fs-map { height: 130px !important; min-height: 0 !important; aspect-ratio: auto !important; }
+html body dl.an-lignes dd.tel-puces { display: flex !important; flex-wrap: wrap; gap: 6px; }
+html body dl.an-lignes dd.tel-puces > span { display: inline-block; padding: 4px 10px; border-radius: 99px; background: #f4f1ec; font-size: 13px; line-height: 18px; color: #17191d; }

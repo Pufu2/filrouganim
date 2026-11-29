@@ -283,7 +283,18 @@
       g.innerHTML = svg('<path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/>');
       var t2 = el("span"); t2.appendChild(el("b", null, "Compte gratuit pour les structures")); t2.appendChild(document.createTextNode(" : une demande d'animateur offerte (profil complet et contact), sans carte bancaire."));
       g.appendChild(t2);
-      var bt = b.querySelector(".an-boutons"); b.insertBefore(g, bt);
+      var bt = b.querySelector(".an-boutons"); if (bt) bt.parentNode.insertBefore(g, bt.nextSibling); else b.appendChild(g);
+      // ce qu'il cherche en pastilles ; « Profil mis à jour » tout en bas, en petit
+      Array.prototype.forEach.call(document.querySelectorAll(".an-voile:not([hidden]) dl.an-lignes dt"), function (dt) {
+        var dd = dt.nextElementSibling; if (!dd) return;
+        if (/^Cherche/.test(dt.textContent) && !dd.classList.contains("tel-puces")) {
+          var l = dd.textContent.split(/,\s*(?![^(]*\))/); if (l.length < 2) return;
+          dd.textContent = ""; dd.classList.add("tel-puces"); l.forEach(function (x) { dd.appendChild(el("span", null, x.trim())); });
+        }
+        if (/mis à jour/i.test(dt.textContent) && !b.querySelector(".tel-maj")) {
+          var m = el("p", "tel-maj", dt.textContent.trim() + " le " + dd.textContent.trim()); b.appendChild(m); dt.hidden = dd.hidden = true;
+        }
+      });
     }).observe(document.body, { childList: true, subtree: true });
     dessiner();
     new MutationObserver(function () { clearTimeout(dessiner._t); dessiner._t = setTimeout(dessiner, 80); }).observe(ul, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
