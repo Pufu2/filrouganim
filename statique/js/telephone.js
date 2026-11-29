@@ -329,19 +329,26 @@
   var R = document.documentElement;
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   var sejour = document.querySelector("main .sjf"), structure = document.querySelector("main #propose") && document.querySelector("main #presentation");
-  var RACC = sejour ? [["#reserver", "Dates"], ["#programme", "Programme"], ["#vie", "Sur place"], ["#prix", "Prix et aides"], ["#infos", "Infos pratiques"], ["#equipe", "L'équipe"]]
-           : structure ? [["#travailler", "Travailler ici"], ["#familles", "Inscrire mon enfant"], ["#presentation", "Qui sommes-nous"], ["#lieux", "Où"], ["#questions", "Questions"]] : null;
-  if (RACC) {
+  // l'essentiel reste visible ; le reste dans une carte de lignes à déplier, comme les onglets Parents et Structures
+  var PLIER = sejour ? [["#programme", "agenda", "Au programme"], ["#vie", "sejours", "La vie sur place"], ["#equipe", "profils", "L'équipe"], ["#infos", "fiche", "Infos pratiques"], ["#prix", "argent", "Le prix et les aides"], ["#organisateur", "structure", "Qui organise"]]
+            : structure ? [["#presentation", "maison", "Qui nous sommes"], ["#equipe", "accord", "Une structure vérifiée"], ["#lieux", "carte", "Où elle accueille"], ["#questions", "bulle", "Questions"]] : null;
+  if (PLIER) {
     R.classList.add("tel-fiche");
-    var nav = el("nav", "tel-racc"); nav.setAttribute("aria-label", "Aller à");
-    RACC.forEach(function (x) {
-      var cible = document.querySelector("main " + x[0]); if (!cible || !cible.offsetParent) return;
-      var a = el("a", null, x[1]); a.href = x[0];
-      a.addEventListener("click", function (e) { e.preventDefault(); window.scrollTo({ top: cible.getBoundingClientRect().top + window.scrollY - 64, behavior: "smooth" }); });
-      nav.appendChild(a);
-    });
-    var tete = document.querySelector("main .fs-haut");
-    if (tete && nav.children.length > 1) tete.parentNode.insertBefore(nav, tete.nextSibling);
+    var dossier = (document.querySelector(".tel-barre") || { dataset: {} }).dataset.icones || "/illus/icones/";
+    var secs = PLIER.map(function (x) { return [document.querySelector("main " + x[0]), x[1], x[2]]; }).filter(function (x) { return x[0]; });
+    if (secs.length) {
+      var carte = el("div", "tel-deplier");
+      secs[0][0].parentNode.insertBefore(carte, secs[0][0]);
+      secs.forEach(function (x) {
+        var d = el("details"), sm = el("summary"), i = el("img"), corps = el("div", "tel-deplier-in");
+        i.src = dossier + x[1] + ".png"; i.alt = ""; i.width = 28; i.height = 28;
+        sm.appendChild(i); sm.appendChild(el("span", null, x[2])); d.appendChild(sm);
+        var tt = x[0].querySelector(".fs-tt, h2"); if (tt) tt.hidden = true;
+        corps.appendChild(x[0]); d.appendChild(corps); carte.appendChild(d);
+        // une carte (Leaflet) cachée se dessine mal : on la recalcule à l'ouverture
+        d.addEventListener("toggle", function () { if (d.open) setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 30); });
+      });
+    }
     // les longs textes : 5 lignes, puis « Lire la suite »
     Array.prototype.forEach.call(document.querySelectorAll("main #le-sejour .fs-carte, main .fs-pres .fs-texte, main #vie .fs-carte, main #equipe .fs-carte > p:first-child"), function (t) {
       if (t.scrollHeight < 170) return;
