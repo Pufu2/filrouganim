@@ -8,6 +8,12 @@
   var auth = document.getElementById("auth"), vcx = document.getElementById("v-connexion"), form = document.getElementById("f-connexion");
   if (!auth || !vcx || !form) return;
   var R = document.documentElement;
+  var Q = new URLSearchParams(location.search), inscription = !!Q.get("inscription"), roleVoulu = Q.get("role"), vIns = document.getElementById("v-inscription");
+  if (["candidat", "structure", "parent", "organisme"].indexOf(roleVoulu) < 0) roleVoulu = null;
+  function retourCompte(role) {
+    var g = new URLSearchParams(); if (role) g.set("role", role); if (Q.get("type")) g.set("type", Q.get("type"));
+    return location.origin + "/compte/" + (g.toString() ? "?" + g.toString() : "");
+  }
   R.classList.add("tel-cnx-page");
   var IC = {"settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle>", "chevron-right": "<path d=\"m9 18 6-6-6-6\"></path>", "circle-question-mark": "<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"></path><path d=\"M12 17h.01\"></path>", "hand": "<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"></path><path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\"></path><path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\"></path><path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"></path>", "notebook-text": "<path d=\"M2 6h4\"></path><path d=\"M2 10h4\"></path><path d=\"M2 14h4\"></path><path d=\"M2 18h4\"></path><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"></rect><path d=\"M9.5 8h5\"></path><path d=\"M9.5 12H16\"></path><path d=\"M9.5 16H14\"></path>", "download": "<path d=\"M12 15V3\"></path><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><path d=\"m7 10 5 5 5-5\"></path>", "arrow-left": "<path d=\"m12 19-7-7 7-7\"></path><path d=\"M19 12H5\"></path>", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"></path><circle cx=\"12\" cy=\"10\" r=\"3\"></circle>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"></path><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle>", "church": "<path d=\"M10 9h4\"></path><path d=\"M12 7v5\"></path><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"></path><path d=\"m18 9 3.52 2.147a1 1 0 0 1 .48.854V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6.999a1 1 0 0 1 .48-.854L6 9\"></path><path d=\"M6 21V7a1 1 0 0 1 .376-.782l5-3.999a1 1 0 0 1 1.249.001l5 4A1 1 0 0 1 18 7v14\"></path>", "search": "<path d=\"m21 21-4.34-4.34\"></path><circle cx=\"11\" cy=\"11\" r=\"8\"></circle>", "book-open": "<path d=\"M12 5v16\"></path><path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\"></path>"};
   IC.x = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>';
@@ -163,7 +169,7 @@
     if (!r.error) { location.replace("/compte/"); return; }
     if (!/invalid login credentials/i.test(r.error.message || "")) { fin(); erreur(E.erreur(r.error)); return; }
     if (mdp.length < 8) { fin(); erreur("Mot de passe incorrect. Pour créer un compte, choisissez-en un de 8 caractères au moins."); return; }
-    var c = await E.sb.auth.signUp({ email: email, password: mdp, options: { emailRedirectTo: location.origin + "/compte/" } });
+    var c = await E.sb.auth.signUp({ email: email, password: mdp, options: { emailRedirectTo: retourCompte(roleVoulu) } });
     fin();
     if (c.error) { erreur(E.erreur(c.error)); return; }
     if (c.data && c.data.user && c.data.user.identities && !c.data.user.identities.length) {
@@ -172,6 +178,7 @@
     }
     emailNouveau = email;
     sessionOuverte = !!(c.data && c.data.session);
+    if (roleVoulu) { choisirRole(roleVoulu); return; }   // venu de « Créer mon profil », « Créer la page de ma structure »… : le profil est déjà connu
     etape(3);
   }, true);
 
@@ -180,18 +187,19 @@
   var ROLES = [["candidat", "animateur", "Animateur ou directeur", "Je cherche un poste ou mon stage BAFA"], ["parent", "enfant", "Un parent", "J'inscris mon enfant"],
                ["structure", "structure", "Une structure", "Je recrute, je remplis mes séjours"], ["organisme", "bafa", "Un organisme de formation", "BAFA, BAFD, BSB, PSC"]];
   var choixRole = el("div", "tc-roles");
+  function choisirRole(role) {
+    try { localStorage.setItem("fra-inscription", JSON.stringify({ role: role })); } catch (e) {}
+    if (sessionOuverte) { location.replace(retourCompte(role).replace(location.origin, "")); return; }
+    envoye.innerHTML = "Nous avons envoyé un lien à <b></b>. Touchez-le : votre espace s'ouvre, déjà prêt.";
+    envoye.querySelector("b").textContent = emailNouveau;
+    etape(4);
+  }
   ROLES.forEach(function (x, i) {
     if (i === 0) choixRole.appendChild(el("p", "tc-groupe tc-groupe-gratuit", "<b>Gratuit, toujours</b><span>Pour trouver un poste ou inscrire son enfant</span>"));
     if (i === 2) choixRole.appendChild(el("p", "tc-groupe tc-groupe-pro", "<b>Pour les professionnels</b><span>Une base gratuite, des options payantes</span>"));
     var b = el("button", "tc-role", '<img src="/illus/icones/' + x[1] + '.png" alt="" width="40" height="40"><span><b>' + x[2] + "</b><small>" + x[3] + "</small></span>" + svg("chevron-right"));
     b.type = "button";
-    b.addEventListener("click", function () {
-      try { localStorage.setItem("fra-inscription", JSON.stringify({ role: x[0] })); } catch (e) {}
-      if (sessionOuverte) { location.replace("/compte/?role=" + x[0]); return; }
-      envoye.innerHTML = "Nous avons envoyé un lien à <b></b>. Touchez-le : votre espace s'ouvre, déjà prêt.";
-      envoye.querySelector("b").textContent = emailNouveau;
-      etape(4);
-    });
+    b.addEventListener("click", function () { choisirRole(x[0]); });
     choixRole.appendChild(b);
   });
   fc.insertBefore(choixRole, null);
@@ -199,7 +207,7 @@
   var renvoyer = el("button", "tc-bouton-c", "Renvoyer l'e-mail"); renvoyer.type = "button";
   renvoyer.addEventListener("click", async function () {
     var E = window.FRA_ESPACE; if (!E) return;
-    var r = await E.sb.auth.resend({ type: "signup", email: emailNouveau, options: { emailRedirectTo: location.origin + "/compte/" } });
+    var r = await E.sb.auth.resend({ type: "signup", email: emailNouveau, options: { emailRedirectTo: retourCompte((function () { try { return JSON.parse(localStorage.getItem("fra-inscription") || "{}").role; } catch (e) { return roleVoulu; } })()) } });
     erreur(""); envoye.appendChild(el("span", "tc-doux tc-renvoye", r.error ? " " + E.erreur(r.error) : " C'est renvoyé."));
   });
   etape4.appendChild(envoye); etape4.appendChild(renvoyer); fc.appendChild(etape4);
@@ -335,9 +343,11 @@
   });
 
   // la page « Profil » n'existe que tant que la connexion est l'écran affiché (pas l'inscription, ni « mot de passe oublié »)
+  var dejaOuverte = false;
   function regarder() {
-    var actif = !auth.hidden && !vcx.hidden;
+    var actif = !auth.hidden && (!vcx.hidden || (inscription && vIns && !vIns.hidden));
     R.classList.toggle("tel-cnx", actif);
+    if (actif && inscription && !dejaOuverte) { dejaOuverte = true; setTimeout(ouvrir, 250); }
     if (!actif && !voile.hidden) { voile.hidden = true; voile.classList.remove("tc-ouvert"); R.classList.remove("tc-bloque"); }
   }
   new MutationObserver(regarder).observe(document.getElementById("espace-compte") || document.body, { attributes: true, subtree: true, attributeFilter: ["hidden"] });

@@ -1262,3 +1262,40 @@ body > .tc-voile .tc-roles .tc-role:has(+ .tc-groupe), body > .tc-voile .tc-role
 /* la barre de recherche : seulement sur les 4 pages principales (Se former, Animateurs, Structures, Parents) */
 html.tel-sans-barre .tel-barre, html.tel-sans-barre .tel-filtres { display: none !important; }
 html.tel-sans-barre body:not(.en-app) main#contenu { padding-top: calc(env(safe-area-inset-top) + 6px); }
+/* « Comment ça marche » (téléphone) : 4 onglets, un parcours à la fois, les étapes en une ligne, un seul bouton */
+html.tel-ccm .ccm-choix { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; margin-bottom: 18px !important; }
+html.tel-ccm .ccm-pastille { min-height: 0 !important; flex-direction: row !important; align-items: center !important; gap: 10px !important; padding: 12px !important; border-radius: 16px !important; font-size: 14px !important; line-height: 18px !important; }
+html.tel-ccm .ccm-pastille svg { flex: none; width: 30px !important; height: 30px !important; padding: 6px; }
+html.tel-ccm .ccm-pastille[aria-current] { background: #17191d !important; border-color: #17191d !important; color: #fff !important; }
+html.tel-ccm .ccm-pastille[aria-current] svg { background: #fff !important; color: #17191d !important; stroke: #17191d !important; }
+html.tel-ccm .ccm-parcours[hidden] { display: none !important; }
+html.tel-ccm .ccm-parcours { padding: 22px 20px !important; }
+html.tel-ccm .ccm-tete .ccm-qui { display: none; }
+html.tel-ccm .ccm-tete h2 { font-size: 1.45rem !important; }
+html.tel-ccm .ccm-etapes { margin: 16px 0 18px !important; }
+html.tel-ccm .ccm-etapes li { min-height: 0 !important; padding-bottom: 14px !important; }
+html.tel-ccm .ccm-etapes li > span:not(.ccm-n) { display: none !important; }
+html.tel-ccm .ccm-etapes li b { font-size: 16px !important; line-height: 24px !important; }
+html.tel-ccm .ccm-actions .ccm-lien { display: none !important; }
+html.tel-ccm .ccm-actions .bouton-r { display: flex !important; width: 100%; min-height: 50px; justify-content: center; border-radius: 14px !important; }
+html.tel-ccm .ccm-qui-paie { display: none !important; }
+/* l'onglet Structures (/recruter/) : sans le bloc annuaire, sans « En ligne en 3 étapes », les boutons des usages
+   remplacés par les publics concernés */
+.rc2 #structures, .rc2 #etapes, .rc2 #usages .fs-porte > .fs-btn { display: none !important; }
+.tel-publics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.tel-publics span { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 7px; border-radius: 99px; background: #f4f1ec; font-size: 13.5px; font-weight: 600; color: #17191d; }
+.tel-publics img { width: 24px; height: 24px; }
+/* Parents : un seul « Décrire mon besoin » (celui du haut) ; les aides en grands blocs lisibles, l'un sous l'autre, avec icône */
+html.tel-parents main .en2 .en2-cta { display: none !important; }
+html.tel-parents main .en2-aides { display: flex !important; flex-direction: column; gap: 12px !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; }
+html.tel-parents main .en2-aides > * { position: relative; display: block !important; width: auto !important; min-height: 0 !important; padding: 18px 18px 18px 78px !important; border-radius: 20px !important; }
+html.tel-parents main .en2-aides > *::before { content: ""; position: absolute; left: 18px; top: 18px; width: 44px; height: 44px; border-radius: 14px; background: #f4f1ec center / 30px no-repeat; }
+html.tel-parents main .en2-aides > :nth-child(1)::before { background-image: url("/illus/icones/argent.png"); }
+html.tel-parents main .en2-aides > :nth-child(2)::before { background-image: url("/illus/icones/enfant.png"); }
+html.tel-parents main .en2-aides > :nth-child(3)::before { background-image: url("/illus/icones/accord.png"); }
+html.tel-parents main .en2-aides > .en2-calc::before { background-color: rgba(255, 255, 255, .12); background-image: url("/illus/icones/calcul.png"); }
+html.tel-parents main .en2-aides .fs-sur { display: block !important; margin: 0 0 4px !important; font-size: 11.5px !important; }
+html.tel-parents main .en2-aides b { display: block; font-size: 17px !important; line-height: 1.3 !important; }
+html.tel-parents main .en2-aides > .fs-carte > span, html.tel-parents main .en2-aides .en2-calc > span { display: block !important; margin-top: 6px; font-size: 14.5px !important; line-height: 1.5 !important; }
+html.tel-parents main .en2-aides .en2-calc em { display: inline-block; margin-top: 10px; padding: 0; }
+.tel-doublon[hidden], main section[hidden] { display: none !important; }

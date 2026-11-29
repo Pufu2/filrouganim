@@ -385,7 +385,7 @@
     racine.classList.remove("tel-cherche-anim"); racine.classList.add("tel-cherche-sort");
     sortie = true;
     // la grande carte remonte dans la barre de recherche (telephone.js, FRA_MORPH), le reste glisse et s'efface
-    window.FRA_MORPH("fermer", m.querySelector(".ab-m-carte.ouverte"), pilule, function () { racine.classList.remove("tel-cherche", "tel-cherche-sort"); sortie = null; });
+    window.FRA_MORPH("fermer", m.querySelector(".ab-m-carte.ouverte"), pilule, function () { racine.classList.remove("tel-cherche", "tel-cherche-sort"); sortie = null; if (retourRecruter) { retourRecruter = false; history.back(); } });
   }
   function ouvrirModale() {
     if (sortie) return;
@@ -395,6 +395,10 @@
     window.FRA_MORPH("ouvrir", m.querySelector(".ab-m-carte.ouverte"), pilule);
   }
   pilule.addEventListener("click", function (e) { if (!tel.matches) return; e.preventDefault(); ouvrirModale(); });
+  // venu de la barre de l'onglet Structures (/recruter/ → /recruter/structures/#chercher) : la recherche s'ouvre tout de suite ;
+  // la fermer sans chercher ramène à l'onglet Structures
+  var retourRecruter = false;
+  if (location.hash === "#chercher") { retourRecruter = /\/recruter\/$/.test(document.referrer); history.replaceState(null, "", location.pathname + location.search); setTimeout(ouvrirModale, 60); }
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && racine.classList.contains("tel-cherche")) fermerModale(); });
   function redessiner(cle) { racine.classList.remove("tel-cherche-anim"); dessiner(cle); }
   function dessiner(ouverte) {
@@ -490,6 +494,7 @@
     pied.appendChild(eff); pied.appendChild(go); m.appendChild(pied);
   }
   function chercher() {
+    retourRecruter = false;
     cfg.appliquer(etat);
     fermerModale(); majPilule(); window.scrollTo(0, 0); plusTard();
   }

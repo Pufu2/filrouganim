@@ -59,17 +59,15 @@
       var prix = document.querySelector("main #tarifs .rc2-prix"); if (prix) prix.parentNode.insertBefore(prix, d);
     }
     Array.prototype.forEach.call(document.querySelectorAll("main #questions details[open]"), function (x) { x.open = false; });
-    // l'annuaire des structures : une carte bien visible, juste sous les boutons du haut
-    var act = document.querySelector("main .lc2-actions");
-    if (act && !document.querySelector(".tel-vers-annuaire")) {
-      var a = document.createElement("a"); a.className = "tel-cta tel-vers-annuaire"; a.href = "/recruter/structures/";
-      var ic = document.createElement("span"); ic.className = "tel-cta-ic tel-cta-ic-clair"; ic.appendChild(im("structure")); a.appendChild(ic);
-      var t = document.createElement("span"); t.className = "tel-cta-t";
-      var b = document.createElement("b"); b.textContent = "L'annuaire des structures"; t.appendChild(b);
-      t.appendChild(document.createTextNode("Leur page, leurs offres, leurs séjours.")); a.appendChild(t);
-      var go = document.createElement("span"); go.className = "tel-cta-b"; go.textContent = "Voir"; a.appendChild(go);
-      act.parentNode.insertBefore(a, act.nextSibling);
-    }
+    // les deux usages : à la place des boutons, les publics concernés en petites pastilles à icônes (accueils de loisirs compris)
+    var PUBLICS = [[["animateur", "Animateurs"], ["stagiaire", "Stagiaires BAFA"], ["directeur", "Directeurs"]],
+                   [["sejours", "Colos et séjours"], ["accueils", "Accueils de loisirs"], ["periscolaire", "Périscolaire"]]];
+    Array.prototype.forEach.call(document.querySelectorAll("main #usages .fs-porte"), function (c, i) {
+      if (!PUBLICS[i] || c.querySelector(".tel-publics")) return;
+      var u = document.createElement("div"); u.className = "tel-publics";
+      PUBLICS[i].forEach(function (x) { var sp = document.createElement("span"); sp.appendChild(im(x[0])); sp.appendChild(document.createTextNode(x[1])); u.appendChild(sp); });
+      var bt = c.querySelector(".fs-btn"); if (bt) c.insertBefore(u, bt); else c.appendChild(u);
+    });
   })();
 
   // la barre d'onglets du bas, plus fluide : l'onglet touché s'allume tout de suite (avant le chargement de la page, avec le
@@ -210,4 +208,81 @@
   var svg = a.querySelector("svg"); if (svg) a.replaceChild(i2, svg); else a.insertBefore(i2, a.firstChild);
   a.querySelector("span").textContent = "Mon espace";
   a.classList.add("tel-connecte"); a.setAttribute("aria-label", "Mon espace");
+})();
+
+// Téléphone, « Comment ça marche » : les quatre pastilles deviennent des onglets, un seul parcours à la fois
+// (ses trois étapes en une ligne chacune, un bouton), pour une page simple à lire. Le lien #structure… ouvre le bon.
+(function () {
+  "use strict";
+  if (!window.matchMedia("(max-width: 700px)").matches) return;
+  var choix = document.querySelector(".ccm-choix"); if (!choix) return;
+  var R = document.documentElement; R.classList.add("tel-ccm");
+  var parcours = Array.prototype.slice.call(document.querySelectorAll(".ccm-parcours"));
+  var pastilles = Array.prototype.slice.call(choix.querySelectorAll(".ccm-pastille"));
+  function montrer(id, defiler) {
+    if (!parcours.some(function (p) { return p.id === id; })) id = parcours[0] && parcours[0].id;
+    parcours.forEach(function (p) { p.hidden = p.id !== id; });
+    pastilles.forEach(function (a) { if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    if (defiler) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  pastilles.forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); var id = a.getAttribute("href").slice(1); history.replaceState(null, "", "#" + id); montrer(id, true); });
+  });
+  montrer((location.hash || "").slice(1), false);
+  window.scrollTo(0, 0);
+})();
+
+// Téléphone, les guides : sans la pastille « Mis à jour le… » en haut de page
+(function () {
+  "use strict";
+  if (!window.matchMedia("(max-width: 700px)").matches) return;
+  Array.prototype.forEach.call(document.querySelectorAll("main header li, main .fs-haut li"), function (li) {
+    if (/^\s*mis à jour/i.test(li.textContent)) li.hidden = true;
+  });
+})();
+
+// Téléphone : pas deux fois la même redirection sur une page. Un bouton ou une carte qui mène là où un lien plus haut
+// mène déjà est masqué (les liens dans le texte et ceux des listes de résultats restent). Une rubrique vidée l'est aussi.
+(function () {
+  "use strict";
+  if (!window.matchMedia("(max-width: 700px)").matches) return;
+  if (document.body.classList.contains("en-app")) return;
+  function bloc(a) {
+    if (/btn|bouton|cta|carte|calc|porte/.test(a.className || "")) return true;
+    if (a.closest(".le-cartes, .fs-portes")) return true;
+    var d = getComputedStyle(a).display;
+    return (d === "block" || d === "flex" || d === "grid") && a.getBoundingClientRect().width > 150;
+  }
+  function cle(a) {
+    var h = a.getAttribute("href"); if (!h || h.charAt(0) === "#" || /^(mailto|tel):/.test(h)) return null;
+    try { var x = new URL(h, location.href); if (x.origin !== location.origin || x.pathname === location.pathname) return null; return x.pathname + x.search; } catch (e) { return null; }
+  }
+  function trier() {
+    var vus = {}, masques = [];
+    // les cartes « Tous les diplômes » (faites pour le téléphone) passent avant la liste d'origine de la page
+    Array.prototype.forEach.call(document.querySelectorAll(".tel-dips a[href]"), function (a) { var k = cle(a); if (k) vus[k] = true; });
+    Array.prototype.forEach.call(document.querySelectorAll("main a[href]"), function (a) {
+      if (a.closest(".tel-dips")) return;
+      // dans une petite note (« Classement par date… Chercher avec les filtres ») : le lien en double s'efface, la phrase reste
+      var kk = cle(a);
+      if (kk && vus[kk] && a.parentNode && a.parentNode.matches && a.parentNode.matches("p.petit, p.fp-note") && a.offsetParent) { a.hidden = true; a.classList.add("tel-doublon"); return; }
+      if (!a.offsetParent || a.closest(".tel-onglets, .fil-ariane, .fs-ariane, .le-sommaire, nav.le-sommaire, .tel-rail, .tel-anim-groupe, #annuaire, #liste-offres-publiques, .sessions, .sjc-grille, .tc, form")) return;
+      var k = cle(a); if (!k) return;
+      // le lien seul dans son paragraphe ou sa ligne de liste (« Chercher avec les filtres », « Voir aussi : … ») compte comme un bouton
+      var p = a.parentNode, seul = p && /^(P|LI)$/.test(p.tagName) && p.querySelectorAll("a[href]").length === 1 && a.textContent.trim().length >= p.textContent.trim().length * 0.5;
+      if (vus[k] && (bloc(a) || seul)) {
+        var cont = seul ? p : a.closest("li") && a.closest("li").querySelectorAll("a[href]").length === 1 ? a.closest("li") : a;
+        cont.hidden = true; cont.classList.add("tel-doublon"); masques.push(cont);
+      } else vus[k] = true;
+    });
+    // une rubrique dont tous les liens sont masqués (« Les guides », « À lire aussi »…) disparaît avec son titre
+    Array.prototype.forEach.call(document.querySelectorAll("main section, main .le-suite"), function (s) {
+      var l = s.querySelectorAll("a[href]"); if (!l.length) return;
+      var reste = Array.prototype.some.call(l, function (a) { return !a.closest(".tel-doublon") && a.offsetParent; });
+      if (!reste && masques.some(function (m) { return s.contains(m); })) s.hidden = true;
+    });
+  }
+  // un peu après l'affichage (les cartes ajoutées pour le téléphone sont alors en place), puis encore une fois au chargement complet
+  setTimeout(trier, 500);
+  window.addEventListener("load", function () { setTimeout(trier, 50); });
 })();
