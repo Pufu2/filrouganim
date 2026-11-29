@@ -1499,3 +1499,50 @@ html.tel-espace body.en-app #espace-compte { padding-bottom: calc(96px + env(saf
 html.tel-espace body.en-app .co-onglets > .co-nav { bottom: calc(84px + env(safe-area-inset-bottom)) !important; left: 12px !important; right: 12px !important; max-height: 62dvh;
   transform: translateY(10px) !important; opacity: 0; transition: opacity .2s, transform .2s, visibility 0s .2s !important; }
 html.tel-espace body.en-app.menu-ouvert .co-onglets > .co-nav { transform: none !important; opacity: 1; visibility: visible; transition: opacity .2s, transform .2s !important; }
+
+/* ===== Mon espace, au plus près d'Affilae (captures du propriétaire), dans nos couleurs ===== */
+/* la barre du bas : une pilule à icônes seules, ☰ à gauche ; elle se replie en un rond ☰ en bas à gauche */
+html.tel-espace body.en-app .app-dock:not([hidden]) { left: 16px !important; right: 16px !important; bottom: calc(12px + env(safe-area-inset-bottom)) !important; height: 64px !important; padding: 0 8px !important;
+  border: 1.5px solid rgba(23, 25, 29, .1) !important; border-radius: 32px !important; background: rgba(255, 253, 249, .86) !important;
+  box-shadow: 0 14px 34px -12px rgba(23, 25, 29, .35) !important; transition: right .35s cubic-bezier(.2, .8, .2, 1), padding .35s, box-shadow .35s !important; }
+html.tel-espace .app-dock-b > span { display: none !important; }
+html.tel-espace .app-dock-menu { order: -1; }
+html.tel-espace .app-dock-b svg { width: 26px !important; height: 26px !important; stroke: #6c7077 !important; }
+html.tel-espace .app-dock-b[aria-current] svg { stroke: #d61f35 !important; fill: rgba(214, 31, 53, .14) !important; stroke-width: 2 !important; }
+html.tel-espace .app-dock-logo img { height: 30px !important; }
+html.tel-espace.tel-dock-mini body.en-app .app-dock:not([hidden]) { left: 16px !important; right: calc(100% - 80px) !important; padding: 0 !important; grid-template-columns: 1fr 0 0 0 0 !important; }
+html.tel-espace.tel-dock-mini .app-dock-menu svg, html.tel-espace body.en-app.menu-ouvert .app-dock-menu svg { stroke: #d61f35 !important; stroke-width: 2.2 !important; }
+/* le menu ☰ : une carte posée au-dessus du rond, à gauche, des lignes à icône séparées par un trait, la déconnexion en rouge */
+html.tel-espace body.en-app .co-onglets > .co-nav { left: 16px !important; right: auto !important; width: min(330px, calc(100vw - 32px)) !important; bottom: calc(86px + env(safe-area-inset-bottom)) !important;
+  padding: 6px 0 !important; border: 1.5px solid rgba(23, 25, 29, .08) !important; border-radius: 22px !important; background: #fffdf9 !important; box-shadow: 0 20px 44px -14px rgba(23, 25, 29, .35) !important;
+  transform-origin: bottom left; transform: translateY(8px) scale(.98) !important; }
+html.tel-espace body.en-app.menu-ouvert .co-onglets > .co-nav { transform: none !important; }
+html.tel-espace body.en-app .co-nav .co-groupe { height: 0 !important; margin: 6px 0 !important; padding: 0 !important; overflow: hidden; border-top: 1px solid rgba(23, 25, 29, .08); font-size: 0 !important; }
+html.tel-espace body.en-app .co-nav .co-groupe:first-of-type { display: none; }
+html.tel-espace body.en-app .co-nav [data-onglet-vers] { min-height: 50px !important; margin: 0 6px !important; padding: 0 14px !important; gap: 14px !important; border-radius: 14px !important; font-size: 16px !important; }
+html.tel-espace body.en-app .co-nav [data-onglet-vers] svg { width: 22px !important; height: 22px !important; color: #6c7077; }
+html.tel-espace body.en-app .co-nav :is(.co-deconnexion, [data-deconnexion], button[id*="deconn"], a[href*="deconn"]) { color: #d61f35 !important; }
+html.tel-espace body.en-app.menu-ouvert .app-voile { background: rgba(23, 25, 29, .18) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* les chiffres : des cadres comme Affilae — fond clair uni, fin liseré, coins de 24px ; libellé en gras, valeur en gras, précision dessous */
+.tel-chiffres-t { display: flex; align-items: center; justify-content: space-between; margin: 22px 0 10px; }
+.tel-chiffres-t h2 { margin: 0; font: 700 1.45rem/1.2 "Inter", system-ui, sans-serif; letter-spacing: -.01em; color: #17191d; }
+.tel-chiffres { margin-top: 0 !important; }
+.tel-chiffre { padding: 16px 18px !important; border: 1.5px solid rgba(23, 25, 29, .08) !important; border-radius: 24px !important; background: #fffdf9 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.tel-chiffre-l { font-size: 14.5px !important; font-weight: 600 !important; color: #17191d !important; }
+.tel-chiffre-v { font: 700 1.6rem/1.15 "Inter", system-ui, sans-serif !important; margin: 4px 0 4px !important; }
+.tel-chiffre-s { font-size: 12.5px !important; color: #8a8e95 !important; }
+/* l'activité : une carte par élément (comme « Mes paiements »), le rond d'état à gauche */
+html.tel-espace .tb2-table, html.tel-espace .ls-pa-i { margin: 0 !important; display: flex !important; flex-direction: column; gap: 10px; }
+html.tel-espace .tel-ligne-etat { padding: 16px 18px !important; border: 1.5px solid rgba(23, 25, 29, .08) !important; border-radius: 22px !important; background: #fffdf9 !important; grid-template-columns: 46px minmax(0, 1fr) auto !important; column-gap: 14px; }
+html.tel-espace .tel-ligne-etat:last-child { border-bottom: 1.5px solid rgba(23, 25, 29, .08) !important; }
+html.tel-espace .tel-ligne-etat::before { width: 46px; height: 46px; background-size: 20px; }
+html.tel-espace :is(.tb2-carte, .carte-compte):has(.tel-ligne-etat) { padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.tel-espace :is(.tb2-carte, .carte-compte):has(.tel-ligne-etat) > :is(.tb2-t, .pa-k-tete) { padding: 0 2px 10px !important; }
+html.tel-espace :is(.tb2-carte, .carte-compte):has(.tel-ligne-etat) h2 { font: 700 1.45rem/1.2 "Inter", system-ui, sans-serif !important; }
+/* l'ordre de la barre comme Affilae : ☰, une rubrique, le logo au centre, deux rubriques */
+html.tel-espace .app-dock > :nth-child(1) { order: 1; } html.tel-espace .app-dock > :nth-child(2) { order: 3; }
+html.tel-espace .app-dock > :nth-child(3) { order: 2; } html.tel-espace .app-dock > :nth-child(4) { order: 4; }
+html.tel-espace .app-dock > .app-dock-menu { order: -1 !important; }
+/* les titres du tableau de bord en gras, sans empattement, comme Affilae */
+html.tel-espace .tel-chiffres-t h2, html.tel-espace [data-onglet="tableau"] :is(.tb2-t, .pa-k-tete, .tb-tete) :is(h2, .tb-titre), html.tel-espace .tel-esp-rub-t { font: 700 1.4rem/1.2 "Inter", system-ui, sans-serif !important; letter-spacing: -.01em; }
+html.tel-espace body #espace-compte .compte-vue .tel-chiffres-t h2, html.tel-espace body #espace-compte .compte-vue h2.tel-esp-rub-t { font: 700 1.4rem/1.2 "Inter", system-ui, sans-serif !important; letter-spacing: -.01em !important; }
