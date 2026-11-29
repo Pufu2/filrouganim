@@ -1615,3 +1615,10 @@ html.tel-espace .tel-a-chiffres [data-onglet="tableau"] .tb-carte:has(.tb-progre
 html.tel-espace #v-parent [data-onglet="tableau"] .pa-duo > .pa-k:has(.pa-enfant, .og-vide):first-child, /* parent : « Mes enfants » = Ma famille */
 html.tel-espace #v-structure [data-onglet="tableau"] .tb2-ligne:has(.tb2-lien[data-onglet-vers="page"]) /* structure : « Votre page est remplie » = Ma page */
 { display: none !important; }
+/* l'accueil sans ce qu'une autre page montre déjà en entier : les listes (offres, candidatures, demandes) sont dans leur
+   onglet, les chiffres de l'accueil y mènent ; le code du carnet est dans « Carnet de séjour » */
+html.tel-espace #v-structure [data-onglet="tableau"] .tb2-carte:has(.tb2-table), /* activité récente = Mes offres + Candidatures */
+html.tel-espace #v-candidat [data-onglet="tableau"] .tb-carte:has(.tb-liste-offres), /* offres près de chez vous = Offres pour moi */
+html.tel-espace #v-parent [data-onglet="tableau"] .carte-compte:has(.ls-pa-i), /* vos dernières demandes = Demandes et inscriptions */
+html.tel-espace #v-parent [data-onglet="tableau"] .pa-k:has(form):not(:has(.pa-ajout)) /* suivre un séjour = Carnet de séjour */
+{ display: none !important; }
