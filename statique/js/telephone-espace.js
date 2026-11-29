@@ -356,12 +356,70 @@
       if (bt && !r.dataset.telClic) { r.dataset.telClic = "1"; r.addEventListener("click", function (ev) { if (ev.target.closest("button, a")) return; bt.click(); }); }
     });
   }
+  /* ---------- l'accueil : « Ma fiche » (ce que les autres voient) et « Créer » (les actions de base) ---------- */
+  function clicOnglet(v, o, puis) {
+    var b = v.querySelector('.co-nav [data-onglet-vers="' + o + '"]'); if (b) b.click();
+    if (puis) setTimeout(puis, 350);
+    window.scrollTo(0, 0);
+  }
+  function boutonTexte(racine, re) { return Array.prototype.filter.call((racine || document).querySelectorAll("button"), function (b) { return re.test(b.textContent); })[0]; }
+  var ACTIONS = {
+    "v-structure": [["annonce", "Publier une offre", function (v) { clicOnglet(v, "offres", function () { var b = document.getElementById("nouvelle-offre"); if (b) b.click(); }); }],
+                    ["sejours", "Publier un séjour ou un accueil", function (v) { clicOnglet(v, "sejours", function () { var b = boutonTexte(document.getElementById("sj-liste"), /Créer un séjour/); if (b) b.click(); }); }]],
+    "v-candidat": [["envoi", "Décrire ce que je cherche", "/trouver-un-poste/demande/"], ["offres", "Voir les offres pour moi", function (v) { clicOnglet(v, "offres"); }]],
+    "v-parent": [["envoi", "Décrire mon besoin", "/enfants/demande/"], ["chercher", "Trouver une colo ou un accueil", "/enfants/"]],
+    "v-organisme": [["carte", "Choisir mes départements", function (v) { clicOnglet(v, "zones"); }], ["chiffres", "Mes clics et factures", function (v) { clicOnglet(v, "factures"); }]]
+  };
+  function initiales(n) { var m = (n || "").replace(/^(L'|Le |La |Les )/i, "").split(/\s+/).filter(function (w) { return w && !/^(de|des|du|la|le|les|et|d'|l')$/i.test(w); }); return ((m[0] || "?")[0] + (m[1] ? m[1][0] : "")).toUpperCase(); }
+  function maFiche(v) {
+    var acc = v.querySelector(".tel-esp-accueil"); if (!acc || v.id === "v-admin") return;
+    var E = window.FRA_ESPACE || {}, nom = nomCompte(), k = acc.querySelector(".tel-fiche-moi");
+    if (!k) {
+      k = el("section", "tel-fiche-moi");
+      var t = el("div", "tel-chiffres-t"); t.appendChild(el("h2", null, v.id === "v-structure" ? "Ma page" : v.id === "v-parent" ? "Ma famille" : "Ma fiche")); k.appendChild(t);
+      var c = el("div", "tel-fm-carte"); k.appendChild(c);
+      var a = el("div", "tel-actions"); k.appendChild(a);
+      (ACTIONS[v.id] || []).forEach(function (x) {
+        var b = el(typeof x[2] === "string" ? "a" : "button", "tel-action");
+        if (typeof x[2] === "string") b.href = x[2]; else { b.type = "button"; b.addEventListener("click", function () { x[2](v); }); }
+        b.appendChild(icone(x[0], 30)); b.appendChild(el("span", null, x[1])); a.appendChild(b);
+      });
+      var apres = acc.querySelector(".tel-chiffres") || acc.querySelector(".tel-esp-bonjour");
+      acc.insertBefore(k, apres ? apres.nextSibling : acc.firstChild);
+    }
+    // la carte : qui je suis, où j'en suis, voir et modifier
+    var c2 = k.querySelector(".tel-fm-carte"), info = [], etat = "", ok = true, voir = null, modif = null;
+    if (v.id === "v-structure") {
+      var st = E.structure ? E.structure() : null;
+      if (st) { nom = st.nom || nom; info.push([st.ville, st.departement ? "(" + st.departement + ")" : ""].filter(Boolean).join(" ")); ok = !!st.verifiee; etat = st.verifiee ? "Vérifiée · en ligne" : "En vérification"; }
+      var pc = Array.prototype.filter.call(v.querySelectorAll(".tb2-ligne b"), function (b) { return /remplie à/.test(b.textContent); })[0];
+      if (pc) info.push(pc.textContent.trim().replace(/^Votre page est /, "Page "));
+      voir = document.querySelector("#bloc-structure .as-voir-fiche"); modif = "page";
+    } else if (v.id === "v-candidat") {
+      var sc = v.querySelector(".tb-score"), et = v.querySelector(".tb-etat");
+      if (sc) info.push("Profil rempli : " + sc.textContent.trim());
+      ok = !!(et && et.classList.contains("tb-etat-ok")); etat = ok ? "Visible par les structures" : "Pas encore visible";
+      voir = document.querySelector("#bloc-profil .as-voir-fiche"); modif = "profil";
+    } else if (v.id === "v-parent") {
+      var n = v.querySelectorAll('[data-onglet="tableau"] .pa-enfant').length;
+      info.push(n ? n + " enfant" + (n > 1 ? "s" : "") + " dans l'espace" : "Aucun enfant ajouté"); etat = "Gratuit"; modif = "enfants";
+    } else if (v.id === "v-organisme") { etat = "Organisme de formation"; modif = "fiche"; }
+    var cle = [nom, info.join("|"), etat, ok].join("/");
+    if (c2.dataset.cle === cle) return; c2.dataset.cle = cle; c2.textContent = "";
+    var h = el("div", "tel-fm-h"); h.appendChild(el("span", "tel-fm-logo", initiales(nom)));
+    var hn = el("div"); hn.appendChild(el("b", null, nom)); if (etat) hn.appendChild(el("span", "tel-fm-etat" + (ok ? " tel-fm-ok" : ""), etat)); h.appendChild(hn); c2.appendChild(h);
+    info.forEach(function (x) { if (x) c2.appendChild(el("p", "tel-fm-info", x)); });
+    var bs = el("div", "tel-fm-boutons");
+    if (voir) { var b1 = el("button", "tel-fm-b", v.id === "v-structure" ? "Voir ma page" : "Voir ma fiche"); b1.type = "button"; b1.addEventListener("click", function () { voir.click(); }); bs.appendChild(b1); }
+    if (modif) { var b2 = el("button", "tel-fm-b tel-fm-b2", v.id === "v-parent" ? "Mes enfants" : "Modifier"); b2.type = "button"; b2.addEventListener("click", function () { clicOnglet(v, modif); }); bs.appendChild(b2); }
+    c2.appendChild(bs);
+  }
   function regarder() {
     var v = vueVisible();
     if (!v || !document.body.classList.contains("en-app")) { racine.classList.remove("tel-espace"); var d = document.getElementById("tel-dock-admin"); if (d) d.hidden = true; return; }
     racine.classList.add("tel-espace");
     racine.dataset.espace = v.id;
-    construire(v); majPastilles(v); boutonsVides(v); etiqueterTableaux(v); alerteParent(v); tableauAffilae(v);
+    construire(v); majPastilles(v); boutonsVides(v); etiqueterTableaux(v); alerteParent(v); tableauAffilae(v); maFiche(v);
     var cour = v.querySelector(".co-nav [data-onglet-vers][aria-current]");
     racine.classList.toggle("tel-esp-tableau", !!(cour && cour.dataset.ongletVers === accueilDe(v)));
     dockAdmin(v, cour);
