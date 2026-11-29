@@ -284,19 +284,95 @@
       });
     });
   }
+  /* ---------- le tableau de bord façon Affilae : les chiffres en grandes tuiles en haut, les rubriques à la fin ---------- */
+  var VERS_CHIFFRE = [[/page/i, "page"], [/offre/i, "offres"], [/candidat/i, "candidats"], [/clic|vues/i, "factures"]];
+  function chiffresDe(v) {
+    var l = [], t = v.querySelector('[data-onglet="tableau"]:not(.tel-esp-accueil), #ad-accueil');
+    // structure, organisme : la rangée « 4 chiffres »
+    Array.prototype.forEach.call(v.querySelectorAll('[data-onglet="tableau"] .tb2-chiffre'), function (c) {
+      var lib = (c.querySelector(".tb2-l") || {}).textContent || "", vers = null;
+      VERS_CHIFFRE.forEach(function (x) { if (!vers && x[0].test(lib)) vers = x[1]; });
+      if (v.id === "v-organisme" && vers !== "factures") vers = "fiche";
+      l.push({ l: lib.replace(/\s·\s30 j$/, ""), p: /30 j$/.test(lib) ? "30 jours" : "", v: (c.querySelector(".tb2-v") || {}).textContent || "–", s: (c.querySelector(".tb2-s") || {}).textContent || "", vers: vers });
+    });
+    // animateur : les tuiles « À faire aujourd'hui »
+    Array.prototype.forEach.call(v.querySelectorAll('[data-onglet="tableau"] .tb-tuile'), function (b) {
+      var n = (b.querySelector(".tb-n") || {}).textContent || "";
+      if (!/^\d+$/.test(n.trim())) return;
+      l.push({ l: (b.querySelector(".tb-t-texte b") || {}).textContent || "", v: n, s: (b.querySelector(".tb-t-texte small") || {}).textContent || "", vers: b.dataset.ongletVers });
+    });
+    // parent : ses demandes et ses enfants
+    if (v.id === "v-parent") {
+      var rangs = v.querySelectorAll('[data-onglet="tableau"] .ls-rang:not(.ls-entete)');
+      var conf = 0, att = 0;
+      Array.prototype.forEach.call(rangs, function (r) { var e = r.textContent; if (/confirmée/i.test(e)) conf++; else if (/envoyée|vue|en cours|nouvelle/i.test(e)) att++; });
+      var enf = v.querySelectorAll('[data-onglet="tableau"] .pa-enfant').length;
+      l.push({ l: "Places confirmées", v: String(conf), s: conf ? "les nouvelles arrivent dans le carnet" : "pas encore", vers: "inscriptions" });
+      l.push({ l: "Demandes en attente", v: String(att), s: att ? "la structure vous répond" : "aucune", vers: "inscriptions" });
+      l.push({ l: "Mes enfants", v: String(enf), s: enf ? "inscrits dans l'espace" : "à ajouter", vers: "enfants" });
+      l.push({ l: "Offres gardées", v: String((function () { try { return JSON.parse(localStorage.getItem("fra-favoris") || "[]").length; } catch (e) { return 0; } })()), s: "pour comparer", vers: "favoris" });
+    }
+    return l;
+  }
+  function tableauAffilae(v) {
+    var acc = v.querySelector(".tel-esp-accueil"); if (!acc) return;
+    // 1. les chiffres, sous le bonjour
+    var ch = chiffresDe(v), box = acc.querySelector(".tel-chiffres");
+    if (ch.length) {
+      var cle = JSON.stringify(ch);
+      if (!box) { box = el("div", "tel-chiffres"); var bj = acc.querySelector(".tel-esp-bonjour"); acc.insertBefore(box, bj ? bj.nextSibling : acc.firstChild); }
+      if (box.dataset.cle !== cle) {
+        box.dataset.cle = cle; box.textContent = "";
+        ch.slice(0, 4).forEach(function (c) {
+          var b = el("button", "tel-chiffre"); b.type = "button"; if (c.vers) b.dataset.ongletVers = c.vers;
+          b.appendChild(el("span", "tel-chiffre-l", c.l)); b.appendChild(el("b", "tel-chiffre-v", c.v.trim()));
+          b.appendChild(el("small", "tel-chiffre-s", (c.p ? c.p + " · " : "") + c.s.trim()));
+          box.appendChild(b);
+        });
+        v.classList.add("tel-a-chiffres");
+      }
+    }
+    // 2. les rubriques (tuiles) après tout le tableau de bord, sous « Tout votre espace »
+    var rub = v.querySelector(".tel-esp-rubriques");
+    if (!rub) {
+      rub = el("section", "tel-esp-rubriques"); rub.dataset.onglet = acc.dataset.onglet;
+      rub.appendChild(el("h2", "tel-esp-rub-t", "Tout votre espace"));
+      Array.prototype.forEach.call(acc.querySelectorAll(".tel-esp-groupe"), function (g) { rub.appendChild(g); });
+      var tous = v.querySelectorAll('[data-onglet="' + acc.dataset.onglet + '"]');
+      var dernier = tous[tous.length - 1];
+      dernier.parentNode.insertBefore(rub, dernier.nextSibling);
+    }
+    rub.classList.toggle("hors-onglet", acc.classList.contains("hors-onglet"));
+    // 3. l'activité récente : une ligne par élément, la pastille ronde à la couleur de l'état
+    Array.prototype.forEach.call(v.querySelectorAll(".tb2-rang:not(.tb2-entete):not(.tel-ligne-etat), .ls-pa-i .ls-rang:not(.ls-entete):not(.tel-ligne-etat)"), function (r) {
+      var e = r.querySelector(".tb2-etat, .tb2-etat-vert, .tb2-etat-jaune, .tb2-etat-gris, [class*='tb2-etat-']"), t = (e ? e.textContent : r.textContent).toLowerCase();
+      var ton = /retenue|confirm|en ligne|accept|payé|valid/.test(t) ? "fait" : /nouvelle|envoy|attente|vue/.test(t) ? "attente" : /refus|expir|non retenue|annul/.test(t) ? "ko" : "cours";
+      r.classList.add("tel-ligne-etat", "tel-e-" + ton);
+      var bt = r.querySelector(".tb2-fin button, .tb2-fin a");
+      if (bt && !r.dataset.telClic) { r.dataset.telClic = "1"; r.addEventListener("click", function (ev) { if (ev.target.closest("button, a")) return; bt.click(); }); }
+    });
+  }
   function regarder() {
     var v = vueVisible();
     if (!v || !document.body.classList.contains("en-app")) { racine.classList.remove("tel-espace"); var d = document.getElementById("tel-dock-admin"); if (d) d.hidden = true; return; }
     racine.classList.add("tel-espace");
     racine.dataset.espace = v.id;
-    construire(v); majPastilles(v); boutonsVides(v); etiqueterTableaux(v); alerteParent(v);
+    construire(v); majPastilles(v); boutonsVides(v); etiqueterTableaux(v); alerteParent(v); tableauAffilae(v);
     var cour = v.querySelector(".co-nav [data-onglet-vers][aria-current]");
     racine.classList.toggle("tel-esp-tableau", !!(cour && cour.dataset.ongletVers === accueilDe(v)));
     dockAdmin(v, cour);
     // l'accueil en tuiles suit l'onglet ouvert, même s'il est né après le premier affichage
     var acc = v.querySelector(".tel-esp-accueil");
     if (acc && cour) acc.classList.toggle("hors-onglet", cour.dataset.ongletVers !== accueilDe(v));
+    var rb = v.querySelector(".tel-esp-rubriques"); if (rb && cour) rb.classList.toggle("hors-onglet", cour.dataset.ongletVers !== accueilDe(v));
   }
+  var dernierY = window.scrollY;
+  window.addEventListener("scroll", function () {
+    var y = window.scrollY, d = y - dernierY;
+    if (Math.abs(d) < 8) return;
+    racine.classList.toggle("tel-dock-mini", d > 0 && y > 120 && !document.body.classList.contains("menu-ouvert"));
+    dernierY = y;
+  }, { passive: true });
   var attente = null;
   new MutationObserver(function () { clearTimeout(attente); attente = setTimeout(regarder, 60); })
     .observe(document.body, { attributes: true, childList: true, subtree: true, attributeFilter: ["hidden", "class"] });

@@ -148,6 +148,11 @@ bouger. La barre du haut et la feuille de recherche sont dans `gabarits/telephon
   pilule, en verre, flotte), titre en Fraunces avec la fin en italique rouge, cartes en verre (blanc translucide + flou),
   animateurs en petites cartes de couleur (rose, lavande, ciel, pêche, menthe, sable) rangées par poste dans des rangées qui
   défilent (« Tout voir » les met en grille), fin « Vous recrutez ? » en carte claire avec les initiales empilées.
+- **Mon espace, tableau de bord façon Affilae (téléphone)** : sous « Bonjour », les chiffres en tuiles 2 par ligne (libellé,
+  gros chiffre, précision) qui ouvrent leur rubrique ; « À faire » en alertes à pastille ronde ; l'activité en lignes à pastille
+  d'état (orange = en attente, violet = en cours, bleu = fait, rouge = problème) ; les rubriques en tuiles à la fin, sous « Tout
+  votre espace ». La barre du bas flotte (pilule de verre) et se replie en un rond ☰ quand on descend (0,35 s), le menu ☰ s'ouvre
+  en petite carte au-dessus, en fondu (0,2 s). Tout est dans telephone-espace.js (tableauAffilae).
 - **La barre de recherche (téléphone)** : seulement sur les 4 pages principales (/se-former/sessions/, /trouver-un-poste/offres/,
   /recruter/, /enfants/) ; partout ailleurs `<html class="tel-sans-barre">` (base.html) la cache.
 - **Téléphone, sans doublon** : un bouton ou une carte qui mène là où un lien plus haut mène déjà est masqué (telephone.js) ;

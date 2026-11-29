@@ -1437,3 +1437,65 @@ html.tel-fiche-sj main .sjf .sjf-r-liens .sjf-question { width: auto !important;
 html.tel-fiche-st body main #lieux .fs-lx .fp-carte.fs-map { height: 130px !important; min-height: 0 !important; aspect-ratio: auto !important; }
 html body dl.an-lignes dd.tel-puces { display: flex !important; flex-wrap: wrap; gap: 6px; }
 html body dl.an-lignes dd.tel-puces > span { display: inline-block; padding: 4px 10px; border-radius: 99px; background: #f4f1ec; font-size: 13px; line-height: 18px; color: #17191d; }
+
+/* =========================================================================================
+   MON ESPACE, TABLEAU DE BORD FAÇON AFFILAE (téléphone) : les chiffres d'abord, les alertes en couleur,
+   l'activité en lignes à pastille d'état, la barre du bas qui flotte et se replie en ☰ quand on descend.
+   Couleurs d'état : orange = en attente, violet = en cours, bleu = fait, rouge = problème.
+   ========================================================================================= */
+html.tel-espace { --e-att: #e8890c; --e-att-f: #fff3e0; --e-cours: #6d4aff; --e-cours-f: #efeaff; --e-fait: #2563eb; --e-fait-f: #e8f0ff; --e-ko: #d61f35; --e-ko-f: #fde7ea; }
+/* les chiffres : 2 par ligne, libellé, gros chiffre, précision dessous */
+.tel-chiffres { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 6px; }
+.tel-chiffre { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; padding: 14px; border: 1px solid rgba(255, 255, 255, .9); border-radius: 20px; background: rgba(255, 255, 255, .8);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 10px 24px -18px rgba(23, 25, 29, .4); text-align: left; cursor: pointer; transition: transform .2s; }
+.tel-chiffre:active { transform: scale(.97); }
+.tel-chiffre-l { font-size: 12.5px; font-weight: 600; color: #5d636b; line-height: 1.3; }
+.tel-chiffre-v { font: 600 2rem/1.1 "Fraunces", Georgia, serif; color: #17191d; margin: 4px 0 2px; }
+.tel-chiffre-s { font-size: 12px; line-height: 1.35; color: #8a8e95; overflow-wrap: anywhere; }
+html.tel-espace .tel-a-chiffres [data-onglet="tableau"] .tb2-chiffres, html.tel-espace .tel-a-chiffres [data-onglet="tableau"] .tb-tuiles { display: none !important; }
+/* « Tout votre espace » : les rubriques en tuiles, après le tableau de bord */
+.tel-esp-rubriques { margin-top: 26px; }
+.tel-esp-rub-t { margin: 0 0 4px; font: 600 1.3rem/1.2 "Fraunces", Georgia, serif; color: #17191d; }
+/* À faire : chaque ligne devient une alerte avec sa pastille ronde (orange = à traiter, bleu = conseil) */
+html.tel-espace .tb2-ligne, html.tel-espace .pa-afaire { position: relative; display: grid !important; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: start; padding: 12px 0 !important; }
+html.tel-espace .tb2-ligne > .tb2-pt { width: 34px !important; height: 34px !important; margin: 0 !important; border-radius: 50% !important; display: grid !important; place-items: center; grid-row: 1 / 3; background: var(--e-fait-f) !important; }
+html.tel-espace .tb2-ligne > .tb2-pt::after { content: "i"; font: 700 14px/1 Georgia, serif; font-style: italic; color: var(--e-fait); }
+html.tel-espace .tb2-ligne > .tb2-pt.tb2-chaud { background: var(--e-att-f) !important; }
+html.tel-espace .tb2-ligne > .tb2-pt.tb2-chaud::after { content: "!"; font: 700 15px/1 "Inter", sans-serif; font-style: normal; color: var(--e-att); }
+html.tel-espace .tb2-ligne > button, html.tel-espace .pa-afaire > :is(button, a) { grid-column: 2; justify-self: start; margin-top: 4px; }
+html.tel-espace .pa-afaire::before { content: "!"; grid-row: 1 / 3; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--e-att-f); color: var(--e-att); font: 700 15px/1 "Inter", sans-serif; }
+/* l'activité récente : une ligne, la pastille d'état ronde à gauche, l'état en petit à droite */
+html.tel-espace .tb2-table .tb2-entete, html.tel-espace .ls-pa-i .ls-entete { display: none !important; }
+html.tel-espace .tel-ligne-etat { position: relative; display: grid !important; grid-template-columns: 38px minmax(0, 1fr) auto !important; column-gap: 12px; align-items: center;
+  margin: 0 !important; padding: 12px 14px !important; border: 0 !important; border-bottom: 1px solid rgba(23, 25, 29, .07) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; cursor: pointer; }
+html.tel-espace .tel-ligne-etat:last-child { border-bottom: 0 !important; }
+html.tel-espace .tel-ligne-etat::before { content: ""; grid-row: 1 / 3; width: 38px; height: 38px; border-radius: 50%; background: var(--e-cours-f) center / 18px no-repeat; }
+html.tel-espace .tel-e-attente::before { background-color: var(--e-att-f); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8890c' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Cpath d='M12 8v4l3 2'/%3E%3C/svg%3E"); }
+html.tel-espace .tel-e-cours::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236d4aff' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E"); }
+html.tel-espace .tel-e-fait::before { background-color: var(--e-fait-f); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+html.tel-espace .tel-e-ko::before { background-color: var(--e-ko-f); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d61f35' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E"); }
+html.tel-espace .tel-ligne-etat > * { display: none !important; }
+html.tel-espace .tel-ligne-etat > :is(.tb2-qui, .ls-qui) { display: block !important; grid-column: 2; grid-row: 1 / 3; min-width: 0; }
+html.tel-espace .tel-ligne-etat > :is(.tb2-qui, .ls-qui) b { display: block; font-size: 15px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.tel-espace .tel-ligne-etat > :is(.tb2-qui, .ls-qui) small { display: block; font-size: 12.5px; color: #8a8e95; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.tel-espace .tel-ligne-etat > span:has(> .tb2-etat), html.tel-espace .tel-ligne-etat > span:has(> [class*="tb2-etat-"]) { display: block !important; grid-column: 3; grid-row: 1 / 3; }
+html.tel-espace .tel-ligne-etat :is(.tb2-etat, [class*="tb2-etat-"]) { font-size: 11.5px !important; padding: 3px 8px !important; border-radius: 99px !important; }
+html.tel-espace .tel-e-attente :is(.tb2-etat, [class*="tb2-etat-"]) { background: var(--e-att-f) !important; color: #a75f00 !important; }
+html.tel-espace .tel-e-fait :is(.tb2-etat, [class*="tb2-etat-"]) { background: var(--e-fait-f) !important; color: var(--e-fait) !important; }
+html.tel-espace .tel-e-cours :is(.tb2-etat, [class*="tb2-etat-"]) { background: var(--e-cours-f) !important; color: var(--e-cours) !important; }
+html.tel-espace .tel-e-ko :is(.tb2-etat, [class*="tb2-etat-"]) { background: var(--e-ko-f) !important; color: var(--e-ko) !important; }
+html.tel-espace .tb2-table, html.tel-espace .ls-pa-i { margin: 0 -16px !important; }
+/* la barre du bas qui flotte : une pilule de verre, très arrondie ; elle se replie en un rond ☰ quand on descend */
+html.tel-espace body.en-app .app-dock:not([hidden]) { left: 12px !important; right: 12px !important; bottom: calc(10px + env(safe-area-inset-bottom)) !important; height: 62px !important; padding: 0 6px !important;
+  border: 1px solid rgba(255, 255, 255, .9) !important; border-radius: 26px !important; background: rgba(255, 255, 255, .78) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); box-shadow: 0 12px 30px -10px rgba(23, 25, 29, .3) !important;
+  transition: left .35s cubic-bezier(.2, .8, .2, 1), border-radius .35s, padding .35s !important; overflow: hidden; }
+html.tel-espace .app-dock-b { transition: opacity .2s; }
+html.tel-espace.tel-dock-mini body.en-app .app-dock:not([hidden]) { left: calc(100% - 74px) !important; padding: 0 !important; border-radius: 31px !important; grid-template-columns: 0 0 0 0 1fr !important; }
+html.tel-espace.tel-dock-mini .app-dock-b:not(.app-dock-menu) { opacity: 0; pointer-events: none; }
+html.tel-espace.tel-dock-mini .app-dock-menu span { display: none; }
+html.tel-espace body.en-app #espace-compte { padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important; }
+/* le menu ☰ : une petite carte au-dessus de la barre, en fondu */
+html.tel-espace body.en-app .co-onglets > .co-nav { bottom: calc(84px + env(safe-area-inset-bottom)) !important; left: 12px !important; right: 12px !important; max-height: 62dvh;
+  transform: translateY(10px) !important; opacity: 0; transition: opacity .2s, transform .2s, visibility 0s .2s !important; }
+html.tel-espace body.en-app.menu-ouvert .co-onglets > .co-nav { transform: none !important; opacity: 1; visibility: visible; transition: opacity .2s, transform .2s !important; }
