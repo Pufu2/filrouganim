@@ -1546,3 +1546,42 @@ html.tel-espace .app-dock > .app-dock-menu { order: -1 !important; }
 /* les titres du tableau de bord en gras, sans empattement, comme Affilae */
 html.tel-espace .tel-chiffres-t h2, html.tel-espace [data-onglet="tableau"] :is(.tb2-t, .pa-k-tete, .tb-tete) :is(h2, .tb-titre), html.tel-espace .tel-esp-rub-t { font: 700 1.4rem/1.2 "Inter", system-ui, sans-serif !important; letter-spacing: -.01em; }
 html.tel-espace body #espace-compte .compte-vue .tel-chiffres-t h2, html.tel-espace body #espace-compte .compte-vue h2.tel-esp-rub-t { font: 700 1.4rem/1.2 "Inter", system-ui, sans-serif !important; letter-spacing: -.01em !important; }
+
+/* ===== Mon espace : la police et les tailles d'Affilae (Satoshi ; texte 14 px, titres 21 px très gras, petites étiquettes 11-12 px) ===== */
+@font-face { font-family: "Satoshi"; src: url("/polices/satoshi-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("/polices/satoshi-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("/polices/satoshi-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("/polices/satoshi-900.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+html.tel-espace body #espace-compte, html.tel-espace body #espace-compte :is(p, span, b, small, em, a, button, input, select, textarea, label, li, dt, dd, h1, h2, h3, h4, legend, summary, strong) { font-family: "Satoshi", "Inter", system-ui, sans-serif !important; }
+html.tel-espace body #espace-compte { font-size: 14px; }
+/* le bonjour : très gras, le nom en rouge */
+html.tel-espace body #espace-compte .tel-esp-bonjour h2 { font: 900 1.55rem/1.15 "Satoshi", sans-serif !important; letter-spacing: -.01em !important; }
+html.tel-espace body #espace-compte .tel-esp-bonjour h2 em { font: inherit !important; font-style: normal !important; color: #d61f35; }
+html.tel-espace body #espace-compte .tel-esp-bonjour p { font-size: 13px !important; }
+/* les titres de bloc : 21 px très gras */
+html.tel-espace body #espace-compte .compte-vue :is(.tel-chiffres-t h2, h2.tel-esp-rub-t), html.tel-espace body #espace-compte [data-onglet] :is(.tb2-t, .pa-k-tete, .tb-tete) :is(h2, .tb-titre),
+html.tel-espace body #espace-compte .co-entete :is(h1, h2) { font: 900 1.3rem/1.2 "Satoshi", sans-serif !important; letter-spacing: -.005em !important; }
+/* les chiffres */
+html.tel-espace body #espace-compte .tel-chiffres { gap: 8px !important; }
+html.tel-espace body #espace-compte .tel-chiffre { padding: 13px 15px !important; border-radius: 20px !important; }
+html.tel-espace body #espace-compte .tel-chiffre-l { font: 700 13px/1.3 "Satoshi", sans-serif !important; }
+html.tel-espace body #espace-compte .tel-chiffre-v { font: 700 22px/1.15 "Satoshi", sans-serif !important; margin: 3px 0 3px !important; }
+html.tel-espace body #espace-compte .tel-chiffre-s { font: 500 11.5px/1.3 "Satoshi", sans-serif !important; }
+/* l'activité, les alertes, les tuiles */
+html.tel-espace body #espace-compte .tel-ligne-etat { padding: 12px 14px !important; grid-template-columns: 40px minmax(0, 1fr) auto !important; border-radius: 18px !important; }
+html.tel-espace body #espace-compte .tel-ligne-etat::before { width: 40px; height: 40px; background-size: 18px; }
+html.tel-espace body #espace-compte .tel-ligne-etat :is(.tb2-qui, .ls-qui) b { font-size: 14px !important; font-weight: 700 !important; }
+html.tel-espace body #espace-compte .tel-ligne-etat :is(.tb2-qui, .ls-qui) small { font-size: 12px !important; }
+html.tel-espace body #espace-compte .tel-ligne-etat :is(.tb2-etat, [class*="tb2-etat-"]) { font-size: 11px !important; font-weight: 700 !important; }
+html.tel-espace body #espace-compte :is(.tb2-ligne, .pa-afaire) b { font-size: 14px !important; font-weight: 700 !important; }
+html.tel-espace body #espace-compte :is(.tb2-ligne, .pa-afaire) small { font-size: 12.5px !important; }
+html.tel-espace body #espace-compte :is(.tb2-ligne, .pa-afaire) :is(button, a) { font-size: 13px !important; }
+html.tel-espace body #espace-compte .tb2-ligne > .tb2-pt, html.tel-espace body #espace-compte .pa-afaire::before { width: 30px !important; height: 30px !important; }
+html.tel-espace body #espace-compte .tel-esp-tuile b { font-size: 13.5px !important; font-weight: 700 !important; }
+html.tel-espace body #espace-compte .tel-esp-tuile small { font-size: 11.5px !important; }
+html.tel-espace body #espace-compte .tel-esp-groupe h3 { font: 700 11px/1.3 "Satoshi", sans-serif !important; letter-spacing: .06em !important; }
+/* le menu */
+html.tel-espace body.en-app .co-nav [data-onglet-vers] { min-height: 44px !important; font-size: 14.5px !important; font-weight: 500 !important; }
+html.tel-espace body.en-app .co-nav [data-onglet-vers][aria-current] { font-weight: 700 !important; }
+html.tel-espace body.en-app .co-nav [data-onglet-vers] svg { width: 20px !important; height: 20px !important; }
+html.tel-espace body.en-app .co-nav { font-family: "Satoshi", sans-serif !important; }
