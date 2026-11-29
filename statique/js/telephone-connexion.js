@@ -267,8 +267,43 @@
       try { var c = await x.userChoice; if (c && c.outcome === "accepted") installee = true; } catch (e) {}
       return;
     }
-    majInstaller(); ouvrirVoile(voile2);
+    if (installee) { majInstaller(); ouvrirVoile(voile2); return; }
+    fenetreInstaller();
   }
+
+  /* iPhone (et navigateurs sans installation directe) : la même fenêtre que celle d'Android, faite ici ; « Installer »
+     montre alors, flèche à l'appui, le bouton du navigateur à toucher (Apple ne laisse aucun site installer lui-même) */
+  var chromeIos = /CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
+  var safari26 = ios && !chromeIos && /Version\/(2[6-9]|[3-9]\d)/.test(navigator.userAgent);
+  var fi = el("div", "tc-fi"); fi.setAttribute("role", "dialog"); fi.setAttribute("aria-modal", "true"); fi.setAttribute("aria-label", "Installer l'application"); fi.hidden = true;
+  var fic = el("div", "tc-fi-carte");
+  fic.appendChild(el("p", "tc-fi-titre", "Installer l'application"));
+  fic.appendChild(el("div", "tc-fi-app", '<img src="/icone-192.png" alt="" width="52" height="52"><span><b>Fil Roug\'Anim</b><small>' + location.hostname.replace(/^www\./, "") + "</small></span>"));
+  var fib = el("div", "tc-fi-boutons"), fiA = el("button", null, "Annuler"), fiI = el("button", null, "Installer"); fiA.type = fiI.type = "button";
+  fib.appendChild(fiA); fib.appendChild(fiI); fic.appendChild(fib); fi.appendChild(fic);
+  // le guide : une bulle et une flèche qui rebondit vers le bouton du navigateur
+  var guide = el("div", "tc-fi-guide"); guide.hidden = true;
+  var cible = ios ? (chromeIos ? "haut-droite" : safari26 ? "bas-droite" : "bas-milieu") : "haut-droite";
+  guide.dataset.cible = cible;
+  var etapesG = ios
+    ? (safari26 ? ["Touchez <b>•••</b> en bas à droite", "Puis <b>Partager</b>, et <b>Sur l'écran d'accueil</b>", "Touchez <b>Ajouter</b> : c'est installé"]
+                : ["Touchez <b>Partager</b> " + PARTAGE + (chromeIos ? " en haut à droite" : " en bas de l'écran"), "Puis <b>Sur l'écran d'accueil</b> " + PLUS, "Touchez <b>Ajouter</b> : c'est installé"])
+    : ["Touchez <b>⋮</b> en haut à droite", "Puis <b>Installer l'application</b> ou <b>Ajouter à l'écran d'accueil</b>", "Confirmez : c'est installé"];
+  var gb2 = el("div", "tc-fi-bulle");
+  var gol = el("ol"); etapesG.forEach(function (t) { gol.appendChild(el("li", null, t)); }); gb2.appendChild(gol);
+  var gok = el("button", "tc-fi-compris", "J'ai compris"); gok.type = "button"; gb2.appendChild(gok);
+  guide.appendChild(gb2); guide.appendChild(el("span", "tc-fi-fleche", '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="m6 13 6 6 6-6"/></svg>'));
+  fi.appendChild(guide);
+  document.body.appendChild(fi);
+  function fermerFi() { fi.classList.remove("tc-fi-ouvert"); setTimeout(function () { fi.hidden = true; guide.hidden = true; fic.hidden = false; R.classList.remove("tc-bloque"); }, 200); }
+  function fenetreInstaller() { fic.hidden = false; guide.hidden = true; fi.hidden = false; R.classList.add("tc-bloque"); void fi.offsetWidth; fi.classList.add("tc-fi-ouvert"); }
+  fiA.addEventListener("click", fermerFi); gok.addEventListener("click", fermerFi);
+  fi.addEventListener("click", function (e) { if (e.target === fi) fermerFi(); });
+  fiI.addEventListener("click", function () {
+    if (invite || window.fraInstallation) { fermerFi(); ouvrirInstaller(); return; }
+    fic.hidden = true; guide.hidden = false;
+  });
+
 
   // les effets : le voile apparaît en 200 ms, la feuille monte en 300 ms (et l'inverse en fermant)
   function ouvrirVoile(v) { v.hidden = false; R.classList.add("tc-bloque"); void v.offsetWidth; v.classList.add("tc-ouvert"); }
