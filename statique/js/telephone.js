@@ -290,7 +290,7 @@
   var dossier = (document.querySelector(".tel-barre") || { dataset: {} }).dataset.icones || "/illus/icones/";
   var PAGES = {
     "/enfants/": [["#comment", "guide", "Comment ça marche"], ["#aides", "argent", "Les aides pour partir"], [".en2 .le-suite", "fiche", "Les guides des parents"], ["#questions", "bulle", "Les questions des parents"]],
-    "/recruter/": [["#usages", "outils", "Ce que Fil Roug'Anim fait pour vous"], ["#tarifs", "argent", "Les tarifs"], ["#guides .le-suite", "fiche", "Les guides des structures"], ["#questions", "bulle", "Vos questions"]]
+    "/recruter/": [["#guides .le-suite", "fiche", "Les guides des structures"], ["#questions", "bulle", "Vos questions"]]
   };
   var liste = PAGES[location.pathname]; if (!liste) return;
   var secs = liste.map(function (x) { return [document.querySelector("main " + x[0]), x[1], x[2]]; }).filter(function (x) { return x[0]; });
