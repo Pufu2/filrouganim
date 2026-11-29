@@ -266,11 +266,13 @@
       // dans une petite note (« Classement par date… Chercher avec les filtres ») : le lien en double s'efface, la phrase reste
       var kk = cle(a);
       if (kk && vus[kk] && a.parentNode && a.parentNode.matches && a.parentNode.matches("p.petit, p.fp-note") && a.offsetParent) { a.hidden = true; a.classList.add("tel-doublon"); return; }
-      if (!a.offsetParent || a.closest(".tel-onglets, .fil-ariane, .fs-ariane, .le-sommaire, nav.le-sommaire, .tel-rail, .tel-anim-groupe, #annuaire, #liste-offres-publiques, .sessions, .sjc-grille, .tc, form")) return;
+      if (!a.offsetParent || a.closest(".tel-onglets, .fil-ariane, .fs-ariane, .le-sommaire, nav.le-sommaire, .tel-rail, .tel-anim-groupe, #annuaire, #liste-offres-publiques, .sjc-grille, .tc, form")) return;
+      // dans une liste de sessions, seul le « Voir les 108 avec les filtres » du bas compte (pas les organismes de chaque ligne)
+      if (a.closest(".sessions") && !/^\s*Voir les \d+/.test(a.textContent)) return;
       var k = cle(a); if (!k) return;
       // le lien seul dans son paragraphe ou sa ligne de liste (« Chercher avec les filtres », « Voir aussi : … ») compte comme un bouton
       var p = a.parentNode, seul = p && /^(P|LI)$/.test(p.tagName) && p.querySelectorAll("a[href]").length === 1 && a.textContent.trim().length >= p.textContent.trim().length * 0.5;
-      if (vus[k] && (bloc(a) || seul)) {
+      if (vus[k] && (bloc(a) || seul || /^\s*Voir les \d+/.test(a.textContent))) {
         var cont = seul ? p : a.closest("li") && a.closest("li").querySelectorAll("a[href]").length === 1 ? a.closest("li") : a;
         cont.hidden = true; cont.classList.add("tel-doublon"); masques.push(cont);
       } else vus[k] = true;
