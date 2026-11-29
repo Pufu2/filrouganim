@@ -281,3 +281,28 @@
   setTimeout(trier, 500);
   window.addEventListener("load", function () { setTimeout(trier, 50); });
 })();
+
+// Téléphone, onglets Parents (/enfants/) et Structures (/recruter/) : la fin de page devient une seule carte de lignes à
+// déplier (« Comment ça marche », « Les aides »…). Le contenu est celui de la page, simplement rangé dans chaque ligne.
+(function () {
+  "use strict";
+  if (!window.matchMedia("(max-width: 700px)").matches) return;
+  var dossier = (document.querySelector(".tel-barre") || { dataset: {} }).dataset.icones || "/illus/icones/";
+  var PAGES = {
+    "/enfants/": [["#comment", "guide", "Comment ça marche"], ["#aides", "argent", "Les aides pour partir"], [".en2 .le-suite", "fiche", "Les guides des parents"], ["#questions", "bulle", "Les questions des parents"]],
+    "/recruter/": [["#usages", "outils", "Ce que Fil Roug'Anim fait pour vous"], ["#tarifs", "argent", "Les tarifs"], ["#guides .le-suite", "fiche", "Les guides des structures"], ["#questions", "bulle", "Vos questions"]]
+  };
+  var liste = PAGES[location.pathname]; if (!liste) return;
+  var secs = liste.map(function (x) { return [document.querySelector("main " + x[0]), x[1], x[2]]; }).filter(function (x) { return x[0]; });
+  if (!secs.length) return;
+  var carte = document.createElement("div"); carte.className = "tel-deplier";
+  secs[0][0].parentNode.insertBefore(carte, secs[0][0]);
+  secs.forEach(function (x) {
+    var d = document.createElement("details"), s = document.createElement("summary"), i = document.createElement("img"), t = document.createElement("span"), corps = document.createElement("div");
+    i.src = dossier + x[1] + ".png"; i.alt = ""; i.width = 28; i.height = 28; t.textContent = x[2];
+    s.appendChild(i); s.appendChild(t); d.appendChild(s); corps.className = "tel-deplier-in";
+    var tt = x[0].querySelector(".fs-tt"); if (tt) tt.hidden = true;     // le titre est déjà celui de la ligne
+    corps.appendChild(x[0]); d.appendChild(corps); carte.appendChild(d);
+  });
+  document.documentElement.classList.add("tel-a-deplier");
+})();
