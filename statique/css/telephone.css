@@ -1317,3 +1317,32 @@ html.tel-parents #sjc-alerte { display: none !important; }
 .tel-alerte-ret { margin: 12px 0 0; font-size: 14px; line-height: 1.45; color: #5d636b; }
 .tel-alerte-ret.tel-ok { color: #2f7a4b; }
 .tel-alerte-ret.tel-ko { color: #a8162a; }
+html .tel-detail .tel-cgv { margin: 12px 0 0 !important; padding: 0 !important; text-align: left; }
+html .tel-detail .tel-cgv a { font-size: 13px !important; font-weight: 400 !important; color: #8a8e95 !important; text-decoration: underline; }
+/* ===== l'onglet Parents, plus lisible : les étapes l'une sous l'autre, les aides en lignes courtes (calculateur d'abord),
+   les guides sans étiquette, sans le bloc « Vous êtes une structure ? » (elles ont leur onglet) ===== */
+html.tel-parents #sjc { padding-bottom: 0 !important; margin-bottom: 0 !important; }
+html.tel-parents main .en2 .fs-s { margin-top: 30px !important; }
+html.tel-parents main .en2 .fs-tt { margin-bottom: 12px !important; }
+html.tel-parents main .en2 .fs-tt h2 { font-size: 1.35rem !important; line-height: 1.25 !important; }
+html.tel-parents main .en2 .rc2-etapes { display: flex !important; flex-direction: column; gap: 0 !important; overflow: visible !important; margin: 0 !important; padding: 6px 16px !important;
+  border-radius: 20px; background: #fffdf9; border: 1px solid rgba(23, 25, 29, .07); }
+html.tel-parents main .en2 .rc2-etapes > li { display: grid !important; grid-template-columns: 32px 1fr; column-gap: 12px; width: auto !important; min-height: 0 !important; margin: 0 !important;
+  padding: 14px 0 !important; border: 0 !important; border-bottom: 1px solid rgba(23, 25, 29, .07) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+html.tel-parents main .en2 .rc2-etapes > li:last-child { border-bottom: 0 !important; }
+html.tel-parents main .en2 .rc2-etapes > li > i { grid-row: 1 / 3; display: grid; place-items: center; width: 32px; height: 32px; margin: 0 !important; border-radius: 50%; background: #17191d !important; color: #fff !important; font-style: normal; font-size: 14px; font-weight: 600; }
+html.tel-parents main .en2 .rc2-etapes > li > b { font-size: 16px !important; line-height: 22px !important; margin: 0 !important; }
+html.tel-parents main .en2 .rc2-etapes > li > span { margin-top: 3px !important; font-size: 14px !important; line-height: 1.45 !important; color: #5d636b !important; }
+/* les aides : le calculateur en premier, puis une ligne par aide (titre + 2 lignes) */
+html.tel-parents main .en2-aides > .en2-calc { order: -1; }
+html.tel-parents main .en2-aides > .fs-carte > span { display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+html.tel-parents main .en2-aides > .fs-carte:not(.en2-calc) { padding-top: 16px !important; padding-bottom: 16px !important; }
+html.tel-parents main .en2-aides > .fs-carte:not(.en2-calc) b { font-size: 16px !important; }
+/* les guides : sans l'étiquette « Parents » répétée */
+html.tel-parents main .le-suite .le-cartes small, html.tel-parents main .le-suite .le-cartes .fs-sur { display: none !important; }
+/* pas de bloc pour les structures dans l'onglet des parents */
+html.tel-parents main .en2 .rc2-fin { display: none !important; }
+/* l'annuaire des structures : la même barre que l'onglet Structures (loupe à gauche, texte aligné à gauche) */
+html.tel-annuaire .tel-pilule { justify-content: flex-start !important; gap: 12px !important; text-align: left !important; }
+html.tel-annuaire .tel-pilule svg { display: block !important; }
+html.tel-annuaire .tel-pilule span { align-items: flex-start !important; }

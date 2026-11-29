@@ -57,17 +57,10 @@
       var sm = document.createElement("summary"); sm.textContent = "Ce que comprend chaque formule"; d.appendChild(sm);
       tab.parentNode.insertBefore(d, tab); d.appendChild(tab);
       var prix = document.querySelector("main #tarifs .rc2-prix"); if (prix) prix.parentNode.insertBefore(prix, d);
+      // « Le détail dans les conditions de vente » : dans le dépliant, en petit et en gris
+      var cgv = document.querySelector("main #tarifs .le-tout"); if (cgv) { cgv.classList.add("tel-cgv"); d.appendChild(cgv); }
     }
     Array.prototype.forEach.call(document.querySelectorAll("main #questions details[open]"), function (x) { x.open = false; });
-    // les deux usages : à la place des boutons, les publics concernés en petites pastilles à icônes (accueils de loisirs compris)
-    var PUBLICS = [[["animateur", "Animateurs"], ["stagiaire", "Stagiaires BAFA"], ["directeur", "Directeurs"]],
-                   [["sejours", "Colos et séjours"], ["accueils", "Accueils de loisirs"], ["periscolaire", "Périscolaire"]]];
-    Array.prototype.forEach.call(document.querySelectorAll("main #usages .fs-porte"), function (c, i) {
-      if (!PUBLICS[i] || c.querySelector(".tel-publics")) return;
-      var u = document.createElement("div"); u.className = "tel-publics";
-      PUBLICS[i].forEach(function (x) { var sp = document.createElement("span"); sp.appendChild(im(x[0])); sp.appendChild(document.createTextNode(x[1])); u.appendChild(sp); });
-      var bt = c.querySelector(".fs-btn"); if (bt) c.insertBefore(u, bt); else c.appendChild(u);
-    });
   })();
 
   // la barre d'onglets du bas, plus fluide : l'onglet touché s'allume tout de suite (avant le chargement de la page, avec le
