@@ -226,7 +226,6 @@
   }
   // les pages vides : un bouton qui dit quoi faire (le texte reste celui du site)
   var VIDES = [
-    { v: "v-structure", sel: ".co-vide", si: /publiez une offre/, b: "Mes offres", o: "offres" },
     { v: "v-parent", sel: ".og-vide", si: /^Rien de gardé/, b: "Voir les offres", u: "/enfants/" },
     { v: "v-organisme", sel: ".og-vide", si: /Mes départements/, b: "Mes départements", o: "zones" }
   ];
@@ -414,13 +413,76 @@
     if (modif) { var b2 = el("button", "tel-fm-b tel-fm-b2", v.id === "v-parent" ? "Mes enfants" : "Modifier"); b2.type = "button"; b2.addEventListener("click", function () { clicOnglet(v, modif); }); bs.appendChild(b2); }
     c2.appendChild(bs);
   }
+  /* ---------- le formulaire d'une offre, étape par étape (comme les autres formulaires de l'espace) ---------- */
+  function etapesOffre() {
+    var f = document.getElementById("f-offre"); if (!f || f.dataset.telEtapes) return;
+    var blocs = Array.prototype.slice.call(f.querySelectorAll(":scope > fieldset.fm-bloc")); if (blocs.length < 2) return;
+    f.dataset.telEtapes = "1"; f.classList.add("tel-etapes");
+    var n = 0, fil = el("div", "tel-fil"), pied = f.querySelector(".fm-pied"), loi = f.querySelector(".fm-loi");
+    var nav = el("div", "tel-etapes-nav"), ret = el("button", "tel-et-retour", "Retour"), cont = el("button", "tel-et-suite", "Continuer");
+    ret.type = cont.type = "button"; nav.appendChild(ret); nav.appendChild(cont);
+    blocs.forEach(function (b, i) {
+      var lg = b.querySelector("legend"), t = lg ? lg.textContent.replace(/^\d+/, "").trim() : "Étape " + (i + 1);
+      var p = el("button", "tel-fil-p"); p.type = "button"; p.appendChild(el("i", null, String(i + 1))); p.appendChild(el("span", null, t));
+      p.addEventListener("click", function () { if (i < n || valide()) aller(i); });
+      fil.appendChild(p);
+    });
+    f.insertBefore(fil, blocs[0]);
+    (pied || f).parentNode.insertBefore(nav, pied || null);
+    function valide() {
+      var ok = true;
+      Array.prototype.forEach.call(blocs[n].querySelectorAll("input, select, textarea"), function (c) { if (ok && c.willValidate && !c.checkValidity()) { c.reportValidity(); ok = false; } });
+      return ok;
+    }
+    function aller(i) {
+      n = i;
+      blocs.forEach(function (b, k) { b.hidden = k !== n; });
+      Array.prototype.forEach.call(fil.children, function (p, k) { p.classList.toggle("tel-on", k === n); p.classList.toggle("tel-fait", k < n); });
+      var dernier = n === blocs.length - 1;
+      ret.textContent = n === 0 ? "Annuler" : "Retour"; cont.hidden = dernier;
+      if (pied) pied.hidden = !dernier; if (loi) loi.hidden = !dernier;
+      var r = fil.getBoundingClientRect(); if (r.top < 0 || r.top > window.innerHeight * .5) window.scrollTo({ top: window.scrollY + r.top - 12, behavior: "smooth" });
+    }
+    ret.addEventListener("click", function () { if (n === 0) { var a = document.getElementById("annuler-offre"); if (a) a.click(); } else aller(n - 1); });
+    cont.addEventListener("click", function () { if (valide()) aller(n + 1); });
+    // à chaque ouverture du formulaire (nouvelle offre, modifier) : on repart de la première étape
+    new MutationObserver(function () { if (!f.hidden) aller(0); }).observe(f, { attributes: true, attributeFilter: ["hidden"] });
+    aller(0);
+  }
+
+  /* ---------- le menu ☰ : les groupes se déplient, comme chez Affilae ---------- */
+  function groupesMenu(v) {
+    var nav = v.querySelector(".co-nav"); if (!nav || nav.dataset.telGroupes) return;
+    nav.dataset.telGroupes = "1";
+    Array.prototype.forEach.call(nav.querySelectorAll(":scope > .co-groupe"), function (g) {
+      var corps = el("div", "tel-gr-corps"), x = g.nextElementSibling;
+      while (x && !x.classList.contains("co-groupe") && !x.classList.contains("co-moi")) { var y = x.nextElementSibling; corps.appendChild(x); x = y; }
+      if (!corps.children.length) return;
+      var b = el("button", "tel-gr-t"); b.type = "button"; b.setAttribute("aria-expanded", "false");
+      b.appendChild(el("span", null, g.textContent.trim()));
+      b.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
+      b.addEventListener("click", function () { var o = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", o ? "true" : "false"); corps.hidden = !o; });
+      corps.hidden = true; g.hidden = true;
+      g.parentNode.insertBefore(b, g.nextSibling); b.parentNode.insertBefore(corps, b.nextSibling);
+    });
+  }
+  function tableauEnTete(v) {
+    var nav = v.querySelector(".co-nav"), t = nav && nav.querySelector('.tel-gr-corps [data-onglet-vers="' + accueilDe(v) + '"]'), g = nav && nav.querySelector(".tel-gr-t");
+    if (t && g) { var c = t.parentNode; nav.insertBefore(t, g); if (!c.children.length) { c.previousElementSibling.remove(); c.remove(); } }
+  }
+  function ouvrirGroupeCourant(v) {
+    var c = v.querySelector(".co-nav .tel-gr-corps [aria-current]"); if (!c) return;
+    var corps = c.closest(".tel-gr-corps"), b = corps.previousElementSibling;
+    if (corps.hidden && b) { corps.hidden = false; b.setAttribute("aria-expanded", "true"); }
+  }
   function regarder() {
     var v = vueVisible();
     if (!v || !document.body.classList.contains("en-app")) { racine.classList.remove("tel-espace"); var d = document.getElementById("tel-dock-admin"); if (d) d.hidden = true; return; }
     racine.classList.add("tel-espace");
     racine.dataset.espace = v.id;
-    construire(v); majPastilles(v); boutonsVides(v); etiqueterTableaux(v); alerteParent(v); tableauAffilae(v); maFiche(v);
+    construire(v); majPastilles(v); boutonsVides(v); etiqueterTableaux(v); alerteParent(v); tableauAffilae(v); maFiche(v); etapesOffre(); groupesMenu(v); tableauEnTete(v); ouvrirGroupeCourant(v);
     var cour = v.querySelector(".co-nav [data-onglet-vers][aria-current]");
+    racine.dataset.espOnglet = cour ? cour.dataset.ongletVers : "";
     racine.classList.toggle("tel-esp-tableau", !!(cour && cour.dataset.ongletVers === accueilDe(v)));
     dockAdmin(v, cour);
     // la page ouverte n'a pas d'icône dans la barre (ouverte depuis le menu) : c'est le ☰ qui s'allume

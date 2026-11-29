@@ -1622,3 +1622,56 @@ html.tel-espace #v-candidat [data-onglet="tableau"] .tb-carte:has(.tb-liste-offr
 html.tel-espace #v-parent [data-onglet="tableau"] .carte-compte:has(.ls-pa-i), /* vos dernières demandes = Demandes et inscriptions */
 html.tel-espace #v-parent [data-onglet="tableau"] .pa-k:has(form):not(:has(.pa-ajout)) /* suivre un séjour = Carnet de séjour */
 { display: none !important; }
+
+/* ===== espace structure : corrections du propriétaire ===== */
+/* Mes offres : pas de « Nouvelle offre » / « Écrire mon annonce » en haut (le bouton est dans la liste, le formulaire juste dessous) */
+html.tel-espace[data-esp-onglet="offres"] #v-structure .co-entete .co-e-actions > :is(.bouton-r, .bouton-blanc) { display: none !important; }
+/* Demandes reçues : « Comment ça marche » ouvrait le formulaire des animateurs ; le cadenas explique déjà tout */
+html.tel-espace[data-esp-onglet="demandes"] #v-structure .co-entete .co-e-guide { display: none !important; }
+html.tel-espace #v-structure #bloc-offres .titre-et-bouton { display: flex !important; align-items: center; justify-content: space-between; gap: 10px; }
+html.tel-espace #v-structure #bloc-offres .titre-et-bouton .bouton-r { min-height: 40px !important; padding: 0 16px !important; border-radius: 99px !important; font-size: 13.5px !important; }
+/* le formulaire d'offre en étapes : la frise en pastilles, une étape à la fois, Retour / Continuer en bas */
+.tel-etapes .fm-bloc[hidden], .tel-etapes .fm-pied[hidden], .tel-etapes .fm-loi[hidden] { display: none !important; }
+.tel-fil { display: flex; gap: 6px; overflow-x: auto; margin: 4px -4px 14px; padding: 2px 4px; scrollbar-width: none; }
+.tel-fil::-webkit-scrollbar { display: none; }
+.tel-fil-p { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px 0 6px; border: 1.5px solid rgba(23, 25, 29, .1); border-radius: 99px; background: #fff; color: #5d636b; font: 600 12.5px/1 "Satoshi", sans-serif; }
+.tel-fil-p i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #f1ece3; font-style: normal; font-size: 11px; color: #17191d; }
+.tel-fil-p.tel-on { background: #17191d; border-color: #17191d; color: #fff; }
+.tel-fil-p.tel-on i { background: #d61f35; color: #fff; }
+.tel-fil-p.tel-fait i { background: #e8f0ff; color: #2563eb; }
+.tel-etapes-nav { display: flex; gap: 8px; margin-top: 14px; }
+.tel-etapes-nav button { min-height: 46px; border: 0; border-radius: 99px; font: 700 14px/1 "Satoshi", sans-serif; }
+.tel-et-retour { flex: none; padding: 0 18px; background: #fff; color: #17191d; box-shadow: inset 0 0 0 1.5px rgba(23, 25, 29, .14); }
+.tel-et-suite { flex: 1; background: #d61f35; color: #fff; }
+.tel-etapes .fm-pied { display: flex !important; gap: 8px; }
+.tel-etapes .fm-pied #annuler-offre { display: none !important; }
+.tel-etapes .fm-pied .bouton-r { flex: 1; min-height: 46px; border-radius: 99px !important; }
+/* Séjours et accueils : l'éditeur tenait sur 1 200 px de large (la frise des 10 étapes) ; il tient dans l'écran */
+html.tel-espace .sj-editeur { display: flex !important; flex-direction: column; gap: 12px !important; grid-template-columns: none !important; min-width: 0; max-width: 100%; }
+html.tel-espace .sj-editeur > *, html.tel-espace .sj-col, html.tel-espace .sj-plan, html.tel-espace .sj-gauche { min-width: 0 !important; max-width: 100% !important; position: static !important; }
+html.tel-espace .sj-plan .sj-fil { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; gap: 6px; max-width: 100%; }
+html.tel-espace .sj-plan .sj-fil::-webkit-scrollbar { display: none; }
+html.tel-espace .sj-plan .sj-fil > li { flex: none; }
+html.tel-espace .sj-types { display: grid !important; grid-template-columns: 1fr !important; gap: 8px !important; }
+html.tel-espace .sj-apercu { display: none !important; }
+html.tel-espace #sj-liste, html.tel-espace #sj-liste * { max-width: 100%; }
+/* le menu ☰ : les groupes repliables, comme Affilae (titre et flèche, sous-liens plus petits) */
+html.tel-espace body.en-app .co-nav .tel-gr-t { display: flex; align-items: center; justify-content: space-between; width: calc(100% - 12px); min-height: 44px; margin: 2px 6px 0; padding: 0 14px;
+  border: 0; border-top: 1px solid rgba(23, 25, 29, .08); border-radius: 0; background: none; color: #17191d; font: 700 14.5px/1 "Satoshi", sans-serif; }
+html.tel-espace body.en-app .co-nav .tel-gr-t svg { width: 18px; height: 18px; fill: none; stroke: #6c7077; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+html.tel-espace body.en-app .co-nav .tel-gr-t[aria-expanded="true"] svg { transform: rotate(180deg); }
+html.tel-espace body.en-app .co-nav .tel-gr-corps[hidden] { display: none !important; }
+html.tel-espace body.en-app .co-nav .tel-gr-corps [data-onglet-vers] { min-height: 38px !important; padding-left: 22px !important; font-size: 13.5px !important; }
+html.tel-espace body.en-app .co-nav .tel-gr-corps [data-onglet-vers] svg { width: 17px !important; height: 17px !important; }
+/* l'écriture : plus fine, comme Affilae (13-14 px, peu de gras) */
+html.tel-espace body #espace-compte { font-size: 13.5px; line-height: 1.5; }
+html.tel-espace body #espace-compte .co-entete h2 { font: 900 1.3rem/1.2 "Satoshi", sans-serif !important; }
+html.tel-espace body #espace-compte .co-entete :is(.co-e-p, .co-e-sur) { font-size: 13px !important; line-height: 1.45 !important; }
+html.tel-espace body #espace-compte .compte-vue :is(p, li, label > span, .champ > span, dd, dt) { font-size: 13.5px; }
+html.tel-espace body #espace-compte .compte-vue :is(small, .petit, .tb2-s, .ls-sous) { font-size: 12px; }
+html.tel-espace body #espace-compte .compte-vue :is(.carte-compte, .tb2-carte, .tb-carte, .fm) h2 { font-size: 17px !important; font-weight: 900 !important; }
+html.tel-espace body #espace-compte .compte-vue h3 { font-size: 15px !important; font-weight: 700 !important; }
+html.tel-espace body #espace-compte .compte-vue :is(.bouton-r, .bouton-blanc, .tb2-lien, .bouton-texte) { font-size: 13.5px !important; font-weight: 600 !important; }
+html.tel-espace body #espace-compte .compte-vue :is(.bouton-r, .bouton-blanc) { min-height: 42px !important; border-radius: 99px !important; }
+html.tel-espace body #espace-compte .compte-vue :is(input, select, textarea) { font-size: 16px !important; }
+html.tel-espace body #espace-compte .compte-vue :is(.carte-compte, .tb2-carte, .tb-carte) { padding: 16px !important; border-radius: 20px !important; }
