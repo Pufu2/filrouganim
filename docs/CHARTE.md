@@ -148,6 +148,8 @@ bouger. La barre du haut et la feuille de recherche sont dans `gabarits/telephon
   pilule, en verre, flotte), titre en Fraunces avec la fin en italique rouge, cartes en verre (blanc translucide + flou),
   animateurs en petites cartes de couleur (rose, lavande, ciel, pêche, menthe, sable) rangées par poste dans des rangées qui
   défilent (« Tout voir » les met en grille), fin « Vous recrutez ? » en carte claire avec les initiales empilées.
+- **La barre de recherche (téléphone)** : seulement sur les 4 pages principales (/se-former/sessions/, /trouver-un-poste/offres/,
+  /recruter/, /enfants/) ; partout ailleurs `<html class="tel-sans-barre">` (base.html) la cache.
 - **La barre du bas du site (téléphone)** : Se former, Animateurs, Structures, Parents, puis à droite « Connexion » (rond
   avec silhouette) qui devient « Mon espace » avec l'initiale dans un rond rouge quand la personne est connectée (telephone.js lit
   la session gardée dans le navigateur). L'accueil n'est plus un onglet : la page existe toujours (adresse du site).

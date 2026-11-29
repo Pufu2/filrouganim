@@ -1259,3 +1259,6 @@ body > .tc-voile .tc-roles .tc-role:has(+ .tc-groupe), body > .tc-voile .tc-role
 @keyframes tc-fi-rebond { 0%, 100% { translate: 0 -6px; } 50% { translate: 0 8px; } }
 @keyframes tc-fi-rebond-haut { 0%, 100% { translate: 0 6px; } 50% { translate: 0 -8px; } }
 @keyframes tc-fi-entre { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+/* la barre de recherche : seulement sur les 4 pages principales (Se former, Animateurs, Structures, Parents) */
+html.tel-sans-barre .tel-barre, html.tel-sans-barre .tel-filtres { display: none !important; }
+html.tel-sans-barre body:not(.en-app) main#contenu { padding-top: calc(env(safe-area-inset-top) + 6px); }

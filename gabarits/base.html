@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="{{ site.langue }}">
+{% set barre_tel = (page.url or '/') in ['/se-former/sessions/', '/trouver-un-poste/offres/', '/recruter/', '/enfants/'] %}
+<html lang="{{ site.langue }}"{% if not barre_tel %} class="tel-sans-barre"{% endif %}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
