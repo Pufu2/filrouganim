@@ -1299,3 +1299,21 @@ html.tel-parents main .en2-aides b { display: block; font-size: 17px !important;
 html.tel-parents main .en2-aides > .fs-carte > span, html.tel-parents main .en2-aides .en2-calc > span { display: block !important; margin-top: 6px; font-size: 14.5px !important; line-height: 1.5 !important; }
 html.tel-parents main .en2-aides .en2-calc em { display: inline-block; margin-top: 10px; padding: 0; }
 .tel-doublon[hidden], main section[hidden] { display: none !important; }
+/* l'alerte des nouveaux séjours : plus en bas de « Inscrire mon enfant », mais dans le tableau de bord de l'espace parent */
+html.tel-parents #sjc-alerte { display: none !important; }
+.tel-alerte { margin: 6px 0 22px; padding: 18px 16px; border: 1px solid rgba(255, 255, 255, .9); border-radius: 22px; background: rgba(255, 255, 255, .8);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 12px 28px -20px rgba(23, 25, 29, .35); }
+.tel-alerte-t { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 6px; }
+.tel-alerte-t img { flex: none; width: 36px; height: 36px; }
+.tel-alerte h3 { margin: 0 0 4px; font: 600 1.15rem/1.25 "Fraunces", Georgia, serif; color: #17191d; }
+.tel-alerte-t p { margin: 0; font-size: 13.5px; line-height: 1.45; color: #5d636b; }
+.tel-alerte-g { margin-top: 14px; }
+.tel-alerte-l { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #17191d; }
+.tel-alerte-puces { display: flex; flex-wrap: wrap; gap: 8px; }
+.tel-alerte-puce { min-height: 38px; padding: 0 14px; border: 1px solid rgba(23, 25, 29, .14); border-radius: 99px; background: #fff; color: #17191d; font: 500 14px/1 "Inter", system-ui, sans-serif; }
+.tel-alerte-puce[aria-pressed="true"] { background: #17191d; border-color: #17191d; color: #fff; }
+.tel-alerte-dep { width: 120px; height: 46px; padding: 0 14px; border: 1px solid rgba(23, 25, 29, .14); border-radius: 14px; background: #fff; font-size: 16px; }
+.tel-alerte-go { display: flex !important; justify-content: center; width: 100%; min-height: 48px; margin-top: 18px; border-radius: 14px !important; }
+.tel-alerte-ret { margin: 12px 0 0; font-size: 14px; line-height: 1.45; color: #5d636b; }
+.tel-alerte-ret.tel-ok { color: #2f7a4b; }
+.tel-alerte-ret.tel-ko { color: #a8162a; }

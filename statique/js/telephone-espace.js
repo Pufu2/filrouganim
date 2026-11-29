@@ -181,6 +181,49 @@
       b.classList.toggle("tel-esp-ferme", !!(c && c.classList.contains("co-ferme")));
     });
   }
+  // l'espace parent : l'alerte des nouveaux séjours (elle était en bas de « Inscrire mon enfant ») ; l'adresse est celle du compte
+  function alerteParent(v) {
+    if (v.id !== "v-parent" || v.querySelector(".tel-alerte")) return;
+    var acc = v.querySelector(".tel-esp-accueil"); if (!acc) return;
+    var k = el("section", "tel-alerte");
+    var t = el("div", "tel-alerte-t"); t.appendChild(icone("cloche", 36));
+    var tt = el("div"); tt.appendChild(el("h3", null, "Être prévenu des nouveaux séjours")); tt.appendChild(el("p", null, "Un e-mail le jeudi, seulement s'il y a du nouveau. Choisissez ce qui vous intéresse (ou rien : tous les séjours).")); t.appendChild(tt);
+    k.appendChild(t);
+    var choix = { age: [], periode: [], type: "" };
+    function groupe(titre, cle, liste, un) {
+      var g = el("div", "tel-alerte-g"); g.appendChild(el("p", "tel-alerte-l", titre));
+      var r = el("div", "tel-alerte-puces");
+      liste.forEach(function (x) {
+        var b = el("button", "tel-alerte-puce", x[1]); b.type = "button"; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          if (un) { choix[cle] = choix[cle] === x[0] ? "" : x[0]; Array.prototype.forEach.call(r.children, function (y) { y.setAttribute("aria-pressed", y === b && choix[cle] ? "true" : "false"); }); }
+          else { var i = choix[cle].indexOf(x[0]); if (i < 0) choix[cle].push(x[0]); else choix[cle].splice(i, 1); b.setAttribute("aria-pressed", i < 0 ? "true" : "false"); }
+        });
+        r.appendChild(b);
+      });
+      g.appendChild(r); k.appendChild(g);
+    }
+    groupe("L'âge de l'enfant", "age", [["3-5", "3-5 ans"], ["6-8", "6-8 ans"], ["9-11", "9-11 ans"], ["12-14", "12-14 ans"], ["15-17", "15-17 ans"]]);
+    groupe("Quand", "periode", [["hiver", "Hiver"], ["printemps", "Printemps"], ["juillet", "Juillet"], ["aout", "Août"], ["toussaint", "Toussaint"], ["noel", "Noël"], ["mercredis", "Mercredis"]]);
+    groupe("Le type", "type", [["sejour", "Colos et séjours"], ["journee", "Accueils à la journée"]], true);
+    var gd = el("div", "tel-alerte-g"); gd.appendChild(el("p", "tel-alerte-l", "Le département (numéro, facultatif)"));
+    var dep = el("input", "tel-alerte-dep"); dep.inputMode = "numeric"; dep.maxLength = 3; dep.placeholder = "ex. 78"; dep.setAttribute("aria-label", "Département"); gd.appendChild(dep); k.appendChild(gd);
+    var go = el("button", "bouton-r tel-alerte-go", "M'alerter"); go.type = "button"; k.appendChild(go);
+    var ret = el("p", "tel-alerte-ret"); ret.hidden = true; k.appendChild(ret);
+    go.addEventListener("click", async function () {
+      var E = window.FRA_ESPACE, mail = (document.getElementById("email-session") || {}).textContent || "";
+      if (!E || !E.sb || !/@/.test(mail)) { ret.hidden = false; ret.textContent = "L'alerte n'a pas pu être créée : rechargez la page."; return; }
+      var d = (dep.value || "").trim().toUpperCase();
+      var crit = { age: choix.age, periode: choix.periode, envie: [], type: choix.type || null, departement: /^(\d{2,3}|2A|2B)$/.test(d) ? d : null };
+      go.disabled = true; ret.hidden = false; ret.className = "tel-alerte-ret"; ret.textContent = "Envoi…";
+      var r = await E.sb.rpc("creer_alerte", { email: mail.trim(), criteres: crit });
+      go.disabled = false;
+      if (r.error) { ret.className = "tel-alerte-ret tel-ko"; ret.textContent = E.erreur(r.error); return; }
+      ret.className = "tel-alerte-ret tel-ok"; ret.textContent = "C'est noté ! Confirmez votre adresse avec le lien que nous venons d'envoyer à " + mail.trim() + " (pensez aux courriers indésirables).";
+    });
+    // juste après le groupe « Trouver une place »
+    var g1 = acc.querySelector(".tel-esp-groupe"); if (g1 && g1.nextSibling) acc.insertBefore(k, g1.nextSibling); else acc.appendChild(k);
+  }
   // les pages vides : un bouton qui dit quoi faire (le texte reste celui du site)
   var VIDES = [
     { v: "v-structure", sel: ".co-vide", si: /publiez une offre/, b: "Mes offres", o: "offres" },
@@ -246,7 +289,7 @@
     if (!v || !document.body.classList.contains("en-app")) { racine.classList.remove("tel-espace"); var d = document.getElementById("tel-dock-admin"); if (d) d.hidden = true; return; }
     racine.classList.add("tel-espace");
     racine.dataset.espace = v.id;
-    construire(v); majPastilles(v); boutonsVides(v); etiqueterTableaux(v);
+    construire(v); majPastilles(v); boutonsVides(v); etiqueterTableaux(v); alerteParent(v);
     var cour = v.querySelector(".co-nav [data-onglet-vers][aria-current]");
     racine.classList.toggle("tel-esp-tableau", !!(cour && cour.dataset.ongletVers === accueilDe(v)));
     dockAdmin(v, cour);

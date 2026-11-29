@@ -155,6 +155,8 @@ bouger. La barre du haut et la feuille de recherche sont dans `gabarits/telephon
   « Connexion ou inscription », le profil déjà choisi. Onglet Structures : la barre cherche dans l'annuaire des structures
   (/recruter/structures/#chercher ouvre la recherche ; la fermer ramène à /recruter/). « Comment ça marche » : un parcours
   à la fois. Les guides : sans la pastille « Mis à jour le… ».
+  L'alerte des nouveaux séjours n'est plus en bas de /enfants/ (téléphone) : elle est dans le tableau de bord de l'espace
+  parent (âge, période, type, département ; rpc creer_alerte avec l'adresse du compte, confirmation par e-mail).
 - **La barre du bas du site (téléphone)** : Se former, Animateurs, Structures, Parents, puis à droite « Connexion » (rond
   avec silhouette) qui devient « Mon espace » avec l'initiale dans un rond rouge quand la personne est connectée (telephone.js lit
   la session gardée dans le navigateur). L'accueil n'est plus un onglet : la page existe toujours (adresse du site).
