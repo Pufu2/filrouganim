@@ -1350,12 +1350,12 @@ html.tel-annuaire .tel-pilule span { align-items: flex-start !important; }
 .tel-deplier { margin: 26px 0 8px; border-radius: 20px; background: #fffdf9; border: 1px solid rgba(23, 25, 29, .07); box-shadow: 0 8px 20px -16px rgba(23, 25, 29, .4); overflow: hidden; }
 .tel-deplier > details { border-bottom: 1px solid rgba(23, 25, 29, .07); }
 .tel-deplier > details:last-child { border-bottom: 0; }
-.tel-deplier summary { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 16px; list-style: none; font-size: 16px; font-weight: 500; color: #17191d; cursor: pointer; }
-.tel-deplier summary::-webkit-details-marker { display: none; }
-.tel-deplier summary img { flex: none; width: 28px; height: 28px; }
-.tel-deplier summary span { flex: 1; }
-.tel-deplier summary::after { content: ""; width: 9px; height: 9px; margin-right: 4px; border-right: 2px solid #8a8e95; border-bottom: 2px solid #8a8e95; transform: rotate(-45deg); transition: transform .2s; }
-.tel-deplier details[open] summary::after { transform: rotate(45deg); }
+.tel-deplier > details > summary { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 16px; list-style: none; font-size: 16px; font-weight: 500; color: #17191d; cursor: pointer; }
+.tel-deplier > details > summary::-webkit-details-marker { display: none; }
+.tel-deplier > details > summary img { flex: none; width: 28px; height: 28px; }
+.tel-deplier > details > summary span { flex: 1; }
+.tel-deplier > details > summary::after { content: ""; width: 9px; height: 9px; margin-right: 4px; border-right: 2px solid #8a8e95; border-bottom: 2px solid #8a8e95; transform: rotate(-45deg); transition: transform .2s; }
+.tel-deplier > details[open] > summary::after { transform: rotate(45deg); }
 .tel-deplier-in { padding: 0 14px 16px; }
 .tel-deplier-in > .fs-s { margin: 0 !important; padding: 0 !important; }
 .tel-deplier-in .fs-tt[hidden] { display: none !important; }
