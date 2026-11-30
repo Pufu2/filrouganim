@@ -1798,3 +1798,28 @@ html.tel-cj main #cj-trois { display: grid !important; grid-template-columns: re
 html.tel-cj main #cj-trois > * { padding: 12px !important; margin: 0 !important; text-align: center; }
 html.tel-cj main #cj-trois b { font-size: 1.4rem !important; }
 html.tel-cj main #google .cj-google ~ p, html.tel-cj main #google .cj-aide-t:not(.cj-cherche-aide) { display: none !important; }
+/* ===== le menu ☰, au plus près d'Affilae : une écriture fine et régulière, des lignes basses, peu de traits ===== */
+html.tel-espace body.en-app .co-onglets > .co-nav { width: min(300px, calc(100vw - 32px)) !important; padding: 6px 0 !important; border-radius: 18px !important; }
+html.tel-espace body.en-app .co-nav :is([data-onglet-vers], .tel-gr-t, .tel-retour-admin) { min-height: 42px !important; margin: 0 6px !important; padding: 0 12px !important; gap: 14px !important;
+  border: 0 !important; border-radius: 12px !important; background: none !important; font: 400 15px/1.2 "Satoshi", "Inter", sans-serif !important; letter-spacing: 0 !important; color: #2a2d33 !important; }
+html.tel-espace body.en-app .co-nav .tel-gr-t { width: calc(100% - 12px) !important; justify-content: flex-start !important; }
+html.tel-espace body.en-app .co-nav .tel-gr-t > span { flex: 1; text-align: left; }
+html.tel-espace body.en-app .co-nav :is([data-onglet-vers], .tel-gr-t) svg { width: 20px !important; height: 20px !important; color: #8a8e95 !important; stroke: currentColor; stroke-width: 1.6 !important; }
+html.tel-espace body.en-app .co-nav .tel-gr-t > svg:last-child { width: 16px !important; height: 16px !important; }
+html.tel-espace body.en-app .co-nav .tel-gr-corps [data-onglet-vers] { min-height: 36px !important; padding-left: 46px !important; font-size: 13.5px !important; color: #5d636b !important; }
+html.tel-espace body.en-app .co-nav .tel-gr-corps [data-onglet-vers] svg { display: none !important; }
+html.tel-espace body.en-app .co-nav [data-onglet-vers][aria-current] { background: none !important; color: #d61f35 !important; font-weight: 500 !important; }
+html.tel-espace body.en-app .co-nav [data-onglet-vers][aria-current] svg { color: #d61f35 !important; }
+/* un trait seulement entre les blocs : après le tableau de bord, et avant le compte */
+html.tel-espace body.en-app .co-nav .tel-gr-t { border-top: 0 !important; }
+html.tel-espace body.en-app .co-nav > [data-onglet-vers] + .tel-gr-t { margin-top: 6px !important; box-shadow: 0 -6px 0 -5px rgba(23, 25, 29, .1); }
+html.tel-espace body.en-app .co-nav .co-moi { margin: 6px 0 0 !important; padding: 6px 6px 0 !important; border-top: 1px solid rgba(23, 25, 29, .08) !important; }
+html.tel-espace body.en-app .co-nav .co-moi :is(b, strong) { font: 500 14px/1.3 "Satoshi", sans-serif !important; }
+html.tel-espace body.en-app .co-nav .co-moi small { font-size: 12px !important; }
+html.tel-espace body.en-app .co-nav .tel-retour-admin { color: #d61f35 !important; font-weight: 500 !important; }
+html.tel-espace body.en-app .co-nav :is([data-onglet-vers], .tel-gr-t, .tel-retour-admin) { min-height: 38px !important; font-size: 14px !important; gap: 12px !important; }
+html.tel-espace body.en-app .co-nav :is([data-onglet-vers], .tel-gr-t) svg { width: 18px !important; height: 18px !important; }
+html.tel-espace body.en-app .co-nav .tel-gr-corps [data-onglet-vers] { min-height: 32px !important; padding-left: 42px !important; font-size: 13px !important; }
+html.tel-espace body.en-app .co-nav .co-moi :is(b, strong) { font-size: 13px !important; }
+html.tel-espace body.en-app .co-nav .co-moi small { font-size: 11.5px !important; }
+html.tel-espace body.en-app .co-nav .co-moi .fm-logo, html.tel-espace body.en-app .co-nav .co-moi [class*="avatar"] { width: 30px !important; height: 30px !important; font-size: 11px !important; }

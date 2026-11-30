@@ -288,6 +288,9 @@
   var CONNEXION_SEULE = "fra-connexion-seule";
   var VUES = ["v-chargement", "v-connexion", "v-lien", "v-mdp-oublie", "v-nouveau-mdp", "v-inscription", "v-choix", "v-candidat", "v-structure", "v-organisme", "v-parent", "v-admin", "v-session"];
   var estAdmin = false;
+  // l'administration dans l'espace de quelqu'un d'autre (?compte=…) : tout est ouvert, pour aider ; dans son propre espace,
+  // elle voit exactement ce que voit un nouveau compte (création, formule gratuite, cadenas), pour tout essayer
+  function adminOuvert() { return estAdmin && !!espaceDe; }
   // l'administration : un bandeau qui reste toujours visible hors de l'admin, pour savoir où l'on est et y revenir
   function bandeauAdmin(ids) {
     var b = $("bandeau-admin");
@@ -428,11 +431,11 @@
   }
   function majTitreApp() {
     if (!vueApp) return;
-    var dk = $("app-dock"), cour = $(vueApp).querySelector(".co-nav [aria-current]");
+    var dk = $("app-dock"), cour = $(vueApp).querySelector(".co-nav [data-onglet-vers][aria-current]");
     if (dk) Array.prototype.forEach.call(dk.querySelectorAll("[data-dock]"), function (d) {
       if (cour && d.dataset.dock === cour.dataset.ongletVers) d.setAttribute("aria-current", "page"); else d.removeAttribute("aria-current");
     });
-    var c = $(vueApp).querySelector(".co-nav [aria-current] span");
+    var c = $(vueApp).querySelector(".co-nav [data-onglet-vers][aria-current] span");
     $("app-barre").querySelector(".app-titre").textContent = c ? c.textContent : "Mon espace";
     var n = Array.prototype.reduce.call($(vueApp).querySelectorAll(".co-nav .co-pastille:not([hidden]):not(.co-pastille-neutre)"), function (a, p) { return a + (parseInt(p.textContent, 10) || 1); }, 0);
     var i = $("app-barre").querySelector(".app-cloche i"); i.hidden = !n; i.textContent = n;
@@ -1027,7 +1030,7 @@
     cvAEnvoyer = null;
     montrerCv();
     montrerMobilite();
-    var apercu = nouveau && estAdmin && !espaceDe;
+    var apercu = false;
     assistantProfil.ouvrir(nouveau && !apercu);
     ongletDepart("v-candidat", nouveau ? "profil" : "tableau", nouveau);
     if (apercu) message("Aperçu administrateur : tous les onglets sont ouverts. Vous n'avez pas de profil d'animateur ; pour voir celui de quelqu'un, ouvrez son espace depuis l'admin (Animateurs, « Ouvrir son espace »).");
@@ -1239,17 +1242,17 @@
     $("accord-structure").hidden = !nouveau;
     f.accord.required = nouveau;
     // l'administration sans fiche à elle : l'espace complet, ouvert, sans le parcours d'inscription
-    var apercu = nouveau && estAdmin && !espaceDe;
+    var apercu = false;
     assistantStructure.ouvrir(nouveau && !apercu);
     // sans abonnement : « Qui vous accueille » se remplit, mais ne paraît sur la page qu'avec l'abonnement (cadenas)
-    var gratuit = !nouveau && !paye(structure) && !estAdmin;
+    var gratuit = !nouveau && !paye(structure) && !adminOuvert();
     $("qa-verrou").hidden = !gratuit;
     Array.prototype.forEach.call(document.querySelectorAll("#bloc-structure .as-plan-etapes li"), function (li) { li.dataset.verrou = gratuit && /Qui vous accueille/.test(li.textContent) ? "1" : ""; });
     // gratuit : le tableau de bord, la page, les offres (une en ligne à la fois) ; avec l'abonnement : les candidats,
     // les demandes de l'annuaire inversé et la boîte à outils. Sans fiche : seulement « Ma page ».
-    var ferme = !paye(structure) && !estAdmin;
+    var ferme = !paye(structure) && !adminOuvert();
     Array.prototype.forEach.call(document.querySelectorAll("#v-structure .co-nav [data-onglet-vers]"), function (b) {
-      var verrou = !estAdmin && nouveau && ["page", "guide"].indexOf(b.dataset.ongletVers) < 0;
+      var verrou = !adminOuvert() && nouveau && ["page", "guide"].indexOf(b.dataset.ongletVers) < 0;
       b.classList.toggle("co-ferme", verrou);
       b.classList.toggle("co-premium", !nouveau && ferme && ["demandes", "profils", "outils"].indexOf(b.dataset.ongletVers) >= 0);
       b.setAttribute("aria-disabled", verrou ? "true" : "false");
@@ -1279,12 +1282,12 @@
     if (st.classList.contains("statut-ok")) st.dataset.onglet = "aucun"; else { delete st.dataset.onglet; st.classList.remove("hors-onglet"); }
     montrerOnglet("v-structure", ongletActuel["v-structure"]);
     $("bloc-offres").hidden = nouveau;
-    $("offres-gratuit").hidden = nouveau || paye(structure) || estAdmin;
+    $("offres-gratuit").hidden = nouveau || paye(structure) || adminOuvert();
     $("bloc-centres").hidden = nouveau;
-    $("bloc-candidats").hidden = !(actif(structure) || estAdmin);
-    $("bloc-candidats-verrou").hidden = nouveau || actif(structure) || estAdmin;
-    $("bloc-demandes-verrou").hidden = nouveau || actif(structure) || estAdmin;
-    if (!nouveau && !actif(structure) && !estAdmin) sb.rpc("demandes_du_secteur").then(function (r) {
+    $("bloc-candidats").hidden = !(actif(structure) || adminOuvert());
+    $("bloc-candidats-verrou").hidden = nouveau || actif(structure) || adminOuvert();
+    $("bloc-demandes-verrou").hidden = nouveau || actif(structure) || adminOuvert();
+    if (!nouveau && !actif(structure) && !adminOuvert()) sb.rpc("demandes_du_secteur").then(function (r) {
       var n = (r && !r.error && r.data) || 0;
       $("demandes-verrou-n").textContent = n ? n + (n > 1 ? " animateurs" : " animateur") : "Des animateurs";
       $("demandes-verrou-t").textContent = n ? (n > 1 ? " cherchent" : " cherche") + " un poste près de chez vous" : " cherchent un poste près de chez vous";
@@ -1295,14 +1298,14 @@
     if (structure) chargerOffres().then(tableauStructure).then(function () { tableauDeBord(); });
     $("bloc-tableau").hidden = nouveau;
     // les conseils : pour les structures abonnées ; un conseil de la semaine en tête, 4 visibles, les autres au clic
-    var outils = estAdmin || (!nouveau && paye(structure));
+    var outils = adminOuvert() || (!nouveau && paye(structure));
     $("bloc-conseils").hidden = !outils;
     $("bloc-conseils-verrou").hidden = outils || nouveau;
     $("bloc-outils").hidden = !outils;
     $("bloc-outils-verrou").hidden = outils || nouveau;
     $("tb-outils").hidden = !outils;
     if (outils) chargerRessources();
-    if (actif(structure) || estAdmin) chargerCandidats();
+    if (actif(structure) || adminOuvert()) chargerCandidats();
     if (structure) chargerDemandesRecues().then(function () { tableauStructure(); if (!$("tb-conseils").firstChild) return; conseilsStructure(); });
     if (params.get("profil") && !profilDemande) { profilDemande = true; ouvrirProfilDemande(params.get("profil")); }
   }
@@ -2031,7 +2034,7 @@
     // qui vous accueille
     var s3 = sect(c, "Les personnes", "Qui vous accueille"), avec = d.accueil_phrase || d.nb_animateurs || d.capacite, duo = el("div", "fs-duo" + (avec ? "" : " fs-duo-1"));
     if (avec) {
-      var dir = el("div", "fs-carte fs-dir" + (!paye(structure) && !estAdmin ? " vr-apercu" : ""));
+      var dir = el("div", "fs-carte fs-dir" + (!paye(structure) && !adminOuvert() ? " vr-apercu" : ""));
       if (d.accueil_phrase) {
         var dt = el("div", "fs-dir-t"), ph = el("span", "fs-dir-photo");
         if (d.accueil_photo) { var im2 = el("img"); im2.src = urlPhoto(d.accueil_photo); im2.alt = ""; ph.appendChild(im2); } else ph.textContent = (d.accueil_prenom || d.nom || "?").charAt(0).toUpperCase();
@@ -2258,13 +2261,13 @@
     var p = c.profils || {}, email = p.email_contact || "";
     REPONSES.forEach(function (r) {
       var rempl = function (t) { return t.replace(/\{prenom\}/g, p.prenom || "").replace(/\{poste\}/g, offre ? offre.intitule : "").replace(/\{structure\}/g, (structure && structure.nom) || ""); };
-      if (!actif(structure) && !estAdmin) { var b = el("button", "reponse-type reponse-verrou", r[0]); b.type = "button"; b.title = "Avec l'abonnement"; b.dataset.ongletVers = "abonnement"; d.appendChild(b); return; }
+      if (!actif(structure) && !adminOuvert()) { var b = el("button", "reponse-type reponse-verrou", r[0]); b.type = "button"; b.title = "Avec l'abonnement"; b.dataset.ongletVers = "abonnement"; d.appendChild(b); return; }
       var a = el("a", "reponse-type", r[0]);
       a.href = "mailto:" + email + "?subject=" + encodeURIComponent(rempl(r[1])) + "&body=" + encodeURIComponent(rempl(r[2]));
       if (r[3]) a.addEventListener("click", function () { sb.from("candidatures").update({ statut: r[3] }).eq("id", c.id).then(function () { c.statut = r[3]; }); });
       d.appendChild(a);
     });
-    if (!actif(structure) && !estAdmin) d.appendChild(el("span", "reponses-abo", "avec l'abonnement"));
+    if (!actif(structure) && !adminOuvert()) d.appendChild(el("span", "reponses-abo", "avec l'abonnement"));
     return d;
   }
 
@@ -2355,7 +2358,7 @@
     var faits = manque.filter(function (m) { return m[0]; }).length;
     if (faits < manque.length) items.push(["conseil", "Votre page est remplie à " + Math.round(faits / manque.length * 100) + " %",
       "Ajoutez " + manque.filter(function (m) { return !m[0]; }).map(function (m) { return m[1]; }).slice(0, 2).join(" et ") + " : les pages complètes reçoivent plus de candidatures.", "page", "Compléter"]);
-    if (st.verifiee && !paye(st) && !estAdmin) items.push(["conseil", "Recevez les demandes des animateurs de votre secteur", "Avec l'abonnement ou le Pass recrutement, elles arrivent chez vous, avec leur profil complet.", "abonnement", "Voir"]);
+    if (st.verifiee && !paye(st) && !adminOuvert()) items.push(["conseil", "Recevez les demandes des animateurs de votre secteur", "Avec l'abonnement ou le Pass recrutement, elles arrivent chez vous, avec leur profil complet.", "abonnement", "Voir"]);
     $("tb2-nb").textContent = items.length ? items.length + (items.length > 1 ? " actions" : " action") : "";
     if (!items.length) { box.appendChild(el("p", "tb2-vide", "Rien à faire pour l'instant : tout est à jour.")); return; }
     items.forEach(function (x) {
@@ -2497,7 +2500,7 @@
     var p2 = el("p"); p2.appendChild(el("b", null, String(demandesRecues.length))); p2.appendChild(el("span", null, " demande" + (demandesRecues.length > 1 ? "s" : "") + " de l'annuaire inversé reçue" + (demandesRecues.length > 1 ? "s" : "")));
     sec.appendChild(p2);
     if (actif(structure)) { var a = el("button", "tb-lien", "Voir les profils →"); a.type = "button"; a.dataset.ongletVers = "candidats"; sec.appendChild(a); }
-    else if (!estAdmin) {
+    else if (!adminOuvert()) {
       // formule gratuite : ce que l'abonnement apporterait, avec le vrai nombre de demandes du secteur
       p2.remove();
       var rd = await sb.rpc("demandes_du_secteur"), nd = (rd && !rd.error && rd.data) || 0;
@@ -2588,7 +2591,7 @@
     if (!a) return;
     e.preventDefault();
     var h = a.getAttribute("href").slice(1);
-    if (!estAdmin && (!structure || !paye(structure))) { allerA("bloc-outils-verrou"); return; }
+    if (!adminOuvert() && (!structure || !paye(structure))) { allerA("bloc-outils-verrou"); return; }
     if (h.indexOf("guide-") === 0) ouvrirGuide(h.slice(6)); else ouvrirOutil(h.slice(6));
   });
   function ouvrirOutil(nom) {
@@ -2713,7 +2716,7 @@
   // formule gratuite : une demande d'animateur offerte, choisie parmi celles du secteur (sans coordonnées avant de l'ouvrir)
   async function chargerDemandeOfferte() {
     var b = $("bloc-demande-offerte"); if (!b) return;
-    var ok = structure && structure.verifiee && !actif(structure) && !estAdmin && !structure.demande_offerte;
+    var ok = structure && structure.verifiee && !actif(structure) && !adminOuvert() && !structure.demande_offerte;
     b.hidden = !ok; if (!ok) return;
     var l = $("liste-demande-offerte"); l.textContent = "";
     var r = await sb.rpc("demandes_du_secteur_apercu");
@@ -3052,6 +3055,6 @@
   // ce que l'espace admin (admin.js) réutilise : le client de la base et les briques de l'espace
   window.FRA_ESPACE = { sb: sb, el: el, ouvrirFiche: ouvrirFiche, fermerFiche: fermerFiche, message: message, erreur: erreurLisible,
                         montrerOnglet: montrerOnglet, dateFr: dateFr, libelle: libelle, nomDep: nomDep, age: age, L: L, ficheProfil: ficheProfil,
-                        reduireImage: reduireImage, structure: function () { return structure; }, estAdminF: function () { return estAdmin; } };
+                        reduireImage: reduireImage, structure: function () { return structure; }, estAdminF: function () { return adminOuvert(); } };
   demarrer().catch(function (e) { montrer("v-connexion"); message(erreurLisible(e), true); });
 })();
