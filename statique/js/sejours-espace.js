@@ -58,7 +58,6 @@
   function liste() {
     var c = $("sj-liste"); c.textContent = "";
     if (brouillon) { editeur(c); return; }
-    if (carnetDe) { pageCarnet(c, carnetDe); return; }
     var tete = el("div", "sj-tete");
     // le titre et l'explication sont dans l'en-tête de la page : ici, seulement ce qui change
     var t = el("div"); if (E.structure() && !E.structure().verifiee) t.appendChild(el("p", "petit", "Vos séjours seront visibles dès que nous aurons vérifié votre structure."));
@@ -167,7 +166,7 @@
     corps.appendChild(ul);
     var acts = el("div", "sj-actions");
     [["Modifier", function () { modifier(s); }, "bouton-blanc"],
-     ["Carnet de séjour", function () { carnetDe = s; liste(); window.scrollTo(0, 0); }, "bouton-texte"],
+     ["Carnet de séjour", function () { carnetDe = s; ongletCarnet(); E.montrerOnglet("v-structure", "carnet"); window.scrollTo(0, 0); }, "bouton-texte"],
      ["Dupliquer", function () { dupliquer(s); }, "bouton-texte"],
      [s.statut === "publie" ? "Mettre en pause" : "Publier", function () { basculer(s); }, "bouton-texte"],
      ["Supprimer", function () { supprimer(s); }, "bouton-texte sj-suppr"]].forEach(function (a) { var b = el("button", a[2], a[0]); b.type = "button"; b.addEventListener("click", a[1]); acts.appendChild(b); });
@@ -175,9 +174,34 @@
     return k;
   }
   /* ---------- le carnet de séjour : les nouvelles de la journée, envoyées par e-mail aux familles qui ont une place ---------- */
+  /* ---------- l'onglet « Carnet de séjour » : les nouvelles aux familles et le code des familles, séjour par séjour ---------- */
+  function ongletCarnet() {
+    var c = $("sj-carnet"); if (!c) return; c.textContent = "";
+    if (carnetDe) { pageCarnet(c, carnetDe); return; }
+    var auj = aujourdhui(), dans = function (s) { return (dates[s.id] || []).filter(function (d) { return d.fin >= new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10); }); };
+    var l = sejours.filter(function (s) { return dans(s).length; }).sort(function (a, b) { return dans(a)[0].debut.localeCompare(dans(b)[0].debut); });
+    var k = el("div", "carte-compte"); c.appendChild(k);
+    k.appendChild(el("p", "petit", "Pendant un séjour, racontez la journée en quelques lignes : chaque nouvelle part par e-mail aux familles et s'affiche dans leur espace. Donnez aux familles le code de leur session : celles qui ont inscrit leur enfant ailleurs que sur Fil Roug'Anim peuvent ainsi suivre le carnet, sans compte."));
+    if (!l.length) {
+      k.appendChild(el("p", "og-vide", sejours.length ? "Aucun séjour en cours ou à venir : ajoutez des dates à un séjour pour ouvrir son carnet." : "Publiez d'abord un séjour ou un accueil : son carnet s'ouvrira ici."));
+      if (!sejours.length) { var b0 = el("button", "bouton-r", "Publier un séjour"); b0.type = "button"; b0.dataset.ongletVers = "sejours"; k.appendChild(b0); }
+      return;
+    }
+    var t = el("div", "ls-table"), e = el("div", "ls-rang ls-entete"); ["Séjour ou accueil", "Prochaine session", "Sessions", ""].forEach(function (x) { e.appendChild(el("span", null, x)); }); t.appendChild(e);
+    l.forEach(function (s) {
+      var d0 = dans(s)[0], enCours = d0.debut <= auj && d0.fin >= auj;
+      var r = el("div", "ls-rang"), q = el("span", "ls-qui"); q.appendChild(el("b", null, s.titre)); q.appendChild(el("small", null, (TYPES[s.type] || [s.type])[0] + (s.ville ? " · " + s.ville : ""))); r.appendChild(q);
+      var dd = el("span", "ls-doux"); dd.appendChild(document.createTextNode(periode(d0))); if (enCours) { dd.appendChild(document.createTextNode(" ")); dd.appendChild(el("span", "tb2-etat tb2-etat-vert", "en cours")); } r.appendChild(dd);
+      r.appendChild(el("span", "ls-doux", dans(s).length > 1 ? dans(s).length + " sessions" : "1 session"));
+      var f = el("span", "ls-fin"), b = el("button", enCours ? "bouton-r" : "bouton-blanc", enCours ? "Écrire la nouvelle" : "Ouvrir le carnet"); b.type = "button";
+      b.addEventListener("click", function () { carnetDe = s; ongletCarnet(); window.scrollTo(0, 0); }); f.appendChild(b); r.appendChild(f);
+      t.appendChild(r);
+    });
+    k.appendChild(t);
+  }
   async function pageCarnet(c, s) {
     var tete = el("div", "sj-tete"), t = el("div");
-    var ret = el("button", "bouton-texte", "← Mes séjours"); ret.type = "button"; ret.addEventListener("click", function () { carnetDe = null; liste(); }); t.appendChild(ret);
+    var ret = el("button", "bouton-texte", "← Tous les carnets"); ret.type = "button"; ret.addEventListener("click", function () { carnetDe = null; ongletCarnet(); }); t.appendChild(ret);
     t.appendChild(el("h2", null, "Carnet de séjour · " + s.titre));
     var nb = demandes.filter(function (d) { return d.sejour_id === s.id && d.statut === "acceptee"; }).length;
     t.appendChild(el("p", "petit", "Racontez la journée en quelques lignes : activités, sorties, veillée, la météo… Chaque nouvelle part par e-mail aux familles dont l'enfant a une place confirmée (« Accepter » dans les demandes) et à celles qui ont entré le code du séjour, et s'affiche dans leur espace parent. " +
@@ -204,7 +228,7 @@
       e.preventDefault(); env.disabled = true;
       var r = await E.sb.rpc("ecrire_carnet", { sid: s.id, j: null, did: f.date_id && f.date_id.value ? parseInt(f.date_id.value, 10) : null, titre: f.titre.value, texte: f.texte.value, auteur: f.auteur.value });
       env.disabled = false; if (r.error) return E.message(E.erreur(r.error), true);
-      E.message("C'est envoyé : les familles reçoivent la nouvelle."); liste();
+      E.message("C'est envoyé : les familles reçoivent la nouvelle."); ongletCarnet();
     });
     k.appendChild(f);
     // le lien pour l'équipe
@@ -252,7 +276,7 @@
       var li = el("li"); li.appendChild(el("p", "pa-c-sur", E.dateFr(x.jour) + (x.auteur ? " · " + x.auteur : "")));
       if (x.titre) li.appendChild(el("h3", null, x.titre)); li.appendChild(el("p", "pa-c-texte", x.texte));
       var sp = el("button", "bouton-texte sj-suppr", "Retirer"); sp.type = "button";
-      sp.addEventListener("click", async function () { if (!confirm("Retirer cette nouvelle de l'espace des familles ? (l'e-mail est déjà parti)")) return; await E.sb.from("carnet_sejour").delete().eq("id", x.id); liste(); });
+      sp.addEventListener("click", async function () { if (!confirm("Retirer cette nouvelle de l'espace des familles ? (l'e-mail est déjà parti)")) return; await E.sb.from("carnet_sejour").delete().eq("id", x.id); ongletCarnet(); });
       li.appendChild(sp); ol.appendChild(li);
     });
   }
@@ -650,7 +674,7 @@
     return b;
   }
 
-  async function tout() { await charger(); liste(); boite(); pastilles(); }
+  async function tout() { await charger(); liste(); ongletCarnet(); boite(); pastilles(); }
   window.FRA_SEJOURS = {
     ouvrir: async function (ctx) { E = window.FRA_ESPACE; C = ctx; try { await tout(); } catch (e) { console.error(e); } },
     nouvelles: function () { return demandes.filter(function (d) { return d.statut === "nouvelle"; }).length; },

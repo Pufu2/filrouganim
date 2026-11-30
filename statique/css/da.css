@@ -2569,3 +2569,5 @@ body.en-app .ap-titre-s { padding: 0 4px; }
 .ap-acc-t small { grid-column: 1 / -1; color: #6c7077; font-size: .78rem; overflow-wrap: anywhere; }
 .ap-acc-b { display: flex; gap: 6px; flex: none; }
 @media (max-width: 1280px) { .ap-acc-liste li { flex-wrap: wrap; } }
+#sj-carnet .ls-fin { justify-content: flex-end; } #sj-carnet .ls-fin .bouton-r, #sj-carnet .ls-fin .bouton-blanc { white-space: nowrap; }
+#sj-carnet .sj-carnet > :first-child { grid-row: span 2; } @media (max-width: 760px) { #sj-carnet .sj-carnet > :first-child { grid-row: auto; } }
