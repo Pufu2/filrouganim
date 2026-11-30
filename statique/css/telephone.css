@@ -1954,3 +1954,56 @@ html.tel-espace .sj-editeur .sj-plan .tel-sj-ici { margin: 2px 0 10px !important
 html.tel-espace .sj-nav > .tel-sj-prec { grid-area: prec !important; justify-self: stretch !important; min-height: 44px !important; padding: 0 14px !important; border: 1.5px solid rgba(23, 25, 29, .12) !important; background: #fff !important; font-size: 14px !important; text-decoration: none !important; color: #17191d !important; }
 html.tel-espace .sj-nav > .tel-sj-brouil { grid-area: brouil !important; box-shadow: none !important; justify-self: end !important; min-height: 36px !important; padding: 0 4px !important; border: 0 !important; background: none !important; font-size: 13px !important; text-decoration: underline; text-underline-offset: 3px; color: #5d636b !important; }
 html.tel-espace .sj-nav:not(:has(.tel-sj-prec)) > .bouton-r { grid-column: 1 / -1 !important; }
+
+/* ===== tous les formulaires en étapes : le même en-tête (telephone.js, tel-pas) — « Étape n sur N », le nom de l'étape en
+   grand, la barre en segments (on touche un segment déjà fait pour y revenir), et « Toutes les étapes » qui déplie la liste ===== */
+.tel-pas { margin: 0 0 12px; padding: 16px 18px; border: 1px solid rgba(255, 255, 255, .9); border-radius: 20px; background: rgba(255, 255, 255, .82); }
+.sj-plan > .tel-pas, form > .tel-pas { margin: 0 0 14px; padding: 0; border: 0; background: none; }
+.tel-pas-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tel-pas-n { margin: 0; font: 700 11px/1.3 "Satoshi", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #8a8e95; }
+.tel-pas-tout { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 4px 0 12px; border: 1.5px solid rgba(23, 25, 29, .1); border-radius: 99px; background: #fff; font: 600 12.5px/1 "Satoshi", sans-serif; color: #17191d; }
+.tel-pas-tout svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.tel-pas-ouvert .tel-pas-tout svg { transform: rotate(180deg); }
+.tel-pas-t { margin: 6px 0 12px !important; font: 900 1.35rem/1.2 "Satoshi", sans-serif !important; color: #17191d !important; }
+.tel-pas-barre { display: flex; gap: 4px; }
+.tel-pas-s { flex: 1; height: 22px; padding: 0; border: 0; background: none; position: relative; }
+.tel-pas-s::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 4px; border-radius: 4px; background: #ece7df; }
+.tel-pas-s.tel-fait::before { background: #d61f35; }
+.tel-pas-s.tel-ici::before { background: #d61f35; top: 8px; height: 6px; }
+.tel-pas-liste { display: none; margin: 10px 0 0; padding: 0; list-style: none; border-top: 1px solid rgba(23, 25, 29, .07); }
+.tel-pas-ouvert .tel-pas-liste { display: block; }
+.tel-pas-liste li { border-bottom: 1px solid rgba(23, 25, 29, .07); }
+.tel-pas-liste li:last-child { border-bottom: 0; }
+.tel-pas-liste button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 2px; border: 0; background: none; text-align: left; font: 500 14.5px/1.3 "Satoshi", sans-serif; color: #17191d; }
+.tel-pas-liste button:disabled { color: #a9adb3; }
+.tel-pas-liste i { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #f1ece3; font: 700 12px/1 "Satoshi", sans-serif; font-style: normal; color: #5d636b; }
+.tel-pas-liste .tel-fait i { background: #d61f35; color: #fff; }
+.tel-pas-liste .tel-ici i { background: #17191d; color: #fff; }
+.tel-pas-liste .tel-ici span { font-weight: 700; }
+.tel-pas-liste em { margin-left: auto; font: 600 12px/1 "Satoshi", sans-serif; font-style: normal; color: #8a8e95; }
+/* ce que l'en-tête remplace */
+.tel-pas ~ .as-tete, .tel-pas + .as-tete, .tel-pas + .as-tete + .as-barre, .tel-pas ~ .as-onglets { display: none !important; }
+.sj-plan:has(> .tel-pas) .sj-plan-n, .sj-plan .sj-fil, .sj-plan .tel-sj-ici, .sj-plan .tel-sj-barre { display: none !important; }
+.sj-plan:has(> .tel-pas) .sj-plan-t { margin: 0 0 8px !important; }
+form.tel-etapes > .tel-fil, form.tel-etapes > fieldset > legend { display: none !important; }
+/* la demande des parents, en étapes : la carte de la question, puis les boutons */
+#enf-form.tel-etapes > .tel-pas { padding: 16px 18px; border: 1px solid rgba(255, 255, 255, .9); border-radius: 20px; background: rgba(255, 255, 255, .82); }
+#enf-form.tel-etapes > fieldset.sjc-q { margin-top: 0 !important; }
+.tel-etapes-nav.tel-et-seul { grid-template-columns: 1fr !important; }
+.tel-etapes-nav [hidden] { display: none !important; }
+/* les boutons des assistants restent en bas du formulaire (ils ne suivent plus l'écran) */
+html.tel-espace .assistant .as-pied { position: static !important; bottom: auto !important; margin-top: 18px !important; box-shadow: none !important; background: none !important; padding: 0 !important; border: 0 !important; }
+html.tel-espace .assistant .as-pied :is(.as-suivant, .as-fin) { max-width: none !important; border-radius: 99px !important; }
+html.tel-espace .assistant .tel-pas ~ .as-onglets { display: none !important; }
+/* dans les assistants, l'en-tête est posé à plat dans la carte (pas de carte dans la carte) */
+.assistant > .tel-pas { margin: 0 0 16px !important; padding: 0 !important; border: 0 !important; background: none !important; }
+html.tel-espace .assistant:not(.as-parcours) > .tel-pas { padding: 16px 18px !important; border: 1px solid rgba(255, 255, 255, .9) !important; border-radius: 20px !important; background: rgba(255, 255, 255, .82) !important; }
+.tel-pas-tout { flex: none; white-space: nowrap; }
+/* les cases à cocher des fiches : des pastilles, comme dans le séjour */
+html.tel-espace .assistant .cases { display: flex !important; flex-wrap: wrap; gap: 8px !important; }
+html.tel-espace .assistant .cases > label { display: inline-flex !important; align-items: center; min-height: 40px; margin: 0 !important; padding: 0 14px !important; border: 1.5px solid rgba(23, 25, 29, .12) !important; border-radius: 99px !important; background: #fff !important; box-shadow: none !important; font-size: 14px !important; cursor: pointer; }
+html.tel-espace .assistant .cases > label > input { position: absolute; opacity: 0; pointer-events: none; }
+html.tel-espace .assistant .cases > label:has(input:checked) { background: #17191d !important; border-color: #17191d !important; color: #fff !important; }
+html.tel-espace .assistant .cases > label:has(input:focus-visible) { outline: 2px solid #d61f35; outline-offset: 2px; }
+.tel-pas-n { white-space: nowrap; }
+html.tel-espace .assistant .cases > label { font-family: "Satoshi", sans-serif !important; font-weight: 500 !important; }
