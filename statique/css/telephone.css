@@ -1737,3 +1737,51 @@ html.tel-cj main .cj-postes .cj-poste { min-height: 0 !important; padding: 10px 
 .tel-vers-chiffres em { font-style: normal; font-size: 18px; color: #d61f35; }
 html.tel-cj main .cj-fil > li { width: 100% !important; }
 html.tel-cj main .cj-fil > li > :not(.cj-f-carte) { display: block !important; width: 100% !important; padding: 12px 14px !important; border-radius: 18px; border: 1.5px dashed rgba(23, 25, 29, .14); font-size: 13px; color: #8a8e95; }
+
+/* ===== « Les chiffres » dans le style du site (téléphone) : fond crème et halos, titres en Fraunces à gauche avec la fin
+   en italique rouge, cartes en verre, icônes 3D ===== */
+html.tel-cj body, html.tel-cj main#contenu { background-color: #f6f4ef !important; }
+html.tel-cj .tel-lumieres { position: fixed !important; height: 100vh !important; }
+html.tel-cj main .cj-section, html.tel-cj main .cj-creme, html.tel-cj main .cj-gris, html.tel-cj main .cj-tete { background: transparent !important; padding-top: 26px !important; padding-bottom: 6px !important; }
+html.tel-cj main :is(.cj-kicker, .cj-sur) { text-align: left !important; margin: 0 0 6px !important; font: 600 11px/1.4 "Inter", sans-serif !important; letter-spacing: .08em !important; text-transform: uppercase; color: var(--fil, #d61f35) !important; }
+html.tel-cj main .cj-sur::before { display: none !important; }
+html.tel-cj main :is(.cj-h2, .cj-tete h1) { text-align: left !important; font: 600 1.55rem/1.18 "Fraunces", Georgia, serif !important; color: #17191d !important; }
+html.tel-cj main :is(.cj-h2, .cj-tete h1) em { font-style: italic !important; color: #d61f35 !important; }
+html.tel-cj main .cj-tete h1 { font-size: 1.85rem !important; }
+html.tel-cj main :is(.cj-intro, .cj-chapo, .cj-cherche-aide, .cj-aide-t) { text-align: left !important; font-size: 14px !important; line-height: 1.55 !important; color: #5d636b !important; }
+html.tel-cj main .cj-h3 { font: 600 1.15rem/1.25 "Fraunces", Georgia, serif !important; margin: 4px 0 10px !important; }
+/* les cartes : du verre */
+html.tel-cj main :is(.cj-multi, .cj-courbe, .cj-cartes > li, .cj-comm > li, .cj-boite, .cj-f-carte, .cj-serp, .cj-trois > *, .cj-liste ol > li > button, .cj-dep, .cj-deux > div:last-child > :not(h3), .cj-citation) {
+  background: rgba(255, 255, 255, .74) !important; border: 1px solid rgba(255, 255, 255, .9) !important; border-radius: 20px !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 12px 28px -20px rgba(23, 25, 29, .35) !important; }
+html.tel-cj main .cj-boite { padding: 14px !important; }
+html.tel-cj main .cj-boite .cj-f-carte, html.tel-cj main .cj-boite .cj-dep { box-shadow: none !important; background: rgba(255, 255, 255, .9) !important; border-color: rgba(23, 25, 29, .06) !important; }
+html.tel-cj main .cj-liste ol > li > button { margin-bottom: 6px; }
+html.tel-cj main .cj-liste ol > li > button.on { background: #17191d !important; color: #fff !important; }
+/* les chiffres du haut, avec leur icône 3D */
+html.tel-cj main .cj-cartes > li { position: relative; padding-top: 52px !important; }
+html.tel-cj main .cj-cartes > li::before { content: ""; position: absolute; left: 14px; top: 14px; width: 30px; height: 30px; background: center / contain no-repeat; }
+html.tel-cj main .cj-cartes > li:nth-child(1)::before { background-image: url("/illus/icones/chercher.png"); }
+html.tel-cj main .cj-cartes > li:nth-child(2)::before { background-image: url("/illus/icones/lien.png"); }
+html.tel-cj main .cj-cartes > li:nth-child(3)::before { background-image: url("/illus/icones/profils.png"); }
+html.tel-cj main .cj-cartes > li:nth-child(4)::before { background-image: url("/illus/icones/courrier.png"); }
+html.tel-cj main .cj-cartes .cj-c-dem, html.tel-cj main .cj-cartes .cj-c-dem * { background: transparent !important; }
+html.tel-cj main .cj-cartes > li.cj-c-dem { background: rgba(253, 231, 234, .8) !important; }
+html.tel-cj main .cj-comm > li { padding: 16px !important; }
+html.tel-cj main .cj-comm > li b { font: 600 2rem/1.1 "Fraunces", Georgia, serif !important; color: #d61f35 !important; }
+html.tel-cj main .cj-postes .cj-poste { background: rgba(255, 255, 255, .9) !important; border: 1px solid rgba(23, 25, 29, .06) !important; border-radius: 16px !important; }
+html.tel-cj main .cj-postes .cj-poste[aria-pressed="true"], html.tel-cj main .cj-postes .cj-poste.on { background: #17191d !important; color: #fff !important; }
+html.tel-cj main .cj-onglets { background: transparent !important; box-shadow: none !important; border: 0 !important; justify-content: flex-start !important; padding: 0 !important; }
+html.tel-cj main .cj-onglet { background: rgba(255, 255, 255, .8) !important; border: 1px solid rgba(23, 25, 29, .08) !important; border-radius: 99px !important; }
+html.tel-cj main .cj-onglet[aria-pressed="true"], html.tel-cj main .cj-onglet.on { background: #17191d !important; color: #fff !important; }
+html.tel-cj main .cj-champ { border-radius: 99px !important; background: rgba(255, 255, 255, .9) !important; }
+html.tel-cj main .cj-voir { border-radius: 99px !important; background: #d61f35 !important; }
+html.tel-cj main .cj-citation { background: rgba(255, 244, 224, .85) !important; }
+html.tel-cj main .cj-citation .bouton-r { border-radius: 99px !important; }
+html.tel-cj main .cj-trait { display: none !important; }
+html.tel-cj main .cj-onglet[aria-selected="true"], html.tel-cj main .cj-onglet[aria-current], html.tel-cj main .cj-onglet.actif { background: #17191d !important; color: #fff !important; }
+html.tel-cj main .cj-onglet[aria-selected="true"] *, html.tel-cj main .cj-onglet[aria-current] *, html.tel-cj main .cj-onglet.actif *, html.tel-cj main .cj-onglet.on * { color: #fff !important; }
+html.tel-cj main .cj-onglet { color: #17191d !important; }
+html.tel-cj main :is(.rc2-fin, .tp-appel, [class*="cj-fin"]) :is(h2, h2 *:not(em)) { color: #fff !important; }
+html.tel-cj main .cj-fil > li > :not(.cj-f-carte) { white-space: normal; word-break: normal; }
+html.tel-cj main .cj-fil > li:last-child > .cj-f-carte:not(:has(.cj-f-t)) { display: block !important; text-align: center; font-size: 13px; color: #8a8e95; border-style: dashed !important; }
