@@ -467,6 +467,7 @@
   function erreurLisible(e) {
     var t = (e && (e.message || e.error_description)) || String(e);
     if (e && (e.status === 429 || /rate limit/i.test(t))) return "Trop de demandes d'un coup : réessayez dans quelques minutes.";
+    if (/permission denied for (function|table)|JWT expired|invalid JWT/i.test(t)) return "Votre connexion a expiré : rechargez la page (ou reconnectez-vous), puis recommencez.";
     if (/invalid login credentials/i.test(t)) return "Adresse e-mail ou mot de passe incorrect. Vous vous étiez inscrit avec Google ? Utilisez le bouton « Continuer avec Google ». Pas encore de compte ? Créez-le avec « Commencer ».";
     if (/signups? not allowed|user not found|otp_disabled/i.test(t)) return "Aucun compte avec cette adresse. Pour en créer un, passez par « Commencer ».";
     if (/email not confirmed/i.test(t)) return "Votre adresse n'est pas encore confirmée : cliquez sur le lien reçu par e-mail (regardez aussi dans les indésirables).";
@@ -2978,9 +2979,12 @@
   }
   $("supprimer").addEventListener("click", function () { ouvrirParametres(); });
   async function supprimerCompte() {
+    // la connexion d'un onglet resté ouvert longtemps a pu expirer : on la renouvelle avant de supprimer
+    var ss = await sb.auth.refreshSession().catch(function () { return { error: true }; });
+    if (!ss || ss.error || !ss.data || !ss.data.session) { message("Votre connexion a expiré : reconnectez-vous, puis recommencez depuis « Paramètres du compte ».", true); return; }
     try { await supprimerMesFichiers(); } catch (e) { /* on supprime le compte quand même */ }
     var r = await sb.rpc("supprimer_mon_compte");
-    if (r.error) { message(erreurLisible(r.error) + " Écrivez-nous pour que nous le supprimions.", true); return; }
+    if (r.error) { message(erreurLisible(r.error) + " Si ça recommence, écrivez-nous : nous le supprimerons pour vous.", true); return; }
     try { localStorage.removeItem("fra-role"); } catch (e) {} await sb.auth.signOut();
     memoire(null);
     profil = structure = utilisateur = null;
