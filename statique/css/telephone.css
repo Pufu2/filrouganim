@@ -1859,3 +1859,60 @@ html.tel-espace .sj-nav > .bouton-blanc:has(+ .bouton-r) { grid-area: brouil; ju
 html.tel-espace .sj-nav > .bouton-r { grid-area: suiv; grid-column: auto; }
 html.tel-espace .sj-nav > .bouton-blanc:only-of-type:has(+ .bouton-r) { grid-area: brouil; }
 html.tel-espace .sj-nav > .bouton-blanc:has(+ .bouton-r) { box-shadow: none !important; background: transparent !important; }
+
+/* ===== espace structure : les offres et les séjours en cartes du nouveau style (icône 3D sur fond teinté, titre, une ligne
+   d'infos, l'état en pastille, les actions en petites pilules) ===== */
+html.tel-espace #liste-offres .ls-table { display: flex !important; flex-direction: column; gap: 10px; }
+html.tel-espace #liste-offres .ls-rang:not(.ls-entete) { position: relative; display: grid !important; grid-template-columns: 48px minmax(0, 1fr) !important; column-gap: 12px; row-gap: 4px; align-items: start;
+  margin: 0 !important; padding: 14px !important; border: 1px solid rgba(255, 255, 255, .9) !important; border-radius: 20px !important; background: rgba(255, 255, 255, .82) !important;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 12px 26px -20px rgba(23, 25, 29, .4) !important; }
+html.tel-espace #liste-offres .ls-rang:not(.ls-entete)::before { content: ""; grid-row: 1 / 4; width: 48px; height: 48px; border-radius: 14px; background: #fde7ea url("/illus/icones/annonce.png") center / 28px no-repeat; }
+html.tel-espace #liste-offres .ls-rang:nth-child(3n+1)::before { background-color: #fff1dc; } html.tel-espace #liste-offres .ls-rang:nth-child(3n+2)::before { background-color: #e3f1ff; }
+html.tel-espace #liste-offres .ls-rang > * { grid-column: 2; min-width: 0; margin: 0 !important; }
+html.tel-espace #liste-offres .ls-rang > .ls-qui { padding-right: 78px; }
+html.tel-espace #liste-offres .ls-rang > .ls-qui b { display: block; font-size: 15px !important; font-weight: 700 !important; line-height: 1.3; }
+html.tel-espace #liste-offres .ls-rang > .ls-qui small { display: block; font-size: 12px !important; color: #8a8e95; }
+html.tel-espace #liste-offres .ls-rang > .ls-doux { display: inline !important; font-size: 12.5px !important; color: #5d636b !important; }
+html.tel-espace #liste-offres .ls-rang > .ls-doux:nth-of-type(2), html.tel-espace #liste-offres .ls-rang > .ls-doux[data-nc-offre] { display: none !important; }
+html.tel-espace #liste-offres .ls-rang > span:has(> .tb2-etat) { position: absolute; top: 14px; right: 14px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+html.tel-espace #liste-offres .ls-rang > span:has(> .tb2-etat) .ls-sous { font-size: 10.5px !important; color: #8a8e95; }
+html.tel-espace #liste-offres .ls-rang .tb2-etat { font-size: 11px !important; padding: 2px 9px !important; border-radius: 99px !important; }
+html.tel-espace #liste-offres .ls-rang > .ls-fin { display: flex !important; gap: 6px; margin-top: 8px !important; }
+html.tel-espace #liste-offres .ls-rang > .ls-fin > button { flex: none !important; min-height: 34px !important; padding: 0 14px !important; border-radius: 99px !important; background: #17191d !important; color: #fff !important; font-size: 13px !important; font-weight: 600 !important; }
+html.tel-espace #liste-offres .ls-rang > .ls-fin > .ls-danger { background: none !important; color: #a8162a !important; padding: 0 8px !important; }
+/* les séjours : une vignette à gauche (photo, ou icône sur fond teinté), le reste à droite ; plus rien de décalé */
+html.tel-espace #sj-liste .sj-tete { display: flex !important; justify-content: stretch !important; margin: 0 0 10px !important; }
+html.tel-espace #sj-liste .sj-tete > div:empty { display: none; }
+html.tel-espace #sj-liste .sj-tete .bouton-r { flex: 1; min-height: 46px !important; border-radius: 99px !important; justify-content: center; }
+html.tel-espace #sj-liste .sj-grille { display: flex !important; flex-direction: column; gap: 10px; }
+html.tel-espace #sj-liste .sj-carte { display: grid !important; grid-template-columns: 72px minmax(0, 1fr) !important; gap: 12px; align-items: start; margin: 0 !important; padding: 14px !important;
+  border: 1px solid rgba(255, 255, 255, .9) !important; border-radius: 20px !important; background: rgba(255, 255, 255, .82) !important; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 12px 26px -20px rgba(23, 25, 29, .4) !important; overflow: visible !important; }
+html.tel-espace #sj-liste .sj-carte .sj-photo { width: 72px !important; height: 72px !important; min-height: 0 !important; aspect-ratio: auto !important; border-radius: 16px !important; background-size: cover; background-position: center; }
+html.tel-espace #sj-liste .sj-carte .sj-photo:not([style*="url"]) { background: #fff1dc url("/illus/icones/sejours.png") center / 38px no-repeat !important; }
+html.tel-espace #sj-liste .sj-carte .sj-photo > span { display: none !important; }
+html.tel-espace #sj-liste .sj-carte .sj-corps { padding: 0 !important; min-width: 0; }
+html.tel-espace #sj-liste .sj-carte h3 { margin: 4px 0 2px !important; font-size: 15px !important; font-weight: 700 !important; }
+html.tel-espace #sj-liste .sj-carte :is(.sj-sous, .sj-chiffres) { margin: 0 !important; font-size: 12.5px !important; color: #5d636b !important; }
+html.tel-espace #sj-liste .sj-carte .sj-chiffres { color: #8a8e95 !important; font-size: 11.5px !important; }
+html.tel-espace #sj-liste .sj-carte .sj-etat { display: inline-flex !important; padding: 2px 9px !important; font-size: 11px !important; border-radius: 99px !important; }
+html.tel-espace #sj-liste .sj-carte .sj-dates { grid-column: 1 / -1; margin: 10px 0 0 !important; padding: 10px 0 0 !important; border-top: 1px solid rgba(23, 25, 29, .07); }
+html.tel-espace #sj-liste .sj-carte .sj-dates li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: 13px; padding: 0 !important; border: 0 !important; }
+html.tel-espace #sj-liste .sj-carte .sj-places { display: inline-flex; align-items: center; gap: 6px; }
+html.tel-espace #sj-liste .sj-carte .sj-places .bouton-texte { min-height: 30px; padding: 0 10px; border-radius: 99px; border: 1px solid rgba(23, 25, 29, .12); font-size: 12px; }
+html.tel-espace #sj-liste .sj-carte .sj-actions { grid-column: 1 / -1; display: flex !important; flex-wrap: wrap; gap: 6px; margin: 10px 0 0 !important; }
+html.tel-espace #sj-liste .sj-carte .sj-actions > button { flex: none !important; width: auto !important; min-height: 34px !important; padding: 0 12px !important; border: 1px solid rgba(23, 25, 29, .12) !important; border-radius: 99px !important; background: #fff !important; color: #17191d !important; font-size: 12.5px !important; font-weight: 600 !important; }
+html.tel-espace #sj-liste .sj-carte .sj-actions > .bouton-blanc:first-child { background: #17191d !important; border-color: #17191d !important; color: #fff !important; }
+html.tel-espace #sj-liste .sj-carte .sj-actions > .sj-suppr { border: 0 !important; background: none !important; color: #a8162a !important; }
+html.tel-espace #liste-offres .ls-rang > span:has(> .tb2-etat) .ls-sous { display: none !important; }
+html.tel-espace #liste-offres .ls-rang > .ls-doux:not([data-nc-offre]) { display: inline-block !important; }
+html.tel-espace #liste-offres .ls-rang > .ls-doux:not([data-nc-offre]) + .ls-doux:not([data-nc-offre])::before { content: "· "; }
+html.tel-espace #liste-offres .ls-rang { grid-auto-flow: row; }
+html.tel-espace #liste-offres .ls-rang > .ls-doux:not([data-nc-offre]) { grid-column: 2; }
+html.tel-espace #sj-liste .sj-carte .sj-corps { display: contents !important; }
+html.tel-espace #sj-liste .sj-carte .sj-photo { grid-row: 1 / 5; }
+html.tel-espace #sj-liste .sj-carte :is(.sj-etat, h3, .sj-sous, .sj-chiffres) { grid-column: 2; }
+html.tel-espace #sj-liste .sj-carte .sj-etat { justify-self: start; }
+html.tel-espace #sj-liste .sj-carte { row-gap: 2px !important; }
+html.tel-espace #liste-offres .ls-rang > .ls-doux:not([data-nc-offre]) + .ls-doux:not([data-nc-offre])::before { content: "Dès le "; }
+html.tel-espace #liste-offres .ls-rang > .ls-doux:not([data-nc-offre]):has(+ .ls-doux:not([data-nc-offre])) { display: none !important; }
