@@ -874,6 +874,14 @@
     var v = prompt("Supprimer définitivement le compte de " + qui + " ?\n\nTout part avec : sa fiche, ses offres, ses séjours, ses demandes, ses photos et son CV. C'est irréversible.\n\nPour confirmer, tapez SUPPRIMER :");
     if (v === null) return;
     if (v.trim().toUpperCase() !== "SUPPRIMER") { E.message("Rien n'est supprimé : il fallait taper SUPPRIMER.", true); return; }
+    // ses fichiers d'abord (CV, photos, logo), par l'API de stockage : la base ne peut pas les effacer elle-même
+    try {
+      var id = t.c.id, f = await Promise.all([E.sb.storage.from("cv").list(id), E.sb.storage.from("structures").list(id, { limit: 100 }), E.sb.storage.from("sejours").list(id, { limit: 200 })]);
+      var noms = function (x) { return ((x && x.data) || []).map(function (y) { return id + "/" + y.name; }); };
+      if (noms(f[0]).length) await E.sb.storage.from("cv").remove(noms(f[0]));
+      if (noms(f[1]).length) await E.sb.storage.from("structures").remove(noms(f[1]));
+      if (noms(f[2]).length) await E.sb.storage.from("sejours").remove(noms(f[2]));
+    } catch (e) { /* le compte est supprimé quand même */ }
     var r = await E.sb.rpc("admin_supprimer_compte", { uid: t.c.id });
     if (r.error) { E.message(E.erreur(r.error), true); return; }
     E.message("Le compte de " + qui + " est supprimé, avec toutes ses données.");
