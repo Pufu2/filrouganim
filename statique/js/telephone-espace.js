@@ -470,8 +470,10 @@
     var nav = v.querySelector(".co-nav"), t = nav && nav.querySelector('.tel-gr-corps [data-onglet-vers="' + accueilDe(v) + '"]'), g = nav && nav.querySelector(".tel-gr-t");
     if (t && g) { var c = t.parentNode; nav.insertBefore(t, g); if (!c.children.length) { c.previousElementSibling.remove(); c.remove(); } }
   }
+  var groupeVu = {};
   function ouvrirGroupeCourant(v) {
     var c = v.querySelector(".co-nav .tel-gr-corps [aria-current]"); if (!c) return;
+    if (groupeVu[v.id] === c.dataset.ongletVers) return; groupeVu[v.id] = c.dataset.ongletVers;
     var corps = c.closest(".tel-gr-corps"), b = corps.previousElementSibling;
     if (corps.hidden && b) { corps.hidden = false; b.setAttribute("aria-expanded", "true"); }
   }
@@ -496,12 +498,23 @@
     var page = el("div", "esp-lecture tel-lecture-guide"); var t = el("div", "esp-lecture-tete"); t.appendChild(el("p", "fs-sur", "Comment ça marche")); page.appendChild(t);
     page.appendChild(sec.cloneNode(true)); window.FRA_ESPACE.ouvrirFiche(page);
   }, true);
+  // les exemples (page de structure, profil, séjour) : la vraie page du site, dans le même onglet, pour voir exactement ce qu'on voit sur le site
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("#espace-compte a[href*='exemple']");
+    if (!a || ev.button !== 0) return;
+    ev.preventDefault(); ev.stopPropagation(); location.href = a.getAttribute("href");
+  }, true);
+  // Demandes des familles : les filtres seulement quand il y a des demandes
+  function familles() {
+    var f = document.querySelector("#sj-demandes .sj-filtres"); if (!f) return;
+    var t = f.querySelector(".sj-filtre"); f.hidden = !!(t && /·\s*0\s*$/.test(t.textContent));
+  }
   function regarder() {
     var v = vueVisible();
     if (!v || !document.body.classList.contains("en-app")) { racine.classList.remove("tel-espace"); var d = document.getElementById("tel-dock-admin"); if (d) d.hidden = true; return; }
     racine.classList.add("tel-espace");
     racine.dataset.espace = v.id;
-    construire(v); majPastilles(v); boutonsVides(v); etiqueterTableaux(v); alerteParent(v); tableauAffilae(v); maFiche(v); etapesOffre(); groupesMenu(v); tableauEnTete(v); ouvrirGroupeCourant(v); sansDoublonEntete(v);
+    construire(v); majPastilles(v); boutonsVides(v); etiqueterTableaux(v); alerteParent(v); tableauAffilae(v); maFiche(v); etapesOffre(); groupesMenu(v); tableauEnTete(v); ouvrirGroupeCourant(v); sansDoublonEntete(v); familles();
     var cour = v.querySelector(".co-nav [data-onglet-vers][aria-current]");
     racine.dataset.espOnglet = cour ? cour.dataset.ongletVers : "";
     racine.classList.toggle("tel-esp-tableau", !!(cour && cour.dataset.ongletVers === accueilDe(v)));

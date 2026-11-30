@@ -410,7 +410,10 @@
     var nav = $(vueApp).querySelector(".co-nav");
     var liste = Array.prototype.filter.call(nav.querySelectorAll("[data-onglet-vers]"), function (b) { return !b.hidden && b.dataset.ongletVers !== "guide"; });
     var tableau = liste.filter(function (b) { return b.dataset.ongletVers === "tableau"; })[0];
-    var autres = liste.filter(function (b) { return b !== tableau; }).slice(0, 3);
+    // la barre du bas : les trois rubriques les plus utiles (structure : les familles plutôt que « Mes offres », qui est sur l'accueil)
+    var PREF = { "v-structure": ["familles", "candidats", "demandes"] }[vueApp];
+    var autres = PREF ? PREF.map(function (n) { return liste.filter(function (b) { return b.dataset.ongletVers === n; })[0]; }).filter(Boolean)
+                      : liste.filter(function (b) { return b !== tableau; }).slice(0, 3);
     function onglet(b, logo) {
       var d = el("button", "app-dock-b" + (logo ? " app-dock-logo" : "")); d.type = "button"; d.dataset.dock = b.dataset.ongletVers;
       if (logo) { var im = document.createElement("img"); im.src = L.marque || "/marque-sombre.png"; im.alt = ""; d.appendChild(im); }

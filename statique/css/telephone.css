@@ -1685,8 +1685,6 @@ html.tel-espace .app-dock-logo[aria-current]::before { display: none; }
 html.tel-espace .app-dock-logo:not([aria-current]) img { filter: grayscale(1) opacity(.55) !important; }
 html.tel-espace .app-dock-logo[aria-current] img { filter: none !important; }
 /* les boutons importants en avant : la première action de l'accueil en rouge plein, l'action principale de chaque page en rouge */
-.tel-actions > :first-child { background: #d61f35 !important; border-color: #d61f35 !important; color: #fff !important; }
-.tel-actions > :first-child img { filter: brightness(0) invert(1); }
 html.tel-espace .co-e-actions > .bouton-r { min-height: 44px !important; box-shadow: 0 8px 18px -10px rgba(214, 31, 53, .6) !important; }
 .tel-lecture-guide .gd-r { padding: 4px 0; } .tel-lecture-guide .gd-r h3 { font: 900 1.3rem/1.2 "Satoshi", sans-serif !important; }
 
@@ -1823,3 +1821,11 @@ html.tel-espace body.en-app .co-nav .tel-gr-corps [data-onglet-vers] { min-heigh
 html.tel-espace body.en-app .co-nav .co-moi :is(b, strong) { font-size: 13px !important; }
 html.tel-espace body.en-app .co-nav .co-moi small { font-size: 11.5px !important; }
 html.tel-espace body.en-app .co-nav .co-moi .fm-logo, html.tel-espace body.en-app .co-nav .co-moi [class*="avatar"] { width: 30px !important; height: 30px !important; font-size: 11px !important; }
+/* l'action principale de l'accueil : son icône 3D d'origine (sans la passer en blanc) */
+/* Demandes des familles, plus court : un seul titre (l'en-tête), sans les longues explications répétées */
+html.tel-espace #sj-demandes > .carte-compte:first-child .sj-tete h2 { display: none !important; }
+html.tel-espace #sj-demandes > .carte-compte:nth-child(2) > p.petit { display: none !important; }
+html.tel-espace #sj-demandes > .carte-compte:nth-child(2) h2 { font-size: 15px !important; }
+html.tel-espace #sj-demandes .sj-filtres[hidden] { display: none !important; }
+html.tel-espace #sj-demandes .og-vide { margin: 8px 0 0 !important; font-size: 13px !important; color: #8a8e95 !important; }
+html.tel-espace #sj-demandes > .carte-compte + .carte-compte { margin-top: 10px !important; }
