@@ -868,6 +868,17 @@
     l.sort(function (a, b) { return (b[0] || "").localeCompare(a[0] || ""); });
     return l[0] ? l[0][1] + " · " + E.dateFr(iso(l[0][0])) : "Rien dans l'espace pour l'instant";
   }
+  // supprimer un compte entier (compte, fiche, offres, séjours, demandes, photos, CV) : après confirmation en tapant SUPPRIMER
+  async function supprimerCompte(t) {
+    var nom = nomDe(t), qui = nom + (t.c.email ? " (" + t.c.email + ")" : "");
+    var v = prompt("Supprimer définitivement le compte de " + qui + " ?\n\nTout part avec : sa fiche, ses offres, ses séjours, ses demandes, ses photos et son CV. C'est irréversible.\n\nPour confirmer, tapez SUPPRIMER :");
+    if (v === null) return;
+    if (v.trim().toUpperCase() !== "SUPPRIMER") { E.message("Rien n'est supprimé : il fallait taper SUPPRIMER.", true); return; }
+    var r = await E.sb.rpc("admin_supprimer_compte", { uid: t.c.id });
+    if (r.error) { E.message(E.erreur(r.error), true); return; }
+    E.message("Le compte de " + qui + " est supprimé, avec toutes ses données.");
+    if (A && A.recharger) A.recharger();
+  }
   function membresPage() {
     var c = $("ad-comptes"); if (!c) return; c.textContent = "";
     var T = types(), adm = D.comptes.filter(function (x) { return D.admins.indexOf(x.id) >= 0; });
@@ -925,7 +936,8 @@
         if (prov) tags.appendChild(etiquette("via " + canal(prov), "rose"));
         if (tags.children.length) k2.appendChild(tags);
         k2.appendChild(actions([t.s ? ["Espace", function () { ouvrirEspace("structure", t.c.id); }] : t.p ? ["Espace", function () { ouvrirEspace("candidat", t.c.id); }] : null,
-          t.c.email ? ["✉ Écrire", null, "mailto:" + t.c.email] : null, t.p ? ["Fiche", function () { E.ouvrirFiche(E.ficheProfil(t.p, { cvId: t.p.cv_nom ? t.p.id : null })); }] : null]));
+          t.c.email ? ["✉ Écrire", null, "mailto:" + t.c.email] : null, t.p ? ["Fiche", function () { E.ouvrirFiche(E.ficheProfil(t.p, { cvId: t.p.cv_nom ? t.p.id : null })); }] : null,
+          D.admins.indexOf(t.c.id) < 0 ? ["Supprimer le compte", function () { supprimerCompte(t); }, null, "ap-danger"] : null]));
         zone.appendChild(k2);
       });
       if (!L.length) zone.appendChild(el("p", "ap-vide", "Personne ici."));
