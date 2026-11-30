@@ -1689,3 +1689,51 @@ html.tel-espace .app-dock-logo[aria-current] img { filter: none !important; }
 .tel-actions > :first-child img { filter: brightness(0) invert(1); }
 html.tel-espace .co-e-actions > .bouton-r { min-height: 44px !important; box-shadow: 0 8px 18px -10px rgba(214, 31, 53, .6) !important; }
 .tel-lecture-guide .gd-r { padding: 4px 0; } .tel-lecture-guide .gd-r h3 { font: 900 1.3rem/1.2 "Satoshi", sans-serif !important; }
+
+/* ===== la page « Les chiffres » sur téléphone ===== */
+html.tel-cj main .cj-tete { background: none !important; color: #17191d !important; padding-top: 10px !important; }
+html.tel-cj main .cj-tete :is(h1, p, span, b, li, small) { color: #17191d; }
+html.tel-cj main .cj-tete .cj-sur { color: #2f7a4b !important; font-size: 11.5px !important; }
+html.tel-cj main .cj-tete .cj-chapo { color: #5d636b !important; font-size: 14.5px !important; line-height: 1.55 !important; }
+html.tel-cj main .cj-tete h1 { font-size: 1.85rem !important; line-height: 1.15 !important; }
+html.tel-cj main .cj-multi { display: flex !important; align-items: baseline; gap: 10px; margin: 14px 0 0 !important; padding: 14px 16px !important; border-radius: 20px; background: #fff; border: 1.5px solid rgba(23, 25, 29, .08); }
+html.tel-cj main .cj-x { margin: 0 !important; font-size: 2.2rem !important; color: #d61f35 !important; }
+html.tel-cj main .cj-x * { color: #d61f35 !important; }
+html.tel-cj main .cj-x-t { margin: 0 !important; font-size: 13px !important; color: #5d636b !important; }
+html.tel-cj main .cj-courbe { margin: 14px 0 !important; padding: 14px 10px 26px !important; border-radius: 20px; background: #fff; border: 1.5px solid rgba(23, 25, 29, .08); overflow: hidden; }
+html.tel-cj main .cj-courbe .cj-mois { font-size: 10.5px !important; color: #8a8e95 !important; white-space: nowrap; }
+html.tel-cj main .cj-courbe .cj-mois:last-of-type { transform: translateX(-60%); }
+html.tel-cj main .cj-courbe .cj-pt b { color: #17191d !important; font-size: 11px !important; }
+html.tel-cj main .cj-cartes { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+html.tel-cj main .cj-cartes > li { min-height: 0 !important; padding: 14px !important; border-radius: 20px !important; background: #fff !important; border: 1.5px solid rgba(23, 25, 29, .08) !important; box-shadow: none !important; }
+html.tel-cj main .cj-cartes :is(p, span, small, a) { color: #5d636b !important; }
+html.tel-cj main .cj-cartes .cj-c-t { font-size: 12.5px !important; font-weight: 600 !important; color: #17191d !important; }
+html.tel-cj main .cj-cartes b { font-size: 1.6rem !important; color: #17191d !important; }
+html.tel-cj main .cj-cartes .cj-c-dem, html.tel-cj main .cj-cartes .cj-c-dem * { background: #fde7ea !important; color: #a8162a !important; }
+html.tel-cj main .cj-pied span { color: #8a8e95 !important; font-size: 12px !important; }
+/* le fil des demandes : une ligne par demande (pastille, titre, mois), l'état en dessous */
+html.tel-cj main .cj-deux { display: flex !important; flex-direction: column; gap: 18px; }
+html.tel-cj main .cj-fil { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+html.tel-cj main .cj-fil::before, html.tel-cj main .cj-fil > li::before { display: none !important; }
+html.tel-cj main .cj-fil > li { margin: 0 0 8px !important; padding: 0 !important; }
+html.tel-cj main .cj-f-carte { display: grid !important; grid-template-columns: 36px minmax(0, 1fr) !important; column-gap: 12px; row-gap: 6px; align-items: center; padding: 12px 14px !important; border-radius: 18px !important; background: #fff !important; border: 1.5px solid rgba(23, 25, 29, .08) !important; }
+html.tel-cj main .cj-f-carte .cj-ico { grid-row: 1 / 3; width: 36px !important; height: 36px !important; }
+html.tel-cj main .cj-f-t { min-width: 0; }
+html.tel-cj main .cj-f-t b { display: block; font-size: 14px !important; line-height: 1.3; }
+html.tel-cj main .cj-f-t small { display: block; font-size: 11.5px !important; color: #8a8e95; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.tel-cj main .cj-f-carte .cj-etat { grid-column: 2; justify-self: start; font-size: 11px !important; padding: 2px 9px !important; border-radius: 99px !important; }
+html.tel-cj main .tel-cache-plus { display: none !important; }
+.tel-plus { display: block; width: 100%; min-height: 44px; margin: 4px 0 0; border: 1.5px solid rgba(23, 25, 29, .12); border-radius: 99px; background: #fff; color: #17191d; font-weight: 600; font-size: 14px; }
+html.tel-cj main .cj-boite { padding: 16px !important; }
+html.tel-cj main .cj-postes { gap: 8px !important; }
+html.tel-cj main .cj-postes .cj-poste { min-height: 0 !important; padding: 10px !important; }
+/* la case de l'onglet Structures */
+.tel-vers-chiffres { display: flex; align-items: center; gap: 12px; margin: 10px 0 0; padding: 14px 16px; border-radius: 20px; background: #fff; border: 1.5px solid rgba(23, 25, 29, .08);
+  box-shadow: 0 8px 20px -16px rgba(23, 25, 29, .4); color: #17191d !important; text-decoration: none !important; }
+.tel-vers-chiffres img { flex: none; width: 36px; height: 36px; }
+.tel-vers-chiffres span { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.tel-vers-chiffres b { font-size: 15px; }
+.tel-vers-chiffres small { font-size: 12.5px; line-height: 1.4; color: #5d636b; }
+.tel-vers-chiffres em { font-style: normal; font-size: 18px; color: #d61f35; }
+html.tel-cj main .cj-fil > li { width: 100% !important; }
+html.tel-cj main .cj-fil > li > :not(.cj-f-carte) { display: block !important; width: 100% !important; padding: 12px 14px !important; border-radius: 18px; border: 1.5px dashed rgba(23, 25, 29, .14); font-size: 13px; color: #8a8e95; }

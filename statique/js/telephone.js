@@ -396,3 +396,35 @@
     }
   }
 })();
+
+// Téléphone, la page « Les chiffres » (/chiffres/) : remise d'aplomb (textes lisibles sur fond clair, fil des demandes en
+// lignes, listes longues raccourcies avec « Voir plus ») ; et dans l'onglet Structures, une case qui y mène.
+(function () {
+  "use strict";
+  if (!window.matchMedia("(max-width: 700px)").matches) return;
+  var R = document.documentElement, dossier = (document.querySelector(".tel-barre") || { dataset: {} }).dataset.icones || "/illus/icones/";
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  if (document.querySelector("main .cj-tete")) {
+    R.classList.add("tel-cj");
+    function raccourcir(liste, n, mot) {
+      if (!liste || liste.dataset.telCourt) return;
+      var items = liste.children; if (items.length <= n) return;
+      liste.dataset.telCourt = "1";
+      Array.prototype.forEach.call(items, function (x, i) { if (i >= n) x.classList.add("tel-cache-plus"); });
+      var b = el("button", "tel-plus", "Voir les " + items.length + " " + mot); b.type = "button";
+      b.addEventListener("click", function () { Array.prototype.forEach.call(liste.querySelectorAll(".tel-cache-plus"), function (x) { x.classList.remove("tel-cache-plus"); }); b.remove(); });
+      liste.parentNode.insertBefore(b, liste.nextSibling);
+    }
+    function regarder() { raccourcir(document.getElementById("cj-fil"), 5, "demandes"); raccourcir(document.getElementById("cj-villes"), 8, "villes"); }
+    setTimeout(regarder, 300); setTimeout(regarder, 1500);
+  }
+  // l'onglet Structures (/recruter/) : la case « Les chiffres du site », juste sous les 4 repères
+  var rub = document.querySelector("main .rc2-ruban");
+  if (rub && !document.querySelector(".tel-vers-chiffres")) {
+    var a = el("a", "tel-vers-chiffres"); a.href = "/chiffres/";
+    var i = el("img"); i.src = dossier + "stats.png"; i.alt = ""; i.width = 36; i.height = 36; a.appendChild(i);
+    var t = el("span"); t.appendChild(el("b", null, "Les chiffres du site, en direct")); t.appendChild(el("small", null, "Visites, Google, demandes d'animateurs : ce que votre page peut recevoir.")); a.appendChild(t);
+    a.appendChild(el("em", null, "→"));
+    rub.parentNode.insertBefore(a, rub.nextSibling);
+  }
+})();
