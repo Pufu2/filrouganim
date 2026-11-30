@@ -502,7 +502,7 @@
      son prix, son état, et le bouton pour l'ajouter. organisme.js redessine la page à chaque choix : on repose tout. ---------- */
   var depVu = null, passe = false;
   function depDe(p) { var t = p.querySelector("title"), m = t && /^(.*) \(([0-9AB]{2,3})\) · (.*)$/.exec(t.textContent); return m ? { nom: m[1], d: m[2], info: m[3], p: p } : null; }
-  function cheminDe(d) { var r = null; Array.prototype.forEach.call(document.querySelectorAll("#og-zones .og-carte-boite > .og-svg .og-dep"), function (p) { var x = depDe(p); if (x && x.d === d) r = p; }); return r; }
+  function cheminDe(d) { var r = null; Array.prototype.forEach.call(document.querySelectorAll("#og-zones .og-carte-boite .og-svg .og-dep"), function (p) { var x = depDe(p); if (x && x.d === d) r = p; }); return r; }
   function ficheDep(box) {
     var f = box.querySelector(".tel-dep"); if (!f) { f = el("div", "tel-dep"); box.appendChild(f); }
     f.textContent = "";
@@ -528,7 +528,7 @@
   function organismeZones() {
     var c = document.getElementById("og-zones"); if (!c || !c.offsetParent) return;
     var boite = c.querySelector(".og-carte-boite"), svg = boite && boite.querySelector(".og-svg"); if (!svg) return;
-    if (boite.dataset.tel === "1" && boite.querySelector(".tel-idf")) { ficheDep(boite); return; }
+    if (boite.dataset.tel === "1" && boite.querySelector(".tel-zoom")) { ficheDep(boite); return; }
     boite.dataset.tel = "1";
     // 1. comment ça marche, en trois étapes (à la place du long paragraphe)
     var tete = c.querySelector(".og-zones-tete");
@@ -542,27 +542,66 @@
       tete.insertBefore(el("h3", "tel-og-h", "Comment ça marche"), tete.firstChild);
       tete.insertBefore(ol, tete.children[1]);
     }
-    // 2. la légende sous la carte, et le zoom sur l'Île-de-France
+    // 2. la légende sous la carte ; la carte se zoome comme Google Maps : deux doigts pour zoomer et déplacer, les boutons + et −
     var lg = boite.querySelector(".og-legende"); if (lg) boite.appendChild(lg);
-    var ns = "http://www.w3.org/2000/svg", idf = ["75", "92", "93", "94", "77", "78", "91", "95"], zoom = ["75", "92", "93", "94"];
-    var bb = null;
-    zoom.forEach(function (d) { var p = cheminDe(d); if (!p) return; var b = p.getBBox(); bb = bb ? { x1: Math.min(bb.x1, b.x), y1: Math.min(bb.y1, b.y), x2: Math.max(bb.x2, b.x + b.width), y2: Math.max(bb.y2, b.y + b.height) } : { x1: b.x, y1: b.y, x2: b.x + b.width, y2: b.y + b.height }; });
-    if (bb) {
-      var w = bb.x2 - bb.x1, h = bb.y2 - bb.y1, m = Math.max(w, h) * .5, cote = Math.max(w, h) + 2 * m, cx = (bb.x1 + bb.x2) / 2, cy = (bb.y1 + bb.y2) / 2;
-      var z = el("div", "tel-idf"); z.appendChild(el("p", null, "Paris et la petite couronne, en grand"));
-      var s2 = document.createElementNS(ns, "svg"); s2.setAttribute("viewBox", (cx - cote / 2) + " " + (cy - cote / 2) + " " + cote + " " + cote); s2.setAttribute("class", "og-svg tel-idf-svg");
-      idf.forEach(function (d) {
-        var p = cheminDe(d); if (!p) return;
-        var q = p.cloneNode(true); q.removeAttribute("tabindex"); q.dataset.dep = d; s2.appendChild(q);
-        var b = p.getBBox(), t = document.createElementNS(ns, "text");
-        t.setAttribute("x", b.x + b.width / 2); t.setAttribute("y", b.y + b.height / 2); t.setAttribute("class", "tel-idf-n" + (p.classList.contains("og-choisi") ? " tel-idf-n-clair" : "")); t.textContent = d; s2.appendChild(t);
-      });
-      z.appendChild(s2);
-      svg.parentNode.insertBefore(z, svg.nextSibling);
-      var note = Array.prototype.filter.call(boite.querySelectorAll(".og-petit"), function (x) { return /Paris et la petite couronne/.test(x.textContent); })[0]; if (note) note.hidden = true;
-    }
+    var note = Array.prototype.filter.call(boite.querySelectorAll(".og-petit"), function (x) { return /Paris et la petite couronne/.test(x.textContent); })[0]; if (note) note.hidden = true;
+    zoomCarte(svg);
     ficheDep(boite);
   }
+  // le zoom de la carte des départements (la vue est gardée quand organisme.js redessine la carte après un choix)
+  var vue = null, vueBase = null;
+  function zoomCarte(svg) {
+    var v0 = svg.getAttribute("viewBox").split(/\s+/).map(Number); vueBase = { x: v0[0], y: v0[1], w: v0[2], h: v0[3] };
+    if (!vue) vue = { x: vueBase.x, y: vueBase.y, w: vueBase.w, h: vueBase.h };
+    var cadre = el("div", "tel-zoom"); svg.parentNode.insertBefore(cadre, svg); cadre.appendChild(svg);
+    // les numéros des départements, quand on a zoomé (sinon la carte entière serait illisible)
+    var ns = "http://www.w3.org/2000/svg", noms = document.createElementNS(ns, "g"); noms.setAttribute("class", "tel-zoom-n");
+    Array.prototype.forEach.call(svg.querySelectorAll(".og-dep"), function (p) {
+      var x = depDe(p); if (!x) return; var b = p.getBBox(), t = document.createElementNS(ns, "text");
+      t.setAttribute("x", b.x + b.width / 2); t.setAttribute("y", b.y + b.height / 2); t.textContent = x.d;
+      if (p.classList.contains("og-choisi")) t.setAttribute("class", "tel-zoom-clair"); noms.appendChild(t);
+    });
+    svg.appendChild(noms);
+    function poser() {
+      var min = vueBase.w / 10;
+      vue.w = Math.max(min, Math.min(vueBase.w, vue.w)); vue.h = vue.w * vueBase.h / vueBase.w;
+      vue.x = Math.max(vueBase.x, Math.min(vueBase.x + vueBase.w - vue.w, vue.x)); vue.y = Math.max(vueBase.y, Math.min(vueBase.y + vueBase.h - vue.h, vue.y));
+      svg.setAttribute("viewBox", vue.x + " " + vue.y + " " + vue.w + " " + vue.h);
+      cadre.classList.toggle("tel-zoome", vue.w < vueBase.w - 1);
+      cadre.classList.toggle("tel-zoom-nums", vue.w < vueBase.w * .5);
+      noms.setAttribute("font-size", String(vue.w / 30));
+    }
+    function zoomer(k, cx, cy) { var nw = vue.w / k; vue.x = cx - (cx - vue.x) * nw / vue.w; vue.y = cy - (cy - vue.y) * nw / vue.w; vue.w = nw; poser(); }
+    function point(x, y) { var r = svg.getBoundingClientRect(); return { x: vue.x + (x - r.left) / r.width * vue.w, y: vue.y + (y - r.top) / r.height * vue.h }; }
+    var ctl = el("div", "tel-zoom-b");
+    [["+", "Zoomer", 1.8], ["−", "Dézoomer", 1 / 1.8]].forEach(function (z) {
+      var b = el("button", null, z[0]); b.type = "button"; b.setAttribute("aria-label", z[1]);
+      b.addEventListener("click", function () { zoomer(z[2], vue.x + vue.w / 2, vue.y + vue.h / 2); }); ctl.appendChild(b);
+    });
+    cadre.appendChild(ctl);
+    var aide = el("p", "tel-zoom-aide", "Deux doigts pour zoomer"); cadre.appendChild(aide);
+    // deux doigts : zoomer et déplacer ; un doigt fait défiler la page (comme une carte Google dans une page)
+    var g = null;
+    cadre.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 2) return;
+      var a = e.touches[0], b = e.touches[1];
+      g = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), m: point((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2), v: { x: vue.x, y: vue.y, w: vue.w } };
+      aide.classList.add("tel-cache");
+    }, { passive: true });
+    cadre.addEventListener("touchmove", function (e) {
+      if (!g || e.touches.length !== 2) return;
+      e.preventDefault();
+      var a = e.touches[0], b = e.touches[1], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+      var r = svg.getBoundingClientRect(), mx = (a.clientX + b.clientX) / 2, my = (a.clientY + b.clientY) / 2;
+      vue.w = g.v.w * g.d / d; vue.h = vue.w * vueBase.h / vueBase.w;
+      vue.w = Math.max(vueBase.w / 10, Math.min(vueBase.w, vue.w)); vue.h = vue.w * vueBase.h / vueBase.w;
+      vue.x = g.m.x - (mx - r.left) / r.width * vue.w; vue.y = g.m.y - (my - r.top) / r.height * vue.h;
+      poser();
+    }, { passive: false });
+    cadre.addEventListener("touchend", function (e) { if (e.touches.length < 2) g = null; });
+    poser();
+  }
+
   // toucher un département (sur la carte ou dans le zoom) : sa fiche d'abord ; on l'ajoute avec le bouton
   document.addEventListener("click", function (e) {
     if (passe || !e.target.closest) return;

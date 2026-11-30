@@ -2059,3 +2059,18 @@ html.tel-espace .assistant .cases > label { font-family: "Satoshi", sans-serif !
 .tel-paie b { color: #17191d; font-weight: 600; }
 .tel-paie b::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") center / contain no-repeat; }
 #og-factures .ls-rang > .ls-fin:has(.tel-paie) { display: block !important; }
+/* la carte des départements se zoome comme une carte Google dans une page : deux doigts, ou les boutons + et − */
+.tel-zoom { position: relative; margin: 0 -4px; border-radius: 14px; overflow: hidden; background: #f6f2ec; touch-action: pan-y; }
+.tel-zoom > .og-svg { display: block; width: 100% !important; margin: 0 !important; }
+.tel-zoom .og-dep { vector-effect: non-scaling-stroke; stroke-width: 1 !important; }
+.tel-zoom .og-dep.tel-dep-vu { stroke-width: 2.5 !important; }
+.tel-zoom-n { display: none; pointer-events: none; }
+.tel-zoom-nums .tel-zoom-n { display: inline; }
+.tel-zoom-n text { font-family: "Satoshi", sans-serif; font-weight: 700; fill: #17191d; text-anchor: middle; dominant-baseline: central; }
+.tel-zoom-n text.tel-zoom-clair { fill: #fff; }
+.tel-zoom-b { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; border-radius: 10px; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .18); overflow: hidden; }
+.tel-zoom-b button { width: 40px; height: 40px; border: 0; background: #fff; font: 400 22px/1 system-ui, sans-serif; color: #17191d; }
+.tel-zoom-b button + button { border-top: 1px solid rgba(23, 25, 29, .1); }
+.tel-zoom-aide { position: absolute; left: 10px; bottom: 10px; margin: 0; padding: 5px 10px; border-radius: 99px; background: rgba(23, 25, 29, .72); color: #fff; font: 600 11.5px/1.2 "Satoshi", sans-serif; pointer-events: none; transition: opacity .3s; }
+.tel-zoome .tel-zoom-aide, .tel-zoom-aide.tel-cache { opacity: 0; }
+.tel-idf { display: none !important; }
