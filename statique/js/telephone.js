@@ -554,3 +554,26 @@
   document.addEventListener("click", function () { setTimeout(tous, 60); });
   setTimeout(tous, 300);
 })();
+
+/* Téléphone, dans l'application installée : la barre d'état (l'heure, la batterie) prend la couleur du haut de la page —
+   le rose pâle du dégradé presque partout, le blanc quand la page commence par une barre blanche (recherche, sessions). */
+(function () {
+  "use strict";
+  if (!window.matchMedia("(max-width: 700px)").matches) return;
+  var meta = document.querySelector('meta[name="theme-color"][media]'); if (!meta) return;
+  function couleur() {
+    var x = document.elementFromPoint(window.innerWidth / 2, 2), c = "#f3e4e1";
+    if (x && x.closest(".leaflet-container")) c = "#ffffff";  // une carte en haut de page : blanc
+    else while (x) {
+      var s = getComputedStyle(x), m = /rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)/.exec(s.backgroundColor);
+      if (m && (m[4] === undefined || +m[4] > .5)) { c = "#" + [m[1], m[2], m[3]].map(function (n) { return ("0" + (+n).toString(16)).slice(-2); }).join(""); break; }
+      if (s.backgroundImage && s.backgroundImage !== "none") break;
+      x = x.parentElement;
+    }
+    // le fond beige des pages porte en haut un dégradé rose pâle (dessiné par-dessus, invisible ici) : tant qu'on est en haut, ce rose
+    if (c === "#f6f4ef" && window.scrollY < 200) c = "#f3e4e1";
+    if (meta.content !== c) meta.content = c;
+  }
+  var t; window.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(couleur, 120); }, { passive: true });
+  setTimeout(couleur, 300); setTimeout(couleur, 1500);
+})();

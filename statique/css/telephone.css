@@ -8,7 +8,7 @@
    Couleurs et police : celles de la charte (docs/CHARTE.md), rien de nouveau.
    ========================================================================================= */
 :root { --tel-onglets: 62px; --tel-marge: 16px; --tel-r: 18px; --tel-barre-h: 0px; }
-html { -webkit-text-size-adjust: 100%; background: #fff; overflow-anchor: none; }
+html { -webkit-text-size-adjust: 100%; background: #f6f4ef; overflow-anchor: none; }  /* le fond sous la page (haut et bas de l'application) : la couleur du bas des pages */
 body { -webkit-tap-highlight-color: transparent; background: #f4f4f2; min-height: 100dvh; }
 body:not(.en-app) { padding-bottom: calc(var(--tel-onglets) + env(safe-area-inset-bottom)); }
 html.tel-sans-onglets body { padding-bottom: 0; }
