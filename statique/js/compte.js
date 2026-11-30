@@ -693,6 +693,17 @@
       var voulu = params.get("role") || "admin";
       Array.prototype.forEach.call(document.querySelectorAll("[data-bascule]"), function (a) { if (a.dataset.bascule === voulu) a.setAttribute("aria-current", "page"); });
       if (voulu === "admin") return voirAdmin();
+      // l'administration sans fiche à elle pour ce rôle : on ouvre l'espace d'un compte existant de ce type (le plus
+      // récent), sans rien créer ; « &creer=1 » garde la création de sa propre fiche
+      if (!espaceDe && !params.get("creer")) {
+        var TABLES = { structure: ["structures", structure], candidat: ["profils", profil], organisme: ["comptes_organismes", organisme], parent: ["comptes_parents", parent] };
+        var tb = TABLES[voulu];
+        if (tb && !tb[1]) {
+          var ex = await sb.from(tb[0]).select("id").neq("id", utilisateur.id).order("cree_le", { ascending: false }).limit(1);
+          var id1 = ex && ex.data && ex.data[0] && ex.data[0].id;
+          if (id1) { location.replace(location.pathname + "?role=" + voulu + "&compte=" + encodeURIComponent(id1) + (params.get("onglet") ? "&onglet=" + params.get("onglet") : "")); return; }
+        }
+      }
       // sans structure ni profil à soi : on choisit dans l'administration l'espace à ouvrir (ou on crée le sien avec &creer=1)
       if (voulu === "structure") return voirStructure();
       if (voulu === "candidat") return voirCandidat();
