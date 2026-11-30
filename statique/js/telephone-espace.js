@@ -304,11 +304,13 @@
       var rangs = v.querySelectorAll('[data-onglet="tableau"] .ls-rang:not(.ls-entete)');
       var conf = 0, att = 0;
       Array.prototype.forEach.call(rangs, function (r) { var e = r.textContent; if (/confirmée/i.test(e)) conf++; else if (/envoyée|vue|en cours|nouvelle/i.test(e)) att++; });
-      var enf = v.querySelectorAll('[data-onglet="tableau"] .pa-enfant').length;
       l.push({ l: "Places confirmées", v: String(conf), s: conf ? "les nouvelles arrivent dans le carnet" : "pas encore", vers: "inscriptions" });
       l.push({ l: "Demandes en attente", v: String(att), s: att ? "la structure vous répond" : "aucune", vers: "inscriptions" });
-      l.push({ l: "Mes enfants", v: String(enf), s: enf ? "inscrits dans l'espace" : "à ajouter", vers: "enfants" });
-      l.push({ l: "Offres gardées", v: String((function () { try { return JSON.parse(localStorage.getItem("fra-favoris") || "[]").length; } catch (e) { return 0; } })()), s: "pour comparer", vers: "favoris" });
+      // le prochain départ (lu dans « À suivre » : « Départ dans 222 jours : Colo à la mer ») et toutes les demandes envoyées
+      var dep = null;
+      Array.prototype.forEach.call(v.querySelectorAll('[data-onglet="tableau"] *'), function (x) { if (!dep && !x.children.length) { var m = /^Départ dans (\d+) jours?\s*:\s*(.+)$/.exec(x.textContent.trim()); if (m) dep = m; } });
+      l.push({ l: "Prochain départ", v: dep ? dep[1] + " j" : "–", s: dep ? dep[2] : "aucun séjour prévu", vers: "inscriptions" });
+      l.push({ l: "Demandes envoyées", v: String(rangs.length), s: rangs.length ? "depuis votre compte" : "aucune pour l'instant", vers: "inscriptions" });
     }
     return l;
   }
@@ -431,6 +433,8 @@
       var corps = el("div", "tel-gr-corps"), x = g.nextElementSibling;
       while (x && !x.classList.contains("co-groupe") && !x.classList.contains("co-moi")) { var y = x.nextElementSibling; corps.appendChild(x); x = y; }
       if (!corps.children.length) return;
+      // un groupe d'une seule rubrique (« Aide » → Guide de l'espace, « Mon compte » → Mon profil) : la rubrique directement
+      if (corps.children.length === 1) { var seul = corps.firstChild; seul.classList.add("tel-gr-seul"); g.parentNode.insertBefore(seul, g.nextSibling); g.hidden = true; return; }
       var b = el("button", "tel-gr-t"); b.type = "button"; b.setAttribute("aria-expanded", "false");
       var ic0 = corps.querySelector('[data-onglet-vers]:not([data-onglet-vers="tableau"]):not([data-onglet-vers="accueil"]) svg'); if (ic0) b.appendChild(ic0.cloneNode(true)).classList.add("tel-gr-ic");
       b.appendChild(el("span", null, g.textContent.trim()));
@@ -454,6 +458,8 @@
   /* ---------- pas de doublon avec l'accueil : un bouton d'en-tête qui fait la même chose qu'un bouton de l'accueil est masqué ---------- */
   function sansDoublonEntete(v) {
     var acc = v.querySelector(".tel-esp-accueil"), e = v.querySelector(".co-entete .co-e-actions"); if (!acc || !e) return;
+    // seulement sur le tableau de bord (là où les actions de l'accueil sont à l'écran) : ailleurs, les boutons de l'en-tête restent
+    if (acc.hidden || !acc.offsetParent) { Array.prototype.forEach.call(e.querySelectorAll(".tel-doublon-acc"), function (b) { b.classList.remove("tel-doublon-acc"); }); return; }
     var hrefs = {}, textes = {};
     Array.prototype.forEach.call(acc.querySelectorAll(".tel-action, .tel-fm-b"), function (b) { if (b.getAttribute("href")) hrefs[b.getAttribute("href")] = 1; textes[b.textContent.trim().toLowerCase()] = 1; });
     Array.prototype.forEach.call(e.children, function (b) {
@@ -491,12 +497,113 @@
       else if (/brouillon/i.test(x.textContent)) x.classList.add("tel-sj-brouil");
     });
   }
+  /* ---------- organisme, « Mes départements » : comment ça marche en 3 étapes, la carte avec le zoom sur l'Île-de-France
+     (Paris et la petite couronne sont minuscules sur la France entière), et une fiche quand on touche un département :
+     son prix, son état, et le bouton pour l'ajouter. organisme.js redessine la page à chaque choix : on repose tout. ---------- */
+  var depVu = null, passe = false;
+  function depDe(p) { var t = p.querySelector("title"), m = t && /^(.*) \(([0-9AB]{2,3})\) · (.*)$/.exec(t.textContent); return m ? { nom: m[1], d: m[2], info: m[3], p: p } : null; }
+  function cheminDe(d) { var r = null; Array.prototype.forEach.call(document.querySelectorAll("#og-zones .og-carte-boite > .og-svg .og-dep"), function (p) { var x = depDe(p); if (x && x.d === d) r = p; }); return r; }
+  function ficheDep(box) {
+    var f = box.querySelector(".tel-dep"); if (!f) { f = el("div", "tel-dep"); box.appendChild(f); }
+    f.textContent = "";
+    Array.prototype.forEach.call(document.querySelectorAll("#og-zones .og-dep"), function (q) { var y = depDe(q); q.classList.toggle("tel-dep-vu", !!y && y.d === depVu); });
+    var p = depVu && cheminDe(depVu), x = p && depDe(p);
+    if (!x) { f.appendChild(el("p", "tel-dep-vide", "Touchez un département sur la carte pour voir son prix.")); return; }
+    var choisi = p.classList.contains("og-choisi"), mien = p.classList.contains("og-mien"), pris = p.classList.contains("og-pris");
+    var t = el("div", "tel-dep-t"); t.appendChild(el("b", null, x.nom + " (" + x.d + ")"));
+    t.appendChild(el("span", "tel-dep-etat tel-dep-" + (mien ? "mien" : pris ? "pris" : choisi ? "choisi" : "libre"), mien ? "Le vôtre" : pris ? "Déjà pris" : choisi ? "Dans votre sélection" : "Libre"));
+    f.appendChild(t);
+    var m = /^(.*) le clic, plafond (.*) par an/.exec(x.info);
+    if (m) {
+      var ch = el("div", "tel-dep-ch");
+      [[m[1], "par clic compté"], [m[2], "au plus, sur un an"]].forEach(function (c) { var d = el("div"); d.appendChild(el("b", null, c[0])); d.appendChild(el("small", null, c[1])); ch.appendChild(d); });
+      f.appendChild(ch);
+    }
+    if (!mien && !pris) {
+      var b = el("button", choisi ? "tel-dep-b tel-dep-retirer" : "tel-dep-b", choisi ? "Retirer de ma sélection" : "Ajouter à ma sélection"); b.type = "button";
+      b.addEventListener("click", function () { passe = true; p.dispatchEvent(new MouseEvent("click", { bubbles: true })); passe = false; });
+      f.appendChild(b);
+    }
+  }
+  function organismeZones() {
+    var c = document.getElementById("og-zones"); if (!c || !c.offsetParent) return;
+    var boite = c.querySelector(".og-carte-boite"), svg = boite && boite.querySelector(".og-svg"); if (!svg) return;
+    if (boite.dataset.tel === "1" && boite.querySelector(".tel-idf")) { ficheDep(boite); return; }
+    boite.dataset.tel = "1";
+    // 1. comment ça marche, en trois étapes (à la place du long paragraphe)
+    var tete = c.querySelector(".og-zones-tete");
+    if (tete && !tete.querySelector(".tel-og-etapes")) {
+      var prix = (/Vous payez ([0-9,]+ €) par clic/.exec(tete.textContent) || [, "0,50 €"])[1];
+      var ol = el("ol", "tel-og-etapes");
+      [["Vous choisissez vos départements", "Gratuit : rien à payer aujourd'hui, ni carte bancaire à donner. Un seul organisme par département, premier arrivé."],
+       ["Un jeune de ce département clique vers vos sessions", prix + " le clic. Une même personne ne compte qu'une fois par jour, les robots jamais."],
+       ["Une facture au début de chaque mois", "Pour les clics du mois écoulé, jamais plus que le plafond du département. Moins de 10 € : rien à payer. Arrêt quand vous voulez."]
+      ].forEach(function (e, i) { var li = el("li"); li.appendChild(el("i", null, String(i + 1))); var d = el("div"); d.appendChild(el("b", null, e[0])); d.appendChild(el("span", null, e[1])); li.appendChild(d); ol.appendChild(li); });
+      tete.insertBefore(el("h3", "tel-og-h", "Comment ça marche"), tete.firstChild);
+      tete.insertBefore(ol, tete.children[1]);
+    }
+    // 2. la légende sous la carte, et le zoom sur l'Île-de-France
+    var lg = boite.querySelector(".og-legende"); if (lg) boite.appendChild(lg);
+    var ns = "http://www.w3.org/2000/svg", idf = ["75", "92", "93", "94", "77", "78", "91", "95"], zoom = ["75", "92", "93", "94"];
+    var bb = null;
+    zoom.forEach(function (d) { var p = cheminDe(d); if (!p) return; var b = p.getBBox(); bb = bb ? { x1: Math.min(bb.x1, b.x), y1: Math.min(bb.y1, b.y), x2: Math.max(bb.x2, b.x + b.width), y2: Math.max(bb.y2, b.y + b.height) } : { x1: b.x, y1: b.y, x2: b.x + b.width, y2: b.y + b.height }; });
+    if (bb) {
+      var w = bb.x2 - bb.x1, h = bb.y2 - bb.y1, m = Math.max(w, h) * .5, cote = Math.max(w, h) + 2 * m, cx = (bb.x1 + bb.x2) / 2, cy = (bb.y1 + bb.y2) / 2;
+      var z = el("div", "tel-idf"); z.appendChild(el("p", null, "Paris et la petite couronne, en grand"));
+      var s2 = document.createElementNS(ns, "svg"); s2.setAttribute("viewBox", (cx - cote / 2) + " " + (cy - cote / 2) + " " + cote + " " + cote); s2.setAttribute("class", "og-svg tel-idf-svg");
+      idf.forEach(function (d) {
+        var p = cheminDe(d); if (!p) return;
+        var q = p.cloneNode(true); q.removeAttribute("tabindex"); q.dataset.dep = d; s2.appendChild(q);
+        var b = p.getBBox(), t = document.createElementNS(ns, "text");
+        t.setAttribute("x", b.x + b.width / 2); t.setAttribute("y", b.y + b.height / 2); t.setAttribute("class", "tel-idf-n" + (p.classList.contains("og-choisi") ? " tel-idf-n-clair" : "")); t.textContent = d; s2.appendChild(t);
+      });
+      z.appendChild(s2);
+      svg.parentNode.insertBefore(z, svg.nextSibling);
+      var note = Array.prototype.filter.call(boite.querySelectorAll(".og-petit"), function (x) { return /Paris et la petite couronne/.test(x.textContent); })[0]; if (note) note.hidden = true;
+    }
+    ficheDep(boite);
+  }
+  // toucher un département (sur la carte ou dans le zoom) : sa fiche d'abord ; on l'ajoute avec le bouton
+  document.addEventListener("click", function (e) {
+    if (passe || !e.target.closest) return;
+    var p = e.target.closest("#og-zones .og-dep"); if (!p) return;
+    var x = depDe(p); if (!x) return;
+    e.preventDefault(); e.stopPropagation();
+    depVu = x.d; Array.prototype.forEach.call(document.querySelectorAll("#og-zones .og-dep"), function (q) { var y = depDe(q); q.classList.toggle("tel-dep-vu", !!y && y.d === depVu); });
+    var boite = document.querySelector("#og-zones .og-carte-boite"); if (boite) { ficheDep(boite); var f = boite.querySelector(".tel-dep"); if (f && f.getBoundingClientRect().bottom > window.innerHeight - 90) f.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  }, true);
+
+  /* ---------- organisme, « Clics et factures » : chaque chiffre dit ce qu'il est, et le paiement s'explique ---------- */
+  function organismeFactures() {
+    var c = document.getElementById("og-factures"); if (!c || !c.offsetParent) return;
+    Array.prototype.forEach.call(c.querySelectorAll(".ls-table"), function (t) {
+      var noms = Array.prototype.map.call(t.querySelectorAll(".ls-entete > span"), function (x) { return x.textContent.trim(); });
+      Array.prototype.forEach.call(t.querySelectorAll(".ls-rang:not(.ls-entete)"), function (r) {
+        Array.prototype.forEach.call(r.children, function (cel, i) {
+          if (!cel.classList.contains("ls-doux") || cel.dataset.tel) return;
+          cel.dataset.tel = "1"; var v = cel.textContent; cel.textContent = "";
+          cel.appendChild(el("b", null, v)); cel.appendChild(el("small", null, (noms[i] || "").replace("Prix du clic", "le clic").replace("Plafond par an", "plafond par an").replace("Clics comptés", "clics comptés").replace("Montant", "à payer")));
+        });
+        var a = r.querySelector("a.ls-postuler");
+        if (a && !a.dataset.tel) {
+          a.dataset.tel = "1";
+          var m = r.querySelectorAll(".ls-doux b")[1];
+          a.textContent = "Payer " + (m ? m.textContent : "") + " par carte";
+          var n = el("p", "tel-paie");
+          n.appendChild(el("b", null, "Paiement sécurisé par Stripe"));
+          n.appendChild(document.createTextNode(", notre prestataire de paiement : la page s'ouvre dans un nouvel onglet. La même facture vous a été envoyée par e-mail."));
+          a.parentNode.appendChild(n);
+        }
+      });
+    });
+  }
+
   function regarder() {
     var v = vueVisible();
     if (!v || !document.body.classList.contains("en-app")) { racine.classList.remove("tel-espace"); var d = document.getElementById("tel-dock-admin"); if (d) d.hidden = true; return; }
     racine.classList.add("tel-espace");
     racine.dataset.espace = v.id;
-    construire(v); majPastilles(v); boutonsVides(v); etiqueterTableaux(v); alerteParent(v); tableauAffilae(v); maFiche(v); etapesOffre(); groupesMenu(v); tableauEnTete(v); ouvrirGroupeCourant(v); sansDoublonEntete(v); familles(); barreSejour();
+    construire(v); majPastilles(v); boutonsVides(v); etiqueterTableaux(v); alerteParent(v); tableauAffilae(v); maFiche(v); etapesOffre(); groupesMenu(v); tableauEnTete(v); ouvrirGroupeCourant(v); sansDoublonEntete(v); familles(); barreSejour(); organismeZones(); organismeFactures();
     var cour = v.querySelector(".co-nav [data-onglet-vers][aria-current]");
     racine.dataset.espOnglet = cour ? cour.dataset.ongletVers : "";
     racine.classList.toggle("tel-esp-tableau", !!(cour && cour.dataset.ongletVers === accueilDe(v)));
