@@ -166,7 +166,7 @@
     hero(c, date, "Bonjour, ", nAt ? nAt + " demande" + (nAt > 1 ? "s" : "") + " à traiter" : "tout est à jour",
       fr(D.comptes.length) + " comptes (le vôtre compris) : " + compte(T, function (t) { return t.type === "animateur"; }) + " animateurs, " + st.length + " structures dont " + payees.length + " payée" + (payees.length > 1 ? "s" : "") + ", +" + ceMois + " ce mois-ci.",
       [bouton("Ouvrir le QG demandes", "qg", true, "boite"), bouton("Structures", "structures"), bouton("Ventes", "ventes")], boiteATraiter());
-    fichesAVerifier(c);
+    // les fiches à vérifier sont dans « À accepter », avec les structures et les organismes
     // les revenus
     var g = grille(c, "ap-g4");
     kpi(g, "euro", "Revenu mensuel", euros(an / 12), payees.length + " abonnement" + (payees.length > 1 ? "s" : "") + " · " + compte(payees, function (s) { return s.fondatrice; }) + " au tarif fondateur");
@@ -184,10 +184,28 @@
     (au.pages_lues || []).slice(0, 6).forEach(function (x) { var li = el("li"); li.appendChild(el("b", null, fr(x[2]))); li.appendChild(el("span", null, x[1] || x[0])); ol.appendChild(li); });
     if (!ol.children.length) ol.appendChild(el("li", "ap-vide", "Pas encore de détail."));
     c1.appendChild(ol); trois.appendChild(c1);
-    var c2 = el("div"); c2.appendChild(el("p", "ap-mini-t", "D'où ils viennent")); var ol2 = el("ol", "ap-mini-liste");
-    (au.provenances || []).slice(0, 6).forEach(function (x) { var li = el("li"); li.appendChild(el("b", null, fr(x[1]))); li.appendChild(el("span", null, x[0])); ol2.appendChild(li); });
-    if (!ol2.children.length) ol2.appendChild(el("li", "ap-vide", "Pas encore de détail."));
-    c2.appendChild(ol2); trois.appendChild(c2);
+    // à accepter : les inscriptions qui attendent votre accord pour apparaître (la provenance est déjà dans « Audience du site »)
+    var c2 = el("div", "ap-accepter"); c2.appendChild(el("p", "ap-mini-t", "À accepter"));
+    var att = [];
+    aVerifierProfils().forEach(function (p) { att.push({ t: "Animateur", n: p.prenom || "Sans prénom", s: [p.ville || nomDep(p.departement), (p.diplomes || []).map(function (x) { return lib("diplomes", x); }).join(", ")].filter(Boolean).join(" · "), d: p.cree_le,
+      ok: function () { verifierProfil(p, true); }, voir: "animateurs" }); });
+    D.structures.filter(function (x) { return !x.verifiee; }).forEach(function (x) { att.push({ t: x.type === "ehpad" ? "EHPAD" : "Structure", n: x.nom || "Sans nom", s: [x.ville, x.identifiant ? "n° " + x.identifiant : "n° non donné"].filter(Boolean).join(" · "), d: x.cree_le,
+      ok: async function () { await A.modifier("structures", x.id, { verifiee: true }); }, voir: "structures" }); });
+    (COMPTES_ORG || []).filter(function (x) { return !x.verifie; }).forEach(function (x) { att.push({ t: "Organisme", n: x.nom || "Sans nom", s: x.email_contact || "", d: x.cree_le, ok: null, voir: "organismes" }); });
+    att.sort(function (a, b) { return (b.d || "").localeCompare(a.d || ""); });
+    var ol2 = el("ul", "ap-acc-liste");
+    att.slice(0, 6).forEach(function (x) {
+      var li = el("li"), t = el("div", "ap-acc-t"); t.appendChild(etiquette(x.t, x.t === "Animateur" ? "neutre" : x.t === "Organisme" ? "jaune" : "ok"));
+      t.appendChild(el("b", null, x.n)); t.appendChild(el("small", null, [x.s, depuis(x.d)].filter(Boolean).join(" · "))); li.appendChild(t);
+      var bs = el("div", "ap-acc-b");
+      if (x.ok) { var b = el("button", "ap-lien-b ap-fort", "✓ Accepter"); b.type = "button"; b.addEventListener("click", async function () { b.disabled = true; await x.ok(); }); bs.appendChild(b); }
+      var v = el("button", "ap-lien-b", x.ok ? "Voir" : "Relier et vérifier"); v.type = "button"; v.addEventListener("click", function () { E.montrerOnglet("v-admin", x.voir); }); bs.appendChild(v);
+      li.appendChild(bs); ol2.appendChild(li);
+    });
+    if (!att.length) ol2.appendChild(el("li", "ap-vide", "Rien à accepter : tout le monde est vérifié."));
+    c2.appendChild(ol2);
+    if (att.length > 6) { var plus = el("p", "ap-petit", "+ " + (att.length - 6) + " autre" + (att.length - 6 > 1 ? "s" : "") + " dans « À vérifier et relancer »."); c2.appendChild(plus); }
+    trois.appendChild(c2);
     var c3 = el("div"); c3.appendChild(el("p", "ap-mini-t", "La journée"));
     var pj = au.visiteurs_par_jour || [], vAuj = (pj.filter(function (x) { return x[0] === AUJ; })[0] || [0, 0])[1], vHier = (pj.filter(function (x) { return x[0] === joursAvant(1); })[0] || [0, 0])[1];
     var big = el("p", "ap-jour"); big.appendChild(el("b", null, fr(vAuj))); big.appendChild(document.createTextNode(" visiteurs aujourd'hui")); c3.appendChild(big);

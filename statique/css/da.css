@@ -2560,3 +2560,12 @@ body.en-app .ap-titre-s { padding: 0 4px; }
 
 /* Téléphone : tout est dans statique/css/telephone.css (chargée seulement sous 700px). Ici, ce qui doit rester caché ailleurs. */
 .tel-onglets, .app-dock, .tel-barre, .tel-feuille { display: none; }
+/* Espace admin, accueil : « À accepter » (les inscriptions qui attendent votre accord) */
+.ap-acc-liste { list-style: none; margin: 0; padding: 0; }
+.ap-acc-liste li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid rgba(23, 25, 29, .07); }
+.ap-acc-liste li:first-child { border-top: 0; }
+.ap-acc-t { min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 8px; align-items: center; }
+.ap-acc-t b { font-size: .88rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ap-acc-t small { grid-column: 1 / -1; color: #6c7077; font-size: .78rem; overflow-wrap: anywhere; }
+.ap-acc-b { display: flex; gap: 6px; flex: none; }
+@media (max-width: 1280px) { .ap-acc-liste li { flex-wrap: wrap; } }
