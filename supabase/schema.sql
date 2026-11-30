@@ -1275,3 +1275,4 @@ grant insert (journee_jour, journee, accueil_prenom, accueil_role, accueil_phras
 -- v57 (appliquée par migration) : politique « demande offerte : lire » sur demandes : une structure vérifiée, même gratuite,
 -- lit la demande ouverte avec ouvrir_demande_offerte (structures.demande_offerte), et seulement celle-là (« demandes reçues :
 -- lire » reste réservée aux abonnées). Sans elle, la demande offerte disparaissait de l'espace d'une structure gratuite.
+-- v57 (appliquée par migration) : est_compte_test(uid, mail) : un compte admin, une adresse @filrouganim.fr ou « +test » ; noter_compte, noter_parent et noter_evenement ne notent rien pour ces comptes (pas d'alerte à l'administration).
