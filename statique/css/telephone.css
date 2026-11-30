@@ -1823,3 +1823,12 @@ html.tel-espace body.en-app .co-nav .tel-gr-corps [data-onglet-vers] { min-heigh
 html.tel-espace body.en-app .co-nav .co-moi :is(b, strong) { font-size: 13px !important; }
 html.tel-espace body.en-app .co-nav .co-moi small { font-size: 11.5px !important; }
 html.tel-espace body.en-app .co-nav .co-moi .fm-logo, html.tel-espace body.en-app .co-nav .co-moi [class*="avatar"] { width: 30px !important; height: 30px !important; font-size: 11px !important; }
+/* l'action principale de l'accueil : son icône 3D d'origine (sans la passer en blanc) */
+.tel-actions > :first-child img { filter: none !important; background: #fff; border-radius: 10px; padding: 3px; }
+/* Demandes des familles, plus court : un seul titre (l'en-tête), sans les longues explications répétées */
+html.tel-espace #sj-demandes > .carte-compte:first-child .sj-tete h2 { display: none !important; }
+html.tel-espace #sj-demandes > .carte-compte:nth-child(2) > p.petit { display: none !important; }
+html.tel-espace #sj-demandes > .carte-compte:nth-child(2) h2 { font-size: 15px !important; }
+html.tel-espace #sj-demandes .sj-filtres[hidden] { display: none !important; }
+html.tel-espace #sj-demandes .og-vide { margin: 8px 0 0 !important; font-size: 13px !important; color: #8a8e95 !important; }
+html.tel-espace #sj-demandes > .carte-compte + .carte-compte { margin-top: 10px !important; }
