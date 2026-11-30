@@ -413,40 +413,14 @@
     c2.appendChild(bs);
   }
   /* ---------- le formulaire d'une offre, étape par étape (comme les autres formulaires de l'espace) ---------- */
-  function etapesOffre() {
-    var f = document.getElementById("f-offre"); if (!f || f.dataset.telEtapes) return;
-    var blocs = Array.prototype.slice.call(f.querySelectorAll(":scope > fieldset.fm-bloc")); if (blocs.length < 2) return;
-    f.dataset.telEtapes = "1"; f.classList.add("tel-etapes");
-    var n = 0, fil = el("div", "tel-fil"), pied = f.querySelector(".fm-pied"), loi = f.querySelector(".fm-loi");
-    var nav = el("div", "tel-etapes-nav"), ret = el("button", "tel-et-retour", "Retour"), cont = el("button", "tel-et-suite", "Continuer");
-    ret.type = cont.type = "button"; nav.appendChild(ret); nav.appendChild(cont);
-    blocs.forEach(function (b, i) {
-      var lg = b.querySelector("legend"), t = lg ? lg.textContent.replace(/^\d+/, "").trim() : "Étape " + (i + 1);
-      var p = el("button", "tel-fil-p"); p.type = "button"; p.appendChild(el("i", null, String(i + 1))); p.appendChild(el("span", null, t));
-      p.addEventListener("click", function () { if (i < n || valide()) aller(i); });
-      fil.appendChild(p);
-    });
-    f.insertBefore(fil, blocs[0]);
-    (pied || f).parentNode.insertBefore(nav, pied || null);
-    function valide() {
-      var ok = true;
-      Array.prototype.forEach.call(blocs[n].querySelectorAll("input, select, textarea"), function (c) { if (ok && c.willValidate && !c.checkValidity()) { c.reportValidity(); ok = false; } });
-      return ok;
-    }
-    function aller(i) {
-      n = i;
-      blocs.forEach(function (b, k) { b.hidden = k !== n; });
-      Array.prototype.forEach.call(fil.children, function (p, k) { p.classList.toggle("tel-on", k === n); p.classList.toggle("tel-fait", k < n); });
-      var dernier = n === blocs.length - 1;
-      ret.textContent = n === 0 ? "Annuler" : "Retour"; cont.hidden = dernier;
-      if (pied) pied.hidden = !dernier; if (loi) loi.hidden = !dernier;
-      var r = fil.getBoundingClientRect(); if (r.top < 0 || r.top > window.innerHeight * .5) window.scrollTo({ top: window.scrollY + r.top - 12, behavior: "smooth" });
-    }
-    ret.addEventListener("click", function () { if (n === 0) { var a = document.getElementById("annuler-offre"); if (a) a.click(); } else aller(n - 1); });
-    cont.addEventListener("click", function () { if (valide()) aller(n + 1); });
-    // à chaque ouverture du formulaire (nouvelle offre, modifier) : on repart de la première étape
-    new MutationObserver(function () { if (!f.hidden) aller(0); }).observe(f, { attributes: true, attributeFilter: ["hidden"] });
-    aller(0);
+  function etapesOffre() { ["f-offre", "f-centre"].forEach(function (id) { etapesForm(document.getElementById(id)); }); }
+  function etapesForm(f) {
+    if (!f || f.dataset.telEtapes || !window.FRA_ETAPES) return;
+    var pied = f.querySelector(".fm-pied"), loi = f.querySelector(".fm-loi");
+    var annuler = pied && Array.prototype.filter.call(pied.querySelectorAll("button"), function (b) { return /Annuler/.test(b.textContent); })[0];
+    if (annuler) annuler.classList.add("tel-annuler-pied");
+    window.FRA_ETAPES(f, Array.prototype.slice.call(f.querySelectorAll(":scope > fieldset.fm-bloc")), [pied, loi].filter(Boolean),
+      function (b) { var lg = b.querySelector("legend"); return lg ? lg.textContent.replace(/^\d+/, "").trim() : ""; }, annuler);
   }
 
   /* ---------- le menu ☰ : les groupes se déplient, comme chez Affilae ---------- */
@@ -509,12 +483,20 @@
     var f = document.querySelector("#sj-demandes .sj-filtres"); if (!f) return;
     var t = f.querySelector(".sj-filtre"); f.hidden = !!(t && /·\s*0\s*$/.test(t.textContent));
   }
+  /* ---------- l'éditeur de séjour : une barre d'avancement à la place de la frise des 10 étapes ---------- */
+  function barreSejour() {
+    // les boutons du bas de l'éditeur de séjour : chacun sa place, quelle que soit l'étape (l'en-tête : telephone.js, tel-pas)
+    document.querySelectorAll(".sj-editeur .sj-nav > button").forEach(function (x) {
+      if (/Précédent/.test(x.textContent)) x.classList.add("tel-sj-prec");
+      else if (/brouillon/i.test(x.textContent)) x.classList.add("tel-sj-brouil");
+    });
+  }
   function regarder() {
     var v = vueVisible();
     if (!v || !document.body.classList.contains("en-app")) { racine.classList.remove("tel-espace"); var d = document.getElementById("tel-dock-admin"); if (d) d.hidden = true; return; }
     racine.classList.add("tel-espace");
     racine.dataset.espace = v.id;
-    construire(v); majPastilles(v); boutonsVides(v); etiqueterTableaux(v); alerteParent(v); tableauAffilae(v); maFiche(v); etapesOffre(); groupesMenu(v); tableauEnTete(v); ouvrirGroupeCourant(v); sansDoublonEntete(v); familles();
+    construire(v); majPastilles(v); boutonsVides(v); etiqueterTableaux(v); alerteParent(v); tableauAffilae(v); maFiche(v); etapesOffre(); groupesMenu(v); tableauEnTete(v); ouvrirGroupeCourant(v); sansDoublonEntete(v); familles(); barreSejour();
     var cour = v.querySelector(".co-nav [data-onglet-vers][aria-current]");
     racine.dataset.espOnglet = cour ? cour.dataset.ongletVers : "";
     racine.classList.toggle("tel-esp-tableau", !!(cour && cour.dataset.ongletVers === accueilDe(v)));
@@ -546,5 +528,7 @@
   var attente = null;
   new MutationObserver(function () { clearTimeout(attente); attente = setTimeout(regarder, 60); })
     .observe(document.body, { attributes: true, childList: true, subtree: true, attributeFilter: ["hidden", "class"] });
+  // l'éditeur de séjour se redessine à chaque étape : la barre suit
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".sj-editeur")) setTimeout(barreSejour, 60); });
   regarder();
 })();

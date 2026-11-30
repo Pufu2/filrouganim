@@ -437,3 +437,120 @@
     rub.parentNode.insertBefore(a, rub.nextSibling);
   }
 })();
+
+/* Téléphone : tous les formulaires en étapes ont le même en-tête (telephone.css, tel-pas) — « Étape n sur N », le nom de
+   l'étape en grand, une barre en segments, et « Toutes les étapes » pour revenir d'un toucher à n'importe quelle étape déjà
+   faite. Il se pose sur les assistants du site (profil, fiche structure, demande d'animateur), l'éditeur de séjour, les
+   formulaires d'offre et de centre, et la demande des parents (mise en étapes ici). Sur ordinateur : rien. */
+(function () {
+  "use strict";
+  if (!window.matchMedia("(max-width: 700px)").matches) return;
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function tab(l) { return Array.prototype.slice.call(l || []); }
+  function vu(x) { return !!(x && x.offsetParent); }
+
+  // l'en-tête : cle = un nom par formulaire ; titres ; ici (index) ; ok(i) = peut-on y aller ; aller(i)
+  function pas(hote, avant, cle, titres, ici, ok, aller, mot) {
+    var p = hote.querySelector(':scope > .tel-pas[data-cle="' + cle + '"]');
+    var etat = titres.join("|") + "#" + ici + "#" + titres.map(function (t, i) { return ok(i) ? 1 : 0; }).join("");
+    if (p && p.dataset.etat === etat) return;
+    if (!p) { p = el("div", "tel-pas"); p.dataset.cle = cle; hote.insertBefore(p, avant || null); }
+    p.dataset.etat = etat; p.textContent = "";
+    // comme les parcours d'Airbnb : une barre fine, « Étape n sur N » qui ouvre la liste dans une feuille, le titre
+    var barre = el("div", "tel-pas-barre"), plein = el("span"); plein.style.width = Math.round(100 * (ici + 1) / titres.length) + "%";
+    barre.appendChild(plein); p.appendChild(barre);
+    var n = el("button", "tel-pas-n"); n.type = "button"; n.setAttribute("aria-haspopup", "dialog");
+    n.appendChild(el("span", null, (mot || "Étape") + " " + (ici + 1) + " sur " + titres.length));
+    n.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
+    p.appendChild(n);
+    p.appendChild(el("p", "tel-pas-t", titres[ici]));
+    n.addEventListener("click", function () { feuille(titres, ici, ok, aller, mot); });
+  }
+  // la liste des étapes, dans une feuille qui monte du bas (on ne la voit que si on la demande)
+  function feuille(titres, ici, ok, aller, mot) {
+    var voile = el("div", "tel-pas-voile"), f = el("div", "tel-pas-feuille");
+    f.setAttribute("role", "dialog"); f.setAttribute("aria-modal", "true"); f.setAttribute("aria-label", "Les étapes");
+    var h = el("div", "tel-pas-fh"); h.appendChild(el("p", null, mot === "Partie" ? "Aller à une partie" : "Revenir à une étape"));
+    var x = el("button", "tel-pas-x"); x.type = "button"; x.setAttribute("aria-label", "Fermer");
+    x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'; h.appendChild(x); f.appendChild(h);
+    var ol = el("ol", "tel-pas-liste");
+    function fermer() { f.classList.remove("tel-on"); voile.classList.remove("tel-on"); setTimeout(function () { f.remove(); voile.remove(); }, 220); }
+    titres.forEach(function (t, i) {
+      var li = el("li", i < ici ? "tel-fait" : i === ici ? "tel-ici" : ""), b = el("button"); b.type = "button"; b.disabled = i !== ici && !ok(i);
+      b.appendChild(el("i", null, String(i + 1))); b.appendChild(el("span", null, t));
+      if (i < ici) b.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>');
+      b.addEventListener("click", function () { fermer(); if (i !== ici) { aller(i); setTimeout(tous, 80); } });
+      li.appendChild(b); ol.appendChild(li);
+    });
+    f.appendChild(ol);
+    voile.addEventListener("click", fermer); x.addEventListener("click", fermer);
+    document.body.appendChild(voile); document.body.appendChild(f);
+    requestAnimationFrame(function () { voile.classList.add("tel-on"); f.classList.add("tel-on"); });
+  }
+
+  // un formulaire en blocs (fieldsets) devient un formulaire en étapes, avec Retour / Continuer en bas
+  window.FRA_ETAPES = function (f, blocs, pied, titreDe, annuler) {
+    if (!f || f.dataset.telEtapes || blocs.length < 2) return;
+    f.dataset.telEtapes = "1"; f.classList.add("tel-etapes");
+    var n = 0, nav = el("div", "tel-etapes-nav"), ret = el("button", "tel-et-retour", "Retour"), cont = el("button", "tel-et-suite", "Continuer");
+    ret.type = cont.type = "button"; nav.appendChild(ret); nav.appendChild(cont);
+    var premierPied = pied[0];
+    (premierPied ? premierPied.parentNode : f).insertBefore(nav, premierPied || null);
+    function valide() {
+      var ok = true;
+      tab(blocs[n].querySelectorAll("input, select, textarea")).forEach(function (c) { if (ok && c.willValidate && !c.checkValidity()) { c.reportValidity(); ok = false; } });
+      return ok;
+    }
+    var loin = 0;
+    function aller(i) {
+      n = i; loin = Math.max(loin, n);
+      blocs.forEach(function (b, k) { b.hidden = k !== n; });
+      var dernier = n === blocs.length - 1;
+      ret.textContent = n === 0 ? "Annuler" : "Retour"; ret.hidden = n === 0 && !annuler; cont.hidden = dernier;
+      pied.forEach(function (x) { x.hidden = !dernier; });
+      nav.classList.toggle("tel-et-seul", ret.hidden);
+      var r = f.getBoundingClientRect(); if (r.top < 0) window.scrollTo({ top: window.scrollY + r.top - 80, behavior: "smooth" });
+      tous();
+    }
+    ret.addEventListener("click", function () { if (n === 0) { if (annuler) annuler.click(); } else aller(n - 1); });
+    cont.addEventListener("click", function () { if (valide()) aller(n + 1); });
+    f._telPas = { titres: blocs.map(titreDe), ici: function () { return n; }, ok: function (i) { return i <= loin || (i === n + 1); }, aller: function (i) { if (i <= n || valide()) aller(i); } };
+    // à chaque ouverture du formulaire (nouvelle offre, modifier) : on repart de la première étape
+    new MutationObserver(function () { if (!f.hidden) { loin = 0; aller(0); } }).observe(f, { attributes: true, attributeFilter: ["hidden"] });
+    aller(0);
+  };
+
+  function tous() {
+    // 1. les assistants du site (profil, fiche structure, demande d'animateur)
+    tab(document.querySelectorAll(".as-tete")).forEach(function (tete, k) {
+      var bloc = tete.parentNode, form = bloc.querySelector("form"); if (!form || !vu(tete.parentNode)) return;
+      var et = tab(form.querySelectorAll(".etape")); if (et.length < 2) return;
+      var ici = et.findIndex(function (x) { return !x.hidden; }); if (ici < 0) return;
+      var plan = tab(bloc.querySelectorAll(".as-plan-etapes button")), ong = tab(bloc.querySelectorAll(".as-onglets button")), retour = bloc.querySelector(".as-retour");
+      var edition = ong.length && !bloc.querySelector(".as-onglets").hidden;
+      pas(bloc, tete, "as" + k, et.map(function (x) { return x.dataset.titre; }), ici,
+        function (i) { return i < ici || edition || (plan[i] && !plan[i].disabled); },
+        function (i) { if (edition && ong[i]) ong[i].click(); else if (plan[i] && !plan[i].disabled) plan[i].click(); else if (retour) for (var j = ici; j > i; j--) retour.click(); },
+        edition ? "Partie" : "Étape");
+    });
+    // 2. l'éditeur de séjour
+    var sj = document.querySelector(".sj-editeur .sj-plan");
+    if (sj && vu(sj)) {
+      var bs = tab(sj.querySelectorAll(".sj-fil button")), ici = bs.findIndex(function (b) { return b.closest(".sj-ici"); });
+      if (ici >= 0) pas(sj, null, "sj", bs.map(function (b) { return b.textContent.replace(/^\s*\d+\s*/, "").trim(); }), ici, function (i) { return !bs[i].disabled; }, function (i) { bs[i].click(); });
+    }
+    // 3. les formulaires mis en étapes ici (offre, centre, demande des parents)
+    tab(document.querySelectorAll("form.tel-etapes")).forEach(function (f, k) {
+      var d = f._telPas; if (!d || f.hidden) return;
+      pas(f, f.firstChild, "fe", d.titres, d.ici(), d.ok, d.aller);
+    });
+  }
+  // la demande des parents (/enfants/demande/ et l'espace parent) : une question par écran
+  var enf = document.getElementById("enf-form");
+  if (enf) window.FRA_ETAPES(enf, tab(enf.querySelectorAll(":scope > fieldset.sjc-q")), tab(enf.querySelectorAll(":scope > .enf-envoyer")),
+    function (b) { var lg = b.querySelector("legend"); return lg ? lg.textContent.replace(/^\s*\d+/, "").trim() : ""; }, null);
+  var t;
+  new MutationObserver(function () { clearTimeout(t); t = setTimeout(tous, 40); }).observe(document.body, { attributes: true, childList: true, subtree: true, attributeFilter: ["hidden", "class", "disabled"] });
+  document.addEventListener("click", function () { setTimeout(tous, 60); });
+  setTimeout(tous, 300);
+})();
