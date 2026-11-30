@@ -413,8 +413,9 @@
     c2.appendChild(bs);
   }
   /* ---------- le formulaire d'une offre, étape par étape (comme les autres formulaires de l'espace) ---------- */
-  function etapesOffre() {
-    var f = document.getElementById("f-offre"); if (!f || f.dataset.telEtapes) return;
+  function etapesOffre() { ["f-offre", "f-centre"].forEach(function (id) { etapesForm(document.getElementById(id)); }); }
+  function etapesForm(f) {
+    if (!f || f.dataset.telEtapes) return;
     var blocs = Array.prototype.slice.call(f.querySelectorAll(":scope > fieldset.fm-bloc")); if (blocs.length < 2) return;
     f.dataset.telEtapes = "1"; f.classList.add("tel-etapes");
     var n = 0, fil = el("div", "tel-fil"), pied = f.querySelector(".fm-pied"), loi = f.querySelector(".fm-loi");
@@ -442,7 +443,9 @@
       if (pied) pied.hidden = !dernier; if (loi) loi.hidden = !dernier;
       var r = fil.getBoundingClientRect(); if (r.top < 0 || r.top > window.innerHeight * .5) window.scrollTo({ top: window.scrollY + r.top - 12, behavior: "smooth" });
     }
-    ret.addEventListener("click", function () { if (n === 0) { var a = document.getElementById("annuler-offre"); if (a) a.click(); } else aller(n - 1); });
+    var annuler = pied && Array.prototype.filter.call(pied.querySelectorAll("button"), function (b) { return /Annuler/.test(b.textContent); })[0];
+    if (annuler) annuler.classList.add("tel-annuler-pied");
+    ret.addEventListener("click", function () { if (n === 0) { if (annuler) annuler.click(); } else aller(n - 1); });
     cont.addEventListener("click", function () { if (valide()) aller(n + 1); });
     // à chaque ouverture du formulaire (nouvelle offre, modifier) : on repart de la première étape
     new MutationObserver(function () { if (!f.hidden) aller(0); }).observe(f, { attributes: true, attributeFilter: ["hidden"] });

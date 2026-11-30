@@ -1829,3 +1829,33 @@ html.tel-espace #sj-demandes > .carte-compte:nth-child(2) h2 { font-size: 15px !
 html.tel-espace #sj-demandes .sj-filtres[hidden] { display: none !important; }
 html.tel-espace #sj-demandes .og-vide { margin: 8px 0 0 !important; font-size: 13px !important; color: #8a8e95 !important; }
 html.tel-espace #sj-demandes > .carte-compte + .carte-compte { margin-top: 10px !important; }
+
+/* ===== formulaires de l'espace (offre, centre, séjour) : comme sur le site, les boutons à la fin du formulaire,
+   pas collés en bas de l'écran (ils gênaient la barre du bas) ===== */
+html.tel-espace :is(.fm-pied, .sj-nav, .tel-etapes-nav) { position: static !important; bottom: auto !important; margin: 18px 0 0 !important; padding: 14px 0 0 !important;
+  border: 0 !important; border-top: 1px solid rgba(23, 25, 29, .08) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.tel-espace .tel-etapes .tel-etapes-nav + .fm-pied { border-top: 0 !important; margin-top: 8px !important; padding-top: 0 !important; }
+html.tel-espace .tel-etapes .fm-pied .tel-annuler-pied { display: none !important; }
+/* l'éditeur de séjour : Annuler à gauche, Précédent / Suivant à droite sur une ligne, le brouillon en lien discret dessous */
+html.tel-espace .sj-nav { display: grid !important; grid-template-columns: auto 1fr 1fr; gap: 8px; align-items: center; }
+html.tel-espace .sj-nav > * { margin: 0 !important; }
+html.tel-espace .sj-nav :is(.bouton-r, .bouton-blanc, button) { min-height: 44px !important; height: auto !important; padding: 0 14px !important; border-radius: 99px !important; justify-content: center; font-size: 14px !important; }
+html.tel-espace .sj-nav button:first-child { grid-column: 1; padding: 0 6px !important; border: 0 !important; background: none !important; color: #a8162a !important; }
+html.tel-espace .sj-nav :is(button, a):is([class*="brouillon"], :not(.bouton-r):not(:first-child)) { }
+html.tel-espace .sj-nav .bouton-r { grid-column: 3; }
+/* les champs des formulaires, comme ceux du site : arrondis, clairs, bien espacés */
+html.tel-espace #espace-compte :is(form.fm, .sj-editeur) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { min-height: 48px; border: 1.5px solid rgba(23, 25, 29, .12) !important; border-radius: 14px !important; background: #fff !important; box-shadow: none !important; }
+html.tel-espace #espace-compte :is(form.fm, .sj-editeur) .champ { margin-bottom: 14px !important; }
+html.tel-espace #espace-compte :is(form.fm, .sj-editeur) .champ > span, html.tel-espace #espace-compte :is(form.fm, .sj-editeur) label > span:first-child { font-weight: 600 !important; font-size: 13.5px !important; color: #17191d !important; }
+/* Demandes des familles : sans le paragraphe d'en-tête, la ligne « gratuit » plus courte */
+html.tel-espace[data-esp-onglet="familles"] #v-structure .co-entete .co-e-p { display: none !important; }
+html.tel-espace #sj-demandes > .carte-compte:first-child .sj-tete .petit { font-size: 12.5px !important; color: #8a8e95 !important; margin: 0 !important; }
+/* Carnet de séjour : pas de bouton « Publier un séjour » */
+html.tel-espace #sj-carnet .bouton-r[data-onglet-vers="sejours"] { display: none !important; }
+html.tel-espace .sj-nav { grid-template-columns: 1fr 1fr !important; grid-template-areas: "prec suiv" "annul brouil"; row-gap: 6px !important; }
+html.tel-espace .sj-nav > .bouton-texte { grid-area: annul; justify-self: start; }
+html.tel-espace .sj-nav > .bouton-blanc:not(:has(+ .bouton-r)) { grid-area: prec; }
+html.tel-espace .sj-nav > .bouton-blanc:has(+ .bouton-r) { grid-area: brouil; justify-self: end; min-height: 36px !important; padding: 0 4px !important; border: 0 !important; background: none !important; font-size: 13px !important; text-decoration: underline; text-underline-offset: 3px; color: #5d636b !important; }
+html.tel-espace .sj-nav > .bouton-r { grid-area: suiv; grid-column: auto; }
+html.tel-espace .sj-nav > .bouton-blanc:only-of-type:has(+ .bouton-r) { grid-area: brouil; }
+html.tel-espace .sj-nav > .bouton-blanc:has(+ .bouton-r) { box-shadow: none !important; background: transparent !important; }
