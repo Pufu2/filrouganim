@@ -365,7 +365,7 @@
     liste("ad-demandes", "Demandes de l'annuaire inversé", null, D.demandes, ligneDemande,
       [["toutes", "Toutes", tout], ["attente", "En attente", function (x) { return !(x.destinataires || []).length; }], ["envoyees", "Envoyées", function (x) { return (x.destinataires || []).length; }]],
       function (x) { return [x.prenom, x.ville, x.departement, x.email_contact, x.message].join(" "); });
-    liste("ad-comptes", "Comptes", "Tous les comptes du site. Pour supprimer un compte, supprimez sa fiche ici puis le compte dans Supabase (Authentication).", D.comptes, ligneCompte,
+    liste("ad-comptes", "Comptes", "Tous les comptes du site. Pour supprimer un compte entier, utilisez « Supprimer le compte » dans l'onglet Membres.", D.comptes, ligneCompte,
       [["tous", "Tous", tout], ["actifs", "Actifs (30 j)", function (x) { return iso(x.derniere) >= jours(29); }], ["sans", "Sans profil", function (x) { return !D.profils.some(function (p) { return p.id === x.id; }) && !D.structures.some(function (s) { return s.id === x.id; }); }]],
       function (x) { return x.email || ""; });
     liste("ad-contenus", "Guides et conseils", "Les ressources des structures abonnées. Elles ne sont que dans la base : modifiez-les ici.", D.ressources, ligneRessource,

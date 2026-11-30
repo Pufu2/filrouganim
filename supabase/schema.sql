@@ -1276,3 +1276,5 @@ grant insert (journee_jour, journee, accueil_prenom, accueil_role, accueil_phras
 -- lit la demande ouverte avec ouvrir_demande_offerte (structures.demande_offerte), et seulement celle-là (« demandes reçues :
 -- lire » reste réservée aux abonnées). Sans elle, la demande offerte disparaissait de l'espace d'une structure gratuite.
 -- v57 (appliquée par migration) : est_compte_test(uid, mail) : un compte admin, une adresse @filrouganim.fr ou « +test » ; noter_compte, noter_parent et noter_evenement ne notent rien pour ces comptes (pas d'alerte à l'administration).
+-- v58 (appliquée par migration) : admin_supprimer_compte(uid), réservée à l'admin (pas un compte admin) : supprime le compte, ses fichiers et, en cascade, ses fiches et données.
+-- v58b : admin_supprimer_compte n'efface plus storage.objects (Supabase l'interdit) : le site efface les fichiers par l'API de stockage avant.
