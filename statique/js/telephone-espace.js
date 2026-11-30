@@ -512,12 +512,29 @@
     var f = document.querySelector("#sj-demandes .sj-filtres"); if (!f) return;
     var t = f.querySelector(".sj-filtre"); f.hidden = !!(t && /·\s*0\s*$/.test(t.textContent));
   }
+  /* ---------- l'éditeur de séjour : une barre d'avancement à la place de la frise des 10 étapes ---------- */
+  function barreSejour() {
+    var plan = document.querySelector(".sj-editeur .sj-plan"); if (!plan) return;
+    var n = plan.querySelector(".sj-plan-n"), ici = plan.querySelector(".sj-fil .sj-ici");
+    var m = n && n.textContent.match(/(\d+)\s*sur\s*(\d+)/); if (!m) return;
+    var b = plan.querySelector(".tel-sj-barre");
+    if (!b) { b = el("div", "tel-sj-barre"); b.appendChild(el("span")); plan.appendChild(b); }
+    b.firstChild.style.width = Math.round(100 * (+m[1]) / (+m[2])) + "%";
+    var t = plan.querySelector(".tel-sj-ici"); if (!t) { t = el("p", "tel-sj-ici"); plan.insertBefore(t, b); }
+    t.textContent = ici ? ici.textContent.trim() : "";
+    n.textContent = "Étape " + m[1] + " sur " + m[2];
+    // les boutons du bas : chacun sa place, quelle que soit l'étape
+    document.querySelectorAll(".sj-editeur .sj-nav > button").forEach(function (x) {
+      if (/Précédent/.test(x.textContent)) x.classList.add("tel-sj-prec");
+      else if (/brouillon/i.test(x.textContent)) x.classList.add("tel-sj-brouil");
+    });
+  }
   function regarder() {
     var v = vueVisible();
     if (!v || !document.body.classList.contains("en-app")) { racine.classList.remove("tel-espace"); var d = document.getElementById("tel-dock-admin"); if (d) d.hidden = true; return; }
     racine.classList.add("tel-espace");
     racine.dataset.espace = v.id;
-    construire(v); majPastilles(v); boutonsVides(v); etiqueterTableaux(v); alerteParent(v); tableauAffilae(v); maFiche(v); etapesOffre(); groupesMenu(v); tableauEnTete(v); ouvrirGroupeCourant(v); sansDoublonEntete(v); familles();
+    construire(v); majPastilles(v); boutonsVides(v); etiqueterTableaux(v); alerteParent(v); tableauAffilae(v); maFiche(v); etapesOffre(); groupesMenu(v); tableauEnTete(v); ouvrirGroupeCourant(v); sansDoublonEntete(v); familles(); barreSejour();
     var cour = v.querySelector(".co-nav [data-onglet-vers][aria-current]");
     racine.dataset.espOnglet = cour ? cour.dataset.ongletVers : "";
     racine.classList.toggle("tel-esp-tableau", !!(cour && cour.dataset.ongletVers === accueilDe(v)));
@@ -549,5 +566,7 @@
   var attente = null;
   new MutationObserver(function () { clearTimeout(attente); attente = setTimeout(regarder, 60); })
     .observe(document.body, { attributes: true, childList: true, subtree: true, attributeFilter: ["hidden", "class"] });
+  // l'éditeur de séjour se redessine à chaque étape : la barre suit
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".sj-editeur")) setTimeout(barreSejour, 60); });
   regarder();
 })();

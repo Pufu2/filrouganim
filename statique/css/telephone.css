@@ -1916,3 +1916,41 @@ html.tel-espace #sj-liste .sj-carte .sj-etat { justify-self: start; }
 html.tel-espace #sj-liste .sj-carte { row-gap: 2px !important; }
 html.tel-espace #liste-offres .ls-rang > .ls-doux:not([data-nc-offre]) + .ls-doux:not([data-nc-offre])::before { content: "Dès le "; }
 html.tel-espace #liste-offres .ls-rang > .ls-doux:not([data-nc-offre]):has(+ .ls-doux:not([data-nc-offre])) { display: none !important; }
+
+/* ===== l'éditeur de séjour, comme la création de structure du site : « Étape n sur 10 » et une barre, la question en grand,
+   les choix en pastilles, une colonne ===== */
+html.tel-espace #v-structure .co-entete:has(~ [data-onglet="sejours"] .sj-editeur) .co-e-p { display: none !important; }
+html.tel-espace .sj-editeur .sj-plan { padding: 16px 18px !important; border: 1px solid rgba(255, 255, 255, .9) !important; border-radius: 20px !important; background: rgba(255, 255, 255, .82) !important; }
+html.tel-espace .sj-editeur .sj-plan .sj-fil { display: none !important; }
+html.tel-espace .sj-editeur .sj-plan-t { margin: 0 0 6px !important; font: 600 12px/1.3 "Satoshi", sans-serif !important; color: #8a8e95 !important; }
+html.tel-espace .sj-editeur .sj-plan-n { margin: 0 !important; font: 700 11px/1.3 "Satoshi", sans-serif !important; letter-spacing: .08em; text-transform: uppercase; color: #8a8e95 !important; }
+html.tel-espace .sj-editeur .tel-sj-ici { margin: 2px 0 10px; font: 900 1.3rem/1.2 "Satoshi", sans-serif; color: #17191d; }
+html.tel-espace .tel-sj-barre { height: 4px; border-radius: 4px; background: #ece7df; overflow: hidden; }
+html.tel-espace .tel-sj-barre > span { display: block; height: 100%; border-radius: 4px; background: #d61f35; transition: width .3s; }
+html.tel-espace .sj-editeur .sj-gauche { padding: 0 !important; }
+html.tel-espace .sj-editeur .sj-form { padding: 18px !important; border: 1px solid rgba(255, 255, 255, .9) !important; border-radius: 20px !important; background: rgba(255, 255, 255, .82) !important; box-shadow: none !important; }
+html.tel-espace .sj-editeur .sj-form > h2 { display: none !important; }
+html.tel-espace .sj-editeur :is(.champs-2, .champs-3) { display: flex !important; flex-direction: column !important; gap: 0 !important; }
+html.tel-espace .sj-editeur .champ, html.tel-espace .sj-editeur label.champ { margin: 0 0 14px !important; }
+html.tel-espace .sj-editeur .champ > span { display: block; margin-bottom: 6px; font: 700 13.5px/1.3 "Satoshi", sans-serif !important; color: #17191d !important; }
+html.tel-espace .sj-editeur :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { width: 100% !important; min-height: 50px; padding: 0 14px !important; border: 1.5px solid rgba(23, 25, 29, .12) !important; border-radius: 14px !important; background: #fff !important; font-size: 16px !important; }
+html.tel-espace .sj-editeur textarea { padding: 12px 14px !important; min-height: 110px; }
+html.tel-espace .sj-editeur .petit, html.tel-espace .sj-editeur .og-petit, html.tel-espace .sj-editeur p.aide { font-size: 12.5px !important; color: #8a8e95 !important; }
+/* les choix (envies, aides, inclus…) : des pastilles, comme les filtres du site */
+html.tel-espace .sj-editeur .sj-cases { display: flex !important; flex-wrap: wrap; gap: 8px !important; margin: 0 0 14px !important; padding: 0 !important; border: 0 !important; }
+html.tel-espace .sj-editeur .sj-cases legend { margin-bottom: 8px; font: 700 13.5px/1.3 "Satoshi", sans-serif; color: #17191d; }
+html.tel-espace .sj-editeur .sj-case { display: inline-flex !important; align-items: center; min-height: 38px; margin: 0 !important; padding: 0 14px !important; border: 1.5px solid rgba(23, 25, 29, .12) !important; border-radius: 99px !important; background: #fff !important; font-size: 13.5px !important; cursor: pointer; }
+html.tel-espace .sj-editeur .sj-case input { position: absolute; opacity: 0; pointer-events: none; }
+html.tel-espace .sj-editeur .sj-case:has(input:checked) { background: #17191d !important; border-color: #17191d !important; color: #fff !important; }
+/* le type : des cartes l'une sous l'autre, la choisie en noir */
+html.tel-espace .sj-editeur .sj-type { border-radius: 16px !important; }
+html.tel-espace .sj-editeur .sj-type:has(input:checked) { border-color: #17191d !important; box-shadow: inset 0 0 0 1px #17191d; }
+/* les dates : Début, Fin et Places l'un sous l'autre */
+html.tel-espace .sj-editeur .sj-ligne { display: flex !important; flex-direction: column; gap: 10px; padding: 14px !important; border-radius: 16px !important; }
+html.tel-espace .sj-editeur .sj-ligne > * { width: 100% !important; }
+html.tel-espace .sj-editeur { align-items: stretch !important; }
+html.tel-espace .sj-editeur > *, html.tel-espace .sj-editeur .sj-plan { width: 100% !important; box-sizing: border-box; }
+html.tel-espace .sj-editeur .sj-plan .tel-sj-ici { margin: 2px 0 10px !important; font: 900 1.35rem/1.2 "Satoshi", sans-serif !important; color: #17191d !important; }
+html.tel-espace .sj-nav > .tel-sj-prec { grid-area: prec !important; justify-self: stretch !important; min-height: 44px !important; padding: 0 14px !important; border: 1.5px solid rgba(23, 25, 29, .12) !important; background: #fff !important; font-size: 14px !important; text-decoration: none !important; color: #17191d !important; }
+html.tel-espace .sj-nav > .tel-sj-brouil { grid-area: brouil !important; box-shadow: none !important; justify-self: end !important; min-height: 36px !important; padding: 0 4px !important; border: 0 !important; background: none !important; font-size: 13px !important; text-decoration: underline; text-underline-offset: 3px; color: #5d636b !important; }
+html.tel-espace .sj-nav:not(:has(.tel-sj-prec)) > .bouton-r { grid-column: 1 / -1 !important; }
