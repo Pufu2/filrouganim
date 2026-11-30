@@ -61,6 +61,7 @@
     abonnement: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
     outils: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
     sejours: '<path d="M3 20l7-12 4 6 2-3 5 9z"/><circle cx="17" cy="6" r="2"/>',
+    carnet: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
     familles: '<circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2"/><path d="M2 20c.7-3.6 3-5.5 6-5.5s5.3 1.9 6 5.5M14 20c.4-2.4 1.6-3.8 3-3.8s2.6 1.4 3 3.8"/>'
   };
   function iconeOnglet(nom) { var sv = document.createElementNS("http://www.w3.org/2000/svg", "svg"); sv.setAttribute("viewBox", "0 0 24 24"); sv.setAttribute("aria-hidden", "true"); sv.innerHTML = ICO[nom] || ICO.page; return sv; }
@@ -100,6 +101,8 @@
                       resume: null },
         sejours: { sur: "Espace structure", t: "Séjours et accueils", em: "", p: "Colos, mini-séjours, accueils de loisirs des vacances et des mercredis : les familles vous demandent une place en ligne. Un en ligne à la fois gratuitement, tous avec l'abonnement.",
                    actions: [], guide: null, resume: null },
+        carnet: { sur: "Espace structure", t: "Carnet de séjour", em: "", p: "Les nouvelles de la journée, envoyées aux familles par e-mail et dans leur espace, et le code à donner aux familles de chaque session.",
+                  actions: [], guide: null, resume: null },
         familles: { sur: "Espace structure", t: "Demandes des familles", em: "", p: "Chaque demande arrive ici et par e-mail. La première est complète gratuitement ; ensuite, l'abonnement ou le Pass recrutement affiche les coordonnées.",
                     actions: [], guide: null, resume: null },
         outils: { sur: "Espace structure", t: "Boîte à outils", em: "", p: "Écrire une annonce, calculer l'encadrement ou le budget de l'équipe, et les guides pour recruter un service civique ou un apprenti. Réservés aux structures abonnées.",
