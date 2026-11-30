@@ -1,0 +1,172 @@
+/* =========================================================================================
+   LE STYLE « LUMIÈRE » SUR ORDINATEUR (docs/CHARTE.md, § 8)
+   La direction artistique du téléphone (telephone.css, « lumière ») reprise sur grand écran : fond crème, lumières floues
+   rouge / orange / rose derrière le haut, barre de menu en verre, hauts de page clairs (sauf sur une photo), titres en
+   Fraunces avec la fin en italique rouge, cartes en verre, boutons arrondis. Chargée seulement au-dessus de 700px
+   (base.html) : le téléphone garde telephone.css. Mon espace (body.en-app) n'est pas concerné.
+   ========================================================================================= */
+:root { --lum-fond: #f6f4ef; --lum-verre: rgba(255, 255, 255, .74); --lum-verre-bord: rgba(255, 255, 255, .9);
+  --lum-ombre: 0 1px 2px rgba(0, 0, 0, .03), 0 14px 32px -22px rgba(23, 25, 29, .38); --lum-texte: #4a4e56; --lum-serif: "Fraunces", Georgia, serif; }
+
+html:has(body:not(.en-app)), body:not(.en-app) { background: var(--lum-fond); }
+body:not(.en-app) main#contenu { position: relative; z-index: 1; }
+
+/* ---------- les lumières : trois halos flous qui dérivent derrière le haut ---------- */
+.lum-fond { position: absolute; z-index: 0; left: 0; right: 0; top: 0; height: 820px; overflow: hidden; pointer-events: none; }
+body.en-app .lum-fond { display: none; }
+.lum-fond span { position: absolute; border-radius: 50%; filter: blur(40px); animation: lum-derive 22s ease-in-out infinite alternate; }
+.lum-fond .lum-a { width: 620px; height: 620px; top: -220px; left: -140px; background: radial-gradient(circle, rgba(214, 31, 53, .26), transparent 65%); }
+.lum-fond .lum-b { width: 600px; height: 600px; top: -180px; right: -160px; background: radial-gradient(circle, rgba(238, 138, 47, .28), transparent 65%); animation-delay: -7s; }
+.lum-fond .lum-c { width: 520px; height: 520px; top: 200px; left: 38%; background: radial-gradient(circle, rgba(240, 120, 160, .18), transparent 65%); animation-delay: -14s; }
+@keyframes lum-derive { 50% { transform: translate(40px, 26px) scale(1.06); } 100% { transform: translate(-28px, 44px) scale(.96); } }
+@media (prefers-reduced-motion: reduce) { .lum-fond span { animation: none; } }
+
+/* ---------- la barre du menu : une pilule de verre ---------- */
+body:not(.en-app) header.jm-entete { background: transparent !important; position: relative; z-index: 50; }
+body:not(.en-app) header.jm-entete .jm-barre, body:not(.en-app) header.jm-entete.defile .jm-barre {
+  background: rgba(255, 255, 255, .66); border: 1px solid rgba(255, 255, 255, .9); border-radius: 999px;
+  -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 14px 34px -16px rgba(120, 40, 40, .28); }
+body:not(.en-app) header.jm-entete .logo-n .lm-c { display: none; }
+body:not(.en-app) header.jm-entete .logo-n .lm-s { display: block; }
+body:not(.en-app) header.jm-entete .logo-mot { color: var(--nuit); }
+body:not(.en-app) header.jm-entete .logo-mot em { color: var(--fil); }
+@media (min-width: 1001px) {
+  body:not(.en-app) header.jm-entete .mm-bouton { color: #3a3d44; border-radius: 999px; }
+  body:not(.en-app) header.jm-entete .mm-bouton:hover, body:not(.en-app) header.jm-entete .mm-bouton[aria-expanded="true"] { background: rgba(23, 25, 29, .06); color: var(--nuit); }
+  body:not(.en-app) header.jm-entete .mm-bouton[data-actif] { color: var(--nuit); }
+}
+body:not(.en-app) header.jm-entete .mm-tiroir span { background: var(--nuit); }
+body:not(.en-app) header.jm-entete :is(.bouton-espace, .jm-st) { background: rgba(255, 255, 255, .7); color: var(--nuit); border: 1px solid rgba(23, 25, 29, .1); border-radius: 999px; }
+body:not(.en-app) header.jm-entete :is(.bouton-espace, .jm-st):hover { background: #fff; border-color: rgba(23, 25, 29, .18); color: var(--nuit); }
+body:not(.en-app) header.jm-entete .bouton-espace .icone, body:not(.en-app) header.jm-entete .jm-st svg { stroke: var(--nuit); }
+body:not(.en-app) header.jm-entete .bouton-commencer { border-radius: 999px; box-shadow: 0 10px 22px -12px rgba(214, 31, 53, .7); }
+
+/* ---------- les hauts de page : clairs, posés sur les lumières (une photo garde son voile sombre) ---------- */
+body:not(.en-app) main :is(section.tete, .fs-haut:not(.fs-haut-photo)) { background: transparent !important; background-image: none !important; color: var(--nuit) !important; }
+body:not(.en-app) main .fs-haut:not(.fs-haut-photo) .fs-haut-fond { display: none !important; }
+body:not(.en-app) main :is(section.tete, .fs-haut:not(.fs-haut-photo)) :is(h1, h1 *) { color: var(--nuit) !important; }
+body:not(.en-app) main :is(section.tete, .fs-haut) h1 { font-family: var(--lum-serif) !important; font-weight: 600 !important; letter-spacing: -.025em !important; line-height: 1.06 !important; font-synthesis: style; }
+body:not(.en-app) main :is(section.tete, .fs-haut:not(.fs-haut-photo)) h1 em { color: var(--fil) !important; font-style: italic !important; }
+body:not(.en-app) main :is(section.tete, .fs-haut:not(.fs-haut-photo)) :is(.chapo, .fs-accroche, .tete-petit, p:not([class]), .ac-hero-g p, .ac-hero-g li, .ac-hero-g span, .en3-texte p) { color: var(--lum-texte) !important; }
+body:not(.en-app) main :is(section.tete, .fs-haut:not(.fs-haut-photo)) :is(b, strong) { color: var(--nuit) !important; }
+body:not(.en-app) main :is(section.tete, .fs-haut:not(.fs-haut-photo)) :is(.note-main, .tp-sur, .fs-sur) { color: var(--fil) !important; }
+body:not(.en-app) main :is(section.tete, .fs-haut:not(.fs-haut-photo)) .fil-ariane { color: #6b6f77 !important; }
+body:not(.en-app) main :is(section.tete, .fs-haut:not(.fs-haut-photo)) .fil-ariane :is(a, span) { color: #6b6f77 !important; }
+body:not(.en-app) main :is(section.tete, .fs-haut:not(.fs-haut-photo)) .fil-ariane [aria-current] { color: var(--nuit) !important; }
+body:not(.en-app) main :is(section.tete, .fs-haut:not(.fs-haut-photo)) :is(.fs-puces li, .chiffres li) { background: rgba(255, 255, 255, .62) !important; border: 1px solid rgba(255, 255, 255, .9) !important; color: #3a3d44 !important;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+body:not(.en-app) main :is(section.tete, .fs-haut:not(.fs-haut-photo)) .fs-puces .fs-puce-fort { background: #222 !important; border-color: #222 !important; color: #fff !important; }
+body:not(.en-app) main :is(section.tete, .fs-haut:not(.fs-haut-photo)) .chiffres b { color: var(--nuit) !important; }
+body:not(.en-app) main :is(section.tete, .fs-haut:not(.fs-haut-photo)) a:not(.fs-btn):not(.bouton-r):not(.bouton):not([class*="bouton"]) { color: inherit; }
+body:not(.en-app) main :is(section.tete, .fs-haut:not(.fs-haut-photo)) :is(.fs-btn-b, .bouton-blanc, .bouton-contour, .fs-btn-contour) { background: rgba(255, 255, 255, .7) !important; color: var(--nuit) !important; border-color: rgba(23, 25, 29, .14) !important; }
+body:not(.en-app) main :is(section.tete, .fs-haut:not(.fs-haut-photo)) .fs-exemple { background: rgba(255, 255, 255, .6) !important; color: #6b4a10 !important; border: 1px solid rgba(240, 190, 90, .4) !important; }
+body:not(.en-app) main :is(section.tete, .fs-haut:not(.fs-haut-photo)) :is(.sjf-par, .sjf-par a, .sjf-badges span) { color: var(--lum-texte) !important; }
+body:not(.en-app) main :is(section.tete, .fs-haut:not(.fs-haut-photo)) svg:not(.icone-pleine) { stroke: currentColor; }
+/* l'accroche manuscrite de l'accueil */
+body:not(.en-app) main .ac-pilule { color: var(--nuit) !important; }
+body:not(.en-app) main .ac-pilule b { color: var(--fil) !important; }
+
+/* ---------- les fonds de section : transparents, la page crème partout ---------- */
+body:not(.en-app) main :is(.bande, .bande-papier, .bande-blanc, .bande-sable, .fs, .cb-bande, .ac-usages, .tp-cartes-bande, .le, .en3, .rc2, .an2, .sjc) { background: transparent !important; }
+
+/* ---------- les titres : Fraunces, la fin en italique rouge ---------- */
+body:not(.en-app) main :is(h2, .fs-tt h2, .bande h2, .fs-s h2, .cb h2, .ac-usages h2, .le-texte h2) { font-family: var(--lum-serif) !important; font-weight: 600 !important; letter-spacing: -.018em !important; font-synthesis: style; }
+body:not(.en-app) main :is(h2, h3) em { font-style: italic !important; color: var(--fil); }
+body:not(.en-app) main .le-texte h3 { font-family: var(--lum-serif); font-weight: 600; letter-spacing: -.01em; }
+
+/* ---------- les cartes : en verre clair, plus arrondies ---------- */
+body:not(.en-app) main :is(.fs-carte, .le-texte, .le-faq, .fs-faq, .faq, .ac-b, .cb, .rc-atouts li, .session, .tp-carte, .sjc-carte, .le-action:not(.le-action-sombre),
+  .ac-carte, .en3-bande, .tp-bande, .encart-jeuphorie, .trois-pas li, .rc2-etapes li, .bref, .explorer, .cadre.explorer, .le-som, .fs-ruban, .rc2-ruban, .fs-porte, .rc2-formules, .rc2-tableau, .ac a.ac-l, .an2-cartes .ac a) {
+  background-color: var(--lum-verre) !important; border-color: var(--lum-verre-bord) !important;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: var(--lum-ombre) !important; }
+body:not(.en-app) main :is(.fs-carte, .le-texte, .ac-b, .cb, .tp-carte, .sjc-carte, .le-som, .fs-ruban, .rc2-ruban, .fs-porte, .rc2-formules, .session) { border-radius: 20px !important; }
+/* l'encart d'action de la colonne (guides, fiches) : une carte de verre, le bouton reste rouge */
+body:not(.en-app) main .le-action { background: var(--lum-verre) !important; color: var(--nuit) !important; border: 1px solid var(--lum-verre-bord);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: var(--lum-ombre) !important; border-radius: 20px !important; }
+body:not(.en-app) main .le-action::before { background: radial-gradient(ellipse 240px 180px at 100% 0%, rgba(238, 138, 47, .16), transparent 70%); }
+body:not(.en-app) main .le-action .le-action-t { font-family: var(--lum-serif); font-size: 1.3rem; color: var(--nuit); }
+body:not(.en-app) main .le-action p:not(.fs-sur):not(.le-action-t) { color: var(--lum-texte); }
+body:not(.en-app) main .le-action .fs-sur { color: var(--fil); }
+body:not(.en-app) main .le-action .le-action-2 { color: var(--nuit); text-decoration-color: rgba(23, 25, 29, .3); }
+/* la carte de fin (« Prêt à… ») reste foncée, en accent, plus arrondie ; son titre en Fraunces */
+body:not(.en-app) main :is(.rc2-fin, .en2-calc) { border-radius: 24px !important; }
+body:not(.en-app) main .rc2-fin h2 { font-family: var(--lum-serif) !important; }
+/* le bouton clair d'un haut foncé devient un bouton de verre */
+body:not(.en-app) main :is(section.tete, .fs-haut:not(.fs-haut-photo)) .lc2-btn-clair { color: var(--nuit) !important; background: rgba(255, 255, 255, .7) !important; border-color: rgba(23, 25, 29, .14) !important; }
+
+/* ---------- les boutons : arrondis, comme sur le téléphone ---------- */
+body:not(.en-app) main :is(.fs-btn, .bouton, .bouton-r, .bouton-blanc, .bouton-contour, .fs-btn-b) { border-radius: 999px !important; }
+body:not(.en-app) main :is(.fs-btn-r, .bouton-r, .fs-btn:not(.fs-btn-b):not(.fs-btn-contour)) { box-shadow: 0 12px 24px -14px rgba(214, 31, 53, .75); }
+
+/* ---------- le pied de page : clair, dans une grande carte de verre ---------- */
+body:not(.en-app) footer.pied { background: transparent !important; color: var(--nuit) !important; border-top: 0 !important; box-shadow: none !important; padding: 40px 0 28px !important; }
+body:not(.en-app) footer.pied::before, body:not(.en-app) footer.pied::after { display: none !important; }
+body:not(.en-app) footer.pied .ft-in { padding: 40px 44px 26px; background: rgba(255, 255, 255, .6); border: 1px solid rgba(255, 255, 255, .9); border-radius: 28px;
+  box-shadow: var(--lum-ombre); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+body:not(.en-app) .ft :is(.ft-hero, .ft-explore, .ft-groupe) { border-color: rgba(23, 25, 29, .08) !important; }
+body:not(.en-app) .ft .ft-brand-logo .logo-titre { color: var(--nuit); }
+body:not(.en-app) .ft .logo-n .lm-c { display: none; }
+body:not(.en-app) .ft .logo-n .lm-s { display: block; }
+body:not(.en-app) .ft .logo-mot { color: var(--nuit) !important; }
+body:not(.en-app) .ft .logo-mot em { color: var(--fil) !important; }
+body:not(.en-app) .ft .ft-brand-desc { color: var(--lum-texte); }
+body:not(.en-app) .ft :is(.ft-brand-note, .ft-panel-hint, .ft-cp) { color: #7a7e86; }
+body:not(.en-app) .ft .ft-cat-t { color: var(--fil); }
+body:not(.en-app) .ft .ft-cat a { color: #3a3d44; }
+body:not(.en-app) .ft .ft-cat a:hover { color: var(--fil); }
+body:not(.en-app) .ft .ft-cat a::after { background: var(--fil); }
+body:not(.en-app) .ft .ft-cat a.ft-cat-more, body:not(.en-app) .ft .ft-see-all { color: var(--fil); }
+body:not(.en-app) .ft .ft-explore-h { font-family: var(--lum-serif); font-weight: 600; color: var(--nuit); }
+body:not(.en-app) .ft .ft-explore-h em { color: var(--fil); font-style: italic !important; }
+body:not(.en-app) .ft .ft-explore-h svg { stroke: var(--fil); }
+body:not(.en-app) .ft .ft-tab { background: rgba(255, 255, 255, .7); border-color: rgba(23, 25, 29, .1); color: #3a3d44; }
+body:not(.en-app) .ft .ft-tab:hover { background: #fff; color: var(--nuit); }
+body:not(.en-app) .ft .ft-tab.on { background: #222; border-color: #222; color: #fff; }
+body:not(.en-app) .ft .ft-groupe-t { color: #7a7e86; }
+body:not(.en-app) .ft .ft-chips a { background: rgba(255, 255, 255, .65); color: #3a3d44; border-color: rgba(23, 25, 29, .06); border-radius: 999px; }
+body:not(.en-app) .ft .ft-chips a:hover { color: var(--fil); border-color: rgba(214, 31, 53, .3); background: #fff; }
+body:not(.en-app) .ft .ft-legal a { color: #6b6f77; }
+body:not(.en-app) .ft .ft-legal a:hover { color: var(--fil); }
+
+/* ---------- retouches de lisibilité sur les hauts clairs ---------- */
+body:not(.en-app) main :is(section.tete, .fs-haut:not(.fs-haut-photo)) .fs-qui, body:not(.en-app) main :is(section.tete, .fs-haut:not(.fs-haut-photo)) .fs-qui span { color: var(--lum-texte) !important; }
+body:not(.en-app) main :is(section.tete, .fs-haut:not(.fs-haut-photo)) .fs-qui a { color: var(--nuit) !important; }
+body:not(.en-app) main :is(section.tete, .fs-haut:not(.fs-haut-photo)) .fs-verifiee { color: #1f7a4d !important; }
+body:not(.en-app) main :is(section.tete, .fs-haut:not(.fs-haut-photo)) .fs-verifiee svg { stroke: #1f7a4d; }
+body:not(.en-app) main :is(.fs-btn-r, .bouton-r) { border-color: transparent !important; }
+
+/* ---------- les icônes 3D en couleur (Fluent Emoji, MIT : statique/illus/icones/), comme sur le téléphone ---------- */
+body:not(.en-app) main .cartes-liens a::before, body:not(.en-app) main .rc2-ruban > li::before, body:not(.en-app) main #usages .fs-porte-t::before {
+  content: ""; display: block; width: 40px; height: 40px; margin-bottom: 12px; border-radius: 12px; background: rgba(255, 255, 255, .85) center / 26px no-repeat;
+  box-shadow: 0 6px 16px -10px rgba(23, 25, 29, .35); }
+body:not(.en-app) main .cartes-liens a[href="/se-former/bafa/"]::before { background-image: url("/illus/icones/bafa.png"); }
+body:not(.en-app) main .cartes-liens a[href="/se-former/bafd/"]::before { background-image: url("/illus/icones/bafd.png"); }
+body:not(.en-app) main .cartes-liens a[href="/se-former/surveillant-de-baignade/"]::before { background-image: url("/illus/icones/bsb.png"); }
+body:not(.en-app) main .cartes-liens a[href="/se-former/psc1/"]::before { background-image: url("/illus/icones/psc.png"); }
+body:not(.en-app) main .cartes-liens a[href="/se-former/cpjeps/"]::before { background-image: url("/illus/icones/cpjeps.png"); }
+body:not(.en-app) main .cartes-liens a[href="/se-former/bpjeps/"]::before { background-image: url("/illus/icones/bpjeps.png"); }
+body:not(.en-app) main .cartes-liens a[href="/se-former/dejeps/"]::before { background-image: url("/illus/icones/dejeps.png"); }
+body:not(.en-app) main .cartes-liens a[href="/se-former/desjeps/"]::before { background-image: url("/illus/icones/desjeps.png"); }
+body:not(.en-app) main .cartes-liens a[href="/se-former/quelle-formation-choisir/"]::before { background-image: url("/illus/icones/idee.png"); }
+body:not(.en-app) main .cartes-liens a[href="/se-former/etapes-du-bafa/"]::before { background-image: url("/illus/icones/agenda.png"); }
+body:not(.en-app) main .cartes-liens a[href="/se-former/financer-son-bafa/"]::before { background-image: url("/illus/icones/argent.png"); }
+body:not(.en-app) main .cartes-liens a[href="/se-former/s-inscrire-a-une-formation/"]::before { background-image: url("/illus/icones/fiche.png"); }
+body:not(.en-app) main .cartes-liens a[href="/se-former/questions-frequentes/"]::before { background-image: url("/illus/icones/bulle.png"); }
+body:not(.en-app) main .rc2-ruban > li:nth-child(1)::before { background-image: url("/illus/icones/tout.png"); }
+body:not(.en-app) main .rc2-ruban > li:nth-child(2)::before { background-image: url("/illus/icones/structure.png"); }
+body:not(.en-app) main .rc2-ruban > li:nth-child(3)::before { background-image: url("/illus/icones/benevole.png"); }
+body:not(.en-app) main .rc2-ruban > li:nth-child(4)::before { background-image: url("/illus/icones/budget.png"); }
+body:not(.en-app) main .rc2-ruban > li::before { width: 34px; height: 34px; margin-bottom: 10px; background-size: 22px; }
+body:not(.en-app) main #usages .fs-porte-t { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
+body:not(.en-app) main #usages .fs-porte-t::before { grid-row: span 2; margin: 0; }
+body:not(.en-app) main #usages .fs-porte:nth-child(1) .fs-porte-t::before { background-image: url("/illus/icones/animateur.png"); }
+body:not(.en-app) main #usages .fs-porte:nth-child(2) .fs-porte-t::before { background-image: url("/illus/icones/sejours.png"); }
+
+/* ---------- les titres des cartes en Fraunces ---------- */
+body:not(.en-app) main :is(.cartes-liens b, .fs-carte h3, .fs-porte-t h3, .ac-carte h3, .ac-b h3, .ac-usages h3, .tp-carte h3, .sjc-carte h3, .rc2-etapes h3, .trois-pas h3, .rc2-ruban b) { font-family: var(--lum-serif) !important; font-weight: 600 !important; letter-spacing: -.01em; }
+body:not(.en-app) main .cartes-liens a::before { width: 52px; height: 52px; border-radius: 16px; background-size: 32px; }
+body:not(.en-app) main #usages .fs-porte-t::before { width: 48px; height: 48px; border-radius: 14px; background-size: 30px; }
+body:not(.en-app) main .rc2-ruban > li::before { width: 40px; height: 40px; background-size: 26px; }
+/* les chiffres du haut ne touchent plus la recherche */
+body:not(.en-app) main section.tete .chiffres { margin-bottom: 24px !important; }

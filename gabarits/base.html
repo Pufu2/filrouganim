@@ -16,7 +16,7 @@
 <meta property="og:url" content="{{ url_complete }}">
 <meta property="og:locale" content="fr_FR">
 <meta name="theme-color" content="#ffffff" media="(max-width: 700px)">
-<meta name="theme-color" content="#17191d">
+<meta name="theme-color" content="#f6f4ef">
 {% if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
 <link rel="icon" href="{{ statique('favicon.png') }}" type="image/png">
 <link rel="apple-touch-icon" href="{{ statique('apple-touch-icon.png') }}">
@@ -32,11 +32,13 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
 <link rel="stylesheet" href="{{ statique('css/site.css') }}">
 <link rel="stylesheet" href="{{ statique('css/da.css') }}">
 <link rel="stylesheet" href="{{ statique('css/telephone.css') }}" media="(max-width: 700px)">
+<link rel="stylesheet" href="{{ statique('css/lumiere.css') }}" media="(min-width: 701px)">
 {% if fil_jsonld %}<script type="application/ld+json">{{ fil_jsonld | safe }}</script>{% endif %}
 {% block schema %}{% endblock %}
 <link rel="alternate" type="application/rss+xml" title="Fil Roug'Anim : le blog" href="{{ lien('/blog/rss.xml') }}">
 </head>
 <body>
+<div class="lum-fond" aria-hidden="true"><span class="lum-a"></span><span class="lum-b"></span><span class="lum-c"></span></div>
 <a class="evitement" href="#contenu">Aller au contenu</a>
 <header class="entete jm-entete">
   <div class="cadre entete-cadre jm-barre">

@@ -185,3 +185,19 @@ bouger. La barre du haut et la feuille de recherche sont dans `gabarits/telephon
   L'administration a sur téléphone la même barre du bas (QG, À vérifier, logo = Vue d'ensemble, Membres, Menu : créée par
   telephone-espace.js, compte.js n'en fait pas pour elle) et ses rubriques en tuiles sous le « Bonjour » de la vue d'ensemble.
 
+
+## 8. L'ordinateur : le style « lumière »
+
+Depuis décembre 2026, l'ordinateur reprend la direction artistique du téléphone (§ 7, style « lumière »). Tout est dans
+`statique/css/lumiere.css`, chargée seulement au-dessus de 700px (`media="(min-width: 701px)"` dans `base.html`) : le
+téléphone garde `telephone.css`. Mon espace (`body.en-app`) n'est pas concerné. Aucun contenu n'est retiré : seule l'apparence change.
+
+- **Fond crème** #f6f4ef et **trois lumières floues** (rouge, orange, rose) qui dérivent derrière le haut (`.lum-fond` dans `base.html`).
+- **La barre du menu** : une pilule de verre blanc (flou), le logo foncé avec « Anim » en rouge, « Mon espace » et les chiffres en ronds de verre.
+- **Les hauts de page** : clairs, sans bandeau sombre (une photo garde son voile) ; titre en **Fraunces**, la fin en *italique rouge* ;
+  pastilles en verre, la première en noir ; les illustrations du haut en version claire (`statique/illus/<nom>.svg`).
+- **Les titres** de section et de carte en Fraunces ; **les cartes** en verre (blanc translucide, flou, rayon 20px, ombre douce).
+- **Les boutons** en pilule (rayon complet), le rouge avec une ombre rouge douce.
+- **Les icônes 3D en couleur** (Fluent Emoji, MIT, `statique/illus/icones/`) sur les cartes des formations, les repères et les usages des structures.
+- **L'encart d'action** des guides devient une carte de verre ; la carte de fin des pages (« Prêt à… ») reste foncée, en accent.
+- **Le pied de page** : clair, dans une grande carte de verre, onglets et villes en pastilles.
