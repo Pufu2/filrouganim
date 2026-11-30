@@ -143,7 +143,7 @@
       candidatures: { sur: "Espace animateur", t: "Mes candidatures", em: "", p: "Chaque offre à laquelle vous avez postulé, et où en est la réponse. La structure vous écrit directement quand elle est intéressée.",
                       actions: [], guide: ["Préparer son entretien", "/trouver-un-poste/preparer-son-entretien/"], resume: null },
       demandes: { sur: "Espace animateur", t: "Mes demandes", em: "", p: "Décrivez le poste que vous cherchez : votre demande part chez les 3 structures les plus proches, qui vous répondent par e-mail.",
-                  actions: [["Nouvelle demande", L.lien_demande, 2]], guide: null, resume: null },
+                  actions: [["Décrire ce que je cherche", L.lien_demande, 2]], guide: null, resume: null },
       offres: { sur: "Espace animateur", t: "Offres pour moi", em: "", p: "Les offres en ligne dans votre département et là où vous pouvez travailler. Vous postulez en un clic, avec votre profil.",
                 actions: [["Toutes les offres du site", L.lien_offre, 2]], guide: ["Trouver son stage pratique", "/trouver-un-poste/trouver-son-stage-pratique/"], resume: null }
     }[nom];
@@ -163,7 +163,8 @@
     var acts = el("div", "co-e-actions");
     (d.actions || []).forEach(function (a, i) {
       var b;
-      if (a[2] === 2) { b = el("a", i === 0 ? "bouton-r" : "bouton-blanc", a[0]); b.href = a[1]; if (/^http/.test(a[1]) && a[1].indexOf(location.host) < 0) { b.target = "_blank"; b.rel = "noopener"; } }
+      if (a[2] === 2) { b = el("a", i === 0 ? "bouton-r" : "bouton-blanc", a[0]); b.href = a[1]; if (a[1] === L.lien_offre && nom === "offres") b.setAttribute("data-sortie", "");  // déjà sur « Offres pour moi » : la vraie page des offres
+        if (/^http/.test(a[1]) && a[1].indexOf(location.host) < 0) { b.target = "_blank"; b.rel = "noopener"; } }
       else if (a[2] === 1) { b = el("button", i === 0 ? "bouton-r" : "bouton-blanc", a[0]); b.type = "button"; b.addEventListener("click", function () { var c = v.querySelector(a[1]); if (c) { c.click(); var bl = c.closest("[data-onglet]"); if (bl) allerA(bl.id); } }); }
       else { b = el("button", i === 0 ? "bouton-r" : "bouton-blanc", a[0]); b.type = "button"; b.dataset.ongletVers = a[1]; }
       acts.appendChild(b);
