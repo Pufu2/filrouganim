@@ -458,6 +458,7 @@
       while (x && !x.classList.contains("co-groupe") && !x.classList.contains("co-moi")) { var y = x.nextElementSibling; corps.appendChild(x); x = y; }
       if (!corps.children.length) return;
       var b = el("button", "tel-gr-t"); b.type = "button"; b.setAttribute("aria-expanded", "false");
+      var ic0 = corps.querySelector('[data-onglet-vers]:not([data-onglet-vers="tableau"]):not([data-onglet-vers="accueil"]) svg'); if (ic0) b.appendChild(ic0.cloneNode(true)).classList.add("tel-gr-ic");
       b.appendChild(el("span", null, g.textContent.trim()));
       b.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
       b.addEventListener("click", function () { var o = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", o ? "true" : "false"); corps.hidden = !o; });
@@ -508,6 +509,8 @@
     // la page ouverte n'a pas d'icône dans la barre (ouverte depuis le menu) : c'est le ☰ qui s'allume
     Array.prototype.forEach.call(document.querySelectorAll(".app-dock:not([hidden])"), function (dk) {
       var m = dk.querySelector(".app-dock-menu"); if (!m) return;
+      // l'icône de l'onglet ouvert (même pour l'administration, dont le menu marque aussi l'espace ouvert)
+      Array.prototype.forEach.call(dk.querySelectorAll("[data-dock]"), function (d) { if (cour && d.dataset.dock === cour.dataset.ongletVers) d.setAttribute("aria-current", "page"); else d.removeAttribute("aria-current"); });
       m.classList.toggle("tel-actif", !dk.querySelector("[data-dock][aria-current]"));
     });
     // l'administrateur dans un autre espace : le retour à l'administration, dans le menu ☰ (à la place du gros bandeau)
