@@ -1785,3 +1785,16 @@ html.tel-cj main .cj-onglet { color: #17191d !important; }
 html.tel-cj main :is(.rc2-fin, .tp-appel, [class*="cj-fin"]) :is(h2, h2 *:not(em)) { color: #fff !important; }
 html.tel-cj main .cj-fil > li > :not(.cj-f-carte) { white-space: normal; word-break: normal; }
 html.tel-cj main .cj-fil > li:last-child > .cj-f-carte:not(:has(.cj-f-t)) { display: block !important; text-align: center; font-size: 13px; color: #8a8e95; border-style: dashed !important; }
+/* « Les chiffres », à l'essentiel : les postes et les 3 dernières demandes ; pas la liste par département ni le détail des compteurs */
+html.tel-cj main .cj-deux > div:last-child, html.tel-cj main #cj-compteurs, html.tel-cj main #demandes .cj-aide-t, html.tel-cj main #cj-familles-deps { display: none !important; }
+html.tel-cj main .cj-fil > li:last-child:has(> .cj-f-carte:not(:has(.cj-f-t))) { display: none !important; }
+html.tel-cj main .cj-citation p { display: none !important; }
+html.tel-cj main .cj-citation { padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.tel-cj main .cj-citation .bouton-r { display: flex !important; justify-content: center; width: 100%; }
+html.tel-cj main #google .cj-cherche-aide { display: none !important; }
+/* Google, à l'essentiel : le résultat de la ville (sans les 9 lignes grises), les 3 chiffres sur une ligne */
+html.tel-cj main #cj-serp ol > li:not(:first-child), html.tel-cj main #cj-serp > :is(ol, ul) > li:not(:first-child), html.tel-cj main .cj-serp-faux { display: none !important; }
+html.tel-cj main #cj-trois { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; }
+html.tel-cj main #cj-trois > * { padding: 12px !important; margin: 0 !important; text-align: center; }
+html.tel-cj main #cj-trois b { font-size: 1.4rem !important; }
+html.tel-cj main #google .cj-google ~ p, html.tel-cj main #google .cj-aide-t:not(.cj-cherche-aide) { display: none !important; }

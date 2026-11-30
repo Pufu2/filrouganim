@@ -406,16 +406,25 @@
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   if (document.querySelector("main .cj-tete")) {
     R.classList.add("tel-cj");
+    // la liste est redessinée par la page (filtres par poste) : on remet le masquage à chaque fois
+    var ouvertes = {};
     function raccourcir(liste, n, mot) {
-      if (!liste || liste.dataset.telCourt) return;
-      var items = liste.children; if (items.length <= n) return;
-      liste.dataset.telCourt = "1";
-      Array.prototype.forEach.call(items, function (x, i) { if (i >= n) x.classList.add("tel-cache-plus"); });
-      var b = el("button", "tel-plus", "Voir les " + items.length + " " + mot); b.type = "button";
-      b.addEventListener("click", function () { Array.prototype.forEach.call(liste.querySelectorAll(".tel-cache-plus"), function (x) { x.classList.remove("tel-cache-plus"); }); b.remove(); });
-      liste.parentNode.insertBefore(b, liste.nextSibling);
+      if (!liste) return;
+      var items = Array.prototype.filter.call(liste.children, function (x) { return x.querySelector(".cj-f-t, span, b") || x.tagName === "LI"; });
+      var b = liste.nextElementSibling && liste.nextElementSibling.classList.contains("tel-plus") ? liste.nextElementSibling : null;
+      if (ouvertes[liste.id] || items.length <= n) { Array.prototype.forEach.call(liste.children, function (x) { x.classList.remove("tel-cache-plus"); }); if (b) b.remove(); return; }
+      items.forEach(function (x, i) { x.classList.toggle("tel-cache-plus", i >= n); });
+      if (!b) {
+        b = el("button", "tel-plus"); b.type = "button";
+        b.addEventListener("click", function () { ouvertes[liste.id] = true; raccourcir(liste, n, mot); });
+        liste.parentNode.insertBefore(b, liste.nextSibling);
+      }
+      b.textContent = "Voir les " + items.length + " " + mot;
     }
-    function regarder() { raccourcir(document.getElementById("cj-fil"), 5, "demandes"); raccourcir(document.getElementById("cj-villes"), 8, "villes"); }
+    function regarder() { raccourcir(document.getElementById("cj-fil"), 3, "demandes"); raccourcir(document.getElementById("cj-villes"), 5, "villes"); }
+    ["cj-fil", "cj-villes"].forEach(function (id) {
+      var l = document.getElementById(id); if (l) new MutationObserver(function () { clearTimeout(l._t); l._t = setTimeout(regarder, 30); }).observe(l, { childList: true });
+    });
     setTimeout(regarder, 300); setTimeout(regarder, 1500);
   }
   // l'onglet Structures (/recruter/) : la case « Les chiffres du site », juste sous les 4 repères
