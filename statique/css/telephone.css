@@ -1955,32 +1955,30 @@ html.tel-espace .sj-nav > .tel-sj-prec { grid-area: prec !important; justify-sel
 html.tel-espace .sj-nav > .tel-sj-brouil { grid-area: brouil !important; box-shadow: none !important; justify-self: end !important; min-height: 36px !important; padding: 0 4px !important; border: 0 !important; background: none !important; font-size: 13px !important; text-decoration: underline; text-underline-offset: 3px; color: #5d636b !important; }
 html.tel-espace .sj-nav:not(:has(.tel-sj-prec)) > .bouton-r { grid-column: 1 / -1 !important; }
 
-/* ===== tous les formulaires en étapes : le même en-tête (telephone.js, tel-pas) — « Étape n sur N », le nom de l'étape en
-   grand, la barre en segments (on touche un segment déjà fait pour y revenir), et « Toutes les étapes » qui déplie la liste ===== */
+/* ===== tous les formulaires en étapes : le même en-tête, copié des parcours d'Airbnb — une barre fine, « Étape n sur N »
+   (on le touche : la liste des étapes monte du bas, pour revenir à une étape déjà faite), puis le titre de l'étape ===== */
 .tel-pas { margin: 0 0 12px; padding: 16px 18px; border: 1px solid rgba(255, 255, 255, .9); border-radius: 20px; background: rgba(255, 255, 255, .82); }
 .sj-plan > .tel-pas, form > .tel-pas { margin: 0 0 14px; padding: 0; border: 0; background: none; }
-.tel-pas-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.tel-pas-n { margin: 0; font: 700 11px/1.3 "Satoshi", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #8a8e95; }
-.tel-pas-tout { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 4px 0 12px; border: 1.5px solid rgba(23, 25, 29, .1); border-radius: 99px; background: #fff; font: 600 12.5px/1 "Satoshi", sans-serif; color: #17191d; }
-.tel-pas-tout svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
-.tel-pas-ouvert .tel-pas-tout svg { transform: rotate(180deg); }
-.tel-pas-t { margin: 6px 0 12px !important; font: 900 1.35rem/1.2 "Satoshi", sans-serif !important; color: #17191d !important; }
-.tel-pas-barre { display: flex; gap: 4px; }
-.tel-pas-s { flex: 1; height: 22px; padding: 0; border: 0; background: none; position: relative; }
-.tel-pas-s::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 4px; border-radius: 4px; background: #ece7df; }
-.tel-pas-s.tel-fait::before { background: #d61f35; }
-.tel-pas-s.tel-ici::before { background: #d61f35; top: 8px; height: 6px; }
-.tel-pas-liste { display: none; margin: 10px 0 0; padding: 0; list-style: none; border-top: 1px solid rgba(23, 25, 29, .07); }
-.tel-pas-ouvert .tel-pas-liste { display: block; }
-.tel-pas-liste li { border-bottom: 1px solid rgba(23, 25, 29, .07); }
-.tel-pas-liste li:last-child { border-bottom: 0; }
-.tel-pas-liste button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 2px; border: 0; background: none; text-align: left; font: 500 14.5px/1.3 "Satoshi", sans-serif; color: #17191d; }
-.tel-pas-liste button:disabled { color: #a9adb3; }
-.tel-pas-liste i { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #f1ece3; font: 700 12px/1 "Satoshi", sans-serif; font-style: normal; color: #5d636b; }
-.tel-pas-liste .tel-fait i { background: #d61f35; color: #fff; }
-.tel-pas-liste .tel-ici i { background: #17191d; color: #fff; }
-.tel-pas-liste .tel-ici span { font-weight: 700; }
-.tel-pas-liste em { margin-left: auto; font: 600 12px/1 "Satoshi", sans-serif; font-style: normal; color: #8a8e95; }
+.tel-pas-barre { height: 4px; border-radius: 4px; background: #ece7df; overflow: hidden; }
+.tel-pas-barre > span { display: block; height: 100%; border-radius: 4px; background: #17191d; transition: width .3s; }
+.tel-pas-n { display: inline-flex; align-items: center; gap: 2px; margin: 12px 0 0 -2px; padding: 2px; border: 0; background: none; font: 600 13px/1.3 "Satoshi", sans-serif; color: #6c7077; }
+.tel-pas-n svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tel-pas-t { margin: 2px 0 0 !important; font: 800 1.3rem/1.25 "Satoshi", sans-serif !important; color: #17191d !important; }
+.tel-pas-voile { position: fixed; inset: 0; z-index: 100000; background: rgba(0, 0, 0, .4); opacity: 0; transition: opacity .2s; }
+.tel-pas-voile.tel-on { opacity: 1; }
+.tel-pas-feuille { position: fixed; left: 0; right: 0; bottom: 0; z-index: 100001; max-height: 75vh; overflow-y: auto; padding: 6px 20px calc(16px + env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; background: #fff; transform: translateY(100%); transition: transform .22s cubic-bezier(.2, 0, 0, 1); }
+.tel-pas-feuille.tel-on { transform: none; }
+.tel-pas-fh { display: flex; align-items: center; justify-content: space-between; min-height: 52px; border-bottom: 1px solid rgba(23, 25, 29, .08); }
+.tel-pas-fh p { margin: 0; font: 700 16px/1.3 "Satoshi", sans-serif; color: #17191d; }
+.tel-pas-x { display: grid; place-items: center; width: 36px; height: 36px; margin-right: -8px; border: 0; border-radius: 50%; background: none; }
+.tel-pas-x svg { width: 20px; height: 20px; fill: none; stroke: #17191d; stroke-width: 2; stroke-linecap: round; }
+.tel-pas-liste { margin: 0; padding: 4px 0 0; list-style: none; }
+.tel-pas-liste button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 0; border: 0; background: none; text-align: left; font: 500 15px/1.3 "Satoshi", sans-serif; color: #17191d; }
+.tel-pas-liste button:disabled { color: #b4b8be; }
+.tel-pas-liste i { flex: none; width: 20px; font: 600 13px/1 "Satoshi", sans-serif; font-style: normal; color: #8a8e95; text-align: center; }
+.tel-pas-liste .tel-ici button { font-weight: 700; }
+.tel-pas-liste .tel-ici i { color: #17191d; }
+.tel-pas-liste button > svg { width: 18px; height: 18px; margin-left: auto; fill: none; stroke: #17191d; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 /* ce que l'en-tête remplace */
 .tel-pas ~ .as-tete, .tel-pas + .as-tete, .tel-pas + .as-tete + .as-barre, .tel-pas ~ .as-onglets { display: none !important; }
 .sj-plan:has(> .tel-pas) .sj-plan-n, .sj-plan .sj-fil, .sj-plan .tel-sj-ici, .sj-plan .tel-sj-barre { display: none !important; }
@@ -1997,8 +1995,8 @@ html.tel-espace .assistant .as-pied :is(.as-suivant, .as-fin) { max-width: none 
 html.tel-espace .assistant .tel-pas ~ .as-onglets { display: none !important; }
 /* dans les assistants, l'en-tête est posé à plat dans la carte (pas de carte dans la carte) */
 .assistant > .tel-pas { margin: 0 0 16px !important; padding: 0 !important; border: 0 !important; background: none !important; }
-html.tel-espace .assistant:not(.as-parcours) > .tel-pas { padding: 16px 18px !important; border: 1px solid rgba(255, 255, 255, .9) !important; border-radius: 20px !important; background: rgba(255, 255, 255, .82) !important; }
-.tel-pas-tout { flex: none; white-space: nowrap; }
+html.tel-espace .assistant:not(.as-parcours) > .tel-pas { margin: 0 2px 14px !important; }
+.tel-pas:has(+ .as-tete) .tel-pas-t { display: none !important; }  /* les assistants : la question de l'étape sert de titre */
 /* les cases à cocher des fiches : des pastilles, comme dans le séjour */
 html.tel-espace .assistant .cases { display: flex !important; flex-wrap: wrap; gap: 8px !important; }
 html.tel-espace .assistant .cases > label { display: inline-flex !important; align-items: center; min-height: 40px; margin: 0 !important; padding: 0 14px !important; border: 1.5px solid rgba(23, 25, 29, .12) !important; border-radius: 99px !important; background: #fff !important; box-shadow: none !important; font-size: 14px !important; cursor: pointer; }

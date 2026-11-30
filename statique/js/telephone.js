@@ -454,30 +454,38 @@
     var p = hote.querySelector(':scope > .tel-pas[data-cle="' + cle + '"]');
     var etat = titres.join("|") + "#" + ici + "#" + titres.map(function (t, i) { return ok(i) ? 1 : 0; }).join("");
     if (p && p.dataset.etat === etat) return;
-    var ouvert = p && p.classList.contains("tel-pas-ouvert");
     if (!p) { p = el("div", "tel-pas"); p.dataset.cle = cle; hote.insertBefore(p, avant || null); }
     p.dataset.etat = etat; p.textContent = "";
-    var h = el("div", "tel-pas-h");
-    h.appendChild(el("p", "tel-pas-n", (mot || "Étape") + " " + (ici + 1) + " sur " + titres.length));
-    var tout = el("button", "tel-pas-tout"); tout.type = "button"; tout.setAttribute("aria-expanded", ouvert ? "true" : "false");
-    tout.appendChild(el("span", null, "Toutes les étapes"));
-    tout.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
-    h.appendChild(tout); p.appendChild(h);
+    // comme les parcours d'Airbnb : une barre fine, « Étape n sur N » qui ouvre la liste dans une feuille, le titre
+    var barre = el("div", "tel-pas-barre"), plein = el("span"); plein.style.width = Math.round(100 * (ici + 1) / titres.length) + "%";
+    barre.appendChild(plein); p.appendChild(barre);
+    var n = el("button", "tel-pas-n"); n.type = "button"; n.setAttribute("aria-haspopup", "dialog");
+    n.appendChild(el("span", null, (mot || "Étape") + " " + (ici + 1) + " sur " + titres.length));
+    n.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
+    p.appendChild(n);
     p.appendChild(el("p", "tel-pas-t", titres[ici]));
-    var barre = el("div", "tel-pas-barre"), liste = el("ol", "tel-pas-liste");
+    n.addEventListener("click", function () { feuille(titres, ici, ok, aller, mot); });
+  }
+  // la liste des étapes, dans une feuille qui monte du bas (on ne la voit que si on la demande)
+  function feuille(titres, ici, ok, aller, mot) {
+    var voile = el("div", "tel-pas-voile"), f = el("div", "tel-pas-feuille");
+    f.setAttribute("role", "dialog"); f.setAttribute("aria-modal", "true"); f.setAttribute("aria-label", "Les étapes");
+    var h = el("div", "tel-pas-fh"); h.appendChild(el("p", null, mot === "Partie" ? "Aller à une partie" : "Revenir à une étape"));
+    var x = el("button", "tel-pas-x"); x.type = "button"; x.setAttribute("aria-label", "Fermer");
+    x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'; h.appendChild(x); f.appendChild(h);
+    var ol = el("ol", "tel-pas-liste");
+    function fermer() { f.classList.remove("tel-on"); voile.classList.remove("tel-on"); setTimeout(function () { f.remove(); voile.remove(); }, 220); }
     titres.forEach(function (t, i) {
-      var etatI = i < ici ? "tel-fait" : i === ici ? "tel-ici" : "";
-      var s = el("button", "tel-pas-s " + etatI); s.type = "button"; s.setAttribute("aria-label", "Étape " + (i + 1) + " : " + t);
-      s.disabled = i !== ici && !ok(i); barre.appendChild(s);
-      var li = el("li", etatI), b = el("button"); b.type = "button"; b.disabled = i !== ici && !ok(i);
-      b.appendChild(el("i", null, i < ici ? "✓" : String(i + 1))); b.appendChild(el("span", null, t));
-      if (i === ici) b.appendChild(el("em", null, "ici"));
-      li.appendChild(b); liste.appendChild(li);
-      [s, b].forEach(function (x) { x.addEventListener("click", function () { p.classList.remove("tel-pas-ouvert"); if (i !== ici) { aller(i); setTimeout(tous, 80); } }); });
+      var li = el("li", i < ici ? "tel-fait" : i === ici ? "tel-ici" : ""), b = el("button"); b.type = "button"; b.disabled = i !== ici && !ok(i);
+      b.appendChild(el("i", null, String(i + 1))); b.appendChild(el("span", null, t));
+      if (i < ici) b.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>');
+      b.addEventListener("click", function () { fermer(); if (i !== ici) { aller(i); setTimeout(tous, 80); } });
+      li.appendChild(b); ol.appendChild(li);
     });
-    p.appendChild(barre); p.appendChild(liste);
-    p.classList.toggle("tel-pas-ouvert", !!ouvert);
-    tout.addEventListener("click", function () { var o = !p.classList.contains("tel-pas-ouvert"); p.classList.toggle("tel-pas-ouvert", o); tout.setAttribute("aria-expanded", o ? "true" : "false"); });
+    f.appendChild(ol);
+    voile.addEventListener("click", fermer); x.addEventListener("click", fermer);
+    document.body.appendChild(voile); document.body.appendChild(f);
+    requestAnimationFrame(function () { voile.classList.add("tel-on"); f.classList.add("tel-on"); });
   }
 
   // un formulaire en blocs (fieldsets) devient un formulaire en étapes, avec Retour / Continuer en bas
