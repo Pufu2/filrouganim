@@ -3,7 +3,7 @@
    La direction artistique du téléphone (telephone.css, « lumière ») reprise sur grand écran : fond crème, lumières floues
    rouge / orange / rose derrière le haut, barre de menu en verre, hauts de page clairs (sauf sur une photo), titres en
    Fraunces avec la fin en italique rouge, cartes en verre, boutons arrondis. Chargée seulement au-dessus de 700px
-   (base.html) : le téléphone garde telephone.css. Mon espace (body.en-app) n'est pas concerné.
+   (base.html) : le téléphone garde telephone.css. Mon espace (body.en-app) a sa propre partie, à la fin.
    ========================================================================================= */
 :root { --lum-fond: #f6f4ef; --lum-verre: rgba(255, 255, 255, .74); --lum-verre-bord: rgba(255, 255, 255, .9);
   --lum-ombre: 0 1px 2px rgba(0, 0, 0, .03), 0 14px 32px -22px rgba(23, 25, 29, .38); --lum-texte: #4a4e56; --lum-serif: "Fraunces", Georgia, serif; }
@@ -13,7 +13,7 @@ body:not(.en-app) main#contenu { position: relative; z-index: 1; }
 
 /* ---------- les lumières : trois halos flous qui dérivent derrière le haut ---------- */
 .lum-fond { position: absolute; z-index: 0; left: 0; right: 0; top: 0; height: 820px; overflow: hidden; pointer-events: none; }
-body.en-app .lum-fond { display: none; }
+/* (Mon espace : les lumières passent en fond fixe, voir plus bas) */
 .lum-fond span { position: absolute; border-radius: 50%; filter: blur(40px); animation: lum-derive 22s ease-in-out infinite alternate; }
 .lum-fond .lum-a { width: 620px; height: 620px; top: -220px; left: -140px; background: radial-gradient(circle, rgba(214, 31, 53, .26), transparent 65%); }
 .lum-fond .lum-b { width: 600px; height: 600px; top: -180px; right: -160px; background: radial-gradient(circle, rgba(238, 138, 47, .28), transparent 65%); animation-delay: -7s; }
@@ -170,3 +170,155 @@ body:not(.en-app) main #usages .fs-porte-t::before { width: 48px; height: 48px; 
 body:not(.en-app) main .rc2-ruban > li::before { width: 40px; height: 40px; background-size: 26px; }
 /* les chiffres du haut ne touchent plus la recherche */
 body:not(.en-app) main section.tete .chiffres { margin-bottom: 24px !important; }
+
+/* =========================================================================================
+   MON ESPACE SUR ORDINATEUR : le style « lumière » de l'espace du téléphone (telephone.css, tel-espace)
+   Fond crème et lumières fixes, menu en verre avec les icônes 3D, police Satoshi, en-tête « Bonjour » en gros,
+   cartes blanches très arrondies à l'ombre douce, chiffres en gras, boutons en pilule. Rien ne change dans le contenu.
+   ========================================================================================= */
+@font-face { font-family: "Satoshi"; src: url("/polices/satoshi-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("/polices/satoshi-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("/polices/satoshi-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("/polices/satoshi-900.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+html:has(body.en-app), body.en-app { background: var(--lum-fond) !important; }
+body.en-app main#contenu, body.en-app main .bande, body.en-app main .bande-papier { background: transparent !important; }
+body.en-app .lum-fond { position: fixed; inset: 0; height: auto; z-index: 0; }
+body.en-app main#contenu { position: relative; z-index: 1; }
+body.en-app #espace-compte, body.en-app #espace-compte :is(p, span, b, small, em, a, button, input, select, textarea, label, li, dt, dd, h1, h2, h3, h4, legend, summary, strong, td, th),
+body.en-app .app-barre, body.en-app .app-barre * { font-family: "Satoshi", "Inter", system-ui, sans-serif !important; }
+
+/* le menu de gauche : une carte de verre */
+body.en-app .co-onglets > .co-nav { background: rgba(255, 255, 255, .62) !important; border: 1px solid rgba(255, 255, 255, .9) !important; border-radius: 24px !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: 0 1px 2px rgba(0, 0, 0, .03), 0 18px 40px -24px rgba(120, 40, 40, .35) !important; }
+body.en-app .co-nav .co-groupe { background: rgba(23, 25, 29, .07) !important; }
+body.en-app .co-nav [data-onglet-vers], body.en-app #v-admin .co-nav [data-onglet-vers] { min-height: 38px !important; border-radius: 12px !important; color: #3a3d44 !important; font-weight: 500 !important; }
+body.en-app .co-nav [data-onglet-vers]:hover { background: rgba(255, 255, 255, .8) !important; color: var(--nuit) !important; }
+body.en-app .co-nav [data-onglet-vers][aria-current], body.en-app #v-admin .co-nav [data-onglet-vers][aria-current] { background: #fff !important; color: var(--nuit) !important; font-weight: 700 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 18px -12px rgba(23, 25, 29, .4) !important; }
+body.en-app .co-nav .co-moi { border-radius: 16px; }
+body.en-app .co-nav [data-onglet-vers="tableau"] svg, body.en-app .co-nav [data-onglet-vers="offres"] svg, body.en-app .co-nav [data-onglet-vers="candidatures"] svg, body.en-app .co-nav [data-onglet-vers="candidats"] svg, body.en-app .co-nav [data-onglet-vers="demandes"] svg, body.en-app .co-nav [data-onglet-vers="profils"] svg, body.en-app .co-nav [data-onglet-vers="profil"] svg, body.en-app .co-nav [data-onglet-vers="sejours"] svg, body.en-app .co-nav [data-onglet-vers="familles"] svg, body.en-app .co-nav [data-onglet-vers="carnet"] svg, body.en-app .co-nav [data-onglet-vers="page"] svg, body.en-app .co-nav [data-onglet-vers="abonnement"] svg, body.en-app .co-nav [data-onglet-vers="outils"] svg, body.en-app .co-nav [data-onglet-vers="guide"] svg, body.en-app .co-nav [data-onglet-vers="fiche"] svg, body.en-app .co-nav [data-onglet-vers="zones"] svg, body.en-app .co-nav [data-onglet-vers="factures"] svg, body.en-app .co-nav [data-onglet-vers="alertes"] svg, body.en-app .co-nav [data-onglet-vers="parametres"] svg, body.en-app .co-nav [data-onglet-vers="inscriptions"] svg, body.en-app .co-nav [data-onglet-vers="besoins"] svg, body.en-app .co-nav [data-onglet-vers="enfants"] svg { display: none !important; }
+body.en-app .co-nav [data-onglet-vers="tableau"]::before, body.en-app .co-nav [data-onglet-vers="offres"]::before, body.en-app .co-nav [data-onglet-vers="candidatures"]::before, body.en-app .co-nav [data-onglet-vers="candidats"]::before, body.en-app .co-nav [data-onglet-vers="demandes"]::before, body.en-app .co-nav [data-onglet-vers="profils"]::before, body.en-app .co-nav [data-onglet-vers="profil"]::before, body.en-app .co-nav [data-onglet-vers="sejours"]::before, body.en-app .co-nav [data-onglet-vers="familles"]::before, body.en-app .co-nav [data-onglet-vers="carnet"]::before, body.en-app .co-nav [data-onglet-vers="page"]::before, body.en-app .co-nav [data-onglet-vers="abonnement"]::before, body.en-app .co-nav [data-onglet-vers="outils"]::before, body.en-app .co-nav [data-onglet-vers="guide"]::before, body.en-app .co-nav [data-onglet-vers="fiche"]::before, body.en-app .co-nav [data-onglet-vers="zones"]::before, body.en-app .co-nav [data-onglet-vers="factures"]::before, body.en-app .co-nav [data-onglet-vers="alertes"]::before, body.en-app .co-nav [data-onglet-vers="parametres"]::before, body.en-app .co-nav [data-onglet-vers="inscriptions"]::before, body.en-app .co-nav [data-onglet-vers="besoins"]::before, body.en-app .co-nav [data-onglet-vers="enfants"]::before { content: ""; flex: none; width: 22px; height: 22px; background: center / contain no-repeat; }
+body.en-app .co-nav [data-onglet-vers="tableau"]::before { background-image: url("/illus/icones/stats.png"); }
+body.en-app .co-nav [data-onglet-vers="offres"]::before { background-image: url("/illus/icones/offres.png"); }
+body.en-app .co-nav [data-onglet-vers="candidatures"]::before { background-image: url("/illus/icones/candidatures.png"); }
+body.en-app .co-nav [data-onglet-vers="candidats"]::before { background-image: url("/illus/icones/candidatures.png"); }
+body.en-app .co-nav [data-onglet-vers="demandes"]::before { background-image: url("/illus/icones/envoi.png"); }
+body.en-app .co-nav [data-onglet-vers="profils"]::before { background-image: url("/illus/icones/profils.png"); }
+body.en-app .co-nav [data-onglet-vers="profil"]::before { background-image: url("/illus/icones/profil.png"); }
+body.en-app .co-nav [data-onglet-vers="sejours"]::before { background-image: url("/illus/icones/sejours.png"); }
+body.en-app .co-nav [data-onglet-vers="familles"]::before { background-image: url("/illus/icones/enfant.png"); }
+body.en-app .co-nav [data-onglet-vers="carnet"]::before { background-image: url("/illus/icones/bulle.png"); }
+body.en-app .co-nav [data-onglet-vers="page"]::before { background-image: url("/illus/icones/structure.png"); }
+body.en-app .co-nav [data-onglet-vers="abonnement"]::before { background-image: url("/illus/icones/carte-bancaire.png"); }
+body.en-app .co-nav [data-onglet-vers="outils"]::before { background-image: url("/illus/icones/outils.png"); }
+body.en-app .co-nav [data-onglet-vers="guide"]::before { background-image: url("/illus/icones/guide.png"); }
+body.en-app .co-nav [data-onglet-vers="fiche"]::before { background-image: url("/illus/icones/fiche.png"); }
+body.en-app .co-nav [data-onglet-vers="zones"]::before { background-image: url("/illus/icones/carte.png"); }
+body.en-app .co-nav [data-onglet-vers="factures"]::before { background-image: url("/illus/icones/facture.png"); }
+body.en-app .co-nav [data-onglet-vers="alertes"]::before { background-image: url("/illus/icones/cloche.png"); }
+body.en-app .co-nav [data-onglet-vers="parametres"]::before { background-image: url("/illus/icones/reglages.png"); }
+body.en-app .co-nav [data-onglet-vers="inscriptions"]::before { background-image: url("/illus/icones/agenda.png"); }
+body.en-app .co-nav [data-onglet-vers="besoins"]::before { background-image: url("/illus/icones/chercher.png"); }
+body.en-app .co-nav [data-onglet-vers="enfants"]::before { background-image: url("/illus/icones/enfant.png"); }
+
+/* la barre du haut : transparente, les ronds en verre */
+body.en-app .app-barre, body.en-app #app-barre { background: transparent !important; box-shadow: none !important; }
+body.en-app .app-titre { font-weight: 700 !important; color: var(--nuit) !important; }
+body.en-app .app-ic { width: 40px; height: 40px; border-radius: 50% !important; background: rgba(255, 255, 255, .7) !important; border: 1px solid rgba(255, 255, 255, .9) !important;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 6px 16px -10px rgba(23, 25, 29, .35) !important; color: var(--nuit) !important; }
+
+/* l'en-tête de chaque rubrique : posé sur les lumières, titre en gros (comme « Bonjour » du téléphone) */
+body.en-app .co-entete, body.en-app .og-hero, body.en-app .ap-hero { background: rgba(255, 255, 255, .55) !important; border: 1px solid rgba(255, 255, 255, .9) !important; border-radius: 24px !important;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 18px 40px -28px rgba(120, 40, 40, .35) !important; padding: 28px 30px !important; }
+body.en-app .co-entete h2, body.en-app .og-hero h2, body.en-app .ap-hero h2 { font-size: clamp(1.7rem, 2.4vw, 2.1rem) !important; font-weight: 900 !important; letter-spacing: -.03em !important; line-height: 1.1 !important; }
+body.en-app .co-entete h2 em, body.en-app .og-hero h2 em, body.en-app .ap-hero h2 em { color: var(--fil) !important; }
+
+/* les cartes : blanches, très arrondies, ombre douce */
+body.en-app #espace-compte :is(.tb2-carte, .tb2-chiffre, .ls-carte, .ls-liste, .sj-carte, .fm-bloc, .esp-carte, .co-carte, .ap-carte, .og-carte, .ap-bloc, .og-bloc, .ac-esp, .tb2-table) { border-radius: 20px !important; }
+body.en-app #espace-compte :is(.tb2-carte, .tb2-chiffre, .co-carte, .ap-carte, .og-carte, .sj-carte, .fm-bloc) { border: 1px solid rgba(255, 255, 255, .95) !important; background: #fff !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .03), 0 14px 32px -24px rgba(23, 25, 29, .4) !important; }
+body.en-app #espace-compte .tb2-t h2 { font-size: 1.25rem !important; font-weight: 700 !important; }
+/* les chiffres : en gras, comme les tuiles du téléphone */
+body.en-app #espace-compte .tb2-chiffre :is(b, strong, .tb2-n, .tb2-v) { font-weight: 700 !important; }
+body.en-app #espace-compte .tb2-l { font-weight: 500 !important; color: #3a3d44 !important; }
+/* « À faire » : une pastille ronde à la place du petit point */
+body.en-app #espace-compte .tb2-ligne { align-items: center; }
+
+/* les boutons : en pilule ; le principal en rouge, l'autre en blanc à liseré */
+body.en-app #espace-compte :is(.bouton-r, .bouton-blanc, .bouton, .fs-btn, .ap-lien-b, .co-e-guide) { border-radius: 999px !important; }
+body.en-app #espace-compte .bouton-r { box-shadow: 0 10px 22px -12px rgba(214, 31, 53, .7) !important; font-weight: 700 !important; }
+body.en-app #espace-compte .bouton-blanc { font-weight: 700 !important; }
+
+/* les poids : les titres, les chiffres et les intitulés retrouvent leur gras (comme le téléphone) */
+body.en-app #espace-compte :is(.co-entete, .og-hero, .ap-hero) h2 { font-size: clamp(1.8rem, 2.5vw, 2.2rem) !important; font-weight: 900 !important; letter-spacing: -.03em !important; line-height: 1.1 !important; }
+body.en-app #espace-compte :is(.tb2-t h2, .tb2-carte h2, .co-carte h2, .ap-carte h2, .og-carte h2) { font-size: 1.3rem !important; font-weight: 700 !important; letter-spacing: -.02em !important; }
+body.en-app #espace-compte :is(.tb2-ligne b, .tb2-rang b, .ls-rang b) { font-weight: 700 !important; }
+body.en-app #espace-compte .tb2-chiffre :is(b, strong, p:not(.tb2-l):not([class*="-s"])) { font-family: var(--lum-serif) !important; font-weight: 600 !important; }
+body.en-app #espace-compte .tb2-l { font-weight: 700 !important; color: #5d636b !important; }
+body.en-app #espace-compte .co-e-sur { font-weight: 700 !important; letter-spacing: .02em; color: var(--fil) !important; }
+/* « À faire » : chaque ligne avec sa pastille ronde (orange « ! » = à traiter, bleu « i » = conseil) */
+body.en-app #espace-compte .tb2-ligne { grid-template-columns: 34px minmax(0, 1fr) auto !important; gap: 14px !important; }
+body.en-app #espace-compte .tb2-ligne > .tb2-pt { width: 34px !important; height: 34px !important; border-radius: 50% !important; display: grid !important; place-items: center; background: #e8f0ff !important; }
+body.en-app #espace-compte .tb2-ligne > .tb2-pt::after { content: "i"; font: italic 700 14px/1 Georgia, serif; color: #2563eb; }
+body.en-app #espace-compte .tb2-ligne > .tb2-pt:is(.tb2-chaud, .tb2-alerte) { background: #fff3e0 !important; }
+body.en-app #espace-compte .tb2-ligne > .tb2-pt:is(.tb2-chaud, .tb2-alerte)::after { content: "!"; font: normal 700 15px/1 "Inter", sans-serif; color: #e8890c; }
+body.en-app #espace-compte .tb2-ligne > .tb2-pt.tb2-attente { background: #efeaff !important; }
+body.en-app #espace-compte .tb2-ligne > .tb2-pt.tb2-attente::after { content: "…"; font: normal 700 14px/1 "Inter", sans-serif; color: #6d4aff; }
+/* les boutons des en-têtes : tous à la même taille */
+body.en-app #espace-compte :is(.co-entete, .og-hero, .ap-hero) :is(.bouton-r, .bouton-blanc, .ap-lien-b, .co-e-guide, a.bouton, button.bouton) { min-height: 42px !important; height: 42px !important; padding: 0 20px !important;
+  display: inline-flex !important; align-items: center; font-size: .92rem !important; font-weight: 700 !important; }
+body.en-app #espace-compte .tb2-chiffre :is(b, strong, p:not(.tb2-l):not([class*="-s"])):not(:last-child) { font-size: 2rem !important; line-height: 1.1 !important; }
+/* la visite guidée : bulle de verre, titre en Fraunces, boutons en pilule (comme le téléphone) */
+body.en-app .vg-bulle { border-radius: 24px !important; padding: 22px !important; background: rgba(255, 255, 255, .94) !important; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: 0 24px 60px -16px rgba(23, 25, 29, .45) !important; }
+body.en-app .vg-bulle :is(h2, h3) { font-family: var(--lum-serif) !important; font-weight: 600 !important; font-size: 1.35rem !important; letter-spacing: -.015em; }
+body.en-app .vg-bulle .vg-boutons button { min-height: 44px !important; padding: 0 20px !important; border-radius: 999px !important; font-weight: 700 !important; }
+body.en-app .vg-bulle .vg-suivant { outline: none !important; box-shadow: 0 10px 22px -12px rgba(214, 31, 53, .7) !important; }
+/* les autres rubriques (parent, organisme, administration) */
+body.en-app .co-nav [data-onglet-vers="favoris"] svg, body.en-app .co-nav [data-onglet-vers="accueil"] svg, body.en-app .co-nav [data-onglet-vers="actualites"] svg, body.en-app .co-nav [data-onglet-vers="afaire"] svg, body.en-app .co-nav [data-onglet-vers="animateurs"] svg, body.en-app .co-nav [data-onglet-vers="annuaires"] svg, body.en-app .co-nav [data-onglet-vers="comptes"] svg, body.en-app .co-nav [data-onglet-vers="contenus"] svg, body.en-app .co-nav [data-onglet-vers="indexation"] svg, body.en-app .co-nav [data-onglet-vers="organismes"] svg, body.en-app .co-nav [data-onglet-vers="parents"] svg, body.en-app .co-nav [data-onglet-vers="prospection"] svg, body.en-app .co-nav [data-onglet-vers="provenance"] svg, body.en-app .co-nav [data-onglet-vers="qg"] svg, body.en-app .co-nav [data-onglet-vers="reseaux"] svg, body.en-app .co-nav [data-onglet-vers="sante"] svg, body.en-app .co-nav [data-onglet-vers="site"] svg, body.en-app .co-nav [data-onglet-vers="stats"] svg, body.en-app .co-nav [data-onglet-vers="structures"] svg, body.en-app .co-nav [data-onglet-vers="ventes"] svg, body.en-app .co-nav [data-onglet-vers="visibilite"] svg { display: none !important; }
+body.en-app .co-nav [data-onglet-vers="favoris"]::before, body.en-app .co-nav [data-onglet-vers="accueil"]::before, body.en-app .co-nav [data-onglet-vers="actualites"]::before, body.en-app .co-nav [data-onglet-vers="afaire"]::before, body.en-app .co-nav [data-onglet-vers="animateurs"]::before, body.en-app .co-nav [data-onglet-vers="annuaires"]::before, body.en-app .co-nav [data-onglet-vers="comptes"]::before, body.en-app .co-nav [data-onglet-vers="contenus"]::before, body.en-app .co-nav [data-onglet-vers="indexation"]::before, body.en-app .co-nav [data-onglet-vers="organismes"]::before, body.en-app .co-nav [data-onglet-vers="parents"]::before, body.en-app .co-nav [data-onglet-vers="prospection"]::before, body.en-app .co-nav [data-onglet-vers="provenance"]::before, body.en-app .co-nav [data-onglet-vers="qg"]::before, body.en-app .co-nav [data-onglet-vers="reseaux"]::before, body.en-app .co-nav [data-onglet-vers="sante"]::before, body.en-app .co-nav [data-onglet-vers="site"]::before, body.en-app .co-nav [data-onglet-vers="stats"]::before, body.en-app .co-nav [data-onglet-vers="structures"]::before, body.en-app .co-nav [data-onglet-vers="ventes"]::before, body.en-app .co-nav [data-onglet-vers="visibilite"]::before { content: ""; flex: none; width: 22px; height: 22px; background: center / contain no-repeat; }
+body.en-app .co-nav [data-onglet-vers="favoris"]::before { background-image: url("/illus/icones/coeur.png"); }
+body.en-app .co-nav [data-onglet-vers="accueil"]::before { background-image: url("/illus/icones/accueil.png"); }
+body.en-app .co-nav [data-onglet-vers="actualites"]::before { background-image: url("/illus/icones/annonce.png"); }
+body.en-app .co-nav [data-onglet-vers="afaire"]::before { background-image: url("/illus/icones/cloche.png"); }
+body.en-app .co-nav [data-onglet-vers="animateurs"]::before { background-image: url("/illus/icones/animateur.png"); }
+body.en-app .co-nav [data-onglet-vers="annuaires"]::before { background-image: url("/illus/icones/tout.png"); }
+body.en-app .co-nav [data-onglet-vers="comptes"]::before { background-image: url("/illus/icones/profils.png"); }
+body.en-app .co-nav [data-onglet-vers="contenus"]::before { background-image: url("/illus/icones/guide.png"); }
+body.en-app .co-nav [data-onglet-vers="indexation"]::before { background-image: url("/illus/icones/chercher.png"); }
+body.en-app .co-nav [data-onglet-vers="organismes"]::before { background-image: url("/illus/icones/diplome.png"); }
+body.en-app .co-nav [data-onglet-vers="parents"]::before { background-image: url("/illus/icones/enfant.png"); }
+body.en-app .co-nav [data-onglet-vers="prospection"]::before { background-image: url("/illus/icones/envoi.png"); }
+body.en-app .co-nav [data-onglet-vers="provenance"]::before { background-image: url("/illus/icones/carte.png"); }
+body.en-app .co-nav [data-onglet-vers="qg"]::before { background-image: url("/illus/icones/cle.png"); }
+body.en-app .co-nav [data-onglet-vers="reseaux"]::before { background-image: url("/illus/icones/lien.png"); }
+body.en-app .co-nav [data-onglet-vers="sante"]::before { background-image: url("/illus/icones/coeur.png"); }
+body.en-app .co-nav [data-onglet-vers="site"]::before { background-image: url("/illus/icones/maison.png"); }
+body.en-app .co-nav [data-onglet-vers="stats"]::before { background-image: url("/illus/icones/chiffres.png"); }
+body.en-app .co-nav [data-onglet-vers="structures"]::before { background-image: url("/illus/icones/structure.png"); }
+body.en-app .co-nav [data-onglet-vers="ventes"]::before { background-image: url("/illus/icones/argent.png"); }
+body.en-app .co-nav [data-onglet-vers="visibilite"]::before { background-image: url("/illus/icones/idee.png"); }
+/* tous les titres de carte de l'espace en gras, comme sur le téléphone */
+body.en-app #espace-compte .compte-vue :is(h2, h3):not(.vg-bulle *) { font-weight: 700 !important; letter-spacing: -.02em !important; }
+body.en-app #espace-compte .compte-vue section:not(.co-entete) > h2, body.en-app #espace-compte .compte-vue article h2, body.en-app #espace-compte .compte-vue :is(.tb2-t, [class$="-t"]):not(.co-e-texte) > h2 { font-size: 1.2rem !important; }
+body.en-app #espace-compte .compte-vue :is(.co-entete, .og-hero, .ap-hero) h2 { font-size: clamp(1.8rem, 2.5vw, 2.2rem) !important; font-weight: 900 !important; letter-spacing: -.03em !important; }
+/* l'administration : les intitulés de groupe du menu restent du texte, le « Bonjour » en gros */
+body.en-app #v-admin .co-nav .co-groupe { background: transparent !important; color: #8a8e95 !important; }
+body.en-app #espace-compte #v-admin .ap-hero h2 { font-size: clamp(1.8rem, 2.5vw, 2.2rem) !important; font-weight: 900 !important; letter-spacing: -.03em !important; line-height: 1.1 !important; }
+body.en-app #espace-compte #v-admin .ap-hero h2 em { color: var(--fil) !important; }
+
+/* ---------- la page de connexion : claire, le côté en carte de verre posée sur les lumières ---------- */
+body.page-auth main, body.page-auth .bande-papier { background: transparent !important; }
+body.page-auth .auth { gap: 28px; padding: 24px clamp(20px, 4vw, 60px) 40px; }
+body.page-auth .auth-cote { background: rgba(255, 255, 255, .55) !important; color: var(--lum-texte) !important; border: 1px solid rgba(255, 255, 255, .9); border-radius: 28px;
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: var(--lum-ombre); }
+body.page-auth .auth-cote :is(.auth-titre, h2) { color: var(--nuit) !important; font-family: var(--lum-serif) !important; font-size: 2rem !important; }
+body.page-auth .auth-cote :is(li, p, .auth-note) { color: var(--lum-texte) !important; }
+body.page-auth .auth-cote .logo-n .lm-c { display: none; }
+body.page-auth .auth-cote .logo-n .lm-s { display: block; }
+body.page-auth .auth-cote .logo-mot { color: var(--nuit) !important; }
+body.page-auth .auth-cote .logo-mot em { color: var(--fil) !important; }
+body.page-auth .auth-corps { background: rgba(255, 255, 255, .72); border: 1px solid rgba(255, 255, 255, .9); border-radius: 28px; box-shadow: var(--lum-ombre);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+body.page-auth .auth-corps :is(input, select, textarea) { border-radius: 14px !important; background: #fff !important; }
+body.page-auth .auth-corps :is(.bouton-r, .bouton-google, button[type="submit"]) { border-radius: 999px !important; }

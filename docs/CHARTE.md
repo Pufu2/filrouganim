@@ -201,3 +201,8 @@ téléphone garde `telephone.css`. Mon espace (`body.en-app`) n'est pas concern�
 - **Les icônes 3D en couleur** (Fluent Emoji, MIT, `statique/illus/icones/`) sur les cartes des formations, les repères et les usages des structures.
 - **L'encart d'action** des guides devient une carte de verre ; la carte de fin des pages (« Prêt à… ») reste foncée, en accent.
 - **Le pied de page** : clair, dans une grande carte de verre, onglets et villes en pastilles.
+- **Mon espace et la connexion (ordinateur)** : la fin de `lumiere.css`. Fond crème et lumières fixes, police Satoshi, menu de
+  gauche en carte de verre avec les icônes 3D de chaque rubrique (`data-onglet-vers`), barre du haut transparente aux ronds
+  de verre, en-tête de rubrique en verre avec un grand titre très gras, cartes blanches très arrondies, chiffres en Fraunces,
+  « À faire » avec une pastille ronde (orange « ! » à traiter, bleu « i » conseil), boutons en pilule, visite guidée en bulle de verre.
+  La page de connexion : deux cartes de verre sur les lumières.
