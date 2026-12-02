@@ -1,0 +1,67 @@
+# Visuels des posts réseaux sociaux (Instagram et Facebook, format portrait 1080 × 1440).
+# Fabrication : python3 outils/reseaux/visuels.py  →  images dans outils/reseaux/sortie/
+# Chaque post : cle (nom du fichier), etiquette, titre (début) + titre_fin (en italique rouge),
+# puis un bloc : « liste » (icône + texte), « icone » (grande icône + paragraphe) ou « telephone » (capture d'une page du site).
+
+- cle: 01-presentation
+  etiquette: Pour les structures
+  titre: "Vos colos et accueils,"
+  titre_fin: "enfin visibles des familles."
+  liste:
+    - [tente, Séjours et colos]
+    - [cerf-volant, Accueils de loisirs]
+    - [cartable, Périscolaire]
+  bouton: Publication gratuite
+  pied: filrouganim.fr
+
+- cle: 02-on-publie-pour-vous
+  etiquette: Pour les structures
+  titre: "Pas le temps ?"
+  titre_fin: "On publie votre premier séjour pour vous."
+  icone: enveloppe
+  texte: "Envoyez votre brochure ou le lien de votre site. Nous mettons votre séjour en ligne, vous n'avez plus qu'à relire."
+  bouton: C'est gratuit
+  pied: contact@filrouganim.fr
+
+- cle: 03-ete-des-l-hiver
+  etiquette: Été 2027
+  titre: "L'été se prépare"
+  titre_fin: "dès l'hiver."
+  icone: soleil
+  texte: "Pass Colo, VACAF, aides du CE : c'est maintenant que les familles comparent les séjours et les aides acceptées."
+  bouton: Publiez vos séjours d'été
+  pied: filrouganim.fr
+
+- cle: 04-ce-qui-reste-chez-vous
+  etiquette: Pour les structures
+  titre: "Ce qui reste"
+  titre_fin: "chez vous."
+  liste:
+    - [coche, L'inscription et le paiement]
+    - [euro, "Vos tarifs : aucune commission"]
+    - [poignee, "Vos familles : jamais revendues"]
+    - [memo, Sans engagement]
+  bouton: Structures vérifiées à la main
+  pied: filrouganim.fr
+
+- cle: 05-la-fiche-sejour
+  etiquette: Pour les structures
+  titre: "Votre séjour,"
+  titre_fin: "comme les familles le voient."
+  taille: 86
+  fil_haut: 1060
+  telephone: https://filrouganim.fr/sejours/exemple/
+  puces: [Photos et programme, Départs et transport, "Prix et Pass Colo", Demande de place]
+  bouton: Voir l'exemple
+  pied: filrouganim.fr
+
+- cle: 06-mairies
+  etiquette: Mairies et services enfance
+  titre: "Votre mercredi"
+  titre_fin: "aussi."
+  liste:
+    - [cerf-volant, "Mercredis et vacances"]
+    - [cartable, "Périscolaire : matin, midi, soir"]
+    - [maison, "Horaires, tarifs, inscription"]
+  bouton: Publication gratuite
+  pied: filrouganim.fr

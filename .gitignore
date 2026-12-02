@@ -1,2 +1,5 @@
 _site/
 __pycache__/
+# fichiers intermédiaires des visuels réseaux
+outils/reseaux/sortie/*.html
+outils/reseaux/sortie/*-capture.png
