@@ -1,4 +1,4 @@
-# Visuels des posts réseaux sociaux (Instagram et Facebook, format portrait 1080 × 1440).
+# Visuels des posts réseaux sociaux (Instagram et Facebook, format portrait 1080 × 1350).
 # Fabrication : python3 outils/reseaux/visuels.py  →  images dans outils/reseaux/sortie/
 # Chaque post : cle (nom du fichier), etiquette, titre (début) + titre_fin (en italique rouge),
 # puis un bloc : « liste » (icône + texte), « icone » (grande icône + paragraphe) ou « telephone » (capture d'une page du site).
@@ -49,7 +49,7 @@
   titre: "Votre séjour,"
   titre_fin: "comme les familles le voient."
   taille: 86
-  fil_haut: 1060
+  fil_haut: 990
   telephone: https://filrouganim.fr/sejours/exemple/
   puces: [Photos et programme, Départs et transport, "Prix et Pass Colo", Demande de place]
   bouton: Voir l'exemple

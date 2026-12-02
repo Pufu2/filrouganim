@@ -1,0 +1,90 @@
+"""Publie les posts du calendrier sur la Page Facebook et le compte Instagram Fil Roug'Anim.
+
+    python3 outils/reseaux/publier.py                 # les posts dus (date et heure passées) et pas encore publiés
+    python3 outils/reseaux/publier.py --essai         # montre ce qui partirait, sans rien publier
+    python3 outils/reseaux/publier.py --cle mairies   # un post précis, même s'il n'est pas encore dû
+
+La clé d'accès Meta (utilisateur système du portefeuille Fil Roug'Anim) n'est jamais dans le code :
+le proxy de l'environnement l'ajoute aux requêtes vers graph.facebook.com.
+Les images sont lues sur GitHub (dépôt public), branche annuaire-inverse : elles doivent y être poussées avant.
+Ce qui a été publié est noté dans outils/reseaux/journal.yml (à valider dans git ensuite).
+"""
+import datetime
+import json
+import pathlib
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from zoneinfo import ZoneInfo
+
+import yaml
+
+ICI = pathlib.Path(__file__).resolve().parent
+G = "https://graph.facebook.com/v21.0"
+PAGE = "1502035072989837"
+INSTAGRAM = "17841458954564404"
+IMAGES = "https://raw.githubusercontent.com/Pufu2/filrouganim/annuaire-inverse/outils/reseaux/sortie/"
+PARIS = ZoneInfo("Europe/Paris")
+JOURNAL = ICI / "journal.yml"
+
+
+def appel(methode, chemin, **champs):
+    donnees = urllib.parse.urlencode(champs).encode() if methode == "POST" else None
+    url = G + chemin + ("" if methode == "POST" or not champs else "?" + urllib.parse.urlencode(champs))
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, data=donnees, method=methode), timeout=120) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        corps = json.load(e)
+        raise SystemExit(f"Erreur Meta sur {chemin} : {corps.get('error', corps)}")
+
+
+def lien_suivi(post, reseau):
+    return f"https://filrouganim.fr{post['lien']}?utm_source={reseau}&utm_medium=social&utm_campaign={post['cle']}"
+
+
+def publier(post, essai):
+    image = IMAGES + post["image"]
+    texte_fb = f"{post['texte']}\n\n👉 {lien_suivi(post, 'facebook')}"
+    texte_ig = f"{post['texte']}\n\n👉 Lien en bio\n\n{post.get('hashtags', '')}".strip()
+    if essai:
+        print(f"--- {post['cle']} ({post['date']} {post['heure']})\nimage : {image}\n[Facebook]\n{texte_fb}\n[Instagram]\n{texte_ig}\n")
+        return None
+    urllib.request.urlopen(image, timeout=60).read(1)  # l'image doit être en ligne avant d'appeler Meta
+    jeton_page = appel("GET", f"/{PAGE}", fields="access_token")["access_token"]
+    fb = appel("POST", f"/{PAGE}/photos", url=image, caption=texte_fb, access_token=jeton_page)
+    conteneur = appel("POST", f"/{INSTAGRAM}/media", image_url=image, caption=texte_ig)["id"]
+    for _ in range(30):
+        if appel("GET", f"/{conteneur}", fields="status_code")["status_code"] == "FINISHED":
+            break
+        time.sleep(5)
+    ig = appel("POST", f"/{INSTAGRAM}/media_publish", creation_id=conteneur)
+    lien_ig = appel("GET", f"/{ig['id']}", fields="permalink").get("permalink")
+    return {"facebook": fb.get("post_id") or fb.get("id"), "instagram": ig["id"], "instagram_lien": lien_ig,
+            "publie_le": datetime.datetime.now(PARIS).isoformat(timespec="minutes")}
+
+
+def main(args):
+    essai = "--essai" in args
+    cle = args[args.index("--cle") + 1] if "--cle" in args else None
+    calendrier = yaml.safe_load((ICI / "calendrier.yml").read_text())
+    journal = yaml.safe_load(JOURNAL.read_text()) if JOURNAL.exists() else {}
+    journal = journal or {}
+    maintenant = datetime.datetime.now(PARIS)
+    for post in calendrier:
+        moment = datetime.datetime.fromisoformat(f"{post['date']}T{post['heure']}").replace(tzinfo=PARIS)
+        if post["cle"] in journal or (cle and post["cle"] != cle) or (not cle and moment > maintenant):
+            continue
+        resultat = publier(post, essai)
+        if resultat:
+            journal[post["cle"]] = resultat
+            JOURNAL.write_text(yaml.safe_dump(journal, allow_unicode=True, sort_keys=False))
+            print(f"Publié : {post['cle']} → {resultat}")
+    if not essai:
+        print("Rien d'autre à publier." if journal else "Rien n'était dû.")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

@@ -3,7 +3,7 @@
     python3 outils/reseaux/visuels.py            # tous les posts de posts.yml
     python3 outils/reseaux/visuels.py 03 05      # seulement ceux dont la clé commence par 03 ou 05
 
-Les images (1080 × 1440, portrait 3:4 accepté par Instagram et Facebook) arrivent dans outils/reseaux/sortie/.
+Les images (1080 × 1350, portrait 4:5 : le plus haut accepté par l API Instagram) arrivent dans outils/reseaux/sortie/.
 Il faut Node et Playwright (chromium) ; les polices viennent de statique/polices et de Google Fonts (Fraunces italique).
 """
 import base64
@@ -36,8 +36,8 @@ GABARIT = Template(r"""<!doctype html><html lang="fr"><head><meta charset="utf-8
 :root { --creme: #f6f4ef; --fil: #d61f35; --encre: #17191d; --texte: #4a4e56; }
 * { box-sizing: border-box; margin: 0; }
 body { background: #ddd; }
-.post { position: relative; width: 1080px; height: 1440px; overflow: hidden; background: var(--creme); font-family: Satoshi, sans-serif; color: var(--encre);
-  display: flex; flex-direction: column; padding: 92px 96px 84px; }
+.post { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--creme); font-family: Satoshi, sans-serif; color: var(--encre);
+  display: flex; flex-direction: column; padding: 80px 96px 70px; }
 .lum { position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; }
 .l1 { width: 520px; height: 520px; left: -160px; top: 220px; background: rgba(255,255,255,.95); }
 .l2 { width: 460px; height: 460px; right: -140px; top: -120px; background: rgba(255, 214, 190, .55); }
@@ -48,7 +48,7 @@ body { background: #ddd; }
 .haut { position: relative; display: flex; justify-content: space-between; align-items: flex-start; }
 .etiquette { display: inline-block; background: var(--fil); color: #fff; font-weight: 700; font-size: 30px; letter-spacing: .01em; padding: 14px 30px 15px; border-radius: 99px; box-shadow: 0 10px 24px -12px rgba(214,31,53,.7); }
 .logo { width: 132px; height: 132px; mix-blend-mode: multiply; margin: -26px -30px 0 0; }
-h1 { position: relative; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: {{ p.taille }}px; line-height: 1.04; letter-spacing: -.008em; word-spacing: .06em; margin-top: 70px; font-optical-sizing: auto; }
+h1 { position: relative; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: {{ p.taille }}px; line-height: 1.04; letter-spacing: -.008em; word-spacing: .06em; margin-top: 54px; font-optical-sizing: auto; }
 h1 em { display: block; font-style: italic; font-weight: 500; color: var(--fil); letter-spacing: -.004em; }
 .milieu { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; }
 .verre { background: rgba(255,255,255,.62); border: 1.5px solid rgba(255,255,255,.95); border-radius: 44px; backdrop-filter: blur(18px);
@@ -132,7 +132,7 @@ def main(filtres):
         html.write_text(GABARIT.render(p=p, icones=icones, polices=polices, logo=logo, capture=capture))
         pages.append([str(html), str(SORTIE / f"{p['cle']}.png")])
     js = """const { chromium } = require('playwright');
-(async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1440 }, deviceScaleFactor: 1 });
+(async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
   for (const [h, png] of JSON.parse(process.argv[1])) { await p.goto('file://' + h, { waitUntil: 'networkidle' });
     await p.evaluate(() => document.fonts.ready); await p.locator('.post').screenshot({ path: png }); }
   await b.close(); })();"""
