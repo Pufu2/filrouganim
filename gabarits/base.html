@@ -94,6 +94,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
       <div class="ft-brand">
         <a class="ft-brand-logo" href="{{ lien('/') }}" aria-label="Fil Roug'Anim, accueil">{% include "svg/logo-titre.svg" %}</a>
         <p class="ft-brand-desc">{{ site.accroche }}. Se former, trouver un stage ou un job, recruter : l'animation, sur un seul fil. Gratuit pour les jeunes, sans publicité.</p>
+        {% if site.reseaux %}<p class="ft-social">{% for r in site.reseaux %}<a href="{{ r.url }}" target="_blank" rel="noopener me" aria-label="Fil Roug'Anim sur {{ r.nom }}" title="{{ r.nom }}">{% include "svg/reseau-" ~ r.icone ~ ".svg" %}</a>{% endfor %}</p>{% endif %}
         <p class="ft-brand-note">Les sessions viennent des pages publiques des organismes, du calendrier national des formations (FOROMES), du catalogue de l'apprentissage et du catalogue Mon Compte Formation : vérifiez-les toujours auprès de l'organisme. Aucun organisme ne paie pour apparaître.</p>
       </div>
       <div class="ft-cols">

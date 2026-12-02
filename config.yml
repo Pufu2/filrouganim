@@ -22,6 +22,12 @@ search_console: "sc-domain:filrouganim.fr"
 # Adresse de contact affichée sur le site. En attendant une adresse @filrouganim.fr : celle de Jeuphorie.
 email: contact@filrouganim.fr
 
+# Réseaux sociaux (icônes du pied de page et « sameAs » de la page d'accueil pour Google).
+# LinkedIn : à ajouter quand la page entreprise existera (icone: linkedin).
+reseaux:
+  - { nom: Instagram, icone: instagram, url: "https://www.instagram.com/filrouganim/" }
+  - { nom: Facebook, icone: facebook, url: "https://www.facebook.com/filrouganim" }
+
 # Lien vers Jeuphorie (encart discret sur les guides et les pages de sessions)
 jeuphorie:
   url: https://jeuphorie.fr/jeux-gratuits/

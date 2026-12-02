@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% import "morceaux.html" as m with context %}
 {% set restantes = site.fondateurs.places - site.fondateurs.reservees %}
-{% block schema %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":{{ site.nom | tojson }},"url":{{ (site.url ~ "/") | tojson }},"potentialAction":{"@type":"SearchAction","target":{{ (site.url ~ "/se-former/sessions/?q={search_term_string}") | tojson }},"query-input":"required name=search_term_string"}}</script>{% endblock %}
+{% block schema %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":{{ site.nom | tojson }},"url":{{ (site.url ~ "/") | tojson }},"potentialAction":{"@type":"SearchAction","target":{{ (site.url ~ "/se-former/sessions/?q={search_term_string}") | tojson }},"query-input":"required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":{{ site.nom | tojson }},"url":{{ (site.url ~ "/") | tojson }},"logo":{{ (site.url ~ "/icone-512.png") | tojson }},"email":{{ site.email | tojson }}{% if site.reseaux %},"sameAs":{{ site.reseaux | map(attribute="url") | list | tojson }}{% endif %}}</script>{% endblock %}
 
 {# L'accueil suit le fil : chaque grande partie du site est un nœud sur le fil rouge, avec ses sous-parties #}
 {% block tete %}

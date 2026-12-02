@@ -112,6 +112,8 @@ body:not(.en-app) .ft .logo-mot { color: var(--nuit) !important; }
 body:not(.en-app) .ft .logo-mot em { color: var(--fil) !important; }
 body:not(.en-app) .ft .ft-brand-desc { color: var(--lum-texte); }
 body:not(.en-app) .ft :is(.ft-brand-note, .ft-panel-hint, .ft-cp) { color: #7a7e86; }
+body:not(.en-app) .ft .ft-social a { color: var(--nuit); background: rgba(255, 255, 255, .7); border-color: rgba(23, 25, 29, .08); box-shadow: var(--lum-ombre); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+body:not(.en-app) .ft .ft-social a:hover, body:not(.en-app) .ft .ft-social a:focus-visible { color: #fff; background: var(--fil); border-color: var(--fil); }
 body:not(.en-app) .ft .ft-cat-t { color: var(--fil); }
 body:not(.en-app) .ft .ft-cat a { color: #3a3d44; }
 body:not(.en-app) .ft .ft-cat a:hover { color: var(--fil); }
