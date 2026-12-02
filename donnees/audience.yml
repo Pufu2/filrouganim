@@ -1,22 +1,25 @@
 # Chiffres publics de visibilité du site (visiteurs, Google, comptes créés).
 # Fichier écrit chaque nuit par outils/audience.py : ne pas modifier à la main. Voir docs/CHIFFRES.md.
-mis_a_jour: '2026-12-01'
+mis_a_jour: '2026-12-02'
 chiffres:
-  impressions_28j: 19583
-  impressions_evolution: null
-  clics_28j: 712
-  clics_evolution: null
+  impressions_28j: 20700
+  impressions_evolution: 689900
+  clics_28j: 755
+  clics_evolution: 37650
   impressions_par_mois:
   - mois: 2026-10
     n: 0
   - mois: 2026-11
-    n: 19583
-  visiteurs_30j: 3398
+    n: 20703
+  visiteurs_30j: 3616
   visiteurs_evolution: null
-  animateurs: 12
+  animateurs: 13
   structures: 1
   offres: 0
   dernieres_inscriptions:
+  - role: animateur
+    departement: '92'
+    mois: 2026-12
   - role: animateur
     departement: '93'
     mois: 2026-11
@@ -29,13 +32,13 @@ chiffres:
   - role: animateur
     departement: '93'
     mois: 2026-11
-  - role: animateur
-    departement: '77'
-    mois: 2026-11
   inscriptions_par_mois:
   - mois: 2026-11
     animateurs: 12
     structures: 1
+  - mois: 2026-12
+    animateurs: 1
+    structures: 0
   inscriptions_par_departement:
   - departement: '93'
     animateurs: 3
@@ -44,6 +47,9 @@ chiffres:
     animateurs: 1
     structures: 1
   - departement: '80'
+    animateurs: 1
+    structures: 0
+  - departement: '92'
     animateurs: 1
     structures: 0
   - departement: '91'
@@ -177,15 +183,18 @@ chiffres:
   - - '2026-11-28'
     - 781
     - 23
-  gsc_du: '2026-11-01'
-  gsc_au: '2026-11-28'
+  - - '2026-11-29'
+    - 1120
+    - 45
+  gsc_du: '2026-11-02'
+  gsc_au: '2026-11-29'
   recherches_total: 1000
-  recherches_premiere_page: 188
+  recherches_premiere_page: 196
   pages_vues_google: 1000
-  pages_premiere_page_n: 720
+  pages_premiere_page_n: 723
   recherches:
   - recherche: bafa formation
-    impressions: 2
+    impressions: 3
     clics: 0
     place: 1.0
   - recherche: formation socio educatif
@@ -197,6 +206,10 @@ chiffres:
     clics: 0
     place: 1.0
   - recherche: bpjeps autour de moi
+    impressions: 1
+    clics: 0
+    place: 1.0
+  - recherche: bpjeps rentrée janvier 2027
     impressions: 1
     clics: 0
     place: 1.0
@@ -256,10 +269,6 @@ chiffres:
     impressions: 1
     clics: 0
     place: 2.0
-  - recherche: acm
-    impressions: 1
-    clics: 0
-    place: 2.0
   - recherche: contrat d engagement educatif
     impressions: 1
     clics: 0
@@ -269,6 +278,10 @@ chiffres:
     clics: 0
     place: 2.0
   - recherche: en juillet
+    impressions: 1
+    clics: 0
+    place: 2.0
+  - recherche: et dans le 77
     impressions: 1
     clics: 0
     place: 2.0
@@ -285,6 +298,10 @@ chiffres:
     clics: 0
     place: 2.0
   - recherche: noel
+    impressions: 1
+    clics: 0
+    place: 2.0
+  - recherche: printemps
     impressions: 1
     clics: 0
     place: 2.0
@@ -336,14 +353,6 @@ chiffres:
     impressions: 1
     clics: 0
     place: 3.0
-  - recherche: le handicap
-    impressions: 1
-    clics: 0
-    place: 3.0
-  - recherche: formation bafa
-    impressions: 5
-    clics: 0
-    place: 3.4
   pages_premiere_page:
   - url: /se-former/ecoles/cpjeps/haute-garonne/toulouse/
     impressions: 9
@@ -377,6 +386,10 @@ chiffres:
     impressions: 2
     clics: 0
     place: 1.0
+  - url: /se-former/sessions/allier/
+    impressions: 2
+    clics: 0
+    place: 1.0
   - url: /recruter/animateurs-bafa/finistere/
     impressions: 1
     clics: 1
@@ -401,11 +414,11 @@ chiffres:
     impressions: 1
     clics: 1
     place: 1.0
-  - url: /se-former/sessions/haut-rhin/psc1/bartenheim/
+  - url: /se-former/sessions/oise/montataire/
     impressions: 1
     clics: 1
     place: 1.0
-  - url: /se-former/sessions/oise/montataire/
+  - url: /se-former/sessions/pas-de-calais/lievin/
     impressions: 1
     clics: 1
     place: 1.0
@@ -517,6 +530,10 @@ chiffres:
     impressions: 1
     clics: 0
     place: 1.0
+  - url: /se-former/ecoles/dejeps/isere/
+    impressions: 1
+    clics: 0
+    place: 1.0
   - url: /se-former/ecoles/dejeps/loire-atlantique/nantes/
     impressions: 1
     clics: 0
@@ -533,14 +550,6 @@ chiffres:
     impressions: 1
     clics: 0
     place: 1.0
-  - url: /se-former/sessions/allier/
-    impressions: 1
-    clics: 0
-    place: 1.0
-  - url: /se-former/sessions/alpes-de-haute-provence/psc1/
-    impressions: 1
-    clics: 0
-    place: 1.0
   - url: /se-former/sessions/haute-vienne/vacances-noel-2026/
     impressions: 3
     clics: 2
@@ -549,20 +558,32 @@ chiffres:
     impressions: 3
     clics: 1
     place: 1.3
+  - url: /se-former/sessions/isere/paladru/
+    impressions: 8
+    clics: 1
+    place: 1.5
   - url: /trouver-un-poste/stage-pratique-bafa/yonne/
     impressions: 2
     clics: 1
     place: 1.5
-  - url: /se-former/sessions/isere/paladru/
-    impressions: 7
-    clics: 1
-    place: 1.6
   - url: /se-former/ecoles/cpjeps/eure-et-loir/
     impressions: 3
     clics: 2
     place: 1.7
   - url: /se-former/sessions/gard/vacances-printemps-2027/
     impressions: 7
+    clics: 1
+    place: 2.0
+  - url: /se-former/sessions/ille-et-vilaine/montgermont/
+    impressions: 3
+    clics: 2
+    place: 2.0
+  - url: /se-former/sessions/finistere/ile-tudy/
+    impressions: 3
+    clics: 1
+    place: 2.0
+  - url: /se-former/sessions/savoie/la-motte-servolex/
+    impressions: 3
     clics: 1
     place: 2.0
   - url: /se-former/ecoles/bpjeps/dordogne/douville/
@@ -572,10 +593,6 @@ chiffres:
   - url: /se-former/sessions/aude/pezens/
     impressions: 2
     clics: 2
-    place: 2.0
-  - url: /se-former/sessions/gironde/bafd/fargues-saint-hilaire/
-    impressions: 2
-    clics: 1
     place: 2.0
   - url: /se-former/sessions/rhone/sainte-colombe/
     impressions: 2
@@ -613,6 +630,10 @@ chiffres:
     impressions: 1
     clics: 0
     place: 2.0
+  - url: /lexique/sejour-de-vacances/
+    impressions: 1
+    clics: 0
+    place: 2.0
   - url: /recruter/directeur-bafd/pyrenees-atlantiques/
     impressions: 1
     clics: 0
@@ -637,18 +658,14 @@ chiffres:
     impressions: 1
     clics: 0
     place: 2.0
-  - url: /se-former/sessions/ardennes/bafd/charleville-mezieres/
-    impressions: 1
-    clics: 0
-    place: 2.0
+  - url: /se-former/sessions/haute-loire/vacances-hiver-2027/
+    impressions: 7
+    clics: 2
+    place: 2.1
   - url: /se-former/ecoles/dejeps/nievre/challuy/
     impressions: 4
     clics: 0
     place: 2.2
-  - url: /se-former/sessions/ile-de-france/bsb/
-    impressions: 10
-    clics: 2
-    place: 2.3
   - url: /se-former/sessions/gironde/la-teste-de-buch/
     impressions: 3
     clics: 1
@@ -658,6 +675,10 @@ chiffres:
     clics: 2
     place: 2.5
   - url: /se-former/sessions/haut-rhin/luttenbach-pres-munster/
+    impressions: 2
+    clics: 1
+    place: 2.5
+  - url: /se-former/sessions/haut-rhin/psc1/bartenheim/
     impressions: 2
     clics: 1
     place: 2.5
@@ -737,10 +758,6 @@ chiffres:
     impressions: 3
     clics: 0
     place: 3.0
-  - url: /se-former/ecoles/desjeps/pas-de-calais/
-    impressions: 3
-    clics: 0
-    place: 3.0
   - url: /se-former/sessions/gers/psc1/eauze/
     impressions: 2
     clics: 2
@@ -754,10 +771,6 @@ chiffres:
     clics: 1
     place: 3.0
   - url: /se-former/ecoles/bpjeps/alpes-de-haute-provence/digne-les-bains/
-    impressions: 2
-    clics: 0
-    place: 3.0
-  - url: /se-former/sessions/alpes-maritimes/la-colle-sur-loup/
     impressions: 2
     clics: 0
     place: 3.0
@@ -814,12 +827,20 @@ chiffres:
     clics: 0
     place: 3.0
   - url: /se-former/sessions/haute-savoie/vacances-noel-2026/
-    impressions: 24
+    impressions: 26
     clics: 4
-    place: 3.3
+    place: 3.1
   - url: /se-former/sessions/bouches-du-rhone/plan-de-cuques/
     impressions: 6
     clics: 2
+    place: 3.3
+  - url: /se-former/sessions/seine-saint-denis/vacances-noel-2026/
+    impressions: 6
+    clics: 2
+    place: 3.3
+  - url: /se-former/sessions/creuse/vacances-hiver-2027/
+    impressions: 6
+    clics: 1
     place: 3.3
   - url: /se-former/ecoles/cpjeps/yonne/
     impressions: 6
@@ -829,6 +850,10 @@ chiffres:
     impressions: 3
     clics: 1
     place: 3.3
+  - url: /se-former/sessions/nord/armentieres/
+    impressions: 9
+    clics: 1
+    place: 3.4
   - url: /se-former/sessions/vosges/vacances-ete-2027/
     impressions: 8
     clics: 1
@@ -845,10 +870,6 @@ chiffres:
     impressions: 5
     clics: 2
     place: 3.4
-  - url: /se-former/sessions/nord/genech/
-    impressions: 25
-    clics: 3
-    place: 3.5
   - url: /se-former/sessions/pas-de-calais/vacances-noel-2026/
     impressions: 13
     clics: 6
@@ -877,14 +898,18 @@ chiffres:
     impressions: 2
     clics: 0
     place: 3.5
+  - url: /se-former/sessions/allier/vacances-hiver-2027/
+    impressions: 27
+    clics: 4
+    place: 3.6
+  - url: /se-former/sessions/nord/genech/
+    impressions: 26
+    clics: 3
+    place: 3.6
   - url: /se-former/sessions/ille-et-vilaine/vitre-erbree/
     impressions: 7
     clics: 1
     place: 3.6
-  - url: /se-former/sessions/allier/vacances-hiver-2027/
-    impressions: 26
-    clics: 4
-    place: 3.7
   - url: /se-former/sessions/psc1/novembre-2026/
     impressions: 15
     clics: 2
@@ -892,6 +917,10 @@ chiffres:
   - url: /se-former/sessions/bretagne/vacances-noel-2026/
     impressions: 14
     clics: 3
+    place: 3.7
+  - url: /trouver-un-poste/stage-pratique-bafa/finistere/
+    impressions: 6
+    clics: 1
     place: 3.7
   - url: /se-former/sessions/savoie/bafd/
     impressions: 3
@@ -901,15 +930,15 @@ chiffres:
     impressions: 3
     clics: 1
     place: 3.7
+  - url: /se-former/sessions/morbihan/vacances-ete-2027/
+    impressions: 24
+    clics: 4
+    place: 3.8
   - url: /a-propos/
     impressions: 13
     clics: 0
     place: 3.8
   - url: /se-former/sessions/jura/chaux-des-crotenay/
-    impressions: 8
-    clics: 1
-    place: 3.8
-  - url: /se-former/sessions/nord/armentieres/
     impressions: 8
     clics: 1
     place: 3.8
@@ -933,14 +962,18 @@ chiffres:
     impressions: 4
     clics: 1
     place: 3.8
-  - url: /se-former/sessions/pas-de-calais/calais/
-    impressions: 17
+  - url: /se-former/sessions/rhone/vacances-hiver-2027/
+    impressions: 22
+    clics: 2
+    place: 3.9
+  - url: /se-former/sessions/pas-de-calais/boulogne-sur-mer/
+    impressions: 16
     clics: 1
     place: 3.9
-  - url: /se-former/ecoles/bpjeps/
-    impressions: 8
-    clics: 0
-    place: 4.0
+  - url: /se-former/sessions/seine-maritime/mesnieres-en-bray/
+    impressions: 7
+    clics: 3
+    place: 3.9
   - url: /se-former/sessions/herault/perols/
     impressions: 5
     clics: 2
@@ -962,6 +995,10 @@ chiffres:
     clics: 0
     place: 4.0
   - url: /se-former/ecoles/bpjeps/ille-et-vilaine/redon/
+    impressions: 3
+    clics: 0
+    place: 4.0
+  - url: /se-former/ecoles/bpjeps/morbihan/elven/
     impressions: 3
     clics: 0
     place: 4.0
@@ -1041,25 +1078,9 @@ chiffres:
     impressions: 1
     clics: 0
     place: 4.0
-  - url: /se-former/sessions/ardeche/psc1/guilherand-granges/
-    impressions: 1
-    clics: 0
-    place: 4.0
-  - url: /se-former/sessions/ardeche/psc1/le-pouzin/
-    impressions: 1
-    clics: 0
-    place: 4.0
-  - url: /se-former/sessions/morbihan/vacances-ete-2027/
-    impressions: 20
-    clics: 3
-    place: 4.1
-  - url: /se-former/sessions/rhone/vacances-hiver-2027/
-    impressions: 19
+  - url: /se-former/sessions/ile-de-france/bsb/
+    impressions: 12
     clics: 2
-    place: 4.1
-  - url: /se-former/sessions/pas-de-calais/boulogne-sur-mer/
-    impressions: 15
-    clics: 1
     place: 4.1
   - url: /se-former/sessions/isere/vacances-printemps-2027/
     impressions: 8
@@ -1073,11 +1094,11 @@ chiffres:
     impressions: 12
     clics: 1
     place: 4.2
-  - url: /se-former/sessions/loire/vacances-printemps-2027/
-    impressions: 5
+  - url: /se-former/sessions/hauts-de-seine/psc1/meudon/
+    impressions: 6
     clics: 1
     place: 4.2
-  - url: /trouver-un-poste/stage-pratique-bafa/finistere/
+  - url: /se-former/sessions/loire/vacances-printemps-2027/
     impressions: 5
     clics: 1
     place: 4.2
@@ -1089,29 +1110,25 @@ chiffres:
     impressions: 4
     clics: 1
     place: 4.2
-  - url: /se-former/sessions/pyrenees-orientales/psc1/
-    impressions: 14
-    clics: 5
+  - url: /se-former/sessions/herault/vacances-noel-2026/
+    impressions: 4
+    clics: 1
+    place: 4.2
+  - url: /se-former/sessions/seine-et-marne/torcy/
+    impressions: 18
+    clics: 2
     place: 4.3
   - url: /se-former/sessions/pyrenees-atlantiques/
     impressions: 11
     clics: 1
     place: 4.3
-  - url: /se-former/sessions/seine-maritime/mesnieres-en-bray/
-    impressions: 6
-    clics: 3
-    place: 4.3
   - url: /se-former/sessions/seine-saint-denis/noisy-le-grand/
-    impressions: 6
+    impressions: 9
     clics: 2
     place: 4.3
   - url: /se-former/sessions/aude/vacances-printemps-2027/
     impressions: 3
     clics: 2
-    place: 4.3
-  - url: /se-former/sessions/herault/vacances-noel-2026/
-    impressions: 3
-    clics: 1
     place: 4.3
   - url: /enfants/colonie-de-vacances/seine-maritime/
     impressions: 3
@@ -1121,259 +1138,287 @@ chiffres:
     impressions: 3
     clics: 0
     place: 4.3
-  - url: /se-former/sessions/seine-et-marne/torcy/
-    impressions: 17
-    clics: 2
-    place: 4.4
-  - url: /se-former/sessions/cotes-d-armor/plerin/
-    impressions: 10
+  - url: /se-former/sessions/haute-savoie/vacances-hiver-2027/
+    impressions: 63
     clics: 1
+    place: 4.4
+  - url: /se-former/ecoles/bpjeps/
+    impressions: 9
+    clics: 0
     place: 4.4
   - url: /se-former/sessions/dejeps/
     impressions: 5
     clics: 1
     place: 4.4
-  - url: /se-former/sessions/gironde/fargues-saint-hilaire/
-    impressions: 5
-    clics: 1
-    place: 4.4
-  - url: /se-former/sessions/haute-savoie/vacances-hiver-2027/
-    impressions: 60
-    clics: 1
-    place: 4.5
-  - url: /se-former/sessions/seine-et-marne/savigny-le-temple/
-    impressions: 13
-    clics: 2
+  - url: /se-former/sessions/pyrenees-orientales/psc1/
+    impressions: 15
+    clics: 5
     place: 4.5
   pages_google:
   - - /se-former/sessions/bouches-du-rhone/marseille/
-    - 975
+    - 1023
     - 9
-    - 25.7
+    - 25.4
   - - /se-former/questions-frequentes/
-    - 650
+    - 709
     - 0
-    - 69.9
+    - 70.5
   - - /se-former/financer-son-bafa/
-    - 393
+    - 426
     - 0
     - 62.1
   - - /outils/mon-parcours-bafa/
-    - 319
+    - 337
     - 0
-    - 57.9
+    - 58.0
   - - /blog/combien-coute-le-bafa/
-    - 309
+    - 323
     - 0
-    - 29.1
+    - 28.7
   - - /blog/passer-son-bafa-pendant-les-vacances/
-    - 150
-    - 3
+    - 152
+    - 4
     - 11.0
   - - /se-former/psc1/
-    - 142
+    - 144
     - 0
     - 54.3
   - - /se-former/sessions/pas-de-calais/arras/
-    - 136
+    - 141
     - 2
-    - 8.3
-  - - /outils/taux-d-encadrement/
-    - 128
-    - 0
-    - 20.3
+    - 8.4
   - - /se-former/villes/
-    - 124
+    - 131
     - 1
-    - 44.3
+    - 45.3
+  - - /outils/taux-d-encadrement/
+    - 129
+    - 0
+    - 20.1
+  - - /se-former/sessions/loire/saint-etienne/
+    - 119
+    - 4
+    - 9.2
+  - - /se-former/sessions/aube/troyes/
+    - 119
+    - 3
+    - 9.0
   - - /se-former/bafa/
     - 118
     - 0
     - 50.2
-  - - /se-former/sessions/aube/troyes/
-    - 117
-    - 3
-    - 9.0
-  - - /se-former/sessions/loire/saint-etienne/
-    - 116
-    - 4
-    - 9.3
   - - /se-former/sessions/herault/beziers/
-    - 112
+    - 116
     - 6
-    - 7.1
+    - 7.3
   - - /se-former/sessions/finistere/brest/
-    - 108
+    - 114
     - 6
     - 6.1
-  - - /se-former/sessions/cote-d-or/psc1/
-    - 106
-    - 2
-    - 27.7
   - - /enfants/centre-de-loisirs/paris/paris-17e/
-    - 104
+    - 114
     - 0
-    - 47.0
+    - 46.4
+  - - /se-former/sessions/cote-d-or/psc1/
+    - 109
+    - 2
+    - 27.4
   - - /se-former/sessions/val-d-oise/approfondissement/
-    - 98
+    - 105
     - 6
-    - 11.3
+    - 11.1
   - - /se-former/sessions/herault/montpellier/
-    - 97
+    - 101
     - 4
-    - 7.6
+    - 7.7
   - - /se-former/sessions/provence-alpes-cote-d-azur/bafd/
-    - 96
+    - 99
     - 1
-    - 56.4
+    - 55.8
+  - - /se-former/cpjeps/
+    - 94
+    - 0
+    - 51.5
   - - /se-former/sessions/provence-alpes-cote-d-azur/approfondissement/
     - 92
     - 2
     - 47.8
-  - - /se-former/cpjeps/
-    - 90
-    - 0
-    - 50.5
   - - /se-former/sessions/somme/psc1/
-    - 89
+    - 92
     - 1
-    - 11.5
+    - 11.4
+  - - /se-former/sessions/yonne/
+    - 91
+    - 5
+    - 6.8
   - - /se-former/sessions/cotes-d-armor/psc1/
-    - 87
+    - 88
     - 1
-    - 8.7
+    - 9.1
+  - - /se-former/sessions/nord/tourcoing/
+    - 87
+    - 2
+    - 7.9
   - - /lexique/sejour-court/
     - 87
     - 0
     - 24.0
-  - - /se-former/sessions/yonne/
-    - 84
-    - 5
-    - 7.1
+  - - /trouver-un-poste/contrat-d-engagement-educatif/
+    - 83
+    - 3
+    - 27.1
+  - - /se-former/sessions/haute-vienne/limoges/
+    - 80
+    - 4
+    - 10.7
   - - /se-former/sessions/cotes-d-armor/formation-generale/
-    - 77
+    - 80
     - 2
     - 9.2
-  - - /se-former/sessions/nord/tourcoing/
-    - 77
-    - 2
-    - 7.9
-  - - /trouver-un-poste/contrat-d-engagement-educatif/
-    - 76
-    - 2
-    - 26.4
-  - - /se-former/sessions/haute-vienne/limoges/
-    - 75
-    - 4
-    - 11.0
   - - /se-former/sessions/hauts-de-seine/
-    - 72
+    - 77
     - 4
     - 5.8
-  - - /se-former/sessions/val-de-marne/
-    - 71
-    - 5
-    - 7.5
   - - /se-former/sessions/seine-et-marne/
-    - 70
+    - 75
     - 5
     - 6.3
+  - - /se-former/sessions/alpes-maritimes/
+    - 74
+    - 3
+    - 9.8
+  - - /se-former/sessions/val-de-marne/
+    - 72
+    - 5
+    - 7.5
+  - - /
+    - 71
+    - 13
+    - 26.1
+  - - /se-former/sessions/aisne/saint-quentin/
+    - 71
+    - 4
+    - 6.5
   - - /enfants/centre-de-loisirs/haute-garonne/toulouse/
     - 70
     - 0
     - 44.9
-  - - /se-former/sessions/alpes-maritimes/
-    - 68
-    - 2
-    - 10.3
-  - - /
-    - 67
-    - 15
-    - 25.4
-  - - /se-former/sessions/aisne/saint-quentin/
-    - 67
-    - 4
-    - 6.6
   - - /se-former/sessions/bafa/aout-2027/
-    - 66
+    - 69
     - 1
     - 7.0
+  - - /se-former/sessions/seine-saint-denis/
+    - 67
+    - 4
+    - 6.4
   - - /enfants/centre-de-loisirs/paris/paris-19e/
     - 65
     - 0
     - 49.8
-  - - /se-former/sessions/seine-saint-denis/
-    - 64
-    - 3
-    - 6.5
   - - /lexique/grand-jeu/
+    - 63
+    - 1
+    - 30.6
+  - - /se-former/sessions/haute-savoie/vacances-hiver-2027/
+    - 63
+    - 1
+    - 4.4
+  - - /trouver-un-poste/
     - 62
     - 1
-    - 30.2
-  - - /se-former/sessions/haute-savoie/vacances-hiver-2027/
-    - 60
-    - 1
-    - 4.5
+    - 50.9
   - - /se-former/sessions/rhone/villeurbanne/
-    - 59
-    - 3
-    - 11.8
+    - 61
+    - 4
+    - 11.7
   - - /se-former/sessions/eure-et-loir/
-    - 56
+    - 60
     - 3
-    - 8.6
+    - 8.4
+  - - /se-former/sessions/paris/psc1/paris-4e/
+    - 57
+    - 1
+    - 23.4
+  - - /se-former/sessions/bafa/decembre-2026/
+    - 56
+    - 4
+    - 5.3
+  - - /se-former/sessions/saone-et-loire/chalon-sur-saone/
+    - 56
+    - 2
+    - 7.9
   - - /trouver-un-poste/stage-pratique-bafa/
     - 56
     - 2
     - 35.3
-  - - /trouver-un-poste/
+  - - /se-former/sessions/loire/roanne/
     - 56
     - 1
-    - 51.1
-  - - /se-former/sessions/saone-et-loire/chalon-sur-saone/
-    - 54
-    - 2
-    - 7.9
+    - 6.8
   - - /se-former/sessions/saone-et-loire/formation-generale/
-    - 54
+    - 56
     - 1
-    - 12.9
-  - - /se-former/sessions/bafa/decembre-2026/
-    - 53
-    - 4
-    - 5.2
+    - 12.6
   - - /se-former/sessions/maine-et-loire/angers/
-    - 53
+    - 55
     - 2
     - 5.7
   - - /se-former/sessions/nord/
-    - 52
+    - 55
     - 1
-    - 8.0
-  - - /se-former/sessions/loire/roanne/
+    - 7.7
+  - - /se-former/sessions/bafa/juillet-2027/
+    - 54
+    - 4
+    - 5.5
+  - - /se-former/sessions/herault/
+    - 54
+    - 4
+    - 6.3
+  - - /se-former/sessions/paris/
+    - 53
+    - 5
+    - 5.9
+  - - /se-former/sessions/allier/psc1/
+    - 53
+    - 1
+    - 8.5
+  - - /se-former/sessions/val-d-oise/
     - 51
-    - 1
-    - 6.8
+    - 2
+    - 8.4
   - - /se-former/sessions/haute-savoie/
-    - 49
+    - 50
     - 7
     - 5.3
-  - - /se-former/sessions/herault/
+  - - /se-former/sessions/loire/approfondissement/
+    - 50
+    - 1
+    - 16.7
+  - - /se-former/sessions/rhone/
     - 49
-    - 4
-    - 6.0
+    - 3
+    - 7.0
+  - - /se-former/sessions/val-de-marne/creteil/
+    - 49
+    - 3
+    - 9.9
+  - - /se-former/sessions/nord/hazebrouck/
+    - 49
+    - 1
+    - 5.5
   - - /blog/reussir-son-stage-pratique-bafa/
     - 49
     - 0
     - 68.8
-  - - /se-former/sessions/paris/
+  - - /se-former/sessions/haute-garonne/bsb/toulouse/
     - 48
-    - 4
-    - 6.1
-  - - /se-former/sessions/bafa/juillet-2027/
+    - 8
+    - 11.4
+  - - /se-former/sessions/nord/lille/
     - 48
     - 3
-    - 5.6
+    - 7.9
   - - /se-former/sessions/oise/nogent-sur-oise/
     - 47
     - 7
@@ -1382,346 +1427,366 @@ chiffres:
     - 47
     - 4
     - 7.2
-  - - /se-former/sessions/val-d-oise/
-    - 47
-    - 2
-    - 8.5
-  - - /se-former/sessions/allier/psc1/
+  - - /lexique/bafa/
     - 47
     - 0
-    - 8.6
-  - - /se-former/sessions/loire/approfondissement/
+    - 74.7
+  - - /se-former/sessions/bafa/
     - 46
     - 1
-    - 17.0
-  - - /se-former/sessions/nord/lille/
+    - 25.7
+  - - /se-former/sessions/val-de-marne/maisons-alfort/
     - 45
     - 3
-    - 7.9
-  - - /se-former/sessions/val-de-marne/creteil/
-    - 45
-    - 3
-    - 9.7
+    - 9.2
   - - /blog/periscolaire-comment-ca-marche/
     - 45
     - 0
     - 16.7
-  - - /se-former/sessions/val-de-marne/maisons-alfort/
+  - - /blog/quel-approfondissement-bafa-choisir/
+    - 45
+    - 0
+    - 7.2
+  - - /se-former/sessions/tarn/castres/
+    - 44
+    - 4
+    - 7.6
+  - - /se-former/sessions/rhone/vacances-noel-2026/
     - 44
     - 3
-    - 9.3
-  - - /se-former/sessions/nord/hazebrouck/
+    - 5.6
+  - - /se-former/sessions/var/vacances-hiver-2027/
     - 44
-    - 1
-    - 5.8
-  - - /se-former/sessions/haute-garonne/bsb/toulouse/
-    - 43
-    - 7
-    - 11.3
+    - 2
+    - 6.5
+  - - /se-former/ecoles/bpjeps/provence-alpes-cote-d-azur/
+    - 44
+    - 0
+    - 7.0
   - - /se-former/etapes-du-bafa/
     - 43
     - 0
     - 42.6
-  - - /se-former/sessions/rhone/vacances-noel-2026/
-    - 42
-    - 3
-    - 5.7
-  - - /se-former/sessions/rhone/
-    - 42
-    - 2
-    - 6.7
-  - - /se-former/sessions/var/vacances-hiver-2027/
-    - 42
-    - 2
-    - 6.1
   - - /se-former/sessions/vaucluse/psc1/avignon/
     - 42
     - 1
     - 27.5
-  - - /se-former/ecoles/bpjeps/provence-alpes-cote-d-azur/
-    - 42
-    - 0
-    - 7.3
-  - - /lexique/bafa/
+  - - /se-former/ecoles/bpjeps/rhone/
     - 41
-    - 0
-    - 72.1
+    - 3
+    - 25.4
+  - - /se-former/sessions/seine-et-marne/vacances-noel-2026/
+    - 41
+    - 2
+    - 5.6
   - - /se-former/sessions/bouches-du-rhone/bafd/
+    - 41
+    - 1
+    - 63.4
+  - - /se-former/sessions/seine-maritime/
+    - 41
+    - 1
+    - 7.5
+  - - /se-former/sessions/correze/
     - 40
     - 1
-    - 64.8
+    - 7.7
   - - /se-former/sessions/meurthe-et-moselle/nancy/
     - 40
     - 1
     - 6.7
-  - - /blog/quel-approfondissement-bafa-choisir/
-    - 40
-    - 0
-    - 7.4
-  - - /se-former/sessions/seine-maritime/
+  - - /se-former/sessions/loire-atlantique/
+    - 39
+    - 4
+    - 6.8
+  - - /se-former/sessions/oise/formation-generale/
     - 39
     - 1
-    - 7.5
+    - 11.5
+  - - /se-former/sessions/val-d-oise/formation-generale/
+    - 39
+    - 1
+    - 5.7
   - - /enfants/colonie-de-vacances/alpes-de-haute-provence/
     - 39
     - 0
     - 45.6
-  - - /se-former/sessions/tarn/castres/
-    - 38
-    - 4
-    - 8.1
-  - - /se-former/ecoles/bpjeps/rhone/
-    - 38
-    - 3
-    - 27.2
   - - /lexique/aide-caf/
     - 38
     - 0
     - 64.9
+  - - /se-former/sessions/ain/approfondissement/
+    - 38
+    - 0
+    - 12.3
   - - /se-former/sessions/gers/
     - 37
     - 3
     - 7.3
-  - - /se-former/sessions/oise/formation-generale/
-    - 37
-    - 1
-    - 11.4
-  - - /se-former/sessions/ain/approfondissement/
-    - 37
-    - 0
-    - 11.4
-  - - /se-former/sessions/loire-atlantique/
-    - 36
-    - 3
-    - 6.9
   - - /se-former/sessions/moselle/
-    - 36
+    - 37
     - 3
     - 6.1
-  - - /se-former/sessions/bafa/
+  - - /se-former/sessions/nord/vacances-ete-2027/
     - 36
-    - 1
-    - 26.1
+    - 3
+    - 6.0
+  - - /se-former/sessions/loir-et-cher/
+    - 36
+    - 2
+    - 6.5
+  - - /se-former/sessions/nord/dunkerque/
+    - 36
+    - 2
+    - 6.4
+  - - /se-former/sessions/paris/vacances-hiver-2027/
+    - 35
+    - 5
+    - 5.6
   - - /se-former/sessions/pyrenees-orientales/argeles-sur-mer/
     - 35
     - 4
     - 9.8
-  - - /se-former/sessions/paris/vacances-hiver-2027/
-    - 34
-    - 5
-    - 5.6
+  - - /se-former/sessions/yvelines/bafd/
+    - 35
+    - 3
+    - 15.5
+  - - /se-former/sessions/bouches-du-rhone/
+    - 35
+    - 1
+    - 6.9
+  - - /se-former/sessions/hauts-de-seine/psc1/clamart/
+    - 35
+    - 1
+    - 15.1
+  - - /se-former/sessions/indre-et-loire/
+    - 35
+    - 1
+    - 5.0
+  - - /se-former/sessions/yvelines/mantes-la-jolie/
+    - 35
+    - 1
+    - 6.6
+  - - /recruter/stagiaire-bafa/bouches-du-rhone/
+    - 35
+    - 0
+    - 25.1
   - - /se-former/sessions/bouches-du-rhone/psc1/la-ciotat/
     - 34
     - 1
     - 10.1
-  - - /se-former/sessions/correze/
+  - - /se-former/sessions/herault/psc1/clermont-l-herault/
     - 34
     - 1
-    - 7.5
-  - - /se-former/sessions/hauts-de-seine/psc1/clamart/
+    - 22.4
+  - - /se-former/sessions/loiret/orleans/
     - 34
     - 1
-    - 14.5
-  - - /se-former/sessions/nord/vacances-ete-2027/
-    - 33
-    - 3
-    - 6.0
-  - - /se-former/sessions/bouches-du-rhone/
-    - 33
-    - 1
-    - 6.3
-  - - /se-former/sessions/indre-et-loire/
-    - 33
-    - 1
-    - 5.2
-  - - /se-former/sessions/nord/dunkerque/
-    - 33
-    - 1
-    - 6.6
+    - 6.7
+  - - /recruter/
+    - 34
+    - 0
+    - 54.6
+  - - /se-former/ecoles/bpjeps/alpes-maritimes/
+    - 34
+    - 0
+    - 7.6
   - - /se-former/sessions/seine-saint-denis/psc1/sevran/
     - 33
     - 1
     - 13.0
-  - - /se-former/sessions/yvelines/bafd/
-    - 32
-    - 3
-    - 15.1
-  - - /se-former/sessions/loiret/orleans/
-    - 32
-    - 1
-    - 6.7
-  - - /se-former/ecoles/bpjeps/alpes-maritimes/
-    - 32
+  - - /enfants/centre-de-loisirs/seine-maritime/darnetal/
+    - 33
     - 0
-    - 7.7
+    - 10.6
   - - /se-former/ecoles/bpjeps/normandie/
-    - 31
+    - 32
     - 2
-    - 12.5
+    - 12.2
+  - - /se-former/sessions/ardennes/
+    - 32
+    - 2
+    - 6.5
   - - /se-former/sessions/vienne/poitiers/
+    - 32
+    - 2
+    - 7.1
+  - - /se-former/sessions/charente-maritime/vacances-hiver-2027/
+    - 32
+    - 1
+    - 7.0
+  - - /se-former/sessions/morbihan/
+    - 32
+    - 1
+    - 8.9
+  - - /se-former/sessions/seine-maritime/elbeuf/
+    - 32
+    - 1
+    - 12.8
+  - - /se-former/sessions/vaucluse/
+    - 31
+    - 3
+    - 17.9
+  - - /se-former/sessions/hauts-de-seine/sceaux/
     - 31
     - 2
-    - 7.0
-  - - /se-former/sessions/herault/psc1/clermont-l-herault/
-    - 31
-    - 1
-    - 21.6
-  - - /se-former/sessions/vaucluse/
+    - 6.3
+  - - /se-former/sessions/allier/approfondissement/
     - 30
     - 3
-    - 18.2
-  - - /se-former/sessions/ardennes/
+    - 10.2
+  - - /se-former/sessions/loire-atlantique/vacances-noel-2026/
     - 30
-    - 2
-    - 6.7
-  - - /se-former/sessions/charente-maritime/vacances-hiver-2027/
-    - 30
-    - 1
-    - 7.1
+    - 3
+    - 7.5
   - - /se-former/sessions/charente/
     - 30
     - 1
     - 5.7
-  - - /se-former/sessions/morbihan/
+  - - /se-former/sessions/vendee/
     - 30
     - 1
-    - 8.7
-  - - /se-former/sessions/yvelines/mantes-la-jolie/
-    - 30
-    - 1
-    - 7.0
-  - - /enfants/centre-de-loisirs/seine-maritime/darnetal/
-    - 30
-    - 0
-    - 10.7
+    - 6.7
   - - /se-former/sessions/haute-loire/approfondissement/
     - 29
     - 4
     - 6.7
-  - - /se-former/sessions/allier/approfondissement/
-    - 29
-    - 3
-    - 9.2
-  - - /se-former/sessions/loire-atlantique/vacances-noel-2026/
-    - 29
-    - 3
-    - 5.6
   - - /se-former/sessions/drome/psc1/romans-sur-isere/
     - 29
     - 2
     - 11.9
-  - - /se-former/sessions/loir-et-cher/
-    - 29
-    - 1
-    - 6.0
-  - - /se-former/sessions/seine-maritime/elbeuf/
-    - 29
-    - 1
-    - 8.9
-  - - /recruter/
-    - 29
-    - 0
-    - 53.1
-  - - /recruter/stagiaire-bafa/bouches-du-rhone/
-    - 29
-    - 0
-    - 22.6
-  - - /se-former/sessions/hauts-de-seine/sceaux/
-    - 28
-    - 2
-    - 6.5
   - - /se-former/sessions/gard/
-    - 28
+    - 29
     - 1
     - 8.1
-  - - /se-former/sessions/pas-de-calais/saint-omer/
-    - 27
+  - - /se-former/sessions/essonne/
+    - 28
     - 2
-    - 5.1
+    - 6.2
+  - - /se-former/sessions/pas-de-calais/saint-omer/
+    - 28
+    - 2
+    - 5.0
+  - - /se-former/sessions/allier/vacances-hiver-2027/
+    - 27
+    - 4
+    - 3.6
+  - - /se-former/sessions/pyrenees-atlantiques/approfondissement/
+    - 27
+    - 3
+    - 7.1
   - - /se-former/sessions/vosges/
     - 27
     - 1
     - 6.3
-  - - /se-former/sessions/allier/vacances-hiver-2027/
+  - - /se-former/ecoles/bpjeps/gironde/gironde/
+    - 27
+    - 0
+    - 14.0
+  - - /se-former/sessions/haute-savoie/vacances-noel-2026/
     - 26
     - 4
-    - 3.7
+    - 3.1
+  - - /se-former/sessions/nord/genech/
+    - 26
+    - 3
+    - 3.6
   - - /se-former/sessions/oise/vacances-hiver-2027/
     - 26
     - 2
     - 6.1
+  - - /se-former/sessions/tarn/
+    - 26
+    - 2
+    - 6.8
+  - - /se-former/sessions/bretagne/bafd/
+    - 26
+    - 1
+    - 8.4
+  - - /trouver-un-poste/stage-pratique-bafa/hautes-alpes/
+    - 26
+    - 1
+    - 52.9
+  - - /lexique/cpjeps/
+    - 26
+    - 0
+    - 66.8
   - - /lexique/organisme-habilite/
     - 26
     - 0
     - 50.7
-  - - /se-former/ecoles/bpjeps/gironde/gironde/
-    - 26
-    - 0
-    - 14.3
-  - - /se-former/sessions/nord/genech/
-    - 25
-    - 3
-    - 3.5
-  - - /se-former/sessions/bretagne/bafd/
+  - - /se-former/ecoles/cpjeps/charente-maritime/
     - 25
     - 1
-    - 8.4
-  - - /se-former/sessions/haute-savoie/vacances-noel-2026/
+    - 17.3
+  - - /se-former/sessions/alpes-maritimes/approfondissement/
+    - 25
+    - 1
+    - 17.2
+  - - /se-former/sessions/morbihan/vacances-ete-2027/
     - 24
     - 4
-    - 3.3
-  - - /se-former/sessions/essonne/
+    - 3.8
+  - - /se-former/sessions/drome/approfondissement/
+    - 24
+    - 3
+    - 10.1
+  - - /se-former/sessions/alpes-maritimes/cannes/
+    - 24
+    - 2
+    - 6.5
+  - - /se-former/sessions/drome/vacances-hiver-2027/
     - 24
     - 2
     - 6.0
-  - - /se-former/sessions/alpes-maritimes/approfondissement/
+  - - /se-former/sessions/ille-et-vilaine/vacances-hiver-2027/
+    - 24
+    - 2
+    - 5.6
+  - - /se-former/ecoles/bpjeps/ain/
     - 24
     - 1
-    - 16.4
+    - 6.6
   - - /se-former/sessions/aude/
     - 24
     - 1
     - 9.2
-  - - /trouver-un-poste/stage-pratique-bafa/hautes-alpes/
+  - - /se-former/sessions/eure/
     - 24
     - 1
-    - 50.3
+    - 6.2
+  - - /se-former/sessions/yvelines/approfondissement/
+    - 24
+    - 1
+    - 7.7
   - - /enfants/centre-de-loisirs/ain/
     - 24
     - 0
     - 43.6
-  - - /se-former/ecoles/cpjeps/charente-maritime/
+  - - /se-former/sessions/meurthe-et-moselle/formation-generale/
+    - 23
+    - 3
+    - 15.6
+  - - /se-former/sessions/haute-garonne/psc1/toulouse/
     - 23
     - 1
-    - 16.6
-  - - /se-former/sessions/alpes-maritimes/cannes/
+    - 8.7
+  - - /se-former/sessions/aisne/
+    - 23
+    - 0
+    - 6.7
+  - - /se-former/sessions/rhone/vacances-hiver-2027/
     - 22
     - 2
-    - 6.5
-  - - /se-former/sessions/drome/vacances-hiver-2027/
-    - 22
-    - 2
-    - 5.7
-  - - /se-former/sessions/meurthe-et-moselle/formation-generale/
-    - 22
-    - 2
-    - 16.3
-  - - /se-former/ecoles/bpjeps/ain/
-    - 22
-    - 1
-    - 6.9
+    - 3.9
   - - /se-former/sessions/gironde/bsb/
     - 22
     - 1
     - 23.5
-  - - /se-former/sessions/haute-garonne/psc1/toulouse/
+  - - /se-former/sessions/landes/saint-vincent-de-paul/
     - 22
     - 1
-    - 8.7
-  - - /se-former/sessions/ille-et-vilaine/vacances-hiver-2027/
-    - 22
-    - 1
-    - 5.7
+    - 5.5
   - - /se-former/sessions/paris/approfondissement/
     - 22
     - 1
@@ -1730,34 +1795,54 @@ chiffres:
     - 22
     - 1
     - 8.4
-  - - /se-former/sessions/aisne/
+  - - /outils/salaire-cee/
     - 22
     - 0
-    - 6.8
-  - - /se-former/sessions/drome/approfondissement/
+    - 21.8
+  - - /se-former/sessions/haute-garonne/
+    - 21
+    - 3
+    - 7.3
+  - - /se-former/sessions/tarn/albi/
+    - 21
+    - 3
+    - 5.1
+  - - /se-former/sessions/ille-et-vilaine/
     - 21
     - 2
-    - 10.6
+    - 6.0
+  - - /se-former/sessions/nord/approfondissement/
+    - 21
+    - 2
+    - 8.8
+  - - /organismes-partenaires/
+    - 21
+    - 1
+    - 65.1
+  - - /se-former/sessions/cotes-d-armor/saint-brieuc/
+    - 21
+    - 1
+    - 6.5
+  - - /se-former/sessions/indre-et-loire/chambray-les-tours/
+    - 21
+    - 1
+    - 14.0
+  - - /se-former/sessions/morbihan/vannes/
+    - 21
+    - 1
+    - 5.8
+  - - /se-former/sessions/seine-saint-denis/saint-ouen-sur-seine/
+    - 21
+    - 1
+    - 6.4
   - - /enfants/colonie-de-vacances/gard/
     - 21
     - 0
     - 43.7
-  - - /lexique/cpjeps/
-    - 21
-    - 0
-    - 66.6
-  - - /outils/salaire-cee/
-    - 21
-    - 0
-    - 19.2
-  - - /se-former/sessions/haute-garonne/
+  - - /se-former/sessions/val-d-oise/garges-les-gonesse/
     - 20
     - 3
-    - 7.4
-  - - /se-former/sessions/morbihan/vacances-ete-2027/
-    - 20
-    - 3
-    - 4.1
+    - 9.2
   - - /se-former/sessions/hauts-de-france/bafd/
     - 20
     - 2
@@ -1766,18 +1851,10 @@ chiffres:
     - 20
     - 2
     - 5.2
-  - - /se-former/sessions/ille-et-vilaine/
+  - - /se-former/sessions/normandie/vacances-ete-2027/
     - 20
     - 2
-    - 5.8
-  - - /se-former/sessions/nord/approfondissement/
-    - 20
-    - 2
-    - 8.8
-  - - /se-former/sessions/pyrenees-atlantiques/approfondissement/
-    - 20
-    - 2
-    - 7.6
+    - 5.5
   - - /se-former/sessions/var/formation-generale/
     - 20
     - 2
@@ -1790,34 +1867,26 @@ chiffres:
     - 20
     - 1
     - 6.8
-  - - /se-former/sessions/cotes-d-armor/saint-brieuc/
+  - - /se-former/sessions/haute-savoie/annecy-le-vieux/
     - 20
     - 1
-    - 6.5
-  - - /se-former/sessions/eure/
-    - 20
-    - 1
-    - 6.3
-  - - /se-former/sessions/indre-et-loire/chambray-les-tours/
-    - 20
-    - 1
-    - 14.3
+    - 7.5
   - - /se-former/sessions/indre-et-loire/joue-les-tours/
     - 20
     - 1
     - 5.5
-  - - /se-former/sessions/seine-saint-denis/saint-ouen-sur-seine/
-    - 20
-    - 1
-    - 6.4
-  - - /se-former/sessions/yvelines/approfondissement/
-    - 20
-    - 1
-    - 8.3
   - - /enfants/centre-de-loisirs/haute-savoie/la-balme-de-sillingy/
     - 20
     - 0
     - 8.2
+  - - /enfants/centre-de-loisirs/isere/grenoble/
+    - 20
+    - 0
+    - 43.6
+  - - /enfants/centre-de-loisirs/nord/saint-andre-lez-lille/
+    - 20
+    - 0
+    - 34.8
   - - /enfants/centre-de-loisirs/somme/abbeville/
     - 20
     - 0
@@ -1826,38 +1895,30 @@ chiffres:
     - 20
     - 0
     - 7.2
-  - - /se-former/sessions/approfondissement/jeux/
-    - 20
-    - 0
-    - 27.1
-  - - /se-former/sessions/val-d-oise/garges-les-gonesse/
-    - 19
-    - 3
-    - 9.3
   - - /se-former/sessions/orne/
     - 19
     - 2
     - 6.4
-  - - /se-former/sessions/rhone/vacances-hiver-2027/
+  - - /se-former/ecoles/bpjeps/morbihan/
     - 19
-    - 2
-    - 4.1
+    - 1
+    - 6.6
   - - /se-former/sessions/haute-garonne/vacances-noel-2026/
     - 19
     - 1
     - 7.2
-  - - /se-former/sessions/landes/saint-vincent-de-paul/
+  - - /se-former/sessions/hauts-de-france/vacances-hiver-2027/
     - 19
     - 1
-    - 5.4
-  - - /se-former/sessions/normandie/vacances-ete-2027/
-    - 19
-    - 1
-    - 5.2
+    - 6.6
   - - /se-former/sessions/pas-de-calais/formation-generale/
     - 19
     - 1
     - 6.6
+  - - /enfants/centre-de-loisirs/tarn-et-garonne/montauban/
+    - 19
+    - 0
+    - 12.1
   - - /lexique/cee/
     - 19
     - 0
@@ -1870,18 +1931,22 @@ chiffres:
     - 19
     - 0
     - 64.5
-  - - /se-former/sessions/tarn/albi/
+  - - /se-former/ecoles/bpjeps/saone-et-loire/
+    - 19
+    - 0
+    - 8.5
+  - - /se-former/ecoles/dejeps/normandie/
+    - 19
+    - 0
+    - 9.9
+  - - /se-former/sessions/dordogne/
     - 18
-    - 3
-    - 4.8
-  - - /organismes-partenaires/
+    - 2
+    - 6.1
+  - - /se-former/sessions/seine-et-marne/torcy/
     - 18
-    - 1
-    - 65.5
-  - - /se-former/ecoles/bpjeps/morbihan/
-    - 18
-    - 1
-    - 6.8
+    - 2
+    - 4.3
   - - /se-former/sessions/alpes-de-haute-provence/
     - 18
     - 1
@@ -1894,46 +1959,46 @@ chiffres:
     - 18
     - 1
     - 9.1
-  - - /se-former/sessions/dordogne/
-    - 17
-    - 2
-    - 5.8
-  - - /se-former/sessions/seine-et-marne/torcy/
-    - 17
-    - 2
-    - 4.4
-  - - /se-former/sessions/haute-savoie/annecy-le-vieux/
-    - 17
+  - - /se-former/sessions/haut-rhin/approfondissement/
+    - 18
     - 1
-    - 7.5
+    - 6.0
   - - /se-former/sessions/herault/psc1/montpellier/
-    - 17
+    - 18
     - 1
-    - 13.0
-  - - /se-former/sessions/morbihan/vannes/
-    - 17
+    - 12.6
+  - - /se-former/sessions/pas-de-calais/calais/
+    - 18
     - 1
     - 4.6
+  - - /se-former/sessions/ain/psc1/
+    - 18
+    - 0
+    - 8.3
+  - - /se-former/sessions/isere/psc1/
+    - 17
+    - 2
+    - 5.9
+  - - /se-former/sessions/vendee/psc1//
+    - 17
+    - 2
+    - 15.8
+  - - /se-former/sessions/haute-loire/le-puy-en-velay/
+    - 17
+    - 1
+    - 5.3
   - - /se-former/sessions/nord/psc1/lille/
     - 17
     - 1
     - 5.9
-  - - /se-former/sessions/pas-de-calais/calais/
+  - - /se-former/sessions/paris/psc1/paris/
     - 17
     - 1
-    - 3.9
-  - - /enfants/centre-de-loisirs/isere/grenoble/
-    - 17
-    - 0
-    - 48.0
+    - 6.2
   - - /enfants/centre-de-loisirs/maine-et-loire/angers/
     - 17
     - 0
     - 31.1
-  - - /enfants/centre-de-loisirs/nord/saint-andre-lez-lille/
-    - 17
-    - 0
-    - 34.3
   - - /enfants/centre-de-loisirs/seine-maritime/le-havre/
     - 17
     - 0
@@ -1942,98 +2007,90 @@ chiffres:
     - 17
     - 0
     - 72.5
-  - - /se-former/ecoles/dejeps/normandie/
-    - 17
-    - 0
-    - 10.2
-  - - /se-former/sessions/ain/psc1/
-    - 17
-    - 0
-    - 8.2
-  - - /se-former/sessions/isere/psc1/
-    - 16
-    - 2
-    - 6.2
   - - /se-former/sessions/nord/formation-generale/
     - 16
     - 2
     - 8.4
-  - - /
+  - - /se-former/sessions/pas-de-calais/approfondissement/
+    - 16
+    - 2
+    - 7.0
+  - - /se-former/sessions/seine-saint-denis/approfondissement/
+    - 16
+    - 2
+    - 6.8
+  - - /se-former/sessions/finistere/formation-generale/
     - 16
     - 1
-    - 62.5
+    - 7.1
   - - /se-former/sessions/herault/psc1/
     - 16
     - 1
     - 9.6
+  - - /se-former/sessions/pas-de-calais/boulogne-sur-mer/
+    - 16
+    - 1
+    - 3.9
+  - - /se-former/sessions/yonne/approfondissement/
+    - 16
+    - 1
+    - 9.9
   - - /enfants/centre-de-loisirs/cote-d-or/saint-apollinaire/
     - 16
     - 0
     - 5.8
+  - - /enfants/centre-de-loisirs/ille-et-vilaine/vitre-erbree/
+    - 16
+    - 0
+    - 9.6
   - - /enfants/colonie-de-vacances/nord/
     - 16
     - 0
     - 40.1
-  - - /se-former/ecoles/bpjeps/saone-et-loire/
+  - - /lexique/bpjeps/
     - 16
     - 0
-    - 9.8
+    - 62.1
   - - /se-former/ecoles/dejeps/hauts-de-france/
     - 16
     - 0
     - 8.2
+  - - /se-former/sessions/pyrenees-orientales/psc1/
+    - 15
+    - 5
+    - 4.5
+  - - /se-former/sessions/nord/vacances-noel-2026/
+    - 15
+    - 2
+    - 5.2
   - - /se-former/sessions/psc1/novembre-2026/
     - 15
     - 2
     - 3.7
-  - - /se-former/sessions/seine-saint-denis/approfondissement/
+  - - /
     - 15
-    - 2
-    - 7.1
-  - - /se-former/sessions/vendee/psc1//
-    - 15
-    - 2
-    - 15.9
+    - 1
+    - 61.5
   - - /se-former/ecoles/cpjeps/seine-maritime/
     - 15
     - 1
     - 6.6
-  - - /se-former/sessions/hauts-de-france/vacances-hiver-2027/
+  - - /se-former/sessions/bafa/juin-2027/
     - 15
     - 1
-    - 7.5
-  - - /se-former/sessions/paris/psc1/paris/
+    - 6.3
+  - - /se-former/sessions/gironde/vacances-noel-2026/
     - 15
     - 1
-    - 6.5
-  - - /se-former/sessions/pas-de-calais/boulogne-sur-mer/
-    - 15
-    - 1
-    - 4.1
+    - 6.3
   - - /enfants/centre-de-loisirs/bouches-du-rhone/
     - 15
     - 0
     - 54.6
-  - - /enfants/centre-de-loisirs/ille-et-vilaine/vitre-erbree/
+  - - /se-former/sessions/aisne/psc1/chateau-thierry/
     - 15
     - 0
-    - 9.7
-  - - /enfants/centre-de-loisirs/tarn-et-garonne/montauban/
-    - 15
-    - 0
-    - 10.3
-  - - /se-former/sessions/alpes-maritimes/psc1/
-    - 15
-    - 0
-    - 7.7
-  - - /se-former/sessions/approfondissement/nature-plein-air/
-    - 15
-    - 0
-    - 7.1
-  - - /se-former/sessions/pyrenees-orientales/psc1/
-    - 14
-    - 5
-    - 4.3
+    - 8.3
   - - /se-former/sessions/herault/agde/
     - 14
     - 4
@@ -2042,30 +2099,26 @@ chiffres:
     - 14
     - 3
     - 3.7
+  - - /se-former/sessions/morbihan/approfondissement/
+    - 14
+    - 3
+    - 5.5
   - - /se-former/sessions/indre-et-loire/amboise/
     - 14
     - 2
     - 5.5
-  - - /se-former/sessions/pas-de-calais/approfondissement/
-    - 14
-    - 2
-    - 7.2
-  - - /se-former/sessions/finistere/formation-generale/
+  - - /enfants/centre-de-loisirs/somme/amiens/
     - 14
     - 1
-    - 7.6
-  - - /se-former/sessions/gironde/vacances-noel-2026/
+    - 14.3
+  - - /se-former/sessions/aude/psc1/
     - 14
     - 1
-    - 6.6
-  - - /se-former/sessions/haut-rhin/approfondissement/
+    - 8.5
+  - - /se-former/sessions/aude/vacances-hiver-2027/
     - 14
     - 1
-    - 6.1
-  - - /se-former/sessions/haute-loire/le-puy-en-velay/
-    - 14
-    - 1
-    - 5.1
+    - 9.5
   - - /se-former/sessions/ile-de-france/approfondissement/handicap/
     - 14
     - 1
@@ -2074,14 +2127,6 @@ chiffres:
     - 14
     - 1
     - 8.9
-  - - /se-former/sessions/tarn/
-    - 14
-    - 1
-    - 6.1
-  - - /se-former/sessions/yonne/approfondissement/
-    - 14
-    - 1
-    - 11.2
   - - /blog/bafa-ou-bpjeps/
     - 14
     - 0
@@ -2090,6 +2135,10 @@ chiffres:
     - 14
     - 0
     - 72.5
+  - - /enfants/centre-de-loisirs/yvelines/saint-germain-en-laye/
+    - 14
+    - 0
+    - 11.0
   - - /enfants/colonie-de-vacances/hautes-alpes/
     - 14
     - 0
@@ -2098,10 +2147,10 @@ chiffres:
     - 14
     - 0
     - 29.1
-  - - /lexique/bpjeps/
+  - - /lexique/acm/
     - 14
     - 0
-    - 61.9
+    - 24.9
   - - /se-former/sessions/aisne/vacances-hiver-2027/
     - 14
     - 0
@@ -2114,10 +2163,6 @@ chiffres:
     - 13
     - 2
     - 4.7
-  - - /se-former/sessions/nord/vacances-noel-2026/
-    - 13
-    - 2
-    - 5.5
   - - /se-former/sessions/seine-et-marne/savigny-le-temple/
     - 13
     - 2
@@ -2126,18 +2171,6 @@ chiffres:
     - 13
     - 1
     - 6.1
-  - - /enfants/centre-de-loisirs/somme/amiens/
-    - 13
-    - 1
-    - 14.7
-  - - /se-former/sessions/aude/psc1/
-    - 13
-    - 1
-    - 8.6
-  - - /se-former/sessions/aude/vacances-hiver-2027/
-    - 13
-    - 1
-    - 5.0
   - - /se-former/sessions/aveyron/saint-affrique/
     - 13
     - 1
@@ -2146,18 +2179,34 @@ chiffres:
     - 13
     - 1
     - 12.0
+  - - /se-former/sessions/morbihan/vacances-hiver-2027/
+    - 13
+    - 1
+    - 6.6
+  - - /se-former/sessions/pas-de-calais/henin-beaumont/
+    - 13
+    - 1
+    - 5.9
   - - /a-propos/
     - 13
     - 0
     - 3.8
-  - - /se-former/sessions/aisne/psc1/chateau-thierry/
+  - - /se-former/ecoles/cpjeps/bas-rhin/
     - 13
     - 0
-    - 7.8
+    - 9.3
+  - - /se-former/ecoles/desjeps/loire-atlantique/
+    - 13
+    - 0
+    - 12.4
   - - /se-former/sessions/nord/wattignies/
     - 12
     - 3
     - 3.0
+  - - /se-former/sessions/ile-de-france/bsb/
+    - 12
+    - 2
+    - 4.1
   - - /se-former/sessions/rhone/formation-generale/
     - 12
     - 2
@@ -2166,6 +2215,18 @@ chiffres:
     - 12
     - 2
     - 6.2
+  - - /se-former/ecoles/bpjeps/vendee/la-roche-sur-yon/
+    - 12
+    - 1
+    - 9.1
+  - - /se-former/sessions/bafa/fevrier-2027/
+    - 12
+    - 1
+    - 6.1
+  - - /se-former/sessions/bafa/novembre-2026/
+    - 12
+    - 1
+    - 4.6
   - - /se-former/sessions/hauts-de-seine/vanves/
     - 12
     - 1
@@ -2194,6 +2255,14 @@ chiffres:
     - 12
     - 0
     - 17.8
+  - - /se-former/ecoles/bpjeps/bretagne/
+    - 12
+    - 0
+    - 10.2
+  - - /se-former/ecoles/bpjeps/loire/
+    - 12
+    - 0
+    - 7.6
   - - /se-former/ecoles/bpjeps/pays-de-la-loire/
     - 12
     - 0
@@ -2202,14 +2271,10 @@ chiffres:
     - 12
     - 0
     - 6.8
-  - - /se-former/ecoles/desjeps/loire-atlantique/
-    - 12
-    - 0
-    - 12.8
-  - - /se-former/sessions/morbihan/approfondissement/
+  - - /se-former/sessions/seine-saint-denis/montfermeil/
     - 11
     - 3
-    - 5.9
+    - 5.6
   - - /se-former/sessions/gard/ales/
     - 11
     - 2
@@ -2230,14 +2295,14 @@ chiffres:
     - 11
     - 1
     - 8.5
-  - - /se-former/sessions/bafa/fevrier-2027/
+  - - /se-former/sessions/bas-rhin/approfondissement/
     - 11
     - 1
-    - 6.0
-  - - /se-former/sessions/bafa/novembre-2026/
+    - 7.4
+  - - /se-former/sessions/bouches-du-rhone/approfondissement/
     - 11
     - 1
-    - 4.5
+    - 48.8
   - - /se-former/sessions/centre-val-de-loire/
     - 11
     - 1
@@ -2246,6 +2311,10 @@ chiffres:
     - 11
     - 1
     - 43.5
+  - - /se-former/sessions/cotes-d-armor/plerin/
+    - 11
+    - 1
+    - 4.5
   - - /se-former/sessions/creuse/gueret/
     - 11
     - 1
@@ -2258,14 +2327,18 @@ chiffres:
     - 11
     - 1
     - 6.8
-  - - /se-former/sessions/morbihan/vacances-hiver-2027/
-    - 11
-    - 1
-    - 7.0
   - - /se-former/sessions/pyrenees-atlantiques/
     - 11
     - 1
     - 4.3
+  - - /se-former/sessions/somme/approfondissement/
+    - 11
+    - 1
+    - 5.7
+  - - /se-former/sessions/var/approfondissement/
+    - 11
+    - 1
+    - 45.1
   - - /blog/bafa-internat-ou-externat/
     - 11
     - 0
@@ -2278,22 +2351,14 @@ chiffres:
     - 11
     - 0
     - 8.0
-  - - /lexique/acm/
-    - 11
-    - 0
-    - 27.4
   - - /recruter/directeur-bafd/gard/
     - 11
     - 0
     - 6.5
-  - - /se-former/ecoles/cpjeps/bas-rhin/
+  - - /se-former/sessions/
     - 11
     - 0
-    - 9.6
-  - - /se-former/sessions/alpes-de-haute-provence/approfondissement/
-    - 11
-    - 0
-    - 21.1
+    - 6.6
   - - /se-former/sessions/aveyron/vacances-hiver-2027/
     - 10
     - 2
@@ -2302,18 +2367,14 @@ chiffres:
     - 10
     - 2
     - 13.0
-  - - /se-former/sessions/ile-de-france/bsb/
-    - 10
-    - 2
-    - 2.3
-  - - /se-former/sessions/cotes-d-armor/plerin/
-    - 10
-    - 1
-    - 4.4
   - - /se-former/sessions/gers/vacances-hiver-2027/
     - 10
     - 1
     - 5.6
+  - - /se-former/sessions/gironde/
+    - 10
+    - 1
+    - 9.8
   - - /se-former/sessions/gironde/merignac/
     - 10
     - 1
@@ -2330,18 +2391,14 @@ chiffres:
     - 10
     - 1
     - 4.7
-  - - /se-former/sessions/somme/approfondissement/
+  - - /se-former/sessions/savoie/psc1/
     - 10
     - 1
-    - 6.2
+    - 9.3
   - - /se-former/sessions/tarn/puygouzon/
     - 10
     - 1
     - 5.5
-  - - /se-former/sessions/var/approfondissement/
-    - 10
-    - 1
-    - 49.5
   - - /enfants/centre-de-loisirs/hauts-de-seine/asnieres-sur-seine/
     - 10
     - 0
@@ -2366,14 +2423,18 @@ chiffres:
     - 10
     - 0
     - 55.4
+  - - /lexique/desjeps/
+    - 10
+    - 0
+    - 62.2
+  - - /se-former/ecoles/bpjeps/aisne/
+    - 10
+    - 0
+    - 7.0
   - - /se-former/ecoles/bpjeps/aisne/saint-quentin/
     - 10
     - 0
     - 9.5
-  - - /se-former/ecoles/bpjeps/bretagne/
-    - 10
-    - 0
-    - 10.5
   - - /se-former/ecoles/bpjeps/savoie/
     - 10
     - 0
@@ -2386,10 +2447,6 @@ chiffres:
     - 10
     - 0
     - 7.5
-  - - /se-former/sessions/
-    - 10
-    - 0
-    - 6.5
   - - /se-former/sessions/bouches-du-rhone/miramas/
     - 9
     - 3
@@ -2402,30 +2459,26 @@ chiffres:
     - 9
     - 2
     - 5.0
-  - - /se-former/sessions/seine-saint-denis/montfermeil/
+  - - /se-former/sessions/seine-saint-denis/noisy-le-grand/
     - 9
     - 2
-    - 5.7
+    - 4.3
   - - /enfants/centre-de-loisirs/meurthe-et-moselle/nancy/
     - 9
     - 1
     - 22.7
-  - - /se-former/ecoles/bpjeps/vendee/la-roche-sur-yon/
-    - 9
-    - 1
-    - 8.6
   - - /se-former/sessions/alpes-maritimes/saint-laurent-du-var/
     - 9
     - 1
     - 7.7
-  - - /se-former/sessions/bas-rhin/approfondissement/
-    - 9
-    - 1
-    - 7.6
   - - /se-former/sessions/cotes-d-armor/lannion/
     - 9
     - 1
     - 2.9
+  - - /se-former/sessions/eure/vernon/
+    - 9
+    - 1
+    - 7.2
   - - /se-former/sessions/grand-est/vacances-hiver-2027/
     - 9
     - 1
@@ -2446,6 +2499,10 @@ chiffres:
     - 9
     - 1
     - 4.9
+  - - /se-former/sessions/nord/armentieres/
+    - 9
+    - 1
+    - 3.4
   - - /se-former/sessions/normandie/bafd/
     - 9
     - 1
@@ -2458,10 +2515,6 @@ chiffres:
     - 9
     - 1
     - 8.1
-  - - /se-former/sessions/savoie/psc1/
-    - 9
-    - 1
-    - 9.1
   - - /se-former/sessions/tarn/approfondissement/
     - 9
     - 1
@@ -2474,11 +2527,15 @@ chiffres:
     - 9
     - 1
     - 5.4
-  - - /enfants/centre-de-loisirs/vaucluse/cavaillon/
+  - - /enfants/centre-de-loisirs/finistere/
     - 9
     - 0
-    - 9.0
-  - - /enfants/centre-de-loisirs/yvelines/saint-germain-en-laye/
+    - 49.3
+  - - /enfants/centre-de-loisirs/nord/hazebrouck/
+    - 9
+    - 0
+    - 22.7
+  - - /enfants/centre-de-loisirs/vaucluse/cavaillon/
     - 9
     - 0
     - 9.0
@@ -2498,22 +2555,26 @@ chiffres:
     - 9
     - 0
     - 8.8
+  - - /lexique/internat/
+    - 9
+    - 0
+    - 50.8
   - - /lexique/jury-bafa/
     - 9
     - 0
     - 17.4
-  - - /se-former/ecoles/bpjeps/aisne/
+  - - /se-former/ecoles/bpjeps/
     - 9
     - 0
-    - 7.7
+    - 4.4
   - - /se-former/ecoles/bpjeps/cote-d-or/dijon/
     - 9
     - 0
     - 47.9
-  - - /se-former/ecoles/bpjeps/loire/
+  - - /se-former/ecoles/bpjeps/nord/
     - 9
     - 0
-    - 8.4
+    - 9.3
   - - /se-former/ecoles/cpjeps/haute-garonne/toulouse/
     - 9
     - 0
@@ -2522,14 +2583,6 @@ chiffres:
     - 9
     - 0
     - 34.7
-  - - /se-former/sessions/alpes-maritimes/pegomas/
-    - 9
-    - 0
-    - 5.0
-  - - /se-former/sessions/ardeche/psc1/
-    - 9
-    - 0
-    - 8.6
   - - /se-former/sessions/val-de-marne/approfondissement/
     - 8
     - 4
@@ -2542,6 +2595,26 @@ chiffres:
     - 8
     - 2
     - 5.8
+  - - /se-former/sessions/yvelines/rambouillet/
+    - 8
+    - 2
+    - 12.4
+  - - /recruter/animateurs-bafa/creuse/
+    - 8
+    - 1
+    - 4.5
+  - - /se-former/ecoles/bpjeps/seine-et-marne/
+    - 8
+    - 1
+    - 6.9
+  - - /se-former/sessions/doubs/bafd/
+    - 8
+    - 1
+    - 4.9
+  - - /se-former/sessions/gironde/fargues-saint-hilaire/
+    - 8
+    - 1
+    - 4.9
   - - /se-former/sessions/hauts-de-seine/bsb/bagneux/
     - 8
     - 1
@@ -2550,6 +2623,10 @@ chiffres:
     - 8
     - 1
     - 7.8
+  - - /se-former/sessions/isere/paladru/
+    - 8
+    - 1
+    - 1.5
   - - /se-former/sessions/isere/vacances-printemps-2027/
     - 8
     - 1
@@ -2562,14 +2639,18 @@ chiffres:
     - 8
     - 1
     - 6.8
-  - - /se-former/sessions/nord/armentieres/
+  - - /se-former/sessions/nord/aulnoy-lez-valenciennes/
     - 8
     - 1
-    - 3.8
+    - 7.4
   - - /se-former/sessions/somme/formation-generale/
     - 8
     - 1
     - 15.8
+  - - /se-former/sessions/vaucluse/bafd/beaumont-du-ventoux/
+    - 8
+    - 1
+    - 8.0
   - - /se-former/sessions/vosges/vacances-ete-2027/
     - 8
     - 1
@@ -2586,10 +2667,6 @@ chiffres:
     - 8
     - 0
     - 10.5
-  - - /enfants/centre-de-loisirs/nord/hazebrouck/
-    - 8
-    - 0
-    - 24.4
   - - /enfants/colonie-de-vacances/alpes-maritimes/
     - 8
     - 0
@@ -2602,42 +2679,34 @@ chiffres:
     - 8
     - 0
     - 8.6
-  - - /se-former/ecoles/bpjeps/
+  - - /se-former/ecoles/bpjeps/bas-rhin/
     - 8
     - 0
-    - 4.0
+    - 7.1
   - - /se-former/ecoles/bpjeps/essonne/
     - 8
     - 0
     - 6.8
-  - - /se-former/ecoles/bpjeps/nord/
-    - 8
-    - 0
-    - 10.4
   - - /se-former/ecoles/bpjeps/pyrenees-orientales/
     - 8
     - 0
     - 8.8
+  - - /se-former/sessions/seine-maritime/mesnieres-en-bray/
+    - 7
+    - 3
+    - 3.9
   - - /se-former/sessions/gironde/talence/
     - 7
     - 2
     - 4.1
-  - - /se-former/sessions/yvelines/rambouillet/
+  - - /se-former/sessions/haute-loire/vacances-hiver-2027/
     - 7
     - 2
-    - 13.4
+    - 2.1
   - - /enfants/centre-de-loisirs/pyrenees-orientales/argeles-sur-mer/
     - 7
     - 1
     - 7.3
-  - - /recruter/animateurs-bafa/creuse/
-    - 7
-    - 1
-    - 5.0
-  - - /se-former/ecoles/bpjeps/seine-et-marne/
-    - 7
-    - 1
-    - 6.9
   - - /se-former/sessions/alpes-maritimes/formation-generale/
     - 7
     - 1
@@ -2646,6 +2715,10 @@ chiffres:
     - 7
     - 1
     - 7.0
+  - - /se-former/sessions/bouches-du-rhone/psc1/
+    - 7
+    - 1
+    - 8.7
   - - /se-former/sessions/cantal/vacances-printemps-2027/
     - 7
     - 1
@@ -2654,30 +2727,26 @@ chiffres:
     - 7
     - 1
     - 10.7
-  - - /se-former/sessions/doubs/bafd/
-    - 7
-    - 1
-    - 5.3
-  - - /se-former/sessions/eure/vernon/
-    - 7
-    - 1
-    - 6.9
   - - /se-former/sessions/gard/vacances-printemps-2027/
     - 7
     - 1
     - 2.0
+  - - /se-former/sessions/haute-garonne/rieumes/
+    - 7
+    - 1
+    - 13.7
   - - /se-former/sessions/hautes-alpes/ancelle/
     - 7
     - 1
     - 3.4
+  - - /se-former/sessions/ile-de-france/vacances-noel-2026/
+    - 7
+    - 1
+    - 8.6
   - - /se-former/sessions/ille-et-vilaine/vitre-erbree/
     - 7
     - 1
     - 3.6
-  - - /se-former/sessions/isere/paladru/
-    - 7
-    - 1
-    - 1.6
   - - /se-former/sessions/loire-atlantique/bafd/
     - 7
     - 1
@@ -2706,6 +2775,10 @@ chiffres:
     - 7
     - 0
     - 10.6
+  - - /enfants/centre-de-loisirs/vendee/notre-dame-de-monts/
+    - 7
+    - 0
+    - 14.3
   - - /enfants/periscolaire/haute-savoie/
     - 7
     - 0
@@ -2718,10 +2791,6 @@ chiffres:
     - 7
     - 0
     - 8.0
-  - - /se-former/ecoles/bpjeps/bas-rhin/
-    - 7
-    - 0
-    - 7.3
   - - /se-former/ecoles/bpjeps/doubs/
     - 7
     - 0
@@ -2738,18 +2807,14 @@ chiffres:
     - 7
     - 0
     - 9.0
-  - - /se-former/sessions/approfondissement/assistant-sanitaire/
-    - 7
-    - 0
-    - 7.1
-  - - /se-former/sessions/seine-maritime/mesnieres-en-bray/
-    - 6
-    - 3
-    - 4.3
   - - /se-former/sessions/bouches-du-rhone/plan-de-cuques/
     - 6
     - 2
     - 3.3
+  - - /se-former/sessions/creuse/
+    - 6
+    - 2
+    - 5.3
   - - /se-former/sessions/eure-et-loir/psc1/auneau-bleury-st-symphorien/
     - 6
     - 2
@@ -2758,26 +2823,42 @@ chiffres:
     - 6
     - 2
     - 7.2
-  - - /se-former/sessions/seine-saint-denis/noisy-le-grand/
+  - - /se-former/sessions/loir-et-cher/approfondissement/
     - 6
     - 2
-    - 4.3
+    - 7.5
+  - - /se-former/sessions/seine-saint-denis/vacances-noel-2026/
+    - 6
+    - 2
+    - 3.3
   - - /se-former/sessions/vaucluse/bafd/
     - 6
     - 2
     - 15.7
+  - - /lexique/bafd/
+    - 6
+    - 1
+    - 23.3
   - - /se-former/ecoles/cpjeps/paris/
     - 6
     - 1
     - 4.7
-  - - /se-former/sessions/bouches-du-rhone/psc1/
+  - - /se-former/sessions/bouches-du-rhone/vacances-hiver-2027/
     - 6
     - 1
-    - 8.5
+    - 7.5
   - - /se-former/sessions/calvados/approfondissement/
     - 6
     - 1
     - 4.8
+  - - /se-former/sessions/creuse/vacances-hiver-2027/
+    - 6
+    - 1
+    - 3.3
+  - - /se-former/sessions/dordogne/psc1/
+    - 6
+    - 1
+    - 7.3
   - - /se-former/sessions/essonne/psc1/yerres/
     - 6
     - 1
@@ -2786,14 +2867,10 @@ chiffres:
     - 6
     - 1
     - 7.3
-  - - /se-former/sessions/haute-garonne/rieumes/
+  - - /se-former/sessions/hauts-de-seine/psc1/meudon/
     - 6
     - 1
-    - 5.2
-  - - /se-former/sessions/ile-de-france/vacances-noel-2026/
-    - 6
-    - 1
-    - 8.2
+    - 4.2
   - - /se-former/sessions/indre-et-loire/approfondissement/
     - 6
     - 1
@@ -2818,10 +2895,18 @@ chiffres:
     - 6
     - 1
     - 6.5
-  - - /enfants/centre-de-loisirs/finistere/
+  - - /trouver-un-poste/stage-pratique-bafa/finistere/
+    - 6
+    - 1
+    - 3.7
+  - - /trouver-un-poste/stage-pratique-bafa/rhone/
+    - 6
+    - 1
+    - 7.3
+  - - /classement-des-sessions/
     - 6
     - 0
-    - 50.0
+    - 19.2
   - - /enfants/centre-de-loisirs/morbihan/malansac/
     - 6
     - 0
@@ -2834,14 +2919,14 @@ chiffres:
     - 6
     - 0
     - 40.3
-  - - /enfants/centre-de-loisirs/vendee/notre-dame-de-monts/
-    - 6
-    - 0
-    - 16.0
   - - /enfants/centre-de-loisirs/yvelines/versailles/
     - 6
     - 0
     - 18.7
+  - - /enfants/colonie-de-vacances/
+    - 6
+    - 0
+    - 60.7
   - - /enfants/colonie-de-vacances/indre/
     - 6
     - 0
@@ -2854,10 +2939,10 @@ chiffres:
     - 6
     - 0
     - 8.7
-  - - /lexique/internat/
+  - - /lexique/periscolaire/
     - 6
     - 0
-    - 54.3
+    - 41.8
   - - /recruter/animateurs-bafa/hautes-alpes/
     - 6
     - 0
@@ -2886,22 +2971,6 @@ chiffres:
     - 6
     - 0
     - 3.3
-  - - /se-former/sessions/alpes-de-haute-provence/ubay-serre-poncon/
-    - 6
-    - 0
-    - 75.7
-  - - /se-former/sessions/alpes-maritimes/psc1/saint-laurent-du-var/
-    - 6
-    - 0
-    - 7.8
-  - - /se-former/sessions/approfondissement/petite-enfance/
-    - 6
-    - 0
-    - 5.8
-  - - /se-former/sessions/ardeche/approfondissement/
-    - 6
-    - 0
-    - 6.7
   - - /trouver-un-poste/emploi-animateur/var/toulon/
     - 5
     - 3
@@ -2910,10 +2979,6 @@ chiffres:
     - 5
     - 2
     - 8.0
-  - - /se-former/sessions/creuse/
-    - 5
-    - 2
-    - 4.6
   - - /se-former/sessions/herault/perols/
     - 5
     - 2
@@ -2926,6 +2991,10 @@ chiffres:
     - 5
     - 1
     - 10.0
+  - - /recruter/stagiaire-bafa/haute-vienne/
+    - 5
+    - 1
+    - 5.6
   - - /se-former/ecoles/bpjeps/ile-de-france/
     - 5
     - 1
@@ -2942,22 +3011,30 @@ chiffres:
     - 5
     - 1
     - 6.4
-  - - /se-former/sessions/bouches-du-rhone/vacances-hiver-2027/
+  - - /se-former/sessions/aube/
     - 5
     - 1
-    - 7.8
+    - 5.8
+  - - /se-former/sessions/bretagne/bsb/
+    - 5
+    - 1
+    - 6.0
+  - - /se-former/sessions/cher/
+    - 5
+    - 1
+    - 8.0
   - - /se-former/sessions/dejeps/
     - 5
     - 1
     - 4.4
+  - - /se-former/sessions/finistere/approfondissement/
+    - 5
+    - 1
+    - 7.2
   - - /se-former/sessions/finistere/quimper/
     - 5
     - 1
     - 5.2
-  - - /se-former/sessions/gironde/fargues-saint-hilaire/
-    - 5
-    - 1
-    - 4.4
   - - /se-former/sessions/haut-rhin/stosswihr/
     - 5
     - 1
@@ -2990,6 +3067,10 @@ chiffres:
     - 5
     - 1
     - 4.8
+  - - /se-former/sessions/tarn/psc1/
+    - 5
+    - 1
+    - 21.2
   - - /se-former/sessions/val-d-oise/bafd/saint-prix/
     - 5
     - 1
@@ -3002,10 +3083,6 @@ chiffres:
     - 5
     - 1
     - 16.8
-  - - /se-former/sessions/vaucluse/bafd/beaumont-du-ventoux/
-    - 5
-    - 1
-    - 7.0
   - - /se-former/sessions/vaucluse/vacances-hiver-2027/
     - 5
     - 1
@@ -3014,14 +3091,6 @@ chiffres:
     - 5
     - 1
     - 5.0
-  - - /trouver-un-poste/stage-pratique-bafa/finistere/
-    - 5
-    - 1
-    - 4.2
-  - - /classement-des-sessions/
-    - 5
-    - 0
-    - 7.2
   - - /enfants/centre-de-loisirs/bas-rhin/strasbourg/
     - 5
     - 0
@@ -3054,10 +3123,10 @@ chiffres:
     - 5
     - 0
     - 6.0
-  - - /lexique/desjeps/
+  - - /lexique/approfondissement/
     - 5
     - 0
-    - 69.8
+    - 18.4
   - - /recruter/stagiaire-bafa/maine-et-loire/
     - 5
     - 0
@@ -3066,6 +3135,14 @@ chiffres:
     - 5
     - 0
     - 81.6
+  - - /se-former/ecoles/bpjeps/finistere/
+    - 5
+    - 0
+    - 8.0
+  - - /se-former/ecoles/bpjeps/grand-est/
+    - 5
+    - 0
+    - 6.4
   - - /se-former/ecoles/bpjeps/herault/montpellier/
     - 5
     - 0
@@ -3082,14 +3159,14 @@ chiffres:
     - 5
     - 0
     - 14.4
+  - - /se-former/ecoles/bpjeps/yvelines/
+    - 5
+    - 0
+    - 7.8
   - - /se-former/ecoles/cpjeps/yonne/auxerre/
     - 5
     - 0
     - 6.0
-  - - /se-former/sessions/approfondissement/
-    - 5
-    - 0
-    - 12.0
   - - /recruter/stagiaire-bafa/herault/
     - 4
     - 2
@@ -3118,14 +3195,6 @@ chiffres:
     - 4
     - 1
     - 4.5
-  - - /lexique/bafd/
-    - 4
-    - 1
-    - 32.2
-  - - /recruter/stagiaire-bafa/haute-vienne/
-    - 4
-    - 1
-    - 5.5
   - - /se-former/ecoles/bpjeps/var/var/
     - 4
     - 1
@@ -3134,6 +3203,18 @@ chiffres:
     - 4
     - 1
     - 3.5
+  - - /se-former/ecoles/dejeps/bretagne/
+    - 4
+    - 1
+    - 9.0
+  - - /se-former/sessions/ain/bourg-en-bresse/
+    - 4
+    - 1
+    - 7.2
+  - - /se-former/sessions/allier/psc1/vichy/
+    - 4
+    - 1
+    - 8.5
   - - /se-former/sessions/approfondissement/sport/
     - 4
     - 1
@@ -3142,14 +3223,18 @@ chiffres:
     - 4
     - 1
     - 2.8
+  - - /se-former/sessions/auvergne-rhone-alpes/bsb/
+    - 4
+    - 1
+    - 6.0
+  - - /se-former/sessions/bouches-du-rhone/bafd/grans/
+    - 4
+    - 1
+    - 4.5
   - - /se-former/sessions/bretagne/approfondissement/assistant-sanitaire/
     - 4
     - 1
     - 5.8
-  - - /se-former/sessions/bretagne/bsb/
-    - 4
-    - 1
-    - 5.2
   - - /se-former/sessions/cotes-d-armor/vacances-hiver-2027/
     - 4
     - 1
@@ -3158,10 +3243,6 @@ chiffres:
     - 4
     - 1
     - 4.5
-  - - /se-former/sessions/finistere/approfondissement/
-    - 4
-    - 1
-    - 8.8
   - - /se-former/sessions/finistere/lesneven/
     - 4
     - 1
@@ -3170,10 +3251,14 @@ chiffres:
     - 4
     - 1
     - 19.0
-  - - /se-former/sessions/hauts-de-seine/psc1/meudon/
+  - - /se-former/sessions/herault/vacances-noel-2026/
     - 4
     - 1
-    - 4.8
+    - 4.2
+  - - /se-former/sessions/ile-de-france/approfondissement/petite-enfance/
+    - 4
+    - 1
+    - 8.5
   - - /se-former/sessions/ille-et-vilaine/noyal-chatillon-sur-seiche/
     - 4
     - 1
@@ -3194,10 +3279,6 @@ chiffres:
     - 4
     - 1
     - 9.8
-  - - /se-former/sessions/seine-saint-denis/vacances-noel-2026/
-    - 4
-    - 1
-    - 4.5
   - - /se-former/sessions/val-de-marne/saint-mande/
     - 4
     - 1
@@ -3210,10 +3291,10 @@ chiffres:
     - 4
     - 1
     - 7.2
-  - - /trouver-un-poste/stage-pratique-bafa/rhone/
+  - - /blog/
     - 4
-    - 1
-    - 4.8
+    - 0
+    - 31.0
   - - /enfants/centre-de-loisirs/cotes-d-armor/pabu/
     - 4
     - 0
@@ -3298,14 +3379,26 @@ chiffres:
     - 4
     - 0
     - 4.5
+  - - /lexique/veillee/
+    - 4
+    - 0
+    - 41.5
   - - /recruter/stagiaire-bafa/cote-d-or/
     - 4
     - 0
     - 5.8
+  - - /se-former/ecoles/bpjeps/auvergne-rhone-alpes/
+    - 4
+    - 0
+    - 6.0
   - - /se-former/ecoles/bpjeps/calvados/
     - 4
     - 0
     - 7.0
+  - - /se-former/ecoles/bpjeps/cotes-d-armor/
+    - 4
+    - 0
+    - 10.8
   - - /se-former/ecoles/bpjeps/gard/nimes/
     - 4
     - 0
@@ -3318,10 +3411,6 @@ chiffres:
     - 4
     - 0
     - 3.5
-  - - /se-former/ecoles/bpjeps/grand-est/
-    - 4
-    - 0
-    - 6.8
   - - /se-former/ecoles/bpjeps/hauts-de-france/
     - 4
     - 0
@@ -3354,10 +3443,6 @@ chiffres:
     - 4
     - 0
     - 21.8
-  - - /se-former/ecoles/bpjeps/yvelines/
-    - 4
-    - 0
-    - 9.5
   - - /se-former/ecoles/cpjeps/alpes-maritimes/
     - 4
     - 0
@@ -3370,6 +3455,10 @@ chiffres:
     - 4
     - 0
     - 24.5
+  - - /se-former/ecoles/cpjeps/pyrenees-orientales/
+    - 4
+    - 0
+    - 6.2
   - - /se-former/ecoles/cpjeps/rhone/
     - 4
     - 0
@@ -3386,18 +3475,26 @@ chiffres:
     - 4
     - 0
     - 40.8
+  - - /se-former/ecoles/desjeps/ile-de-france/
+    - 4
+    - 0
+    - 16.2
   - - /se-former/ecoles/desjeps/nievre/challuy/
     - 4
     - 0
     - 5.0
+  - - /se-former/ecoles/desjeps/pas-de-calais/
+    - 4
+    - 0
+    - 5.0
+  - - /se-former/sessions/ain/vacances-hiver-2027/
+    - 4
+    - 0
+    - 5.2
   - - /se-former/sessions/allier/vacances-printemps-2027/
     - 4
     - 0
     - 4.0
-  - - /se-former/sessions/alpes-maritimes/grasse/
-    - 4
-    - 0
-    - 8.0
   - - /se-former/ecoles/cpjeps/eure-et-loir/
     - 3
     - 2
@@ -3410,6 +3507,10 @@ chiffres:
     - 3
     - 2
     - 1.3
+  - - /se-former/sessions/ille-et-vilaine/montgermont/
+    - 3
+    - 2
+    - 2.0
   - - /enfants/centre-de-loisirs/haute-loire/le-puy-en-velay/
     - 3
     - 1
@@ -3426,18 +3527,10 @@ chiffres:
     - 3
     - 1
     - 9.3
-  - - /se-former/ecoles/dejeps/bretagne/
-    - 3
-    - 1
-    - 9.3
   - - /se-former/ecoles/dejeps/seine-maritime/seine-maritime/
     - 3
     - 1
     - 9.3
-  - - /se-former/sessions/ain/bourg-en-bresse/
-    - 3
-    - 1
-    - 6.0
   - - /se-former/sessions/ardeche/annonay/
     - 3
     - 1
@@ -3446,18 +3539,6 @@ chiffres:
     - 3
     - 1
     - 5.3
-  - - /se-former/sessions/aube/
-    - 3
-    - 1
-    - 5.3
-  - - /se-former/sessions/auvergne-rhone-alpes/bsb/
-    - 3
-    - 1
-    - 6.3
-  - - /se-former/sessions/bouches-du-rhone/bafd/grans/
-    - 3
-    - 1
-    - 4.7
   - - /se-former/sessions/bouches-du-rhone/martigues/
     - 3
     - 1
@@ -3466,6 +3547,14 @@ chiffres:
     - 3
     - 1
     - 5.0
+  - - /se-former/sessions/finistere/ile-tudy/
+    - 3
+    - 1
+    - 2.0
+  - - /se-former/sessions/gironde/bafd/fargues-saint-hilaire/
+    - 3
+    - 1
+    - 4.7
   - - /se-former/sessions/gironde/la-teste-de-buch/
     - 3
     - 1
@@ -3474,14 +3563,6 @@ chiffres:
     - 3
     - 1
     - 7.0
-  - - /se-former/sessions/herault/vacances-noel-2026/
-    - 3
-    - 1
-    - 4.3
-  - - /se-former/sessions/ile-de-france/approfondissement/petite-enfance/
-    - 3
-    - 1
-    - 9.7
   - - /se-former/sessions/pays-de-la-loire/approfondissement/sport/
     - 3
     - 1
@@ -3494,6 +3575,10 @@ chiffres:
     - 3
     - 1
     - 3.7
+  - - /se-former/sessions/savoie/la-motte-servolex/
+    - 3
+    - 1
+    - 2.0
   - - /trouver-un-poste/emploi-animateur/calvados/caen/
     - 3
     - 1
@@ -3518,10 +3603,6 @@ chiffres:
     - 3
     - 1
     - 1.3
-  - - /blog/
-    - 3
-    - 0
-    - 10.0
   - - /enfants/centre-de-loisirs/charente-maritime/rochefort/
     - 3
     - 0
@@ -3574,10 +3655,6 @@ chiffres:
     - 3
     - 0
     - 49.3
-  - - /enfants/colonie-de-vacances/
-    - 3
-    - 0
-    - 48.7
   - - /enfants/colonie-de-vacances/creuse/
     - 3
     - 0
@@ -3610,10 +3687,6 @@ chiffres:
     - 3
     - 0
     - 9.3
-  - - /lexique/veillee/
-    - 3
-    - 0
-    - 52.0
   - - /recruter/animateurs-bafa/yvelines/
     - 3
     - 0
@@ -3646,10 +3719,6 @@ chiffres:
     - 3
     - 0
     - 1.0
-  - - /se-former/ecoles/bpjeps/auvergne-rhone-alpes/
-    - 3
-    - 0
-    - 5.7
   - - /se-former/ecoles/bpjeps/bouches-du-rhone/
     - 3
     - 0
@@ -3670,10 +3739,6 @@ chiffres:
     - 3
     - 0
     - 55.7
-  - - /se-former/ecoles/bpjeps/cotes-d-armor/
-    - 3
-    - 0
-    - 11.7
   - - /se-former/ecoles/bpjeps/dordogne/douville/
     - 3
     - 0
@@ -3682,18 +3747,26 @@ chiffres:
     - 3
     - 0
     - 48.7
-  - - /se-former/ecoles/bpjeps/finistere/
+  - - /se-former/ecoles/bpjeps/haute-loire/chadrac/
     - 3
     - 0
-    - 10.0
+    - 9.0
   - - /se-former/ecoles/bpjeps/ille-et-vilaine/redon/
     - 3
     - 0
     - 4.0
+  - - /se-former/ecoles/bpjeps/maine-et-loire/angers/
+    - 3
+    - 0
+    - 9.0
   - - /se-former/ecoles/bpjeps/manche/saint-lo/
     - 3
     - 0
     - 14.0
+  - - /se-former/ecoles/bpjeps/morbihan/elven/
+    - 3
+    - 0
+    - 4.0
   - - /se-former/ecoles/bpjeps/var/saint-raphael/
     - 3
     - 0
@@ -3726,30 +3799,10 @@ chiffres:
     - 3
     - 0
     - 9.0
-  - - /se-former/ecoles/desjeps/ile-de-france/
-    - 3
-    - 0
-    - 18.0
-  - - /se-former/ecoles/desjeps/pas-de-calais/
-    - 3
-    - 0
-    - 3.0
   - - /se-former/ecoles/desjeps/val-de-marne/
     - 3
     - 0
     - 4.0
-  - - /se-former/sessions/ain/vacances-hiver-2027/
-    - 3
-    - 0
-    - 6.0
-  - - /se-former/sessions/approfondissement/6-12-ans/
-    - 3
-    - 0
-    - 46.0
-  - - /se-former/sessions/ardeche/psc1/saint-peray/
-    - 3
-    - 0
-    - 6.7
   - - /se-former/sessions/aude/pezens/
     - 2
     - 2
@@ -3814,10 +3867,6 @@ chiffres:
     - 2
     - 1
     - 5.5
-  - - /se-former/sessions/gironde/bafd/fargues-saint-hilaire/
-    - 2
-    - 1
-    - 2.0
   - - /se-former/sessions/grand-est/vacances-noel-2026/
     - 2
     - 1
@@ -3826,10 +3875,18 @@ chiffres:
     - 2
     - 1
     - 2.5
+  - - /se-former/sessions/haut-rhin/psc1/bartenheim/
+    - 2
+    - 1
+    - 2.5
   - - /se-former/sessions/haute-loire/vals-pres-le-puy/
     - 2
     - 1
     - 6.5
+  - - /se-former/sessions/hautes-pyrenees/approfondissement/
+    - 2
+    - 1
+    - 4.5
   - - /se-former/sessions/ile-de-france/
     - 2
     - 1
@@ -4022,6 +4079,10 @@ chiffres:
     - 2
     - 0
     - 11.0
+  - - /enfants/trousseau-de-colo/
+    - 2
+    - 0
+    - 5.0
   - - /lexique/animateur-stagiaire/
     - 2
     - 0
@@ -4030,10 +4091,6 @@ chiffres:
     - 2
     - 0
     - 34.0
-  - - /lexique/periscolaire/
-    - 2
-    - 0
-    - 55.5
   - - /lexique/taux-d-encadrement/
     - 2
     - 0
@@ -4086,6 +4143,10 @@ chiffres:
     - 2
     - 0
     - 8.5
+  - - /se-former/ecoles/bpjeps/deux-sevres/niort/
+    - 2
+    - 0
+    - 9.0
   - - /se-former/ecoles/bpjeps/doubs/montbeliard/
     - 2
     - 0
@@ -4106,10 +4167,6 @@ chiffres:
     - 2
     - 0
     - 3.5
-  - - /se-former/ecoles/bpjeps/haute-loire/chadrac/
-    - 2
-    - 0
-    - 7.5
   - - /se-former/ecoles/bpjeps/isere/grenoble/
     - 2
     - 0
@@ -4206,10 +4263,6 @@ chiffres:
     - 2
     - 0
     - 5.0
-  - - /se-former/ecoles/cpjeps/pyrenees-orientales/
-    - 2
-    - 0
-    - 7.5
   - - /se-former/ecoles/cpjeps/seine-maritime/bihorel/
     - 2
     - 0
@@ -4250,6 +4303,10 @@ chiffres:
     - 2
     - 0
     - 4.5
+  - - /se-former/ecoles/dejeps/nord/nord/
+    - 2
+    - 0
+    - 5.5
   - - /se-former/ecoles/dejeps/paris/
     - 2
     - 0
@@ -4278,22 +4335,14 @@ chiffres:
     - 2
     - 0
     - 4.0
-  - - /se-former/sessions/alpes-maritimes/la-colle-sur-loup/
+  - - /se-former/sessions/aisne/psc1/saint-quentin/
     - 2
     - 0
-    - 3.0
-  - - /se-former/sessions/approfondissement/accueil-de-loisirs/
+    - 10.0
+  - - /se-former/sessions/allier/
     - 2
     - 0
-    - 6.0
-  - - /se-former/sessions/approfondissement/multi-activites/
-    - 2
-    - 0
-    - 4.5
-  - - /se-former/sessions/ardeche/psc1/annonay/
-    - 2
-    - 0
-    - 11.0
+    - 1.0
   - - /recruter/animateurs-bafa/finistere/
     - 1
     - 1
@@ -4354,18 +4403,10 @@ chiffres:
     - 1
     - 1
     - 6.0
-  - - /se-former/sessions/haut-rhin/psc1/bartenheim/
-    - 1
-    - 1
-    - 1.0
   - - /se-former/sessions/haute-savoie/thones/
     - 1
     - 1
     - 2.0
-  - - /se-former/sessions/hautes-pyrenees/approfondissement/
-    - 1
-    - 1
-    - 6.0
   - - /se-former/sessions/hauts-de-seine/bafd/rueil-malmaison/
     - 1
     - 1
@@ -4383,6 +4424,10 @@ chiffres:
     - 1
     - 2.0
   - - /se-former/sessions/oise/montataire/
+    - 1
+    - 1
+    - 1.0
+  - - /se-former/sessions/pas-de-calais/lievin/
     - 1
     - 1
     - 1.0
@@ -4538,6 +4583,14 @@ chiffres:
     - 1
     - 0
     - 48.0
+  - - /lexique/perfectionnement/
+    - 1
+    - 0
+    - 62.0
+  - - /lexique/sejour-de-vacances/
+    - 1
+    - 0
+    - 2.0
   - - /recruter/animateurs-bafa/drome/
     - 1
     - 0
@@ -4614,6 +4667,10 @@ chiffres:
     - 1
     - 0
     - 4.0
+  - - /recruter/stagiaire-bafa/finistere/
+    - 1
+    - 0
+    - 6.0
   - - /recruter/stagiaire-bafa/hauts-de-seine/
     - 1
     - 0
@@ -4682,10 +4739,6 @@ chiffres:
     - 1
     - 0
     - 1.0
-  - - /se-former/ecoles/bpjeps/deux-sevres/niort/
-    - 1
-    - 0
-    - 12.0
   - - /se-former/ecoles/bpjeps/doubs/pontarlier/
     - 1
     - 0
@@ -4762,10 +4815,6 @@ chiffres:
     - 1
     - 0
     - 6.0
-  - - /se-former/ecoles/bpjeps/maine-et-loire/angers/
-    - 1
-    - 0
-    - 10.0
   - - /se-former/ecoles/bpjeps/mayenne/
     - 1
     - 0
@@ -5026,6 +5075,10 @@ chiffres:
     - 1
     - 0
     - 9.0
+  - - /se-former/ecoles/dejeps/isere/
+    - 1
+    - 0
+    - 1.0
   - - /se-former/ecoles/dejeps/loire-atlantique/loire-atlantique/
     - 1
     - 0
@@ -5070,6 +5123,10 @@ chiffres:
     - 1
     - 0
     - 5.0
+  - - /se-former/ecoles/desjeps/hauts-de-seine/
+    - 1
+    - 0
+    - 6.0
   - - /se-former/ecoles/desjeps/marne/reims/
     - 1
     - 0
@@ -5090,59 +5147,11 @@ chiffres:
     - 1
     - 0
     - 1.0
-  - - /se-former/sessions/aisne/psc1/saint-quentin/
-    - 1
-    - 0
-    - 11.0
   - - /se-former/sessions/aisne/vacances-noel-2026/
     - 1
     - 0
     - 9.0
-  - - /se-former/sessions/allier/
-    - 1
-    - 0
-    - 1.0
   - - /se-former/sessions/allier/commentry/
-    - 1
-    - 0
-    - 2.0
-  - - /se-former/sessions/allier/psc1/vichy/
-    - 1
-    - 0
-    - 9.0
-  - - /se-former/sessions/alpes-de-haute-provence/psc1/
-    - 1
-    - 0
-    - 1.0
-  - - /se-former/sessions/alpes-de-haute-provence/st-michel-l-observatoire/
-    - 1
-    - 0
-    - 6.0
-  - - /se-former/sessions/approfondissement/expression-spectacle/
-    - 1
-    - 0
-    - 11.0
-  - - /se-former/sessions/approfondissement/sejours/
-    - 1
-    - 0
-    - 12.0
-  - - /se-former/sessions/ardeche/psc1/guilherand-granges/
-    - 1
-    - 0
-    - 4.0
-  - - /se-former/sessions/ardeche/psc1/le-pouzin/
-    - 1
-    - 0
-    - 4.0
-  - - /se-former/sessions/ardeche/psc1/tournon-sur-rhone/
-    - 1
-    - 0
-    - 10.0
-  - - /se-former/sessions/ardennes/bafd/
-    - 1
-    - 0
-    - 9.0
-  - - /se-former/sessions/ardennes/bafd/charleville-mezieres/
     - 1
     - 0
     - 2.0
