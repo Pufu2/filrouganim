@@ -1,0 +1,43 @@
+name: Réponse à une structure
+
+# à la demande : répondre depuis contact@filrouganim.fr à une structure qui a posé une question (outils/repondre.py)
+on:
+  workflow_dispatch:
+    inputs:
+      a:
+        description: "Adresse de la structure"
+        required: true
+      sujet:
+        description: "Objet"
+        required: true
+      message:
+        description: "Texte du message"
+        required: true
+      essai:
+        description: "Essai (n'envoie rien) : oui ou non"
+        default: "oui"
+
+permissions:
+  contents: read
+
+jobs:
+  repondre:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Répondre
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          A: ${{ inputs.a }}
+          SUJET: ${{ inputs.sujet }}
+          MESSAGE: ${{ inputs.message }}
+          ESSAI: ${{ inputs.essai }}
+        run: |
+          options=""
+          if [ "$ESSAI" = "oui" ]; then options="--essai"; fi
+          python3 outils/repondre.py --a "$A" --sujet "$SUJET" --message "$MESSAGE" $options
