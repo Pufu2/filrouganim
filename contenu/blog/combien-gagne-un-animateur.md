@@ -11,10 +11,10 @@ La paie d'un animateur dépend surtout de son **contrat** : un contrat d'engagem
 
 ## En colo et pendant les vacances : le CEE
 
-Le **contrat d'engagement éducatif** (CEE) est payé **à la journée**, pas à l'heure. Le minimum légal est de **2,20 fois le SMIC horaire par jour travaillé** (en brut), soit un peu plus de 26 € brut par jour. En pratique :
+Le **contrat d'engagement éducatif** (CEE) est payé **à la journée**, pas à l'heure. Le minimum légal est de **4,30 fois le SMIC horaire par jour travaillé** (en brut), soit **53,79 € brut par jour** depuis le 1er décembre 2026. En pratique :
 
 - un **stagiaire BAFA** est souvent payé au minimum, parfois un peu plus ;
-- un **animateur diplômé** touche souvent de 30 à 50 € brut par jour selon l'organisateur ;
+- un **animateur diplômé** est souvent payé un peu au-dessus du minimum, selon l'organisateur ;
 - un **directeur ou un adjoint** est payé davantage, selon la taille du séjour.
 
 Le logement et les repas sont fournis pendant le séjour. Le CEE est limité à **80 jours sur 12 mois**. [Le CEE expliqué](/trouver-un-poste/contrat-d-engagement-educatif/)
