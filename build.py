@@ -783,7 +783,7 @@ class Site:
         familles = collections.defaultdict(list)   # (public, sujet) -> [(nom, url)]
         a_faire = []                                # (url, titre, h1, description, intro, local, faq, fil, indexer)
         TP, REC, ENF = ("Animateurs & directeurs", "/trouver-un-poste/offres/"), ("Structures", "/recruter/"), ("Inscrire mon enfant", "/enfants/")
-        cee = "Un animateur en colo ou en accueil de loisirs pendant les vacances est le plus souvent embauché en contrat d'engagement éducatif (CEE) : au moins 2,20 fois le SMIC horaire par jour travaillé, 80 jours au plus sur 12 mois, et un repos quotidien et hebdomadaire encadré par la loi. À l'année (périscolaire, mercredis), c'est un CDD ou un CDI à temps partiel, souvent dans une mairie ou une association."
+        cee = "Un animateur en colo ou en accueil de loisirs pendant les vacances est le plus souvent embauché en contrat d'engagement éducatif (CEE) : au moins 4,30 fois le SMIC horaire par jour travaillé (53,79 € brut), 80 jours au plus sur 12 mois, et un repos quotidien et hebdomadaire encadré par la loi. À l'année (périscolaire, mercredis), c'est un CDD ou un CDI à temps partiel, souvent dans une mairie ou une association."
         stage = "Le stage pratique du BAFA dure au moins 14 jours effectifs, dans un accueil collectif de mineurs déclaré (colo, accueil de loisirs, périscolaire, en une ou deux parties). Il doit commencer dans les 18 mois qui suivent la formation générale, et tout le BAFA se termine en 30 mois au plus. Le stage peut être rémunéré : en pratique, la plupart des stagiaires en colo sont payés en CEE."
         direction = "Un séjour de vacances ou un accueil de loisirs est dirigé par un titulaire du BAFD (ou stagiaire BAFD), ou d'un diplôme professionnel de l'animation. Pour un accueil de loisirs de plus de 80 mineurs ouvert plus de 80 jours par an, un diplôme professionnel est demandé (BPJEPS, DEJEPS…)."
         taux = ["En accueil de loisirs et en séjour de vacances : un animateur pour 8 enfants de moins de 6 ans, un pour 12 enfants de 6 ans et plus.",
@@ -826,7 +826,7 @@ class Site:
                           "lien": (f"Toutes les sessions BAFA {a_}", f"/se-former/sessions/{d['slug']}/")})
             if vac:
                 blocs.append({"titre": f"Quand on recrute {a_}", "paras": [f"Le département est en zone {d['zone']} des vacances scolaires. Les structures cherchent leurs équipes 2 à 4 mois avant chaque période : pour l'été, dès janvier."], "vacances": vac})
-            faq = [{"q": f"Combien gagne un animateur {a_} ?", "r": "En contrat d'engagement éducatif, au moins 2,20 fois le SMIC horaire par jour travaillé, souvent davantage en colo (nourri, logé). En périscolaire, la paie est horaire, selon la grille de la mairie ou de l'association."},
+            faq = [{"q": f"Combien gagne un animateur {a_} ?", "r": "En contrat d'engagement éducatif, au moins 4,30 fois le SMIC horaire par jour travaillé (53,79 € brut), souvent davantage en colo (nourri, logé). En périscolaire, la paie est horaire, selon la grille de la mairie ou de l'association."},
                    {"q": "Faut-il le BAFA pour être animateur ?", "r": "Non, pas toujours : une équipe peut compter jusqu'à 20 % d'animateurs sans qualification. Mais le BAFA (ou un équivalent) est demandé pour la plupart des postes, et au moins la moitié de l'équipe doit l'avoir."},
                    {"q": f"Où trouver un stage pratique BAFA {a_} ?", "r": "Dans les centres de loisirs de votre ville, les colos et le périscolaire. Créez votre profil sur Fil Roug'Anim et décrivez ce que vous cherchez : les structures de votre secteur reçoivent votre demande."}]
             a_faire.append((url, f"Emploi animateur {nom} ({code}) : offres, structures et BAFA", f"Emploi d'animateur {a_}",
@@ -873,7 +873,7 @@ class Site:
                      {"titre": f"Les structures {de}", "structures": [carte_st(x) for x in st_dep[:10]],
                       "vide": None if st_dep else f"Les structures {de} arrivent sur le site : décrivez le poste de direction que vous cherchez, votre demande leur parvient.",
                       "lien": ("Décrire le poste que je cherche", "/trouver-un-poste/demande/")}]
-            faq = [{"q": "Combien gagne un directeur de colo ?", "r": "En contrat d'engagement éducatif, la paie est fixée par jour et dépasse le minimum légal (2,20 SMIC horaire) ; elle dépend de l'organisateur, de la taille du séjour et de l'expérience. À l'année, un directeur d'accueil de loisirs est souvent salarié d'une mairie ou d'une association."},
+            faq = [{"q": "Combien gagne un directeur de colo ?", "r": "En contrat d'engagement éducatif, la paie est fixée par jour et dépasse le minimum légal (4,30 fois le SMIC horaire) ; elle dépend de l'organisateur, de la taille du séjour et de l'expérience. À l'année, un directeur d'accueil de loisirs est souvent salarié d'une mairie ou d'une association."},
                    {"q": "Peut-on diriger en étant stagiaire BAFD ?", "r": "Oui : le stage pratique du BAFD se fait justement en situation de direction (ou d'adjoint), dans un accueil déclaré."}]
             a_faire.append((url, f"Directeur ACM {nom} ({code}) : postes de direction, BAFD", f"Diriger un séjour ou un accueil {a_}",
                             f"Directeur de colo ou d'accueil de loisirs {a_} ({code}) : les postes de direction, les règles (BAFD, diplômes professionnels), les sessions BAFD et les structures du département.",
@@ -898,7 +898,7 @@ class Site:
             if vac:
                 blocs.append({"titre": "Le calendrier de recrutement", "paras": [f"Zone {d['zone']} : publiez 2 à 4 mois avant chaque période, dès janvier pour l'été."], "vacances": vac})
             faq = [{"q": f"Comment recruter un animateur BAFA {a_} ?", "r": "Publiez une offre gratuite sur Fil Roug'Anim et consultez les profils des animateurs de votre secteur. Pensez aux organismes de formation BAFA du département : leurs stagiaires cherchent un stage pratique."},
-                   {"q": "Quel contrat pour un animateur de vacances ?", "r": "Le contrat d'engagement éducatif (CEE) est fait pour les accueils collectifs de mineurs occasionnels : au moins 2,20 SMIC horaire par jour, 80 jours au plus sur 12 mois."},
+                   {"q": "Quel contrat pour un animateur de vacances ?", "r": "Le contrat d'engagement éducatif (CEE) est fait pour les accueils collectifs de mineurs occasionnels : au moins 4,30 fois le SMIC horaire par jour, 80 jours au plus sur 12 mois."},
                    {"q": "Combien coûte Fil Roug'Anim ?", "r": "La page de la structure et une offre sont gratuites. L'abonnement donne accès aux profils complets et aux demandes des animateurs de votre secteur."}]
             a_faire.append((url, f"Recruter des animateurs BAFA {nom} ({code})", f"Recruter des animateurs {a_}",
                             f"Recruter des animateurs BAFA {a_} ({code}) : le vivier (sessions BAFA, stagiaires), l'offre gratuite, les taux d'encadrement et le calendrier de la zone {d['zone']}.",
@@ -1965,7 +1965,7 @@ class Site:
              "Calculateur gratuit du taux d'encadrement en accueil collectif de mineurs : séjour, accueil de loisirs, périscolaire, PEDT. Avec la répartition diplômés, stagiaires et non-diplômés, d'après le code de l'action sociale et des familles.", "encadrement"),
             ("/outils/salaire-cee/", "outil.html", "Contrat d'engagement éducatif : vérifier sa rémunération et ses jours",
              "Vérifier un contrat d'engagement éducatif", "La rémunération proposée respecte-t-elle le minimum légal ? Combien de jours de CEE vous reste-t-il sur 12 mois ?",
-             "Calculateur gratuit du contrat d'engagement éducatif (CEE) : rémunération minimale de 52,93 € brut par jour, plafond de 80 jours sur 12 mois, repos. D'après le code de l'action sociale et des familles.", "cee"),
+             "Calculateur gratuit du contrat d'engagement éducatif (CEE) : rémunération minimale de 53,79 € brut par jour, plafond de 80 jours sur 12 mois, repos. D'après le code de l'action sociale et des familles.", "cee"),
             ("/outils/mon-parcours-bafa/", "outil.html", "Mon parcours BAFA : les dates limites de chaque étape",
              "Mon parcours BAFA : mes dates limites", "Entrez la date de votre formation générale : vous voyez jusqu'à quand faire votre stage pratique et votre approfondissement.",
              "Calculez les dates limites de votre BAFA : stage pratique dans les 18 mois, parcours complet en 30 mois, et les sessions d'approfondissement à temps.", "parcours"),

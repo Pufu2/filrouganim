@@ -2611,7 +2611,7 @@
     if (h.indexOf("guide-") === 0) ouvrirGuide(h.slice(6)); else ouvrirOutil(h.slice(6));
   });
   function ouvrirOutil(nom) {
-    var smic = 12.31, coef = 4.30, minimum = Math.round(smic * coef * 100) / 100;
+    var smic = 12.51, coef = 4.30, minimum = Math.round(smic * coef * 100) / 100;
     var euros = function (x) { return x.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; };
     var art = el("article", "co-outil");
     art.appendChild(el("p", "co-e-sur", "Outil · réservé aux structures abonnées"));
