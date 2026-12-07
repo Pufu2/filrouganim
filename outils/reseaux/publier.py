@@ -3,7 +3,7 @@
     python3 outils/reseaux/publier.py                 # les posts dus (date et heure passées) et pas encore publiés
     python3 outils/reseaux/publier.py --essai         # montre ce qui partirait, sans rien publier
     python3 outils/reseaux/publier.py --cle mairies   # un post précis, même s'il n'est pas encore dû
-    python3 outils/reseaux/publier.py --cle presentation --linkedin   # rattrape LinkedIn pour un post déjà publié ailleurs
+    python3 outils/reseaux/publier.py --cle presentation --linkedin   # rattrape LinkedIn pour un post déjà publié ailleurs (idem --threads)
 
 La clé d'accès Meta (utilisateur système du portefeuille Fil Roug'Anim) n'est jamais dans le code :
 le proxy de l'environnement l'ajoute aux requêtes vers graph.facebook.com.
@@ -29,6 +29,7 @@ G = "https://graph.facebook.com/v21.0"
 PAGE = "1502035072989837"
 INSTAGRAM = "17841458954564404"
 LINKEDIN = "https://hook.eu1.make.com/2qd176cq0sbqc7koc6w112z5ydsfxvg6"  # scénario Make → Page LinkedIn (clé API ajoutée par le proxy)
+THREADS = "https://graph.threads.net/v1.0"  # compte Threads @filrouganim (jeton ajouté par le proxy, à renouveler tous les 60 jours)
 IMAGES = "https://raw.githubusercontent.com/Pufu2/filrouganim/annuaire-inverse/outils/reseaux/sortie/"
 PARIS = ZoneInfo("Europe/Paris")
 JOURNAL = ICI / "journal.yml"
@@ -57,6 +58,30 @@ def publier_linkedin(post):
     requete = urllib.request.Request(LINKEDIN, data=corps, method="POST", headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(requete, timeout=60) as r:
         return r.read().decode()
+
+
+def appel_threads(methode, chemin, **champs):
+    donnees = urllib.parse.urlencode(champs).encode() if methode == "POST" else None
+    url = THREADS + chemin + ("" if methode == "POST" or not champs else "?" + urllib.parse.urlencode(champs))
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, data=donnees, method=methode), timeout=120) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"Erreur Threads sur {chemin} : {json.load(e).get('error')}")
+
+
+def publier_threads(post):
+    """Threads : 500 caractères au plus, lien cliquable, pas de hashtags."""
+    texte = post.get("texte_threads") or f"{post['texte']}\n\n👉 https://filrouganim.fr{post['lien']}?utm_source=threads"
+    if len(texte) > 500:
+        raise SystemExit(f"Texte Threads trop long pour {post['cle']} ({len(texte)} caractères) : ajouter texte_threads.")
+    conteneur = appel_threads("POST", "/me/threads", media_type="IMAGE", image_url=IMAGES + post["image"], text=texte)["id"]
+    for _ in range(30):
+        if appel_threads("GET", f"/{conteneur}", fields="status")["status"] == "FINISHED":
+            break
+        time.sleep(5)
+    fil = appel_threads("POST", "/me/threads_publish", creation_id=conteneur)["id"]
+    return appel_threads("GET", f"/{fil}", fields="permalink").get("permalink") or fil
 
 
 def publier(post, essai):
@@ -92,14 +117,17 @@ def main(args):
         if (cle and post["cle"] != cle) or (not cle and moment > maintenant):
             continue
         if post["cle"] in journal:
-            if "linkedin" not in journal[post["cle"]] and not essai and "--linkedin" in args:
-                journal[post["cle"]]["linkedin"] = publier_linkedin(post)
-                JOURNAL.write_text(yaml.safe_dump(journal, allow_unicode=True, sort_keys=False))
-                print(f"LinkedIn : {post['cle']} → {journal[post['cle']]['linkedin']}")
+            fait = journal[post["cle"]]
+            for reseau, fonction in (("linkedin", publier_linkedin), ("threads", publier_threads)):
+                if reseau not in fait and not essai and f"--{reseau}" in args:
+                    fait[reseau] = fonction(post)
+                    JOURNAL.write_text(yaml.safe_dump(journal, allow_unicode=True, sort_keys=False))
+                    print(f"{reseau} : {post['cle']} → {fait[reseau]}")
             continue
         resultat = publier(post, essai)
         if resultat:
             resultat["linkedin"] = publier_linkedin(post)
+            resultat["threads"] = publier_threads(post)
             journal[post["cle"]] = resultat
             JOURNAL.write_text(yaml.safe_dump(journal, allow_unicode=True, sort_keys=False))
             print(f"Publié : {post['cle']} → {resultat}")
