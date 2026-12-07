@@ -50,6 +50,16 @@ def lien_suivi(post, reseau):
     return f"https://filrouganim.fr{post['lien']}?utm_source={reseau}&utm_medium=social&utm_campaign={post['cle']}"
 
 
+def video_youtube(post):
+    """Champs du Short YouTube (branche Make filtrée sur « video ») si la vidéo du visuel existe."""
+    nom = pathlib.Path(post["image"]).with_suffix(".mp4").name
+    if not (ICI / "sortie" / nom).exists():
+        return {}
+    titre = post.get("titre_image", "Fil Roug'Anim")
+    description = f"{post['texte']}\n\n👉 {lien_suivi(post, 'youtube')}\n\n{post.get('hashtags', '')} #Shorts".strip()
+    return {"video": IMAGES + nom, "titre_video": f"{titre} #Shorts"[:100], "description_video": description[:4900]}
+
+
 def publier_linkedin(post):
     """Envoie le post au webhook Make, qui le publie sur la Page LinkedIn (et sur Pinterest : champs lien, texte_pinterest)."""
     texte = f"{post['texte']}\n\n👉 {lien_suivi(post, 'linkedin')}\n\n{post.get('hashtags', '')}".strip()
@@ -59,7 +69,8 @@ def publier_linkedin(post):
     corps = json.dumps({"cle": post["cle"], "texte": texte, "image": IMAGES + post["image"],
                         "titre_image": post.get("titre_image", "Fil Roug'Anim")[:100],
                         "lien": lien_suivi(post, "pinterest"), "texte_pinterest": description,
-                        "texte_alternatif": f"Visuel Fil Roug'Anim : {post.get('titre_image', '')}"}).encode()
+                        "texte_alternatif": f"Visuel Fil Roug'Anim : {post.get('titre_image', '')}",
+                        **video_youtube(post)}).encode()
     requete = urllib.request.Request(LINKEDIN, data=corps, method="POST", headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(requete, timeout=60) as r:
         return r.read().decode()
