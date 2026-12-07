@@ -6,7 +6,8 @@
 Types de scènes : titre (pastille, titre, fin, note), phrase (idem), chiffre (haut, valeur, decimales, unite, note),
 liste (titre, fin, items), fin (texte, lien). Chaque scène a une durée « duree » en secondes.
 La première scène est visible dès la première image (c'est l'accroche). Musique : Mixkit (voir musiques.yml),
-choisie selon la clé, ou imposée par « musique: <id> ». Sortie : outils/reseaux/sortie/<clé>.mp4, 1080 × 1920
+choisie selon la clé, ou imposée par « musique: <id> ». « voix: fichier.wav » (dans motion/voix/) : voix posée
+sur la musique baissée ; caler les durées des scènes sur les phrases. Sortie : outils/reseaux/sortie/<clé>.mp4, 1080 × 1920
 (+ <clé>.jpg, couverture, si aucun visuel de ce nom n'existe : vidéos « seules », format: video dans calendrier.yml).
 """
 import hashlib
@@ -48,8 +49,9 @@ def rendre(video):
     html.write_text(Template((ICI / "gabarit.html").read_text()).render(
         scenes=video["scenes"], temps=temps, duree=round(t, 2), racine=RACINE.as_uri(), fil=fil))
     son, debut = musique(video)
+    voix = [str(ICI / "voix" / video["voix"])] if video.get("voix") else []
     subprocess.run(["node", str(ICI / "rendu.js"), str(html), str(round(t, 2)), str(son), str(debut),
-                    str(SORTIE / f"{video['cle']}.mp4")], check=True)
+                    str(SORTIE / f"{video['cle']}.mp4"), *voix], check=True)
     html.unlink()
     couverture = SORTIE / f"{video['cle']}.jpg"   # image de couverture (LinkedIn, Pinterest) pour les vidéos seules
     if not couverture.exists():
