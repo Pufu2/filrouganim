@@ -1,0 +1,17 @@
+# Le renard, mascotte des réseaux Fil Roug'Anim (assumé : mention « voix générée par IA » sur chaque vidéo,
+# étiquette « contenu IA » cochée quand le réseau la propose).
+# Personnage de référence (Canva, média) : MAHdEiPpIik — casquette rouge, foulard rouge, sac à dos noir à sangles rouges,
+# sifflet argent sur cordon rouge. Toujours le passer en référence « presenter » (subject_kind fictional).
+# Génération (Canva create-video) : guide « generic », moteur h3max, style 3d-render, 9:16, 15 s, 768p,
+#   audio on-camera, français, voix d'homme jeune chaleureuse et enjouée, music: none (la musique est ajoutée ici).
+#   Décor : prairie de colo, tentes crème, guirlande de fanions rouges et blancs, lumière chaude de fin d'après-midi.
+#   Au plus 40 mots, 3 mots/s, dernière réplique finie 3 s avant la fin (clin d'œil / pouce levé).
+# Habillage : python3 outils/reseaux/renard/montage.py <clé> (temps en secondes dans la vidéo brute).
+videos:
+  - cle: salaire-cee
+    musique: 158
+    question: { texte: "Vous êtes payé", fin: "combien ?", de: 0.15, a: 2.95 }
+    cartes:
+      - { haut: Minimum légal en CEE, valeur: "53,79", unite: "€", bas: brut par jour, de: 4.4, a: 8.0 }
+      - { haut: Une colo de 14 jours, valeur: "753", unite: "€", bas: "brut, au minimum", de: 9.4, a: 12.2 }
+    fin: { titre: Le calcul exact, em: pour votre contrat }

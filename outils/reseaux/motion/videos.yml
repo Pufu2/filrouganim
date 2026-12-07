@@ -2,13 +2,7 @@
 # Règles : accroche lisible dès la 1re image, 10 à 15 s en tout, une idée par scène, appel à l'action à la fin.
 # Vouvoiement, chiffres vérifiés (source dans le commentaire).
 
-- cle: salaire-cee   # CEE : 4,30 × Smic horaire (12,51 € au 01/12/2026) = 53,79 €/jour
-  scenes:
-    - { type: titre, duree: 2.6, pastille: Animateur en colo, titre: "Le vrai salaire,", fin: en chiffres. }
-    - { type: chiffre, duree: 3.0, haut: Minimum légal en contrat CEE, valeur: 53.79, decimales: 2, unite: "€ brut par jour", note: "4,30 × le Smic horaire, depuis le 1ᵉʳ décembre 2026" }
-    - { type: chiffre, duree: 2.8, haut: Une colo de 14 jours, valeur: 753, unite: "€ brut au minimum", note: "Souvent un peu plus selon l'organisateur" }
-    - { type: phrase, duree: 2.3, titre: "Logé, nourri.", fin: "Heures sup' non payées.", note: "Le CEE, c'est un forfait par jour, pas un salaire à l'heure." }
-    - { type: fin, duree: 2.4, texte: Le calcul exact pour votre contrat }
+# salaire-cee : passée en vidéo du renard (outils/reseaux/renard/renard.yml)
 
 - cle: 03-ete-des-l-hiver
   scenes:
