@@ -1,6 +1,7 @@
 """Publie les posts du calendrier sur la Page Facebook et le compte Instagram Fil Roug'Anim.
 
-    python3 outils/reseaux/publier.py                 # les posts dus (date et heure passées) et pas encore publiés
+    python3 outils/reseaux/publier.py                 # les posts dus (date et heure passées) et pas encore publiés,
+                                                      # puis un Reel (vidéo du visuel) pour un post publié il y a 3 jours ou plus
     python3 outils/reseaux/publier.py --essai         # montre ce qui partirait, sans rien publier
     python3 outils/reseaux/publier.py --cle mairies   # un post précis, même s'il n'est pas encore dû
     python3 outils/reseaux/publier.py --cle presentation --linkedin   # rattrape LinkedIn pour un post déjà publié ailleurs (idem --threads)
@@ -100,6 +101,30 @@ def publier_threads(post):
     return appel_threads("GET", f"/{fil}", fields="permalink").get("permalink") or fil
 
 
+def publier_reel(post):
+    """Reel Instagram + vidéo Facebook à partir de la vidéo du visuel (3 jours après le post image)."""
+    nom = pathlib.Path(post["image"]).with_suffix(".mp4").name
+    video = IMAGES + nom
+    urllib.request.urlopen(video, timeout=60).read(1)
+    legende = post.get("texte_reel") or post["texte"]
+    texte_ig = f"{legende}\n\n👉 Lien en bio\n\n{post.get('hashtags', '')}".strip()
+    conteneur = appel("POST", f"/{INSTAGRAM}/media", media_type="REELS", video_url=video, caption=texte_ig,
+                      share_to_feed="true")["id"]
+    for _ in range(60):
+        etat = appel("GET", f"/{conteneur}", fields="status_code")["status_code"]
+        if etat == "FINISHED":
+            break
+        if etat == "ERROR":
+            raise SystemExit(f"Reel Instagram refusé pour {post['cle']}")
+        time.sleep(5)
+    ig = appel("POST", f"/{INSTAGRAM}/media_publish", creation_id=conteneur)
+    jeton_page = appel("GET", f"/{PAGE}", fields="access_token")["access_token"]
+    fb = appel("POST", f"/{PAGE}/videos", file_url=video, title=post.get("titre_image", ""),
+               description=f"{legende}\n\n👉 {lien_suivi(post, 'facebook')}", access_token=jeton_page)
+    return {"instagram": ig["id"], "instagram_lien": appel("GET", f"/{ig['id']}", fields="permalink").get("permalink"),
+            "facebook": fb.get("id"), "publie_le": datetime.datetime.now(PARIS).isoformat(timespec="minutes")}
+
+
 def publier(post, essai):
     image = IMAGES + post["image"]
     texte_fb = f"{post['texte']}\n\n👉 {lien_suivi(post, 'facebook')}"
@@ -128,12 +153,22 @@ def main(args):
     journal = yaml.safe_load(JOURNAL.read_text()) if JOURNAL.exists() else {}
     journal = journal or {}
     maintenant = datetime.datetime.now(PARIS)
+    reel_fait = False
     for post in calendrier:
         moment = datetime.datetime.fromisoformat(f"{post['date']}T{post['heure']}").replace(tzinfo=PARIS)
         if (cle and post["cle"] != cle) or (not cle and moment > maintenant):
             continue
         if post["cle"] in journal:
             fait = journal[post["cle"]]
+            # Reel 3 jours après le post image, un seul par passage
+            video = ICI / "sortie" / pathlib.Path(post["image"]).with_suffix(".mp4").name
+            depuis = maintenant - datetime.datetime.fromisoformat(fait["publie_le"])
+            if (not cle and not essai and not reel_fait and "reel" not in fait and video.exists()
+                    and depuis >= datetime.timedelta(days=3)):
+                fait["reel"] = publier_reel(post)
+                reel_fait = True
+                JOURNAL.write_text(yaml.safe_dump(journal, allow_unicode=True, sort_keys=False))
+                print(f"Reel : {post['cle']} → {fait['reel']['instagram_lien']}")
             for reseau, fonction in (("linkedin", publier_linkedin), ("threads", publier_threads)):
                 if reseau not in fait and not essai and f"--{reseau}" in args:
                     fait[reseau] = fonction(post)
