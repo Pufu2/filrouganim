@@ -92,8 +92,12 @@ def publier_threads(post):
     texte = post.get("texte_threads") or f"{post['texte']}\n\n👉 https://filrouganim.fr{post['lien']}?utm_source=threads"
     if len(texte) > 500:
         raise SystemExit(f"Texte Threads trop long pour {post['cle']} ({len(texte)} caractères) : ajouter texte_threads.")
-    conteneur = appel_threads("POST", "/me/threads", media_type="IMAGE", image_url=IMAGES + post["image"], text=texte)["id"]
-    for _ in range(30):
+    if post.get("format") == "video":
+        video = IMAGES + pathlib.Path(post["image"]).with_suffix(".mp4").name
+        conteneur = appel_threads("POST", "/me/threads", media_type="VIDEO", video_url=video, text=texte)["id"]
+    else:
+        conteneur = appel_threads("POST", "/me/threads", media_type="IMAGE", image_url=IMAGES + post["image"], text=texte)["id"]
+    for _ in range(60):
         if appel_threads("GET", f"/{conteneur}", fields="status")["status"] == "FINISHED":
             break
         time.sleep(5)
@@ -126,6 +130,11 @@ def publier_reel(post):
 
 
 def publier(post, essai):
+    """Post image (Facebook + Instagram) ; ou, si « format: video », directement en Reel / vidéo."""
+    if post.get("format") == "video" and not essai:
+        resultat = publier_reel(post)
+        resultat["reel"] = "le jour même"
+        return resultat
     image = IMAGES + post["image"]
     texte_fb = f"{post['texte']}\n\n👉 {lien_suivi(post, 'facebook')}"
     texte_ig = f"{post['texte']}\n\n👉 Lien en bio\n\n{post.get('hashtags', '')}".strip()
