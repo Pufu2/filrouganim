@@ -3,9 +3,12 @@
     python3 outils/reseaux/publier.py                 # les posts dus (date et heure passées) et pas encore publiés
     python3 outils/reseaux/publier.py --essai         # montre ce qui partirait, sans rien publier
     python3 outils/reseaux/publier.py --cle mairies   # un post précis, même s'il n'est pas encore dû
+    python3 outils/reseaux/publier.py --cle presentation --linkedin   # rattrape LinkedIn pour un post déjà publié ailleurs
 
 La clé d'accès Meta (utilisateur système du portefeuille Fil Roug'Anim) n'est jamais dans le code :
 le proxy de l'environnement l'ajoute aux requêtes vers graph.facebook.com.
+LinkedIn passe par un scénario Make (webhook → téléchargement de l'image → post de la Page) ;
+la clé du webhook est elle aussi ajoutée par le proxy.
 Les images sont lues sur GitHub (dépôt public), branche annuaire-inverse : elles doivent y être poussées avant.
 Ce qui a été publié est noté dans outils/reseaux/journal.yml (à valider dans git ensuite).
 """
@@ -25,6 +28,7 @@ ICI = pathlib.Path(__file__).resolve().parent
 G = "https://graph.facebook.com/v21.0"
 PAGE = "1502035072989837"
 INSTAGRAM = "17841458954564404"
+LINKEDIN = "https://hook.eu1.make.com/2qd176cq0sbqc7koc6w112z5ydsfxvg6"  # scénario Make → Page LinkedIn (clé API ajoutée par le proxy)
 IMAGES = "https://raw.githubusercontent.com/Pufu2/filrouganim/annuaire-inverse/outils/reseaux/sortie/"
 PARIS = ZoneInfo("Europe/Paris")
 JOURNAL = ICI / "journal.yml"
@@ -43,6 +47,16 @@ def appel(methode, chemin, **champs):
 
 def lien_suivi(post, reseau):
     return f"https://filrouganim.fr{post['lien']}?utm_source={reseau}&utm_medium=social&utm_campaign={post['cle']}"
+
+
+def publier_linkedin(post):
+    """Envoie le post au webhook Make, qui le publie sur la Page LinkedIn."""
+    texte = f"{post['texte']}\n\n👉 {lien_suivi(post, 'linkedin')}\n\n{post.get('hashtags', '')}".strip()
+    corps = json.dumps({"cle": post["cle"], "texte": texte, "image": IMAGES + post["image"],
+                        "titre_image": post.get("titre_image", "Fil Roug'Anim")}).encode()
+    requete = urllib.request.Request(LINKEDIN, data=corps, method="POST", headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(requete, timeout=60) as r:
+        return r.read().decode()
 
 
 def publier(post, essai):
@@ -75,10 +89,17 @@ def main(args):
     maintenant = datetime.datetime.now(PARIS)
     for post in calendrier:
         moment = datetime.datetime.fromisoformat(f"{post['date']}T{post['heure']}").replace(tzinfo=PARIS)
-        if post["cle"] in journal or (cle and post["cle"] != cle) or (not cle and moment > maintenant):
+        if (cle and post["cle"] != cle) or (not cle and moment > maintenant):
+            continue
+        if post["cle"] in journal:
+            if "linkedin" not in journal[post["cle"]] and not essai and "--linkedin" in args:
+                journal[post["cle"]]["linkedin"] = publier_linkedin(post)
+                JOURNAL.write_text(yaml.safe_dump(journal, allow_unicode=True, sort_keys=False))
+                print(f"LinkedIn : {post['cle']} → {journal[post['cle']]['linkedin']}")
             continue
         resultat = publier(post, essai)
         if resultat:
+            resultat["linkedin"] = publier_linkedin(post)
             journal[post["cle"]] = resultat
             JOURNAL.write_text(yaml.safe_dump(journal, allow_unicode=True, sort_keys=False))
             print(f"Publié : {post['cle']} → {resultat}")
