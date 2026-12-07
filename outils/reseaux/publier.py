@@ -51,10 +51,15 @@ def lien_suivi(post, reseau):
 
 
 def publier_linkedin(post):
-    """Envoie le post au webhook Make, qui le publie sur la Page LinkedIn."""
+    """Envoie le post au webhook Make, qui le publie sur la Page LinkedIn (et sur Pinterest : champs lien, texte_pinterest)."""
     texte = f"{post['texte']}\n\n👉 {lien_suivi(post, 'linkedin')}\n\n{post.get('hashtags', '')}".strip()
+    description = post.get("texte_pinterest") or post["texte"]
+    if len(description) > 480:
+        description = description[:description.rfind("\n", 0, 480)].strip()
     corps = json.dumps({"cle": post["cle"], "texte": texte, "image": IMAGES + post["image"],
-                        "titre_image": post.get("titre_image", "Fil Roug'Anim")}).encode()
+                        "titre_image": post.get("titre_image", "Fil Roug'Anim")[:100],
+                        "lien": lien_suivi(post, "pinterest"), "texte_pinterest": description,
+                        "texte_alternatif": f"Visuel Fil Roug'Anim : {post.get('titre_image', '')}"}).encode()
     requete = urllib.request.Request(LINKEDIN, data=corps, method="POST", headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(requete, timeout=60) as r:
         return r.read().decode()
