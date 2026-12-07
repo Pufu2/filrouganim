@@ -4,6 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="p:domain_verify" content="16eb62ab5632686f272c57dbb7d4a810">
 {# Google coupe les titres vers 60 caractères : le nom du site n'est ajouté que s'il tient #}
 <title>{{ page.titre }}{% if page.titre | length <= 46 %} | {{ site.nom }}{% endif %}</title>
 <meta name="description" content="{{ page.description | resume }}">
