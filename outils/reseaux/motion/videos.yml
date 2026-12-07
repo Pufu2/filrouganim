@@ -40,7 +40,7 @@
 
 - cle: 02-on-publie-pour-vous
   scenes:
-    - { type: titre, duree: 2.5, pastille: Pas le temps ?, titre: "On publie votre séjour", fin: à votre place. }
+    - { type: titre, duree: 2.5, pastille: "Pas le temps ?", titre: "On publie votre séjour", fin: à votre place. }
     - { type: liste, duree: 3.8, titre: "Comment", fin: ça marche, items: ["Vous envoyez votre brochure", "On met le séjour en ligne", "Vous relisez, c'est tout"] }
     - { type: phrase, duree: 2.3, titre: "C'est gratuit.", fin: "Sans engagement." }
     - { type: fin, duree: 2.4, texte: "Écrivez-nous : contact@filrouganim.fr", lien: filrouganim.fr }
