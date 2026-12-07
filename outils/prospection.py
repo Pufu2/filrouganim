@@ -152,9 +152,9 @@ def message(x, d, demandes, site, relance, familles=None):
         else:
             qui = (f"{n} stagiaires BAFA" if stag == n else
                    f"{n} animateurs" + (f", dont {stag} stagiaire{'s' if stag > 1 else ''} BAFA," if stag else ""))
-        lieux = liste(sorted({LIEU.get(m["departement"], "en Île-de-France") for m in pour}))
         nf = sum(1 for f in (familles or []) if f.get("departement") == d)
         lieu = LIEU.get(d, "près de chez vous")
+        lieux = lieu if d != "idf" else "en Île-de-France"  # les animateurs comptés cherchent dans ce département
         ab = yaml.safe_load((RACINE / "config.yml").read_text(encoding="utf-8")).get("abonnement") or {}
         prix_ab = ab.get("prix_fondateur") or ab.get("prix") or "39,50 €"
         sujet = ("Les accueils de votre commune sur Fil Roug'Anim" if mairie else
