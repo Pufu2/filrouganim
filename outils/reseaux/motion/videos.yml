@@ -1,0 +1,46 @@
+# Vidéos animées (Reels Instagram/Facebook, Shorts YouTube). Rendu : python3 outils/reseaux/motion/video.py <clé>
+# Règles : accroche lisible dès la 1re image, 10 à 15 s en tout, une idée par scène, appel à l'action à la fin.
+# Vouvoiement, chiffres vérifiés (source dans le commentaire).
+
+- cle: salaire-cee   # CEE : 4,30 × Smic horaire (12,51 € au 01/12/2026) = 53,79 €/jour
+  scenes:
+    - { type: titre, duree: 2.6, pastille: Animateur en colo, titre: "Le vrai salaire,", fin: en chiffres. }
+    - { type: chiffre, duree: 3.0, haut: Minimum légal en contrat CEE, valeur: 53.79, decimales: 2, unite: "€ brut par jour", note: "4,30 × le Smic horaire, depuis le 1ᵉʳ décembre 2026" }
+    - { type: chiffre, duree: 2.8, haut: Une colo de 14 jours, valeur: 753, unite: "€ brut au minimum", note: "Souvent un peu plus selon l'organisateur" }
+    - { type: phrase, duree: 2.3, titre: "Logé, nourri.", fin: "Heures sup' non payées.", note: "Le CEE, c'est un forfait par jour, pas un salaire à l'heure." }
+    - { type: fin, duree: 2.4, texte: Le calcul exact pour votre contrat }
+
+- cle: 03-ete-des-l-hiver
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Organisateurs de colos, titre: "Vos colos d'été", fin: se remplissent en hiver. }
+    - { type: liste, duree: 4.2, titre: "Ce que les familles", fin: regardent en premier, items: ["Les dates et l'âge", "Le prix, et les aides acceptées", "Une journée type", "Qui encadre"] }
+    - { type: phrase, duree: 2.5, titre: "Pass Colo, VACAF, CE :", fin: "c'est maintenant qu'elles comparent." }
+    - { type: fin, duree: 2.4, texte: "Publiez vos séjours d'été, gratuitement" }
+
+- cle: 04-ce-qui-reste-chez-vous
+  scenes:
+    - { type: titre, duree: 2.4, pastille: Pour les structures, titre: "Publier vos séjours", fin: sans rien lâcher. }
+    - { type: liste, duree: 4.2, titre: "Ce qui reste", fin: chez vous, items: ["L'inscription et le paiement", "Vos tarifs : 0 commission", "Vos familles, jamais revendues", "Votre liberté : sans engagement"] }
+    - { type: phrase, duree: 2.4, titre: "Chaque structure", fin: "est vérifiée à la main." }
+    - { type: fin, duree: 2.4, texte: "Publication gratuite sur" }
+
+- cle: 05-la-fiche-sejour
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Pour les organisateurs, titre: "Une fiche séjour", fin: qui donne envie. }
+    - { type: liste, duree: 4.2, titre: "Ce que voit", fin: la famille, items: ["Photos et programme", "Départs et transport", "Prix et reste à payer", "« Demander une place »"] }
+    - { type: phrase, duree: 2.5, titre: "Vous recevez la demande", fin: "avec l'âge et les aides.", note: "Par e-mail, avec des réponses toutes prêtes." }
+    - { type: fin, duree: 2.4, texte: "Voir l'exemple de fiche sur" }
+
+- cle: 06-mairies
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Mairies, titre: "Les nouveaux parents", fin: cherchent votre mercredi. }
+    - { type: liste, duree: 3.8, titre: "Sur une seule", fin: fiche, items: ["Horaires et tarifs", "Comment inscrire", "Périscolaire matin, midi, soir"] }
+    - { type: phrase, duree: 2.5, titre: "Et une offre d'emploi", fin: "pour vos animateurs, comprise." }
+    - { type: fin, duree: 2.4, texte: "Publication gratuite sur" }
+
+- cle: 02-on-publie-pour-vous
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Pas le temps ?, titre: "On publie votre séjour", fin: à votre place. }
+    - { type: liste, duree: 3.8, titre: "Comment", fin: ça marche, items: ["Vous envoyez votre brochure", "On met le séjour en ligne", "Vous relisez, c'est tout"] }
+    - { type: phrase, duree: 2.3, titre: "C'est gratuit.", fin: "Sans engagement." }
+    - { type: fin, duree: 2.4, texte: "Écrivez-nous : contact@filrouganim.fr", lien: filrouganim.fr }

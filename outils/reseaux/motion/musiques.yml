@@ -1,0 +1,12 @@
+# Musiques des vidéos : Mixkit, « Stock Music Free License » (usage commercial et réseaux sociaux autorisés,
+# sans attribution ; interdit de redistribuer les fichiers seuls → ils ne sont PAS dans le dépôt,
+# outils/reseaux/motion/video.py les télécharge dans ~/.cache/filrouganim-musiques au moment du rendu).
+# debut : seconde où le morceau est déjà lancé (pas d'intro calme).
+- { id: 158, titre: Happy Times, debut: 0 }
+- { id: 180, titre: Gear, debut: 0 }
+- { id: 91, titre: "Summer's Here", debut: 1 }
+- { id: 13, titre: Summer Fun, debut: 0 }
+- { id: 5, titre: Feeling Happy, debut: 0 }
+- { id: 3, titre: Dance with Me, debut: 5 }
+- { id: 1012, titre: Take this Higher, debut: 11 }
+- { id: 250, titre: Island Beat, debut: 9 }
