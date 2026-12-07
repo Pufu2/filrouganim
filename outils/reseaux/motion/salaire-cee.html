@@ -1,0 +1,55 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500;1,9..144,700&display=block" rel="stylesheet">
+<style>
+@font-face { font-family: Satoshi; font-weight: 700; src: url(../../../statique/polices/satoshi-700.woff2) format("woff2"); }
+@font-face { font-family: Satoshi; font-weight: 500; src: url(../../../statique/polices/satoshi-500.woff2) format("woff2"); }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: #f6f4ef; font-family: Satoshi, sans-serif; color: #17191d; }
+.lum { position: absolute; border-radius: 50%; filter: blur(90px); }
+.scene { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 90px; opacity: 0; }
+.barre { position: absolute; top: 0; left: 0; height: 14px; background: #d61f35; }
+h1 { font-family: Fraunces, serif; font-weight: 800; font-size: 128px; line-height: 1.02; letter-spacing: -.01em; }
+h1 em, .rouge { color: #d61f35; font-style: italic; font-weight: 700; }
+.petit { font-weight: 700; font-size: 56px; line-height: 1.2; }
+.chiffre { font-family: Fraunces, serif; font-weight: 800; font-size: 250px; line-height: 1; color: #d61f35; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.unite { font-weight: 700; font-size: 64px; margin-top: 10px; }
+.note { font-weight: 500; font-size: 40px; color: #4a4e56; margin-top: 46px; }
+.pastille { display: inline-block; background: #d61f35; color: #fff; font-weight: 700; font-size: 48px; padding: 20px 44px; border-radius: 99px; margin-bottom: 60px; }
+.logo { width: 230px; height: 230px; padding: 26px; border-radius: 50%; background: #fff; margin-bottom: 50px; box-shadow: 0 30px 60px -30px rgba(23,25,29,.4); }
+svg.fil { position: absolute; left: 0; width: 1080px; height: 300px; }
+svg.fil path { fill: none; stroke: #d61f35; stroke-width: 6; stroke-linecap: round; }
+</style></head><body>
+<div class="lum" style="width:700px;height:700px;left:-250px;top:200px;background:rgba(255,255,255,.95)"></div>
+<div class="lum" style="width:640px;height:640px;right:-220px;top:-160px;background:rgba(255,214,190,.6)"></div>
+<div class="lum" style="width:600px;height:600px;left:180px;bottom:-260px;background:rgba(214,31,53,.10)"></div>
+<svg class="fil" style="top:1500px" viewBox="0 0 1080 300"><path id="fil" d="M-20 200 C 200 40, 380 280, 600 140 S 900 40, 1100 150"/></svg>
+<div class="barre" id="barre"></div>
+
+<div class="scene" id="s1"><span class="pastille">Animateur en colo</span><h1>Le vrai salaire,<br><em>en chiffres.</em></h1></div>
+<div class="scene" id="s2"><p class="petit">Minimum légal en contrat CEE</p><div class="chiffre" id="n1">0</div><p class="unite">€ brut par jour</p><p class="note">4,30 × le Smic horaire, depuis le 1ᵉʳ décembre 2026</p></div>
+<div class="scene" id="s3"><p class="petit">Une colo de 14 jours</p><div class="chiffre" id="n2">0</div><p class="unite">€ brut au minimum</p><p class="note">Souvent un peu plus selon l'organisateur</p></div>
+<div class="scene" id="s4"><h1>Logé, nourri.<br><em>Heures sup' non payées.</em></h1><p class="note">Le CEE, c'est un forfait par jour, pas un salaire à l'heure.</p></div>
+<div class="scene" id="s5"><img class="logo" src="../../../statique/icone-512.png" alt=""><p class="petit">Le calcul exact pour votre contrat</p><h1 style="margin-top:30px"><em>filrouganim.fr</em></h1></div>
+
+<script>
+const DUREE = 13;
+const scenes = [["s1", 0, 2.6], ["s2", 2.6, 5.6], ["s3", 5.6, 8.4], ["s4", 8.4, 10.6], ["s5", 10.6, 13]];
+const fil = document.getElementById("fil"), L = fil.getTotalLength();
+fil.style.strokeDasharray = L;
+const doux = x => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
+const euros = v => v.toFixed(2).replace(".", ",");
+window.rendu = t => {
+  for (const [id, a, b] of scenes) {
+    const el = document.getElementById(id);
+    const entree = doux((t - a) / .35), sortie = id === "s5" ? 1 : 1 - doux((t - (b - .25)) / .25);
+    const visible = t >= a - .01 && t < b + .01;
+    el.style.opacity = visible ? Math.min(entree, sortie) : 0;
+    el.style.transform = `translateY(${(1 - entree) * 60}px) scale(${1 + (t - a) * .012})`;
+  }
+  document.getElementById("n1").textContent = euros(53.79 * doux((t - 2.8) / 1.4));
+  document.getElementById("n2").textContent = Math.round(753 * doux((t - 5.8) / 1.4)).toLocaleString("fr-FR");
+  document.getElementById("barre").style.width = (1080 * t / DUREE) + "px";
+  fil.style.strokeDashoffset = L * (1 - doux(t / 2));
+};
+window.rendu(0);
+</script></body></html>
