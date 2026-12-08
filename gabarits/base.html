@@ -34,6 +34,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
 <link rel="stylesheet" href="{{ statique('css/da.css') }}">
 <link rel="stylesheet" href="{{ statique('css/telephone.css') }}" media="(max-width: 700px)">
 <link rel="stylesheet" href="{{ statique('css/lumiere.css') }}" media="(min-width: 701px)">
+<link rel="stylesheet" href="{{ statique('css/renard.css') }}">
 {% if fil_jsonld %}<script type="application/ld+json">{{ fil_jsonld | safe }}</script>{% endif %}
 {% block schema %}{% endblock %}
 <link rel="alternate" type="application/rss+xml" title="Fil Roug'Anim : le blog" href="{{ lien('/blog/rss.xml') }}">

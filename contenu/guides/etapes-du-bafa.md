@@ -6,6 +6,7 @@ resume: "16 ans, 3 étapes, 30 mois au plus : le parcours complet, dans l'ordre.
 description: "Comment passer le BAFA : l'inscription en ligne, la formation générale (8 jours), le stage pratique (14 jours), l'approfondissement ou la qualification, et les délais à respecter."
 ordre: 1
 mis_a_jour: 2026-10-24
+renard: "Inscrivez-vous d'abord sur le site officiel du ministère : sans votre numéro d'inscription, pas d'entrée en formation."
 ---
 
 Le BAFA (brevet d'aptitude aux fonctions d'animateur) permet d'encadrer des enfants et des ados **de façon occasionnelle** en accueil collectif de mineurs : centre de loisirs, colo, séjour de vacances. C'est la porte d'entrée de l'animation.

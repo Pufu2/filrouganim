@@ -1,0 +1,42 @@
+/* Le renard, mascotte des moments clés (docs/CHARTE.md § 9) : poses détourées dans statique/illus/renard/ (WebP).
+   Chargé après les autres feuilles, sur téléphone comme sur ordinateur. Le logo (Bobine) ne change pas. */
+
+.renard { display: block; height: auto; pointer-events: none; user-select: none; }
+
+/* Demande envoyée : le renard qui salue remplace la coche */
+.renard-envoyee { width: 118px; margin: 0 auto 6px; filter: drop-shadow(0 10px 14px rgba(60, 30, 10, .14)); }
+
+/* Page introuvable : le renard perdu avec sa carte */
+.renard-perdu { width: 150px; margin: 18px 0 0; filter: drop-shadow(0 12px 18px rgba(60, 30, 10, .16)); }
+
+/* Recherche sans résultat : le renard à la loupe (sessions, séjours) */
+.aucune.aucune-renard, .sjc-vide {
+  padding: 150px 24px 22px !important; text-align: center;
+  background: #fff url("../illus/renard/loupe.webp") center 18px / auto 122px no-repeat !important;
+}
+
+/* Mon espace, un onglet encore vide : le renard qui accueille et montre le chemin */
+.co-vide { padding-top: 158px !important; text-align: center; background: #fff url("../illus/renard/accueil.webp") center 20px / auto 124px no-repeat !important; }
+.co-vide .bouton-r { margin-top: 4px; }
+
+/* « Le conseil du renard » dans les guides */
+.renard-conseil {
+  display: flex; align-items: center; gap: 16px; margin: 22px 0 26px; padding: 14px 20px 14px 12px;
+  background: linear-gradient(135deg, #fff6ee, #fdeee9); border: 1px solid rgba(214, 31, 53, .14); border-radius: 22px;
+}
+.renard-conseil img { flex: none; width: 76px; height: auto; margin: -22px 0 -14px; filter: drop-shadow(0 8px 10px rgba(60, 30, 10, .14)); }
+.renard-conseil div { min-width: 0; }
+.renard-conseil p { margin: 0; line-height: 1.5; }
+.renard-conseil .renard-conseil-t { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 600; color: #d61f35; font-size: 1.05rem; margin-bottom: 2px; }
+
+/* La vidéo du renard (guide du CEE) : verticale, lancée au clic */
+.renard-video { margin: 0 0 18px; padding: 12px; }
+.renard-video video { display: block; width: 100%; height: auto; aspect-ratio: 540 / 946; max-height: 520px; object-fit: cover; border-radius: 14px; background: #f1e4d3; }
+.renard-video figcaption { margin: 10px 4px 2px; font-size: .92rem; line-height: 1.45; color: #4a4e56; }
+.renard-video figcaption a { display: inline-block; margin-top: 4px; font-weight: 600; color: #d61f35; }
+
+@media (max-width: 700px) {
+  .renard-conseil { gap: 12px; padding: 12px 14px 12px 8px; }
+  .renard-conseil img { width: 62px; }
+  .renard-video video { max-height: 460px; }
+}
