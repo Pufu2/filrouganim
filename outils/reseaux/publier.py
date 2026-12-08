@@ -4,7 +4,7 @@
                                                       # puis un Reel (vidéo du visuel) pour un post publié il y a 3 jours ou plus
     python3 outils/reseaux/publier.py --essai         # montre ce qui partirait, sans rien publier
     python3 outils/reseaux/publier.py --cle mairies   # un post précis, même s'il n'est pas encore dû
-    python3 outils/reseaux/publier.py --cle presentation --linkedin   # rattrape LinkedIn pour un post déjà publié ailleurs (idem --threads, --tiktok, --bluesky, --x)
+    python3 outils/reseaux/publier.py --cle presentation --linkedin   # rattrape LinkedIn pour un post déjà publié ailleurs (idem --threads, --tiktok, --bluesky, --x, --youtube)
 
 La clé d'accès Meta (utilisateur système du portefeuille Fil Roug'Anim) n'est jamais dans le code :
 le proxy de l'environnement l'ajoute aux requêtes vers graph.facebook.com.
@@ -78,6 +78,17 @@ def publier_linkedin(post):
                         "lien": lien_suivi(post, "pinterest"), "texte_pinterest": description,
                         "texte_alternatif": f"Visuel Fil Roug'Anim : {post.get('titre_image', '')}",
                         **video_youtube(post)}).encode()
+    requete = urllib.request.Request(LINKEDIN, data=corps, method="POST", headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(requete, timeout=60) as r:
+        return r.read().decode()
+
+
+def publier_youtube(post):
+    """Rattrapage du Short seul : le champ youtube_seul fait sauter LinkedIn et Pinterest dans Make."""
+    champs = video_youtube(post)
+    if not champs:
+        raise SystemExit(f"Pas de vidéo pour {post['cle']}")
+    corps = json.dumps({"cle": post["cle"], "image": IMAGES + post["image"], "youtube_seul": True, **champs}).encode()
     requete = urllib.request.Request(LINKEDIN, data=corps, method="POST", headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(requete, timeout=60) as r:
         return r.read().decode()
@@ -264,7 +275,8 @@ def main(args):
                 JOURNAL.write_text(yaml.safe_dump(journal, allow_unicode=True, sort_keys=False))
                 print(f"Reel : {post['cle']} → {fait['reel']['instagram_lien']}")
             for reseau, fonction in (("linkedin", publier_linkedin), ("threads", publier_threads), ("tiktok", publier_tiktok),
-                                     ("bluesky", publier_bluesky), ("x", publier_x)):
+                                     ("bluesky", publier_bluesky), ("x", publier_x),
+                                     ("youtube", publier_youtube)):
                 if reseau not in fait and not essai and f"--{reseau}" in args:
                     fait[reseau] = fonction(post)
                     JOURNAL.write_text(yaml.safe_dump(journal, allow_unicode=True, sort_keys=False))
