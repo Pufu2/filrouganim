@@ -5,6 +5,18 @@
 {% block le_theme %}{{ "theme-soleil" if partie == "enfants" else "theme-rouge" }}{% endblock %}
 {% block le_puces %}<li class="fs-puce-fort">{{ {"enfants": "Guide des parents", "structures": "Guide des structures"}.get(partie, "Guide") }}</li><li>{{ contenu | default('') | temps_lecture }} min de lecture</li><li>Mis à jour le {{ page.entete.mis_a_jour | date_fr }}</li>{% endblock %}
 {% block le_texte_fin %}<p class="le-maj">Ce guide cite ses sources officielles au fil du texte. Une erreur, un changement de règle ? <a href="{{ lien('/contact/') }}">Écrivez-moi</a>.</p>{% endblock %}
+{% block le_texte %}
+{% set morceaux = texte_rendu.split('</p>', 1) if page.entete.renard else [texte_rendu] %}
+<article class="fs-carte le-texte">
+  {{ morceaux[0] | safe }}{% if morceaux | length > 1 %}</p>
+  <aside class="renard-conseil" aria-label="Le conseil du renard">
+    <img src="{{ statique('illus/renard/conseil.webp') }}" alt="" width="317" height="440" loading="lazy">
+    <div><p class="renard-conseil-t">Le conseil du renard</p><p>{{ page.entete.renard }}</p></div>
+  </aside>
+  {{ morceaux[1] | safe }}{% endif %}
+  {{ self.le_texte_fin() }}
+</article>
+{% endblock %}
 {% block le_cote %}
 {% if partie == "trouver-un-poste" %}
 {{ m.le_action("Stages et jobs", "Les offres près de chez vous", "Stages pratiques, jobs d'été, postes en accueil de loisirs : les annonces des structures vérifiées.", "Voir les offres", "/trouver-un-poste/offres/", lien, ("Créer mon profil gratuit", "/compte/?inscription=1")) }}

@@ -206,3 +206,15 @@ téléphone garde `telephone.css`. Mon espace (`body.en-app`) n'est pas concern�
   de verre, en-tête de rubrique en verre avec un grand titre très gras, cartes blanches très arrondies, chiffres en Fraunces,
   « À faire » avec une pastille ronde (orange « ! » à traiter, bleu « i » conseil), boutons en pilule, visite guidée en bulle de verre.
   La page de connexion : deux cartes de verre sur les lumières.
+
+## 9. Le renard, mascotte des moments clés
+
+Le logo (Bobine, le chat) ne change pas. Le renard (casquette rouge, foulard rouge, sac à dos noir, sifflet) apparaît seulement aux moments clés, en poses détourées WebP de `statique/illus/renard/` (moins de 80 Ko, largeur et hauteur fixées) ; styles dans `statique/css/renard.css`.
+
+- `envoyee` : « Demande envoyée ! » (demande parent, demande d'un séjour).
+- `perdu` : la page introuvable.
+- `loupe` : une recherche sans résultat (sessions, séjours).
+- `accueil` : un onglet de Mon espace encore vide.
+- `conseil` : « Le conseil du renard » dans un guide, avec `renard: "…"` dans l'en-tête du guide.
+
+Les vidéos du renard restent sur les réseaux, jamais sur le site. Les pages sérieuses pour les mairies et les structures gardent leurs illustrations sobres.
