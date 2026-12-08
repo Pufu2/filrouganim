@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{# La lettre d'information : présentation et inscription ; c'est aussi la page des liens de l'e-mail de confirmation
+   (?confirmer=<jeton>) et du lien de désinscription de chaque lettre (?arreter=<jeton>). #}
+{% import "morceaux.html" as m with context %}
+{% block tete_note %}<p class="tp-sur">Restez au courant</p>{% endblock %}
+{% block h1 %}La lettre <em>Fil Roug'Anim</em>{% endblock %}
+{% block tete_chapo %}<p class="chapo">De temps en temps, l'essentiel de l'animation dans votre boîte mail. Gratuit, sans publicité, et vous vous désinscrivez en un clic.</p>{% endblock %}
+{% block contenu %}
+<div class="cadre lettre-page" id="lettre-page" data-url="{{ site.supabase.url }}" data-cle="{{ site.supabase.cle }}">
+  <div class="fs-carte lettre-etat" id="lettre-etat" hidden>
+    <img class="renard" id="lettre-renard" src="{{ statique('illus/renard/envoyee.webp') }}" alt="" width="274" height="440">
+    <h2 id="lettre-etat-t">Un instant…</h2>
+    <p id="lettre-etat-p"></p>
+    <a class="bouton-r" href="{{ lien('/') }}">Revenir à l'accueil</a>
+  </div>
+  <div class="lettre-grille" id="lettre-inscription">
+    <div class="lettre-cartes">
+      <section class="fs-carte lettre-public">
+        <p class="fs-sur">Animateurs et directeurs</p>
+        <h2>Partir, se former, être bien payé</h2>
+        <ul><li>Les offres de colos et de centres de loisirs qui arrivent</li><li>Le salaire en CEE, vos droits, les aides pour le BAFA</li><li>Les sessions de formation à ne pas rater</li></ul>
+      </section>
+      <section class="fs-carte lettre-public">
+        <p class="fs-sur">Structures</p>
+        <h2>Recruter et remplir vos séjours</h2>
+        <ul><li>Les animateurs disponibles près de chez vous</li><li>Les règles qui changent : déclaration, encadrement</li><li>Les nouveautés pour votre page et vos séjours</li></ul>
+      </section>
+    </div>
+    <div class="fs-carte lettre-form-carte">
+      <img class="renard" src="{{ statique('illus/renard/conseil.webp') }}" alt="" width="317" height="440" loading="lazy">
+      {{ m.lettre("page-lettre", ("animateurs",), "lettre-grande", False) }}
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+(function () {
+  var c = document.getElementById("lettre-page"), q = new URLSearchParams(location.search), conf = q.get("confirmer"), arr = q.get("arreter"), jeton = conf || arr;
+  if (!jeton) return;
+  var etat = document.getElementById("lettre-etat"), t = document.getElementById("lettre-etat-t"), p = document.getElementById("lettre-etat-p"), im = document.getElementById("lettre-renard");
+  etat.hidden = false; document.getElementById("lettre-inscription").hidden = true;
+  function perdu(titre, texte) { im.src = im.src.replace("envoyee", "perdu"); t.textContent = titre; p.textContent = texte; }
+  if (!/^[0-9a-f]{20,64}$/.test(jeton)) { perdu("Ce lien n'est pas complet", "Ouvrez-le directement depuis l'e-mail reçu, ou inscrivez-vous de nouveau sur cette page."); return; }
+  fetch(c.dataset.url + "/rest/v1/rpc/" + (conf ? "confirmer_lettre" : "desinscrire_lettre"), { method: "POST", headers: { "Content-Type": "application/json", apikey: c.dataset.cle }, body: JSON.stringify({ j: jeton }) })
+    .then(function (r) { return r.json(); })
+    .then(function (ok) {
+      if (ok === true) { t.textContent = conf ? "C'est confirmé, bienvenue !" : "Vous êtes désinscrit";
+        p.textContent = conf ? "Vous recevrez la lettre de Fil Roug'Anim de temps en temps. Un lien en bas de chaque lettre vous désinscrit en un clic." : "Vous ne recevrez plus la lettre, et votre adresse est effacée. Vous pouvez vous réinscrire quand vous voulez."; }
+      else perdu(conf ? "Ce lien a expiré" : "Rien à effacer", conf ? "Une inscription non confirmée est effacée au bout de 7 jours. Inscrivez-vous de nouveau sur cette page." : "Cette adresse n'est déjà plus inscrite.");
+    })
+    .catch(function () { perdu("Ça n'a pas marché", "Vérifiez votre connexion et rechargez la page."); });
+})();
+</script>{% endblock %}
