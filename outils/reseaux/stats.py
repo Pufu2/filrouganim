@@ -1,4 +1,4 @@
-"""Statistiques TikTok et Bluesky (via Buffer) des posts notés dans journal.yml, et vues des Shorts YouTube (flux public).
+"""Statistiques TikTok, Bluesky et X (via Buffer) des posts notés dans journal.yml, et vues des Shorts YouTube (flux public).
 
     python3 outils/reseaux/stats.py
 
@@ -18,7 +18,7 @@ from publier import JOURNAL, appel_buffer  # noqa: E402
 def main():
     journal = yaml.safe_load(JOURNAL.read_text()) or {}
     for cle, fait in journal.items():
-        for reseau in ("tiktok", "bluesky"):
+        for reseau in ("tiktok", "bluesky", "x"):
             ident = (fait.get(reseau) or {}).get("buffer")
             if not ident:
                 continue
