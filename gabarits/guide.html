@@ -18,14 +18,6 @@
 </article>
 {% endblock %}
 {% block le_cote %}
-{% if page.entete.renard_video %}
-<figure class="fs-carte renard-video">
-  <video controls preload="none" playsinline width="540" height="946" poster="{{ statique('video/' ~ page.entete.renard_video ~ '.webp') }}">
-    <source src="{{ statique('video/' ~ page.entete.renard_video ~ '.mp4') }}" type="video/mp4">
-  </video>
-  <figcaption>Le renard vous explique le salaire minimum en CEE, en 15 secondes. <a href="{{ lien('/outils/salaire-cee/') }}">Calculer mon salaire <span aria-hidden="true">→</span></a></figcaption>
-</figure>
-{% endif %}
 {% if partie == "trouver-un-poste" %}
 {{ m.le_action("Stages et jobs", "Les offres près de chez vous", "Stages pratiques, jobs d'été, postes en accueil de loisirs : les annonces des structures vérifiées.", "Voir les offres", "/trouver-un-poste/offres/", lien, ("Créer mon profil gratuit", "/compte/?inscription=1")) }}
 {% elif partie == "enfants" %}

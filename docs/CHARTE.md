@@ -215,6 +215,6 @@ Le logo (Bobine, le chat) ne change pas. Le renard (casquette rouge, foulard rou
 - `perdu` : la page introuvable.
 - `loupe` : une recherche sans résultat (sessions, séjours).
 - `accueil` : un onglet de Mon espace encore vide.
-- `conseil` : « Le conseil du renard » dans un guide, avec `renard: "…"` dans l'en-tête du guide ; `renard_video: salaire-cee` ajoute la vidéo (lancée au clic, `statique/video/`).
+- `conseil` : « Le conseil du renard » dans un guide, avec `renard: "…"` dans l'en-tête du guide.
 
-Les pages sérieuses pour les mairies et les structures gardent leurs illustrations sobres.
+Les vidéos du renard restent sur les réseaux, jamais sur le site. Les pages sérieuses pour les mairies et les structures gardent leurs illustrations sobres.
