@@ -15,10 +15,13 @@ chiffres:
     n: 6878
   visiteurs_30j: 4619
   visiteurs_evolution: null
-  animateurs: 16
+  animateurs: 17
   structures: 1
   offres: 0
   dernieres_inscriptions:
+  - role: animateur
+    departement: '95'
+    mois: 2026-12
   - role: animateur
     departement: '69'
     mois: 2026-12
@@ -31,15 +34,12 @@ chiffres:
   - role: animateur
     departement: '92'
     mois: 2026-12
-  - role: animateur
-    departement: '93'
-    mois: 2026-11
   inscriptions_par_mois:
   - mois: 2026-11
     animateurs: 12
     structures: 1
   - mois: 2026-12
-    animateurs: 4
+    animateurs: 5
     structures: 0
   inscriptions_par_departement:
   - departement: '93'
@@ -73,6 +73,9 @@ chiffres:
     animateurs: 1
     structures: 0
   - departement: '71'
+    animateurs: 1
+    structures: 0
+  - departement: '95'
     animateurs: 1
     structures: 0
   - departement: '94'
