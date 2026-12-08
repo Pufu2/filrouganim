@@ -4,13 +4,14 @@
                                                       # puis un Reel (vidéo du visuel) pour un post publié il y a 3 jours ou plus
     python3 outils/reseaux/publier.py --essai         # montre ce qui partirait, sans rien publier
     python3 outils/reseaux/publier.py --cle mairies   # un post précis, même s'il n'est pas encore dû
-    python3 outils/reseaux/publier.py --cle presentation --linkedin   # rattrape LinkedIn pour un post déjà publié ailleurs (idem --threads, --tiktok)
+    python3 outils/reseaux/publier.py --cle presentation --linkedin   # rattrape LinkedIn pour un post déjà publié ailleurs (idem --threads, --tiktok, --bluesky, --x, --youtube)
 
 La clé d'accès Meta (utilisateur système du portefeuille Fil Roug'Anim) n'est jamais dans le code :
 le proxy de l'environnement l'ajoute aux requêtes vers graph.facebook.com.
 LinkedIn passe par un scénario Make (webhook → téléchargement de l'image → post de la Page) ;
 la clé du webhook est elle aussi ajoutée par le proxy.
-TikTok passe par Buffer (offre gratuite, clé ajoutée par le proxy) : chaque vidéo y part en même temps que son Reel.
+TikTok, Bluesky et X passent par Buffer (offre gratuite, clé ajoutée par le proxy) : sur TikTok chaque vidéo part
+en même temps que son Reel ; sur Bluesky et X chaque post part le jour même (texte court).
 Les images sont lues sur GitHub (dépôt public), branche annuaire-inverse : elles doivent y être poussées avant.
 Ce qui a été publié est noté dans outils/reseaux/journal.yml (à valider dans git ensuite).
 """
@@ -33,6 +34,8 @@ INSTAGRAM = "17841458954564404"
 LINKEDIN = "https://hook.eu1.make.com/2qd176cq0sbqc7koc6w112z5ydsfxvg6"  # scénario Make → Page LinkedIn (clé API ajoutée par le proxy)
 BUFFER = "https://api.buffer.com"  # Buffer (offre gratuite) → compte TikTok ; clé API ajoutée par le proxy
 TIKTOK = "6b1720825ead0a865d4bf29e"  # canal TikTok dans Buffer
+BLUESKY = "6b17dcfc5ead0a865d5709dc"  # canal Bluesky dans Buffer (@filrouganim.bsky.social)
+X = "6b17e05c5ead0a865d5725c4"  # canal X dans Buffer (@filrouganim)
 THREADS = "https://graph.threads.net/v1.0"  # compte Threads @filrouganim (jeton ajouté par le proxy, à renouveler tous les 60 jours)
 IMAGES = "https://raw.githubusercontent.com/Pufu2/filrouganim/annuaire-inverse/outils/reseaux/sortie/"
 PARIS = ZoneInfo("Europe/Paris")
@@ -64,6 +67,15 @@ def video_youtube(post):
     return {"video": IMAGES + nom, "titre_video": f"{titre} #Shorts"[:100], "description_video": description[:4900]}
 
 
+def texte_telegram(post):
+    """Légende de la photo sur la chaîne Telegram (1024 caractères au plus)."""
+    lien = f"\n\n👉 {lien_suivi(post, 'telegram')}"
+    paragraphes = post["texte"].split("\n\n")
+    while len(paragraphes) > 1 and len("\n\n".join(paragraphes)) + len(lien) > 1024:
+        paragraphes.pop(-2 if "IA" in paragraphes[-1] else -1)
+    return ("\n\n".join(paragraphes) + lien)[:1024]
+
+
 def publier_linkedin(post):
     """Envoie le post au webhook Make, qui le publie sur la Page LinkedIn (et sur Pinterest : champs lien, texte_pinterest)."""
     texte = f"{post['texte']}\n\n👉 {lien_suivi(post, 'linkedin')}\n\n{post.get('hashtags', '')}".strip()
@@ -74,7 +86,19 @@ def publier_linkedin(post):
                         "titre_image": post.get("titre_image", "Fil Roug'Anim")[:100],
                         "lien": lien_suivi(post, "pinterest"), "texte_pinterest": description,
                         "texte_alternatif": f"Visuel Fil Roug'Anim : {post.get('titre_image', '')}",
+                        "texte_telegram": texte_telegram(post),
                         **video_youtube(post)}).encode()
+    requete = urllib.request.Request(LINKEDIN, data=corps, method="POST", headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(requete, timeout=60) as r:
+        return r.read().decode()
+
+
+def publier_youtube(post):
+    """Rattrapage du Short seul : le champ youtube_seul fait sauter LinkedIn et Pinterest dans Make."""
+    champs = video_youtube(post)
+    if not champs:
+        raise SystemExit(f"Pas de vidéo pour {post['cle']}")
+    corps = json.dumps({"cle": post["cle"], "image": IMAGES + post["image"], "youtube_seul": True, **champs}).encode()
     requete = urllib.request.Request(LINKEDIN, data=corps, method="POST", headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(requete, timeout=60) as r:
         return r.read().decode()
@@ -121,26 +145,66 @@ def appel_buffer(requete, **variables):
     return donnees["data"]
 
 
+def poster_buffer(post, canal, texte, assets, metadata=None):
+    donnees = appel_buffer("""mutation($input: CreatePostInput!) { createPost(input: $input) {
+        ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }""",
+        input={"channelId": canal, "text": texte, "schedulingType": "automatic", "mode": "shareNow",
+               "needsApproval": False, "aiAssisted": bool(post.get("ia")), "metadata": metadata or {}, "assets": assets})
+    resultat = donnees["createPost"]
+    if "post" not in resultat:
+        raise SystemExit(f"Buffer a refusé {post['cle']} : {resultat.get('message')}")
+    return {"buffer": resultat["post"]["id"], "publie_le": datetime.datetime.now(PARIS).isoformat(timespec="minutes")}
+
+
 def publier_tiktok(post):
     """TikTok via Buffer : la vidéo du post, publiée tout de suite ; « ia: true » coche l'étiquette contenu IA."""
     video = IMAGES + pathlib.Path(post["image"]).with_suffix(".mp4").name
     legende = post.get("texte_tiktok") or post.get("texte_reel") or post["texte"]
     texte = f"{legende}\n\n👉 Lien en bio\n\n{post.get('hashtags', '')}".strip()[:2200]
-    donnees = appel_buffer("""mutation($input: CreatePostInput!) { createPost(input: $input) {
-        ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }""",
-        input={"channelId": TIKTOK, "text": texte, "schedulingType": "automatic", "mode": "shareNow",
-               "needsApproval": False, "aiAssisted": bool(post.get("ia")),
-               "metadata": {"tiktok": {"title": post.get("titre_image", "")[:90], "isAiGenerated": bool(post.get("ia"))}},
-               "assets": [{"video": {"url": video}}]})["createPost"]
-    if "post" not in donnees:
-        raise SystemExit(f"TikTok refusé pour {post['cle']} : {donnees.get('message')}")
-    return {"buffer": donnees["post"]["id"], "publie_le": datetime.datetime.now(PARIS).isoformat(timespec="minutes")}
+    return poster_buffer(post, TIKTOK, texte, [{"video": {"url": video}}],
+                         {"tiktok": {"title": post.get("titre_image", "")[:90], "isAiGenerated": bool(post.get("ia"))}})
 
 
-def tiktok_sans_bloquer(post):
-    """Une panne TikTok ne doit pas empêcher de noter ce qui est parti ailleurs (sinon doublons au passage suivant)."""
+def texte_court(post, reseau, limite, poids_lien=None):
+    """Texte court (Bluesky 300, X 280 : un lien y compte 23) : « texte_<réseau> », « texte_bluesky », sinon le début du texte."""
+    lien = f"https://filrouganim.fr{post['lien']}?utm_source={reseau}"
+    taille = lambda t: len(t) + (poids_lien - len(lien) if poids_lien else 0)  # noqa: E731
+    corps = post.get(f"texte_{reseau}") or post.get("texte_bluesky")
+    if not corps:
+        paragraphes, corps = [x.strip() for x in post["texte"].split("\n\n") if x.strip()], ""
+        for x in paragraphes:
+            essai = f"{corps}\n\n{x}".strip()
+            if taille(f"{essai}\n\n👉 {lien}") > limite:
+                break
+            corps = essai
+        corps = corps or paragraphes[0][:limite - taille(lien) - 6]
+    texte = f"{corps}\n\n👉 {lien}"
+    if taille(texte) > limite:
+        raise SystemExit(f"Texte {reseau} trop long pour {post['cle']} ({taille(texte)}) : ajouter texte_{reseau}.")
+    return texte
+
+
+def media_buffer(post):
+    if post.get("format") == "video":
+        return [{"video": {"url": IMAGES + pathlib.Path(post["image"]).with_suffix(".mp4").name}}]
+    return [{"image": {"url": IMAGES + post["image"]}}]
+
+
+def publier_bluesky(post):
+    """Bluesky via Buffer : 300 caractères au plus, visuel ou vidéo, lien."""
+    return poster_buffer(post, BLUESKY, texte_court(post, "bluesky", 300), media_buffer(post))
+
+
+def publier_x(post):
+    """X via Buffer (Buffer prend en charge l'accès payant à l'API) : 280 caractères, visuel ou vidéo, lien."""
+    return poster_buffer(post, X, texte_court(post, "x", 280), media_buffer(post),
+                         {"twitter": {"isAiGenerated": bool(post.get("ia"))}})
+
+
+def sans_bloquer(fonction, post):
+    """Une panne d'un réseau secondaire ne doit pas empêcher de noter ce qui est parti ailleurs (sinon doublons)."""
     try:
-        return publier_tiktok(post)
+        return fonction(post)
     except (SystemExit, Exception) as e:  # noqa: BLE001
         return {"erreur": str(e)[:300]}
 
@@ -216,11 +280,13 @@ def main(args):
                     and depuis >= datetime.timedelta(days=3)):
                 fait["reel"] = publier_reel(post)
                 if "tiktok" not in fait:
-                    fait["tiktok"] = tiktok_sans_bloquer(post)
+                    fait["tiktok"] = sans_bloquer(publier_tiktok, post)
                 reel_fait = True
                 JOURNAL.write_text(yaml.safe_dump(journal, allow_unicode=True, sort_keys=False))
                 print(f"Reel : {post['cle']} → {fait['reel']['instagram_lien']}")
-            for reseau, fonction in (("linkedin", publier_linkedin), ("threads", publier_threads), ("tiktok", publier_tiktok)):
+            for reseau, fonction in (("linkedin", publier_linkedin), ("threads", publier_threads), ("tiktok", publier_tiktok),
+                                     ("bluesky", publier_bluesky), ("x", publier_x),
+                                     ("youtube", publier_youtube)):
                 if reseau not in fait and not essai and f"--{reseau}" in args:
                     fait[reseau] = fonction(post)
                     JOURNAL.write_text(yaml.safe_dump(journal, allow_unicode=True, sort_keys=False))
@@ -230,8 +296,10 @@ def main(args):
         if resultat:
             resultat["linkedin"] = publier_linkedin(post)
             resultat["threads"] = publier_threads(post)
+            resultat["bluesky"] = sans_bloquer(publier_bluesky, post)
+            resultat["x"] = sans_bloquer(publier_x, post)
             if post.get("format") == "video":
-                resultat["tiktok"] = tiktok_sans_bloquer(post)
+                resultat["tiktok"] = sans_bloquer(publier_tiktok, post)
             journal[post["cle"]] = resultat
             JOURNAL.write_text(yaml.safe_dump(journal, allow_unicode=True, sort_keys=False))
             print(f"Publié : {post['cle']} → {resultat}")
