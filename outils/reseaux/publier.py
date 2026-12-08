@@ -300,8 +300,13 @@ def exporter_programme(calendrier, journal):
         for reseau in ("tiktok", "bluesky", "x"):
             if isinstance(fait.get(reseau), dict) and "publie_le" in fait[reseau]:
                 noter(reseau, cle, fait[reseau]["publie_le"])
+    suivi = yaml.safe_load((ICI / "commentaires.yml").read_text()) if (ICI / "commentaires.yml").exists() else None
+    pour_toi = [{"reseau": k.split(":")[0], **{c: v[c] for c in ("auteur", "texte", "raison", "post", "lien", "le") if v.get(c)}}
+                for k, v in (suivi or {}).items() if v.get("etat") == "a_toi"]
+    repondus = sum(1 for v in (suivi or {}).values() if v.get("etat") == "repondu")
     (ICI / "programme.json").write_text(json.dumps({"maj": datetime.datetime.now(PARIS).isoformat(timespec="minutes"),
-                                                   "posts": posts, "faites": faites}, ensure_ascii=False, indent=1) + "\n")
+                                                   "posts": posts, "faites": faites, "commentaires_pour_toi": pour_toi,
+                                                   "commentaires_repondus": repondus}, ensure_ascii=False, indent=1) + "\n")
 
 
 def main(args):

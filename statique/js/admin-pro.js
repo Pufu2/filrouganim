@@ -1583,12 +1583,12 @@
   // auto : ce que la publication automatique fait ; cible : publications automatiques visées par semaine ;
   // taches : ce que vous faites à la main (f : "jour" ou "semaine" ; copie : texte à copier ; lien : où le faire)
   var COMPTES = [
-    { k: "facebook", nom: "Facebook", url: "https://www.facebook.com/filrouganim", gerer: ["Meta Business Suite", ADMIN_META], auto: "1 post par jour, du lundi au samedi, plus les Reels", cible: 6, objectif: "+20 abonnés par semaine",
+    { k: "facebook", nom: "Facebook", url: "https://www.facebook.com/filrouganim", gerer: ["Meta Business Suite", ADMIN_META], auto: "1 post par jour, du lundi au samedi, plus les Reels ; réponses aux commentaires", cible: 6, objectif: "+20 abonnés par semaine",
       taches: [{ id: "groupes", f: "jour", t: "Poster le post du jour dans 2 groupes Facebook d'animateurs ou de directeurs, depuis votre profil", copie: "groupes", lien: "https://www.facebook.com/groups/feed/" },
-               { id: "reponses", f: "jour", t: "Répondre aux commentaires et aux messages de la Page", lien: "https://business.facebook.com/latest/inbox" }] },
-    { k: "instagram", nom: "Instagram", url: "https://www.instagram.com/filrouganim/", gerer: ["Meta Business Suite", ADMIN_META], auto: "1 post par jour, et son Reel 3 jours après", cible: 6, objectif: "+15 abonnés par semaine",
+               { id: "messages", f: "jour", t: "Répondre aux messages privés de la Page (les commentaires reçoivent une réponse automatique)", lien: "https://business.facebook.com/latest/inbox" }] },
+    { k: "instagram", nom: "Instagram", url: "https://www.instagram.com/filrouganim/", gerer: ["Meta Business Suite", ADMIN_META], auto: "1 post par jour, et son Reel 3 jours après ; réponses aux commentaires", cible: 6, objectif: "+15 abonnés par semaine",
       taches: [{ id: "story", f: "jour", t: "Partager le post du jour en story (bouton avion sous le post → Ajouter à la story), avec un sticker « Lien » vers ce lien", copie: "story", lienPost: "instagram" },
-               { id: "reponses", f: "jour", t: "Répondre aux commentaires et aux messages", lien: "https://www.instagram.com/direct/inbox/" }] },
+               { id: "messages", f: "jour", t: "Répondre aux messages privés (les commentaires reçoivent une réponse automatique)", lien: "https://www.instagram.com/direct/inbox/" }] },
     { k: "threads", nom: "Threads", url: "https://www.threads.com/@filrouganim", auto: "1 post par jour", cible: 6, objectif: "+10 abonnés par semaine",
       taches: [{ id: "echanges", f: "semaine", t: "Répondre à 5 posts qui parlent d'animation, de colo ou de BAFA", lien: "https://www.threads.com/search?q=BAFA" }] },
     { k: "linkedin", nom: "LinkedIn", url: "https://www.linkedin.com/company/filrouganim/", gerer: ["Administrer la Page", ADMIN_LI], auto: "1 post par jour sur la Page", cible: 6, objectif: "+15 abonnés à la Page par semaine",
@@ -1663,6 +1663,20 @@
       var a = el("a", "ap-rapide-a"); a.href = r.url; a.target = "_blank"; a.rel = "noopener"; a.title = "Ouvrir " + r.nom;
       a.appendChild(logo(r.k)); a.appendChild(el("span", null, r.nom)); rapide.appendChild(a); });
     k.appendChild(rapide);
+    var aToi = (PROG && PROG.commentaires_pour_toi) || [];
+    if (PROG && PROG.commentaires_repondus) k.appendChild(el("p", "ap-petit", PROG.commentaires_repondus + " commentaire" + (PROG.commentaires_repondus > 1 ? "s" : "") + " Facebook et Instagram ont déjà reçu une réponse automatique."));
+    if (aToi.length) {
+      var ct = carte(c, "Commentaires à voir par vous", aToi.length + " en attente", "ap-a-toi");
+      ct.appendChild(el("p", "ap-petit", "Ceux-là n'ont pas reçu de réponse automatique (critique, sujet sensible ou données personnelles) : à vous de juger."));
+      aToi.forEach(function (x) {
+        var d = el("div", "ap-tache"); d.appendChild(logo(x.reseau));
+        var t = el("div", "ap-tache-t"); t.appendChild(el("span", null, "« " + (x.texte || "") + " »"));
+        t.appendChild(el("small", null, (x.auteur || "?") + " · " + (x.raison || "") + (x.le ? " · " + depuis(x.le) : "")));
+        var ou = x.lien || (x.reseau === "facebook" ? "https://business.facebook.com/latest/inbox" : null);
+        if (ou) { var bt = el("div", "ap-boutons"); var a = el("a", "ap-lien-b", "Y répondre"); a.href = ou; a.target = "_blank"; a.rel = "noopener"; bt.appendChild(a); t.appendChild(bt); }
+        d.appendChild(t); ct.appendChild(d);
+      });
+    }
     var g = el("div", "ap-posts ap-comptes"); c.appendChild(g);
     COMPTES.forEach(function (r) {
       var n = compte(faites, function (f) { return f.reseau === r.k && f.le >= l1; });
