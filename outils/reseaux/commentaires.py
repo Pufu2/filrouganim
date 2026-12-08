@@ -4,7 +4,12 @@
     python3 outils/reseaux/commentaires.py --repondre facebook <id> "texte"
     python3 outils/reseaux/commentaires.py --repondre instagram <id> "texte"
     python3 outils/reseaux/commentaires.py --repondre threads <id> "texte"
-    python3 outils/reseaux/commentaires.py --pour-toi <reseau> <id> "raison"   # à traiter par l'utilisateur
+    python3 outils/reseaux/commentaires.py --pour-toi <reseau> <id> "raison" [auteur texte lien]   # pour l'utilisateur
+    python3 outils/reseaux/commentaires.py --note <reseau> <id> "texte"         # réponse faite via Make (YouTube, Bluesky)
+
+YouTube et Bluesky passent par le scénario Make « API commentaires (YouTube, Bluesky) » (id 9066180, à lancer
+avec les outils Make ; résultats écrits dans le data store 289914) : voir la tâche programmée des commentaires.
+Les réponses Bluesky sont lues ici par l'API publique (public.api.bsky.app).
 
 Les posts suivis sont ceux de journal.yml (posts et Reels). Ce qui a été fait est noté dans commentaires.yml :
 « repondu » (avec la réponse) ou « a_toi » (critique, sujet sensible, données personnelles : affiché dans le
@@ -63,6 +68,36 @@ def threads_a_traiter(deja):
     return liste
 
 
+BLUESKY = "filrouganim.bsky.social"
+
+
+def bluesky_a_traiter(deja):
+    """Réponses directes à nos posts Bluesky (API publique, sans clé) auxquelles nous n'avons pas répondu."""
+    import urllib.request
+    def lire(methode, **q):
+        url = f"https://public.api.bsky.app/xrpc/{methode}?" + urllib.parse.urlencode(q)
+        with urllib.request.urlopen(url, timeout=30) as r:
+            return json.load(r)
+    import urllib.parse
+    liste = []
+    for item in lire("app.bsky.feed.getAuthorFeed", actor=BLUESKY, limit=50, filter="posts_no_replies").get("feed", []):
+        post = item["post"]
+        if post["author"]["handle"] != BLUESKY or not post.get("replyCount"):
+            continue
+        fil = lire("app.bsky.feed.getPostThread", uri=post["uri"], depth=2)["thread"]
+        for rep in fil.get("replies", []):
+            p = rep.get("post") or {}
+            if not p or p["author"]["handle"] == BLUESKY or f"bluesky:{p['uri']}" in deja:
+                continue
+            if any((x.get("post") or {}).get("author", {}).get("handle") == BLUESKY for x in rep.get("replies", [])):
+                continue
+            rkey = post["uri"].rsplit("/", 1)[1]
+            liste.append({"reseau": "bluesky", "id": p["uri"], "racine": post["uri"], "auteur": p["author"]["handle"],
+                          "texte": p["record"].get("text", ""), "le": p["record"].get("createdAt"),
+                          "lien": f"https://bsky.app/profile/{BLUESKY}/post/{rkey}"})
+    return liste
+
+
 def a_traiter():
     deja, jeton, liste = suivi(), jeton_page(), []
     for reseau, media, cle, lien in nos_posts():
@@ -83,7 +118,7 @@ def a_traiter():
                     continue
                 liste.append({"reseau": "instagram", "id": c["id"], "post": cle, "lien": lien, "auteur": c.get("username", "?"),
                               "texte": c.get("text", ""), "le": c.get("timestamp")})
-    return liste + threads_a_traiter(deja)
+    return liste + threads_a_traiter(deja) + bluesky_a_traiter(deja)
 
 
 def repondre(reseau, ident, texte):
@@ -109,8 +144,13 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["--repondre"]:
         print(repondre(a[1], a[2], a[3]))
+    elif a[:1] == ["--note"]:
+        noter(f"{a[1]}:{a[2]}", {"etat": "repondu", "reponse": a[3], "le": maintenant()})
+        print("Réponse notée.")
     elif a[:1] == ["--pour-toi"]:
         c = next((x for x in a_traiter() if x["reseau"] == a[1] and x["id"] == a[2]), {})
+        if len(a) > 4:  # YouTube (lu via Make) : auteur, texte, lien donnés à la main
+            c = {"auteur": a[4], "texte": a[5] if len(a) > 5 else "", "lien": a[6] if len(a) > 6 else None}
         noter(f"{a[1]}:{a[2]}", {"etat": "a_toi", "raison": a[3], "auteur": c.get("auteur"), "texte": c.get("texte"),
                                  "post": c.get("post"), "lien": c.get("lien"), "le": maintenant()})
         print("Noté pour l'utilisateur.")

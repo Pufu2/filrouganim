@@ -1593,16 +1593,18 @@
       taches: [{ id: "echanges", f: "semaine", t: "Répondre à 5 posts qui parlent d'animation, de colo ou de BAFA", lien: "https://www.threads.com/search?q=BAFA" }] },
     { k: "linkedin", nom: "LinkedIn", url: "https://www.linkedin.com/company/filrouganim/", gerer: ["Administrer la Page", ADMIN_LI], auto: "1 post par jour sur la Page", cible: 6, objectif: "+15 abonnés à la Page par semaine",
       taches: [{ id: "perso", f: "semaine", t: "Republier 2 posts de la Page sur votre profil, avec ce petit mot", copie: "perso", lien: "https://www.linkedin.com/company/filrouganim/posts/" },
-               { id: "invitations", f: "semaine", t: "Inviter 20 relations à suivre la Page (Administrer la Page → Inviter à suivre)", lien: ADMIN_LI }] },
+               { id: "invitations", f: "semaine", t: "Inviter 20 relations à suivre la Page (Administrer la Page → Inviter à suivre)", lien: ADMIN_LI },
+               { id: "reponses", f: "semaine", t: "Répondre aux commentaires sous les posts de la Page", lien: "https://www.linkedin.com/company/filrouganim/admin/page-posts/published/" }] },
     { k: "pinterest", nom: "Pinterest", url: "https://www.pinterest.com/filrouganim/", gerer: ["Statistiques", "https://analytics.pinterest.com/"], auto: "1 épingle par jour", cible: 6, objectif: "1 000 affichages par semaine", taches: [] },
-    { k: "youtube", nom: "YouTube", url: "https://www.youtube.com/@filrouganim", gerer: ["YouTube Studio", "https://studio.youtube.com/"], auto: "Chaque vidéo en Short", cible: 1, objectif: "+5 abonnés par semaine",
-      taches: [{ id: "reponses", f: "semaine", t: "Répondre aux commentaires des Shorts", lien: "https://studio.youtube.com/" }] },
+    { k: "youtube", nom: "YouTube", url: "https://www.youtube.com/@filrouganim", gerer: ["YouTube Studio", "https://studio.youtube.com/"], auto: "Chaque vidéo en Short ; réponses aux commentaires", cible: 1, objectif: "+5 abonnés par semaine",
+      taches: [] },
     { k: "tiktok", nom: "TikTok", url: "https://www.tiktok.com/@filrouganim", gerer: ["Buffer", "https://publish.buffer.com/"], auto: "Chaque vidéo (Reels et renard)", cible: 2, objectif: "+20 abonnés par semaine",
-      taches: [{ id: "commentaires", f: "jour", t: "10 minutes à commenter des vidéos #bafa, #colo ou #animateur depuis le compte", lien: "https://www.tiktok.com/tag/bafa" }] },
-    { k: "bluesky", nom: "Bluesky", url: "https://bsky.app/profile/filrouganim.bsky.social", gerer: ["Buffer", "https://publish.buffer.com/"], auto: "1 post par jour", cible: 6, objectif: "+5 abonnés par semaine",
+      taches: [{ id: "commentaires", f: "jour", t: "10 minutes à commenter des vidéos #bafa, #colo ou #animateur depuis le compte", lien: "https://www.tiktok.com/tag/bafa" },
+               { id: "reponses", f: "jour", t: "Répondre aux commentaires sous nos vidéos", lien: "https://www.tiktok.com/@filrouganim" }] },
+    { k: "bluesky", nom: "Bluesky", url: "https://bsky.app/profile/filrouganim.bsky.social", gerer: ["Buffer", "https://publish.buffer.com/"], auto: "1 post par jour ; réponses aux commentaires", cible: 6, objectif: "+5 abonnés par semaine",
       taches: [{ id: "suivre", f: "semaine", t: "Suivre 10 comptes d'éducation populaire, d'animation ou de jeunesse", lien: "https://bsky.app/search?q=%C3%A9ducation%20populaire" }] },
     { k: "x", nom: "X", url: "https://x.com/filrouganim", gerer: ["Buffer", "https://publish.buffer.com/"], auto: "1 post par jour", cible: 6, objectif: "+5 abonnés par semaine",
-      taches: [{ id: "reponses", f: "semaine", t: "Répondre aux mentions et aux messages", lien: "https://x.com/notifications" }] },
+      taches: [{ id: "reponses", f: "semaine", t: "Répondre aux commentaires et aux mentions", lien: "https://x.com/notifications" }] },
     { k: "telegram", nom: "Telegram", url: "https://t.me/filrouganim", auto: "1 post par jour", cible: 6, objectif: "+10 abonnés par semaine",
       taches: [{ id: "partage", f: "semaine", t: "Partager le lien de la chaîne (groupe Facebook, story, WhatsApp…)", copie: "telegram" }] }
   ];
@@ -1664,7 +1666,7 @@
       a.appendChild(logo(r.k)); a.appendChild(el("span", null, r.nom)); rapide.appendChild(a); });
     k.appendChild(rapide);
     var aToi = (PROG && PROG.commentaires_pour_toi) || [];
-    if (PROG && PROG.commentaires_repondus) k.appendChild(el("p", "ap-petit", PROG.commentaires_repondus + " commentaire" + (PROG.commentaires_repondus > 1 ? "s" : "") + " sur Facebook, Instagram et Threads ont déjà reçu une réponse automatique."));
+    if (PROG && PROG.commentaires_repondus) k.appendChild(el("p", "ap-petit", PROG.commentaires_repondus + " commentaire" + (PROG.commentaires_repondus > 1 ? "s" : "") + " sur Facebook, Instagram, Threads, YouTube et Bluesky ont déjà reçu une réponse automatique."));
     if (aToi.length) {
       var ct = carte(c, "Commentaires à voir par vous", aToi.length + " en attente", "ap-a-toi");
       ct.appendChild(el("p", "ap-petit", "Ceux-là n'ont pas reçu de réponse automatique (critique, sujet sensible ou données personnelles) : à vous de juger."));
