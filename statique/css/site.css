@@ -3312,7 +3312,7 @@ body.admin-large #v-admin > .ap-page { padding: 0; }
 /* l'administration pro, partie 2 : membres, annuaires, visibilité, provenance, prospection */
 .ap-chiffres { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
 .ap-chiffres > div { flex: 1 1 140px; display: flex; align-items: baseline; gap: 8px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--trait); background: #fff; }
-.ap-chiffres b { font: 500 1.4rem var(--titres); } .ap-chiffres span { font-size: .8rem; color: var(--doux); }
+.ap-chiffres b { font: 500 1.4rem var(--titres); white-space: nowrap; } .ap-chiffres span { font-size: .8rem; color: var(--doux); }
 .ap-chiffre-rouge b { color: var(--fil-fonce); }
 .ap-carte > .ap-chiffres:last-child { margin: 0; }
 .ap-titre-s { display: flex; align-items: center; gap: 8px; margin: 22px 0 8px; font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--encre); }
@@ -3402,6 +3402,16 @@ body.en-app #v-admin > #ad-comptes, body.en-app #v-admin > #ad-structures, body.
 .ap-post { display: flex; flex-direction: column; }
 .ap-post-t { white-space: pre-wrap; font-size: .88rem; line-height: 1.5; background: #f7f7f8; border-radius: 10px; padding: 10px 12px; flex: 1; overflow-wrap: anywhere; }
 .ap-post-fait { opacity: .7; }
+.ap-chiffre-ok b { color: #2f6440; }
+.ap-comptes .ap-boutons-fin { justify-content: flex-start; margin: 8px 0 4px; }
+.ap-tache { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0 0; margin-top: 10px; border-top: 1px solid var(--trait); }
+.ap-coche { flex: 0 0 24px; width: 24px; height: 24px; margin-top: 1px; border-radius: 7px; border: 1.5px solid #c9c9cf; background: #fff; color: #fff; font: 700 .8rem var(--texte); cursor: pointer; }
+.ap-coche[aria-pressed="true"] { background: #2f6440; border-color: #2f6440; }
+.ap-tache-t { flex: 1; min-width: 0; font-size: .88rem; line-height: 1.45; }
+.ap-tache-t > small { display: block; color: var(--doux); font-size: .76rem; }
+.ap-tache-ok .ap-tache-t > span { text-decoration: line-through; color: var(--doux); }
+.ap-tache-txt summary { cursor: pointer; font-size: .8rem; color: var(--fil-fonce); margin: 4px 0; }
+.ap-tache-t .ap-boutons { margin-top: 6px; }
 .ap-nouveau-guide { margin: 0 0 14px; }
 .ap-nouveau-guide summary { cursor: pointer; font-weight: 800; }
 .ap-nouveau-guide[open] summary { margin-bottom: 12px; }

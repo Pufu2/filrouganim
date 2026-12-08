@@ -5,6 +5,7 @@
     python3 outils/reseaux/publier.py --essai         # montre ce qui partirait, sans rien publier
     python3 outils/reseaux/publier.py --cle mairies   # un post précis, même s'il n'est pas encore dû
     python3 outils/reseaux/publier.py --cle presentation --linkedin   # rattrape LinkedIn pour un post déjà publié ailleurs (idem --threads, --tiktok, --bluesky, --x, --youtube)
+    python3 outils/reseaux/publier.py --programme   # met à jour programme.json (tableau de bord) sans rien publier
 
 La clé d'accès Meta (utilisateur système du portefeuille Fil Roug'Anim) n'est jamais dans le code :
 le proxy de l'environnement l'ajoute aux requêtes vers graph.facebook.com.
@@ -259,12 +260,58 @@ def publier(post, essai):
             "publie_le": datetime.datetime.now(PARIS).isoformat(timespec="minutes")}
 
 
+TELEGRAM_DEPUIS = "2026-12-09"  # la route Telegram du scénario Make existe depuis ce jour-là
+
+
+def exporter_programme(calendrier, journal):
+    """programme.json, lu par le tableau de bord (onglet Réseaux sociaux) : posts de la quinzaine et publications faites."""
+    auj = datetime.datetime.now(PARIS).date()
+    posts = []
+    for post in calendrier:
+        jour = datetime.date.fromisoformat(str(post["date"]))
+        if abs((jour - auj).days) > 7:
+            continue
+        lien = f"https://filrouganim.fr{post['lien']}"
+        posts.append({"date": str(jour), "heure": post["heure"], "cle": post["cle"], "titre": post.get("titre_image", post["cle"]),
+                      "lien": lien, "image": IMAGES + post["image"], "video": post.get("format") == "video",
+                      "groupes": f"{post['texte']}\n\n👉 {lien}?utm_source=facebook-groupes&utm_medium=social&utm_campaign={post['cle']}",
+                      "perso": f"{post['texte'].split(chr(10) * 2)[0]}\n\nOn en parle sur Fil Roug'Anim 👉 {lien}?utm_source=linkedin-perso&utm_medium=social&utm_campaign={post['cle']}"})
+    faites = []
+    def noter(reseau, cle, le, lien=None):
+        faites.append({"reseau": reseau, "cle": cle, "le": str(le)[:10], **({"lien": lien} if lien else {})})
+    for cle, fait in journal.items():
+        le = fait.get("publie_le", "")
+        if "facebook" in fait:
+            noter("facebook", cle, le, f"https://www.facebook.com/{fait['facebook']}")
+        if "instagram_lien" in fait:
+            noter("instagram", cle, le, fait["instagram_lien"])
+        if str(fait.get("threads", "")).startswith("http"):
+            noter("threads", cle, le, fait["threads"])
+        if fait.get("linkedin"):
+            noter("linkedin", cle, le)
+            noter("pinterest", cle, le)
+            if str(le)[:10] >= TELEGRAM_DEPUIS:
+                noter("telegram", cle, le)
+        if fait.get("youtube"):
+            noter("youtube", cle, le)
+        if isinstance(fait.get("reel"), dict):
+            noter("instagram", cle + ":reel", fait["reel"]["publie_le"], fait["reel"].get("instagram_lien"))
+            noter("facebook", cle + ":reel", fait["reel"]["publie_le"])
+        for reseau in ("tiktok", "bluesky", "x"):
+            if isinstance(fait.get(reseau), dict) and "publie_le" in fait[reseau]:
+                noter(reseau, cle, fait[reseau]["publie_le"])
+    (ICI / "programme.json").write_text(json.dumps({"maj": datetime.datetime.now(PARIS).isoformat(timespec="minutes"),
+                                                   "posts": posts, "faites": faites}, ensure_ascii=False, indent=1) + "\n")
+
+
 def main(args):
     essai = "--essai" in args
     cle = args[args.index("--cle") + 1] if "--cle" in args else None
     calendrier = yaml.safe_load((ICI / "calendrier.yml").read_text())
     journal = yaml.safe_load(JOURNAL.read_text()) if JOURNAL.exists() else {}
     journal = journal or {}
+    if "--programme" in args:  # met seulement à jour programme.json, sans rien publier
+        return exporter_programme(calendrier, journal)
     maintenant = datetime.datetime.now(PARIS)
     reel_fait = False
     for post in calendrier:
@@ -304,6 +351,7 @@ def main(args):
             JOURNAL.write_text(yaml.safe_dump(journal, allow_unicode=True, sort_keys=False))
             print(f"Publié : {post['cle']} → {resultat}")
     if not essai:
+        exporter_programme(calendrier, journal)
         print("Rien d'autre à publier." if journal else "Rien n'était dû.")
 
 

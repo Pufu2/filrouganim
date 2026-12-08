@@ -1577,22 +1577,124 @@
     cs.appendChild(el("p", "ap-petit", "Un article ou une section de guide qui répond exactement à l'une de ces recherches peut faire passer le site en première page."));
   }
 
+  /* ---------- Réseaux sociaux : nos comptes, objectifs et actions ---------- */
+  var PROG = null, progLu = false;
+  var ADMIN_META = "https://business.facebook.com/latest/home", ADMIN_LI = "https://www.linkedin.com/company/filrouganim/admin/";
+  // auto : ce que la publication automatique fait ; cible : publications automatiques visées par semaine ;
+  // taches : ce que vous faites à la main (f : "jour" ou "semaine" ; copie : texte à copier ; lien : où le faire)
+  var COMPTES = [
+    { k: "facebook", nom: "Facebook", url: "https://www.facebook.com/filrouganim", gerer: ["Meta Business Suite", ADMIN_META], auto: "1 post par jour, du lundi au samedi, plus les Reels", cible: 6, objectif: "+20 abonnés par semaine",
+      taches: [{ id: "groupes", f: "jour", t: "Poster le post du jour dans 2 groupes Facebook d'animateurs ou de directeurs, depuis votre profil", copie: "groupes", lien: "https://www.facebook.com/groups/feed/" },
+               { id: "reponses", f: "jour", t: "Répondre aux commentaires et aux messages de la Page", lien: "https://business.facebook.com/latest/inbox" }] },
+    { k: "instagram", nom: "Instagram", url: "https://www.instagram.com/filrouganim/", gerer: ["Meta Business Suite", ADMIN_META], auto: "1 post par jour, et son Reel 3 jours après", cible: 6, objectif: "+15 abonnés par semaine",
+      taches: [{ id: "story", f: "jour", t: "Partager le post du jour en story (bouton avion sous le post → Ajouter à la story), avec un sticker « Lien » vers ce lien", copie: "story", lienPost: "instagram" },
+               { id: "reponses", f: "jour", t: "Répondre aux commentaires et aux messages", lien: "https://www.instagram.com/direct/inbox/" }] },
+    { k: "threads", nom: "Threads", url: "https://www.threads.com/@filrouganim", auto: "1 post par jour", cible: 6, objectif: "+10 abonnés par semaine",
+      taches: [{ id: "echanges", f: "semaine", t: "Répondre à 5 posts qui parlent d'animation, de colo ou de BAFA", lien: "https://www.threads.com/search?q=BAFA" }] },
+    { k: "linkedin", nom: "LinkedIn", url: "https://www.linkedin.com/company/filrouganim/", gerer: ["Administrer la Page", ADMIN_LI], auto: "1 post par jour sur la Page", cible: 6, objectif: "+15 abonnés à la Page par semaine",
+      taches: [{ id: "perso", f: "semaine", t: "Republier 2 posts de la Page sur votre profil, avec ce petit mot", copie: "perso", lien: "https://www.linkedin.com/company/filrouganim/posts/" },
+               { id: "invitations", f: "semaine", t: "Inviter 20 relations à suivre la Page (Administrer la Page → Inviter à suivre)", lien: ADMIN_LI }] },
+    { k: "pinterest", nom: "Pinterest", url: "https://www.pinterest.com/filrouganim/", gerer: ["Statistiques", "https://analytics.pinterest.com/"], auto: "1 épingle par jour", cible: 6, objectif: "1 000 affichages par semaine", taches: [] },
+    { k: "youtube", nom: "YouTube", url: "https://www.youtube.com/@filrouganim", gerer: ["YouTube Studio", "https://studio.youtube.com/"], auto: "Chaque vidéo en Short", cible: 1, objectif: "+5 abonnés par semaine",
+      taches: [{ id: "reponses", f: "semaine", t: "Répondre aux commentaires des Shorts", lien: "https://studio.youtube.com/" }] },
+    { k: "tiktok", nom: "TikTok", url: "https://www.tiktok.com/@filrouganim", gerer: ["Buffer", "https://publish.buffer.com/"], auto: "Chaque vidéo (Reels et renard)", cible: 2, objectif: "+20 abonnés par semaine",
+      taches: [{ id: "commentaires", f: "jour", t: "10 minutes à commenter des vidéos #bafa, #colo ou #animateur depuis le compte", lien: "https://www.tiktok.com/tag/bafa" }] },
+    { k: "bluesky", nom: "Bluesky", url: "https://bsky.app/profile/filrouganim.bsky.social", gerer: ["Buffer", "https://publish.buffer.com/"], auto: "1 post par jour", cible: 6, objectif: "+5 abonnés par semaine",
+      taches: [{ id: "suivre", f: "semaine", t: "Suivre 10 comptes d'éducation populaire, d'animation ou de jeunesse", lien: "https://bsky.app/search?q=%C3%A9ducation%20populaire" }] },
+    { k: "x", nom: "X", url: "https://x.com/filrouganim", gerer: ["Buffer", "https://publish.buffer.com/"], auto: "1 post par jour", cible: 6, objectif: "+5 abonnés par semaine",
+      taches: [{ id: "reponses", f: "semaine", t: "Répondre aux mentions et aux messages", lien: "https://x.com/notifications" }] },
+    { k: "telegram", nom: "Telegram", url: "https://t.me/filrouganim", auto: "1 post par jour", cible: 6, objectif: "+10 abonnés par semaine",
+      taches: [{ id: "partage", f: "semaine", t: "Partager le lien de la chaîne (groupe Facebook, story, WhatsApp…)", copie: "telegram" }] }
+  ];
+  function lireProgramme() {
+    return fetch("https://raw.githubusercontent.com/" + DEPOT + "/annuaire-inverse/outils/reseaux/programme.json?t=" + Date.now())
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (d) { PROG = d || { posts: [], faites: [] }; });
+  }
+  function lundi() { var d = new Date(auj); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.toISOString().slice(0, 10); }
+  function postDuJour() {
+    var l = ((PROG && PROG.posts) || []).filter(function (p) { return p.date <= AUJ; });
+    return l.length ? l[l.length - 1] : null;
+  }
+  function texteACopier(t, p) {
+    if (t.copie === "telegram") return "Les missions, les colos et les conseils d'animation de Fil Roug'Anim arrivent aussi sur Telegram 👉 https://t.me/filrouganim";
+    if (!p) return null;
+    if (t.copie === "groupes") return p.groupes;
+    if (t.copie === "perso") return p.perso;
+    if (t.copie === "story") return p.lien + "?utm_source=instagram-story&utm_medium=social&utm_campaign=" + encodeURIComponent(p.cle);
+    return null;
+  }
+  function boutonCopier(texte, libelle) {
+    var b = el("button", "ap-lien-b", libelle || "Copier"); b.type = "button";
+    b.addEventListener("click", function () { if (navigator.clipboard) navigator.clipboard.writeText(texte).then(function () { var a = b.textContent; b.textContent = "Copié ✓"; setTimeout(function () { b.textContent = a; }, 2000); }); });
+    return b;
+  }
+  function comptesReseaux(c, taches) {
+    if (!progLu) { progLu = true; lireProgramme().then(reseaux); }
+    var l1 = lundi(), faites = (PROG && PROG.faites) || [], p = postDuJour();
+    var fait = {}; taches.forEach(function (x) { fait[x.cle] = x; });
+    var cleTache = function (k, t) { return "tache:" + k + ":" + t.id + ":" + (t.f === "jour" ? AUJ : l1); };
+    var nAuto = 0, nCible = 0, nFait = 0, nTache = 0;
+    COMPTES.forEach(function (r) {
+      nAuto += Math.min(r.cible, compte(faites, function (f) { return f.reseau === r.k && f.le >= l1; })); nCible += r.cible;
+      r.taches.forEach(function (t) { nTache++; if (fait[cleTache(r.k, t)]) nFait++; });
+    });
+    var k = carte(c, "Nos " + COMPTES.length + " comptes", "objectifs de la semaine du " + E.dateFr(l1));
+    chiffres(k, [[nAuto + " / " + nCible, "publications automatiques cette semaine", nAuto >= nCible ? "ok" : null], [nFait + " / " + nTache, "vos actions du jour et de la semaine", nFait >= nTache ? "ok" : null]]);
+    var ex = el("p", "ap-petit", PROG ? (p ? "Post du jour : « " + p.titre + " » (" + E.dateFr(p.date) + "). " : "") + "Les posts partent seuls chaque jour à 12h15, du lundi au samedi. Ici, ce qui reste à faire à la main : cochez au fur et à mesure." : "Chargement du programme…");
+    k.appendChild(ex);
+    var g = el("div", "ap-posts ap-comptes"); c.appendChild(g);
+    COMPTES.forEach(function (r) {
+      var n = compte(faites, function (f) { return f.reseau === r.k && f.le >= l1; });
+      var s = el("section", "ap-carte ap-post");
+      var h = el("div", "ap-carte-h"); h.appendChild(el("h3", null, r.nom)); h.appendChild(etiquette(n + " / " + r.cible + " cette semaine", n >= r.cible ? "ok" : "neutre")); s.appendChild(h);
+      s.appendChild(el("p", "ap-petit", "Automatique : " + r.auto + "."));
+      s.appendChild(el("p", "ap-petit", "Objectif : " + r.objectif + "."));
+      var dernier = faites.filter(function (f) { return f.reseau === r.k && f.lien; }).sort(function (a, b) { return b.le.localeCompare(a.le); })[0];
+      s.appendChild(actions([["Ouvrir", null, r.url], r.gerer ? [r.gerer[0], null, r.gerer[1]] : null, dernier ? ["Dernier post", null, dernier.lien] : null]));
+      if (!r.taches.length) s.appendChild(el("p", "ap-petit", "Rien à faire à la main : tout part seul."));
+      r.taches.forEach(function (t) {
+        var cle = cleTache(r.k, t), ok = !!fait[cle];
+        var li = el("div", "ap-tache" + (ok ? " ap-tache-ok" : ""));
+        var cb = el("button", "ap-coche", ok ? "✓" : ""); cb.type = "button"; cb.setAttribute("aria-pressed", ok ? "true" : "false"); cb.title = ok ? "Fait (cliquer pour annuler)" : "Marquer comme fait";
+        cb.addEventListener("click", async function () {
+          var q = ok ? await E.sb.from("admin_posts").delete().eq("cle", cle)
+                     : await E.sb.from("admin_posts").upsert({ cle: cle, reseau: r.nom, titre: t.t, texte: t.t, publie_le: new Date().toISOString() });
+          if (q.error) return E.message(E.erreur(q.error), true); await lirePosts(); reseaux(); });
+        li.appendChild(cb);
+        var corps = el("div", "ap-tache-t"); corps.appendChild(el("span", null, t.t)); corps.appendChild(el("small", null, t.f === "jour" ? "chaque jour" : "cette semaine"));
+        var txt = texteACopier(t, p);
+        if (txt) { var d = el("details", "ap-tache-txt"); d.appendChild(el("summary", null, "Voir le texte")); d.appendChild(el("p", "ap-post-t", txt)); corps.appendChild(d); }
+        var bt = el("div", "ap-boutons");
+        if (txt) bt.appendChild(boutonCopier(txt, t.copie === "story" ? "Copier le lien" : "Copier le texte"));
+        var ou = t.lienPost && dernier ? dernier.lien : t.lien;
+        if (ou) { var a = el("a", "ap-lien-b", "Y aller"); a.href = ou; a.target = "_blank"; a.rel = "noopener"; bt.appendChild(a); }
+        if (bt.children.length) corps.appendChild(bt);
+        li.appendChild(corps); s.appendChild(li);
+      });
+      g.appendChild(s);
+    });
+  }
+
   /* ---------- Réseaux sociaux ---------- */
   var RESEAUX = ["Instagram", "Facebook", "LinkedIn", "TikTok"];
   var rs = { reseau: "Instagram" };
   function lienPost(i) { return "https://filrouganim.fr" + i.lien + "?utm_source=" + rs.reseau.toLowerCase() + "&utm_medium=social&utm_campaign=" + encodeURIComponent(i.cle); }
   function reseaux() {
     var c = $("ad-reseaux"); if (!c) return; c.textContent = "";
-    var pub = PUB || [], idees = (POSTS && POSTS.idees) || [];
+    var taches = (PUB || []).filter(function (p) { return /^tache:/.test(p.cle); });
+    var pub = (PUB || []).filter(function (p) { return !/^tache:/.test(p.cle); }), idees = (POSTS && POSTS.idees) || [];
+    var auto = (PROG && PROG.faites) || [];
     var dernier = pub.reduce(function (a, p) { return p.publie_le > a ? p.publie_le : a; }, "");
+    auto.forEach(function (f) { if (f.le > iso(dernier)) dernier = f.le; });
     var venus = D.structures.concat(D.profils).filter(function (x) { var k = canal(x.provenance); return k === "Facebook" || k === "Instagram" || k === "Autres réseaux"; }).length;
     var cote = el("div", "ap-hero-cote"); cote.appendChild(el("p", "ap-mini-t", "Dernier post"));
     cote.appendChild(el("p", "ap-cote-gros", dernier ? depuis(dernier) : "jamais"));
-    [["Posts sur 30 jours", String(compte(pub, function (p) { return iso(p.publie_le) >= joursAvant(29); }))], ["Inscrits venus des réseaux", String(venus)]].forEach(function (x) {
+    [["Publications sur 30 jours", String(compte(pub, function (p) { return iso(p.publie_le) >= joursAvant(29); }) + compte(auto, function (f) { return f.le >= joursAvant(29); }))], ["Inscrits venus des réseaux", String(venus)]].forEach(function (x) {
       var r = el("p", "ap-cote-l"); r.appendChild(el("span", null, x[0])); r.appendChild(el("b", null, x[1])); cote.appendChild(r); });
-    hero(c, "Réseaux sociaux", "Des posts prêts, ", "chaque semaine",
-      "Chaque publication du site prépare des idées de posts à partir des vraies sessions et des derniers articles. Choisissez le réseau, copiez le texte (le lien est suivi : vous verrez les visites et les inscriptions dans « Provenance »), publiez, puis « C'est publié ».",
+    hero(c, "Réseaux sociaux", "Présents partout, ", "chaque jour",
+      "Les posts partent seuls à 12h15, du lundi au samedi, sur les 10 réseaux. Ici : vos comptes en un clic, les objectifs de la semaine, et ce qui reste à faire à la main, avec le texte prêt à copier. Les liens sont suivis : les visites et les inscriptions apparaissent dans « Provenance ».",
       [bouton("Provenance", "provenance", true, "lien")], cote);
+    comptesReseaux(c, taches);
     // calendrier des 5 dernières semaines
     var cal = carte(c, "Vos 5 dernières semaines", "un point par jour où vous avez posté");
     var jours = {}; pub.forEach(function (p) { var k = iso(p.publie_le); jours[k] = (jours[k] || 0) + 1; });
