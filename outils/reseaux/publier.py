@@ -67,6 +67,15 @@ def video_youtube(post):
     return {"video": IMAGES + nom, "titre_video": f"{titre} #Shorts"[:100], "description_video": description[:4900]}
 
 
+def texte_telegram(post):
+    """Légende de la photo sur la chaîne Telegram (1024 caractères au plus)."""
+    lien = f"\n\n👉 {lien_suivi(post, 'telegram')}"
+    paragraphes = post["texte"].split("\n\n")
+    while len(paragraphes) > 1 and len("\n\n".join(paragraphes)) + len(lien) > 1024:
+        paragraphes.pop(-2 if "IA" in paragraphes[-1] else -1)
+    return ("\n\n".join(paragraphes) + lien)[:1024]
+
+
 def publier_linkedin(post):
     """Envoie le post au webhook Make, qui le publie sur la Page LinkedIn (et sur Pinterest : champs lien, texte_pinterest)."""
     texte = f"{post['texte']}\n\n👉 {lien_suivi(post, 'linkedin')}\n\n{post.get('hashtags', '')}".strip()
@@ -77,6 +86,7 @@ def publier_linkedin(post):
                         "titre_image": post.get("titre_image", "Fil Roug'Anim")[:100],
                         "lien": lien_suivi(post, "pinterest"), "texte_pinterest": description,
                         "texte_alternatif": f"Visuel Fil Roug'Anim : {post.get('titre_image', '')}",
+                        "texte_telegram": texte_telegram(post),
                         **video_youtube(post)}).encode()
     requete = urllib.request.Request(LINKEDIN, data=corps, method="POST", headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(requete, timeout=60) as r:
