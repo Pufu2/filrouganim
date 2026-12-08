@@ -5,7 +5,7 @@ create table if not exists public.lettre_inscrits (
   id uuid primary key default gen_random_uuid(),
   email text not null unique check (char_length(email) <= 200),
   publics text[] not null default '{}' check (publics <@ array['animateurs','structures']::text[] and cardinality(publics) between 1 and 2),
-  jeton text not null unique default encode(gen_random_bytes(18), 'hex'),
+  jeton text not null unique default replace(gen_random_uuid()::text, '-', ''),
   provenance text check (char_length(provenance) <= 120),
   cree_le timestamptz not null default now(),
   confirmation_envoyee_le timestamptz,
