@@ -3403,6 +3403,28 @@ body.en-app #v-admin > #ad-comptes, body.en-app #v-admin > #ad-structures, body.
 .ap-post-t { white-space: pre-wrap; font-size: .88rem; line-height: 1.5; background: #f7f7f8; border-radius: 10px; padding: 10px 12px; flex: 1; overflow-wrap: anywhere; }
 .ap-post-fait { opacity: .7; }
 .ap-chiffre-ok b { color: #2f6440; }
+.ap-logo { display: inline-grid; place-items: center; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 8px; color: #fff; }
+.ap-logo svg { width: 58%; height: 58%; fill: currentColor; }
+.ap-logo-grand { flex-basis: 44px; width: 44px; height: 44px; border-radius: 13px; box-shadow: 0 4px 12px rgba(20, 20, 30, .14); }
+.ap-rapide { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+.ap-rapide-a { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 5px; border-radius: 99px; border: 1px solid var(--trait); background: #fff; color: var(--encre); font: 700 .82rem var(--texte); text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.ap-rapide-a:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(20, 20, 30, .08); }
+.ap-rapide-a .ap-logo { flex-basis: 26px; width: 26px; height: 26px; border-radius: 99px; }
+.ap-compte-h { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; color: inherit; text-decoration: none; }
+.ap-compte-h h3 { margin: 0; font: 500 1.2rem var(--titres); }
+.ap-compte-h small { color: var(--doux); font-size: .8rem; }
+.ap-compte-h:hover h3 { color: var(--fil-fonce); }
+.ap-prog { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+.ap-prog > span { flex: 1; height: 7px; border-radius: 99px; background: #efeff1; overflow: hidden; }
+.ap-prog i { display: block; height: 100%; border-radius: inherit; background: var(--fil); }
+.ap-prog-ok i { background: #2f8a4f; }
+.ap-prog b { font-size: .8rem; color: var(--doux); white-space: nowrap; }
+.ap-prog b::after { content: " cette semaine"; font-weight: 400; }
+.ap-compte-inf { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 0 0 4px; font-size: .84rem; }
+.ap-compte-inf dt { color: var(--doux); } .ap-compte-inf dd { margin: 0; }
+.ap-compte-sous { margin: 14px 0 0; font: 700 .72rem var(--texte); letter-spacing: .06em; text-transform: uppercase; color: var(--doux); }
+.ap-compte-rien { margin: 14px 0 0; padding: 10px 12px; border-radius: 10px; background: #f1f7f2; color: #2f6440; font-size: .84rem; }
+.ap-compte .ap-tache:first-of-type { border-top: 0; margin-top: 4px; }
 .ap-comptes .ap-boutons-fin { justify-content: flex-start; margin: 8px 0 4px; }
 .ap-tache { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0 0; margin-top: 10px; border-top: 1px solid var(--trait); }
 .ap-coche { flex: 0 0 24px; width: 24px; height: 24px; margin-top: 1px; border-radius: 7px; border: 1.5px solid #c9c9cf; background: #fff; color: #fff; font: 700 .8rem var(--texte); cursor: pointer; }
