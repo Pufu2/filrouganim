@@ -1,0 +1,44 @@
+name: Envoyer une lettre
+
+# à la main seulement : Actions > Envoyer une lettre > Run workflow
+on:
+  workflow_dispatch:
+    inputs:
+      fichier:
+        description: "La lettre (ex. contenu/lettres/2027-01-colos.md)"
+        required: true
+      mode:
+        description: "essai = compter sans envoyer ; relecture = un seul envoi à l'adresse ci-dessous ; envoi = à tous les inscrits"
+        required: true
+        default: essai
+        type: choice
+        options: [essai, relecture, envoi]
+      adresse:
+        description: "Pour la relecture : l'adresse qui reçoit l'exemplaire"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Envoyer
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          FICHIER: ${{ inputs.fichier }}
+          MODE: ${{ inputs.mode }}
+          ADRESSE: ${{ inputs.adresse }}
+        run: |
+          case "$MODE" in
+            essai) python3 outils/lettre.py "$FICHIER" --essai ;;
+            relecture) python3 outils/lettre.py "$FICHIER" --a "$ADRESSE" ;;
+            envoi) python3 outils/lettre.py "$FICHIER" ;;
+          esac

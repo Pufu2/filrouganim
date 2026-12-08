@@ -1349,6 +1349,9 @@ class Site:
                      fil=[("Structures", "/recruter/"), ("Vos séjours", "/recruter/sejours/")])
         self.ajouter("/enfants/carnet/", "enfants-carnet.html", titre="Carnet de séjour : la nouvelle du jour", indexer=False,
                      description="Pour l'équipe d'un séjour : écrire la nouvelle du jour aux familles.", fil=[("Inscrire mon enfant", "/enfants/"), ("Carnet de séjour", "/enfants/carnet/")])
+        self.ajouter("/lettre/", "lettre.html", titre="La lettre de Fil Roug'Anim",
+                     description="La lettre de Fil Roug'Anim, gratuite et sans publicité : pour les animateurs et directeurs (missions, salaire, BAFA) et pour les structures (recrutement, séjours). Inscription en deux clics, désinscription en un.",
+                     fil=[("La lettre", "/lettre/")])
         self.ajouter("/enfants/alerte/", "sejours-alerte.html", titre="Votre alerte séjours", indexer=False,
                      description="Confirmer ou arrêter une alerte de nouveaux séjours.", fil=[("Inscrire mon enfant", "/enfants/"), ("Alerte", "/enfants/alerte/")])
 

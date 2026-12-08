@@ -55,6 +55,16 @@ Créer un compte est **facultatif** : il sert aux candidats qui veulent être tr
 
 **Vos droits** : depuis « Mon compte », vous pouvez **modifier**, **cacher** votre profil, retirer votre CV, ou **supprimer votre compte** et toutes ses données (CV, logo et photos compris), à tout moment. Vous pouvez aussi nous écrire à {{ site.email }} pour accéder à vos données, les corriger ou les supprimer.
 
+<h2 id="lettre">La lettre d'information</h2>
+
+S'inscrire à la lettre est **facultatif** et se fait en deux temps : vous donnez votre adresse, puis vous cliquez sur le lien de confirmation reçu par e-mail. Sans ce clic, rien ne vous est envoyé.
+
+- **Ce que nous gardons** : votre adresse e-mail, la ou les lettres choisies (animateurs et directeurs, structures), la page où vous vous êtes inscrit, et les dates d'inscription, de confirmation et du dernier envoi.
+- **Pourquoi** : vous envoyer la lettre, de temps en temps et jamais de publicité. Le traitement repose sur votre **consentement**.
+- **Où** : l'adresse est gardée chez **Supabase**, à Paris, et les lettres partent par **Brevo** (Sendinblue SAS, France), notre sous-traitant pour l'envoi des e-mails.
+- **Combien de temps** : jusqu'à votre désinscription. Une adresse jamais confirmée est effacée au bout de 7 jours.
+- **Vous désinscrire** : un lien en bas de chaque lettre efface votre adresse tout de suite.
+
 {% if offres %}## Les offres de stages et de jobs
 
 Les offres sont publiées par les structures qui recrutent, sous leur responsabilité. L'adresse de candidature affichée est celle que la structure a choisie (de préférence une adresse générique). Le site ne reçoit aucune candidature.

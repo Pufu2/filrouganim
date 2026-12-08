@@ -27,6 +27,13 @@
 {% else %}
 {{ m.le_action("Se former", "Trouver une session", "BAFA, BAFD, PSC : les sessions des organismes, près de chez vous, avec leurs prix. Mises à jour chaque nuit.", "Voir les sessions", "/se-former/sessions/", lien, ("Les étapes du BAFA", "/se-former/etapes-du-bafa/")) }}
 {% endif %}
+{% if partie != "enfants" and site.supabase and site.supabase.url %}
+<div class="fs-carte lettre-carte">
+  <p class="fs-sur">La lettre</p>
+  <p class="lettre-carte-t">{{ "Recruter et remplir vos séjours" if partie == "structures" else "Missions, salaire, BAFA" }} : <em>l'essentiel, de temps en temps</em></p>
+  {{ m.lettre("guide" ~ page.url, ("structures",) if partie == "structures" else ("animateurs",), "lettre-cote", False) }}
+</div>
+{% endif %}
 {% endblock %}
 {% block le_suite %}
 {% set memes = site.guides | selectattr("partie", "equalto", partie) | list %}

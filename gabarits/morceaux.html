@@ -597,3 +597,23 @@
 
 {# Une illustration fondue dans le haut foncé d'une page d'entrée (docs/CHARTE.md, § 6 et § 8) : statique/illus/<nom>.svg, la version claire (le haut est clair depuis le style « lumière ») #}
 {% macro ill_haut(nom) %}<figure class="ill-haut" aria-hidden="true"><img src="{{ statique('illus/' ~ nom ~ '.svg') }}" alt="" width="440" height="330"></figure>{% endmacro %}
+
+{# La lettre d'information : un formulaire compact (pied de page, guides, page /lettre/). statique/js/lettre.js l'envoie
+   à inscrire_lettre() (double confirmation par e-mail). publics : "animateurs", "structures" ou les deux cochés. #}
+{% macro lettre(provenance, publics=("animateurs",), classe="", titre=True) %}
+<form class="lettre-f {{ classe }}" data-lettre data-provenance="{{ provenance }}" data-url="{{ site.supabase.url }}" data-cle="{{ site.supabase.cle }}" novalidate>
+  {% if titre %}<p class="lettre-t">La lettre <em>Fil Roug'Anim</em></p>{% endif %}
+  <fieldset class="lettre-publics"><legend class="lettre-sr">Je reçois la lettre</legend>
+    <label><input type="checkbox" name="publics" value="animateurs"{{ " checked" if "animateurs" in publics }}> Animateurs et directeurs</label>
+    <label><input type="checkbox" name="publics" value="structures"{{ " checked" if "structures" in publics }}> Structures</label>
+  </fieldset>
+  <div class="lettre-ligne">
+    <label class="lettre-sr" for="lettre-{{ provenance | replace('/', '-') }}">Votre adresse e-mail</label>
+    <input id="lettre-{{ provenance | replace('/', '-') }}" type="email" name="email" required autocomplete="email" placeholder="Votre adresse e-mail" inputmode="email">
+    <button type="submit">S'inscrire</button>
+  </div>
+  <label class="lettre-piege" aria-hidden="true">Ne pas remplir<input name="site_web" tabindex="-1" autocomplete="off"></label>
+  <p class="lettre-note">Gratuit, sans publicité. Vous confirmez par e-mail, et un lien dans chaque lettre vous désinscrit. <a href="{{ lien('/confidentialite/') }}#lettre">Confidentialité</a></p>
+  <p class="lettre-retour" role="status" hidden></p>
+</form>
+{% endmacro %}
