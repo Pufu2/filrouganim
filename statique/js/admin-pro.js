@@ -1589,7 +1589,7 @@
     { k: "instagram", nom: "Instagram", url: "https://www.instagram.com/filrouganim/", gerer: ["Meta Business Suite", ADMIN_META], auto: "1 post par jour, et son Reel 3 jours après ; réponses aux commentaires", cible: 6, objectif: "+15 abonnés par semaine",
       taches: [{ id: "story", f: "jour", t: "Partager le post du jour en story (bouton avion sous le post → Ajouter à la story), avec un sticker « Lien » vers ce lien", copie: "story", lienPost: "instagram" },
                { id: "messages", f: "jour", t: "Répondre aux messages privés (les commentaires reçoivent une réponse automatique)", lien: "https://www.instagram.com/direct/inbox/" }] },
-    { k: "threads", nom: "Threads", url: "https://www.threads.com/@filrouganim", auto: "1 post par jour", cible: 6, objectif: "+10 abonnés par semaine",
+    { k: "threads", nom: "Threads", url: "https://www.threads.com/@filrouganim", auto: "1 post par jour ; réponses aux commentaires", cible: 6, objectif: "+10 abonnés par semaine",
       taches: [{ id: "echanges", f: "semaine", t: "Répondre à 5 posts qui parlent d'animation, de colo ou de BAFA", lien: "https://www.threads.com/search?q=BAFA" }] },
     { k: "linkedin", nom: "LinkedIn", url: "https://www.linkedin.com/company/filrouganim/", gerer: ["Administrer la Page", ADMIN_LI], auto: "1 post par jour sur la Page", cible: 6, objectif: "+15 abonnés à la Page par semaine",
       taches: [{ id: "perso", f: "semaine", t: "Republier 2 posts de la Page sur votre profil, avec ce petit mot", copie: "perso", lien: "https://www.linkedin.com/company/filrouganim/posts/" },
@@ -1664,7 +1664,7 @@
       a.appendChild(logo(r.k)); a.appendChild(el("span", null, r.nom)); rapide.appendChild(a); });
     k.appendChild(rapide);
     var aToi = (PROG && PROG.commentaires_pour_toi) || [];
-    if (PROG && PROG.commentaires_repondus) k.appendChild(el("p", "ap-petit", PROG.commentaires_repondus + " commentaire" + (PROG.commentaires_repondus > 1 ? "s" : "") + " Facebook et Instagram ont déjà reçu une réponse automatique."));
+    if (PROG && PROG.commentaires_repondus) k.appendChild(el("p", "ap-petit", PROG.commentaires_repondus + " commentaire" + (PROG.commentaires_repondus > 1 ? "s" : "") + " sur Facebook, Instagram et Threads ont déjà reçu une réponse automatique."));
     if (aToi.length) {
       var ct = carte(c, "Commentaires à voir par vous", aToi.length + " en attente", "ap-a-toi");
       ct.appendChild(el("p", "ap-petit", "Ceux-là n'ont pas reçu de réponse automatique (critique, sujet sensible ou données personnelles) : à vous de juger."));
