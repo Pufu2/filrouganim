@@ -1444,10 +1444,14 @@
     var nOk = compte(dem, function (x) { return x.etatIx === "indexee"; });
     var k1 = carte(duo, "Vos demandes d'indexation", dem.length ? nOk + " indexée" + (nOk > 1 ? "s" : "") + " sur " + dem.length + " demandée" + (dem.length > 1 ? "s" : "") + " en 14 jours" : "14 derniers jours");
     if (!dem.length) k1.appendChild(el("p", "ap-petit", "Quand vous demandez l'indexation d'une page dans la Search Console, cliquez sur « C'est demandé » (dans « Inspecter » ou dans la liste) : la page apparaît ici, jour par jour, et le relevé vous dit chaque jour si Google l'a indexée."));
+    // les 2 derniers jours de demandes en clair, les précédents repliés
+    var avant = null, nJours = 0;
     jours14.forEach(function (d) {
       var l = dem.filter(function (x) { return jour(x.demandee_le) === d; }); if (!l.length) return;
-      k1.appendChild(el("p", "ap-journal-j", libJour(d) + " · " + l.length + " page" + (l.length > 1 ? "s" : "")));
-      var ul = el("ul", "ap-journal-l"); k1.appendChild(ul);
+      var ou = k1;
+      if (++nJours > 2) { if (!avant) { avant = el("details", "ap-journal-d"); avant.appendChild(el("summary", null, "Voir les jours précédents")); k1.appendChild(avant); } ou = avant; }
+      ou.appendChild(el("p", "ap-journal-j", libJour(d) + " · " + l.length + " page" + (l.length > 1 ? "s" : "")));
+      var ul = el("ul", "ap-journal-l"); ou.appendChild(ul);
       l.forEach(function (x) {
         var li = el("li"), a = el("a", null, chemin(x.url)); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; li.appendChild(a);
         var attente = Math.round((Date.now() - new Date(x.demandee_le)) / 864e5);
