@@ -6,6 +6,8 @@
     python3 outils/reseaux/publier.py --cle mairies   # un post précis, même s'il n'est pas encore dû
     python3 outils/reseaux/publier.py --cle presentation --linkedin   # rattrape LinkedIn pour un post déjà publié ailleurs (idem --threads, --tiktok, --bluesky, --x, --youtube)
     python3 outils/reseaux/publier.py --programme   # met à jour programme.json (tableau de bord) sans rien publier
+    python3 outils/reseaux/publier.py --stories     # fabrique les images de story (9:16) des posts à venir, à pousser ensuite
+    python3 outils/reseaux/publier.py --cle mairies --story   # rattrape la story Instagram + Facebook d'un post déjà publié
 
 La clé d'accès Meta (utilisateur système du portefeuille Fil Roug'Anim) n'est jamais dans le code :
 le proxy de l'environnement l'ajoute aux requêtes vers graph.facebook.com.
@@ -234,6 +236,50 @@ def publier_reel(post):
             "facebook": fb.get("id"), "publie_le": datetime.datetime.now(PARIS).isoformat(timespec="minutes")}
 
 
+def image_story(post):
+    """Image 1080 × 1920 de la story : le visuel du post, coins arrondis et ombre douce, sur fond crème (sortie/story-<image>)."""
+    from PIL import Image, ImageDraw, ImageFilter
+    nom = "story-" + pathlib.Path(post["image"]).with_suffix(".jpg").name
+    cible = ICI / "sortie" / nom
+    if cible.exists():
+        return nom
+    fond = Image.new("RGB", (1080, 1920), "#f6f4ef")
+    visuel = Image.open(ICI / "sortie" / post["image"]).convert("RGB")
+    echelle = min(960 / visuel.width, 1700 / visuel.height)
+    visuel = visuel.resize((round(visuel.width * echelle), round(visuel.height * echelle)), Image.LANCZOS)
+    x, y = (1080 - visuel.width) // 2, (1920 - visuel.height) // 2
+    masque = Image.new("L", visuel.size, 0)
+    ImageDraw.Draw(masque).rounded_rectangle((0, 0, *visuel.size), radius=36, fill=255)
+    ombre = Image.new("L", fond.size, 0)
+    ombre.paste(masque, (x, y + 18))
+    ombre = ombre.filter(ImageFilter.GaussianBlur(28)).point(lambda v: v * 0.22)
+    fond.paste(Image.new("RGB", fond.size, "#17191d"), (0, 0), ombre)
+    fond.paste(visuel, (x, y), masque)
+    fond.save(cible, quality=90)
+    return nom
+
+
+def publier_story(post):
+    """Story Instagram + story de la Page Facebook avec l'image de story si elle est en ligne, sinon le visuel du post."""
+    nom = "story-" + pathlib.Path(post["image"]).with_suffix(".jpg").name
+    image = IMAGES + nom
+    try:
+        urllib.request.urlopen(image, timeout=60).read(1)
+    except urllib.error.URLError:
+        image = IMAGES + post["image"]
+    conteneur = appel("POST", f"/{INSTAGRAM}/media", media_type="STORIES", image_url=image)["id"]
+    for _ in range(30):
+        if appel("GET", f"/{conteneur}", fields="status_code")["status_code"] == "FINISHED":
+            break
+        time.sleep(5)
+    ig = appel("POST", f"/{INSTAGRAM}/media_publish", creation_id=conteneur)["id"]
+    jeton_page = appel("GET", f"/{PAGE}", fields="access_token")["access_token"]
+    photo = appel("POST", f"/{PAGE}/photos", url=image, published="false", access_token=jeton_page)["id"]
+    fb = appel("POST", f"/{PAGE}/photo_stories", photo_id=photo, access_token=jeton_page)
+    return {"instagram": ig, "facebook": fb.get("post_id") or fb.get("id") or True,
+            "publie_le": datetime.datetime.now(PARIS).isoformat(timespec="minutes")}
+
+
 def publier(post, essai):
     """Post image (Facebook + Instagram) ; ou, si « format: video », directement en Reel / vidéo."""
     if post.get("format") == "video" and not essai:
@@ -317,6 +363,12 @@ def main(args):
     journal = journal or {}
     if "--programme" in args:  # met seulement à jour programme.json, sans rien publier
         return exporter_programme(calendrier, journal)
+    if "--stories" in args:  # images de story des posts d'aujourd'hui et à venir
+        auj = datetime.datetime.now(PARIS).date()
+        for post in calendrier:
+            if datetime.date.fromisoformat(str(post["date"])) >= auj and post.get("format") != "video":
+                print(image_story(post))
+        return None
     maintenant = datetime.datetime.now(PARIS)
     reel_fait = False
     for post in calendrier:
@@ -338,7 +390,7 @@ def main(args):
                 print(f"Reel : {post['cle']} → {fait['reel']['instagram_lien']}")
             for reseau, fonction in (("linkedin", publier_linkedin), ("threads", publier_threads), ("tiktok", publier_tiktok),
                                      ("bluesky", publier_bluesky), ("x", publier_x),
-                                     ("youtube", publier_youtube)):
+                                     ("youtube", publier_youtube), ("story", publier_story)):
                 if reseau not in fait and not essai and f"--{reseau}" in args:
                     fait[reseau] = fonction(post)
                     JOURNAL.write_text(yaml.safe_dump(journal, allow_unicode=True, sort_keys=False))
@@ -350,6 +402,8 @@ def main(args):
             resultat["threads"] = publier_threads(post)
             resultat["bluesky"] = sans_bloquer(publier_bluesky, post)
             resultat["x"] = sans_bloquer(publier_x, post)
+            if post.get("format") != "video":
+                resultat["story"] = sans_bloquer(publier_story, post)
             if post.get("format") == "video":
                 resultat["tiktok"] = sans_bloquer(publier_tiktok, post)
             journal[post["cle"]] = resultat
