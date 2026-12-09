@@ -4178,3 +4178,14 @@ body.sjf-ouvert { overflow: hidden; }
 .ap-compte-g { display: flex; align-items: center; gap: 10px; margin: 10px 0 14px; font-weight: 700; }
 .ap-compte-g select { padding: 8px 10px; border-radius: 10px; border: 1px solid var(--trait); font: inherit; }
 .ap-etapes-gsc { margin: 6px 0 10px; padding-left: 20px; line-height: 1.6; }
+
+.ap-ix-l { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 0; border-top: 1px solid var(--trait); }
+.ap-ix-t { flex: 1; min-width: 200px; }
+.ap-ix-t a { font-weight: 700; color: var(--encre); word-break: break-all; }
+.ap-ix-t small { display: block; color: var(--doux); font-size: .78rem; }
+.ap-ix-l .ap-boutons-fin { margin: 0; }
+.ap-ix-rub { display: grid; grid-template-columns: minmax(110px, 180px) 1fr; align-items: center; gap: 12px; padding: 6px 0; font-size: .88rem; }
+.ap-ix-rub .ap-prog { margin: 0; }
+.ap-ix-rub .ap-prog b::after { content: none; }
+.ap-g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .ap-g3 { grid-template-columns: minmax(0, 1fr); } .ap-ix-rub { grid-template-columns: 1fr; gap: 4px; } }

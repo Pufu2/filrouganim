@@ -1382,23 +1382,58 @@
     hero(c, "Indexation", "Vos pages ", "dans Google",
       "Une page qui n'est pas indexée ne sort jamais dans Google. Toutes les 6 heures, les pages du plan du site sont vérifiées auprès de Google (2 000 par jour au plus). Pour une page pas encore indexée : « Inspecter » ouvre la Search Console, cliquez sur « Demander l'indexation » (une dizaine par jour), puis « C'est fait » ici.",
       [bouton("Visibilité", "visibilite", true, "loupe")], cote);
-    choixCompte(c);
-    var g = grille(c, "ap-g4");
-    kpi(g, "base", "Pages du plan du site", fr(L.length), "dans sitemap.xml");
-    kpi(g, "coche", "Indexées", fr(n("indexee")), verifiees ? pct(n("indexee"), verifiees) + " des pages vérifiées" : "en attente du premier relevé", "ok");
-    kpi(g, "alerte", "Pas encore dans Google", fr(n("a_soumettre") + n("demandee")), n("demandee") + " déjà demandées", n("a_soumettre") ? "jaune" : null);
-    kpi(g, "horloge", "Pas encore vérifiées", fr(n("jamais")), "vues au fil des relevés");
+    // 3 chiffres, sans redire ceux du haut
+    var g = grille(c, "ap-g3");
+    kpi(g, "coche", "Indexées", fr(n("indexee")), "sur " + fr(L.length) + " pages du plan du site", "ok");
+    kpi(g, "alerte", "À demander", fr(n("a_soumettre")), "pas dans Google, jamais demandées", n("a_soumettre") ? "jaune" : null);
+    kpi(g, "horloge", "En attente chez Google", fr(n("demandee")), "demandées, pas encore indexées" + (n("jamais") ? " · " + fr(n("jamais")) + " pages pas encore vérifiées" : ""));
     if (!IDX || !IDX.length) {
       var v = carte(c, "Premier relevé à venir");
       v.appendChild(el("p", "ap-petit", "La vérification se fait dans « Relever les chiffres » (toutes les 6 heures), avec la même clé Search Console que vos chiffres. Les premiers résultats arrivent au prochain relevé ; tout le plan du site est vu en 2 à 3 jours."));
     }
+    var imp = {}; ((G && G.pages) || []).forEach(function (p) { imp["https://filrouganim.fr" + p[0]] = p[2]; });
+    var parImportance = function (a, b) { return (imp[b.url] || 0) - (imp[a.url] || 0) || a.url.length - b.url.length; };
+    var chemin = function (u) { return u.replace("https://filrouganim.fr", "") || "/"; };
+    var ligne = function (x, info, boutons) {
+      var d = el("div", "ap-ix-l"); var t = el("div", "ap-ix-t"); var a = el("a", null, chemin(x.url)); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; t.appendChild(a);
+      t.appendChild(el("small", null, info)); d.appendChild(t); d.appendChild(actions(boutons)); return d;
+    };
+    // 5. à revoir : demandées il y a 7 jours ou plus, revues par Google, toujours pas indexées
+    var revoir = L.filter(function (x) { return x.etatIx === "demandee" && x.verifie_le && x.verifie_le > x.demandee_le && (Date.now() - new Date(x.demandee_le)) / 864e5 >= 7; }).sort(parImportance);
+    if (revoir.length) {
+      var kr = carte(c, "À revoir", revoir.length + " page" + (revoir.length > 1 ? "s" : "") + " toujours absente" + (revoir.length > 1 ? "s" : "") + " 7 jours après la demande", "ap-a-toi");
+      kr.appendChild(el("p", "ap-petit", "Quand Google n'indexe pas une page malgré la demande, la cause est souvent sur la page : contenu trop court, trop proche d'une autre page, ou peu de liens vers elle. Voici ce que Google en dit."));
+      var plus = null;
+      revoir.slice(0, 30).forEach(function (x, j) {
+        var att = Math.round((Date.now() - new Date(x.demandee_le)) / 864e5);
+        if (j === 5) { plus = el("details", "ap-journal-d"); plus.appendChild(el("summary", null, "Voir les " + (Math.min(30, revoir.length) - 5) + " autres")); kr.appendChild(plus); }
+        (plus || kr).appendChild(ligne(x, "Google : " + couv(x.couverture) + " · demandée il y a " + att + " j", [lienInspecter(x), ["Redemandée", function () { demandee(x.url); }], ["Voir", null, x.url]]));
+      });
+      if (revoir.length > 30) kr.appendChild(el("p", "ap-petit", "Et " + (revoir.length - 30) + " autres dans la liste, filtre « Demandées »."));
+    }
+    // 1. à faire aujourd'hui : 10 demandes par jour, les pages qui comptent d'abord
+    var aujIx = iso(new Date().toISOString());
+    var faitesAuj = compte(L, function (x) { return x.demandee_le && iso(x.demandee_le) === aujIx; });
+    var restent = Math.max(0, 10 - faitesAuj);
+    var kf = carte(c, "À faire aujourd'hui", faitesAuj + " / 10 demandes faites aujourd'hui");
+    if (!n("a_soumettre")) kf.appendChild(el("p", "ap-compte-rien", "Rien à demander : toutes les pages vérifiées sont indexées ou déjà demandées."));
+    else if (!restent) kf.appendChild(el("p", "ap-compte-rien", "C'est bon pour aujourd'hui : Google n'accepte qu'une dizaine de demandes par jour. La suite demain."));
+    else {
+      kf.appendChild(el("p", "ap-petit", "Pour chaque page : « Inspecter » ouvre la Search Console, cliquez sur « Demander une indexation », puis « C'est fait » ici. Les pages les plus vues dans Google passent en premier."));
+      L.filter(function (x) { return x.etatIx === "a_soumettre"; }).sort(parImportance).slice(0, restent).forEach(function (x) {
+        kf.appendChild(ligne(x, rubrique(x.url) + " · " + couv(x.couverture) + (imp[x.url] ? " · " + fr(imp[x.url]) + " affichages" : ""), [lienInspecter(x), ["C'est fait", function () { demandee(x.url); }]]));
+      });
+    }
     journalIndexation(c, L);
-    // par rubrique
+    // 4. par rubrique : une barre par rubrique
     var rubs = {}; L.forEach(function (x) { var k = rubrique(x.url); rubs[k] = rubs[k] || [0, 0, 0]; rubs[k][0]++; if (x.etatIx === "indexee") rubs[k][1]++; if (x.etatIx !== "jamais") rubs[k][2]++; });
-    var cr = carte(c, "Par rubrique", "indexées / vérifiées");
-    tableau(cr, ["Rubrique", "Pages", "Vérifiées", "Indexées", "Part indexée"], Object.keys(rubs).sort(function (a, b) { return rubs[b][0] - rubs[a][0]; }).map(function (k) {
-      return [cellule(k), fr(rubs[k][0]), fr(rubs[k][2]), fr(rubs[k][1]), rubs[k][2] ? etiquette(pct(rubs[k][1], rubs[k][2]), rubs[k][1] / rubs[k][2] >= .8 ? "ok" : rubs[k][1] / rubs[k][2] >= .4 ? "jaune" : "rose") : "–"];
-    }));
+    var cr = carte(c, "Par rubrique", "pages indexées");
+    Object.keys(rubs).sort(function (a, b) { return rubs[b][0] - rubs[a][0]; }).forEach(function (k) {
+      var x = rubs[k], part = x[0] ? x[1] / x[0] : 0;
+      var d = el("div", "ap-ix-rub"); d.appendChild(el("span", null, k));
+      var pr = el("div", "ap-prog" + (part >= .8 ? " ap-prog-ok" : "")); var bar = el("span"); var i = el("i"); i.style.width = Math.round(part * 100) + "%"; bar.appendChild(i); pr.appendChild(bar);
+      pr.appendChild(el("b", null, fr(x[1]) + " / " + fr(x[0]))); d.appendChild(pr); cr.appendChild(d);
+    });
     // la liste
     var lc = carte(c, "Les pages");
     var on = el("div", "ap-puces"); lc.appendChild(on);
@@ -1429,6 +1464,7 @@
     q.addEventListener("input", function () { ix.q = q.value; remplir(); });
     sr.addEventListener("change", function () { ix.rub = sr.value; remplir(); });
     remplir();
+    var rg = el("details", "ap-journal-d"); rg.appendChild(el("summary", null, "Réglage : votre compte Google de la Search Console")); choixCompte(rg); lc.appendChild(rg);
     var p = document.querySelector('[data-pastille-admin="indexation"]'); if (p) { p.hidden = !n("a_soumettre"); p.textContent = n("a_soumettre") > 99 ? "99+" : n("a_soumettre"); }
   }
   /* Le journal de l'indexation, jour par jour : ce que vous avez demandé à Google (« C'est demandé ») et ce qu'il en a fait,
