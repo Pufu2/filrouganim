@@ -78,3 +78,24 @@
 .le-texte .partenaire-carte .partenaire-points { margin: 16px 0 0 !important; padding: 0 !important; }
 .le-texte .partenaire-carte .partenaire-points li { margin: 0 !important; padding: 10px 12px !important; }
 .le-texte .partenaire-carte .partenaire-points li::before, .le-texte .partenaire-carte .partenaire-points li::marker { content: none !important; display: none !important; }
+
+/* accueil : les offres des partenaires affiliés (config.yml, affilies), toujours signalées « Lien affilié » */
+.bp { padding: 46px 0; }
+.bp-cadre { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px; align-items: center; }
+.bp-intro h2 { margin: 0 0 10px; font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.bp-intro p:not(.cb-sur) { margin: 0; color: #40404b; line-height: 1.6; }
+.bp-intro p.bp-note { margin-top: 12px; font-size: .86rem; color: #6b6f77; }
+.bp-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.bp-carte { position: relative; overflow: hidden; display: flex; flex-direction: column; margin: 0; padding: 22px 24px; border-radius: 22px;
+  background: rgba(255, 255, 255, .82); border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .03), 0 22px 44px -28px rgba(120, 40, 40, .45); }
+.bp-carte::before { content: ""; position: absolute; z-index: 0; width: 280px; height: 280px; top: -160px; right: -100px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(238, 138, 47, .22), transparent 65%); pointer-events: none; }
+.bp-carte > * { position: relative; z-index: 1; margin: 0; }
+.bp-tete { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.bp-nom { font-weight: 700; color: #17191d; }
+.bp-titre { margin: 3px 0 0; font: 600 1.35rem/1.2 "Fraunces", Georgia, serif; letter-spacing: -.01em; color: #17191d; }
+.bp-texte { margin-top: 8px; color: #4a4e56; line-height: 1.55; font-size: .95rem; }
+.bp-bouton { align-self: flex-start; margin-top: auto; }
+.bp-texte { margin-bottom: 16px; }
+@media (max-width: 900px) { .bp-cadre { grid-template-columns: 1fr; gap: 22px; } }

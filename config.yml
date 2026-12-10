@@ -118,7 +118,7 @@ email_connexion: connexion@filrouganim.fr
 # Partenaires affiliés (Affilae) : un encadré « Lien affilié » sur les pages qui les citent (front matter
 # partenaire: <clé>). Règle : jamais sur les formations, les organismes ni les structures (docs/CHARTE.md).
 # Sans url, l'encadré ne s'affiche pas.
-partenaires:
+affilies:
   legalplace:
     nom: LegalPlace
     initiale: L
