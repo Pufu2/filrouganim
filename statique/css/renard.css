@@ -33,3 +33,48 @@
   .renard-conseil { gap: 12px; padding: 12px 14px 12px 8px; }
   .renard-conseil img { width: 62px; }
 }
+
+/* l'encadré d'un partenaire affilié, à la fin d'un guide (config.yml, partenaires) : toujours signalé « Lien affilié ».
+   Style « lumière » : carte de verre, un halo orangé dans le coin, titre en Fraunces avec la fin en italique rouge. */
+.partenaire-carte { position: relative; overflow: hidden; margin: 30px 0 6px; padding: 22px 24px 18px; border-radius: 22px;
+  background: rgba(255, 255, 255, .78); border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .03), 0 22px 44px -28px rgba(120, 40, 40, .45); }
+.partenaire-carte::before { content: ""; position: absolute; z-index: 0; width: 300px; height: 300px; top: -170px; right: -110px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(238, 138, 47, .22), transparent 65%); pointer-events: none; }
+.partenaire-carte > * { position: relative; z-index: 1; }
+.partenaire-carte p { margin: 0; }
+.partenaire-tete { display: flex; align-items: center; gap: 14px; }
+.partenaire-ini { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; color: #fff;
+  background: linear-gradient(135deg, #d61f35 0%, #ee8a2f 100%); box-shadow: 0 10px 20px -12px rgba(214, 31, 53, .8);
+  font: 700 1.15rem/1 "Fraunces", Georgia, serif; }
+.partenaire-titre { min-width: 0; font: 600 1.2rem/1.25 "Fraunces", Georgia, serif; letter-spacing: -.01em; color: #17191d; }
+.partenaire-titre em { font-style: italic; color: #d61f35; }
+.partenaire-etiquette { flex: none; margin-left: auto; padding: 4px 11px; border-radius: 999px; background: rgba(23, 25, 29, .06); color: #4a4e56;
+  font-size: .74rem; font-weight: 600; white-space: nowrap; }
+.partenaire-texte { margin-top: 12px !important; color: #4a4e56; line-height: 1.6; }
+.partenaire-bouton { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; padding: 10px 20px; border-radius: 999px;
+  background: rgba(255, 255, 255, .85); border: 1px solid rgba(23, 25, 29, .14); color: #17191d !important; font-weight: 600; font-size: .95rem;
+  text-decoration: none !important; box-shadow: 0 10px 22px -16px rgba(23, 25, 29, .45); transition: background .2s, color .2s, border-color .2s; }
+.partenaire-bouton:hover, .partenaire-bouton:focus-visible { background: #d61f35; border-color: #d61f35; color: #fff !important; }
+.partenaire-note { margin-top: 12px !important; font-size: .8rem; line-height: 1.5; color: #6b6f77; }
+@media (max-width: 520px) { .partenaire-tete { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 6px 14px; align-items: start; }
+  .partenaire-ini { grid-row: 1 / span 2; } .partenaire-titre { font-size: 1.12rem; } .partenaire-etiquette { grid-column: 2; justify-self: start; margin: 0; } }
+
+/* encadré partenaire : logo, surtitre, étiquette avec icône, points avec icônes */
+.partenaire-logo { flex: none; width: 44px; height: 44px; border-radius: 14px; background: #fff; border: 1px solid rgba(23, 25, 29, .08);
+  padding: 7px; box-shadow: 0 10px 20px -14px rgba(23, 25, 29, .5); }
+.partenaire-titre { display: flex; flex-direction: column; }
+.partenaire-sur { margin-bottom: 3px; font: 600 .7rem/1.2 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #d61f35; }
+.partenaire-etiquette { display: inline-flex; align-items: center; gap: 5px; }
+.partenaire-etiquette svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.partenaire-points { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0 0; padding: 0; }
+.partenaire-points li { display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px 12px; border-radius: 14px; background: rgba(251, 248, 242, .9);
+  border: 1px solid rgba(23, 25, 29, .06); font-size: .88rem; line-height: 1.35; color: #2f3239; }
+.partenaire-points li::before { display: none; }
+.partenaire-pic { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: rgba(214, 31, 53, .08); color: #d61f35; }
+.partenaire-pic svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 760px) { .partenaire-points { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .partenaire-logo { grid-row: 1 / span 2; } }
+.le-texte .partenaire-carte .partenaire-points { margin: 16px 0 0 !important; padding: 0 !important; }
+.le-texte .partenaire-carte .partenaire-points li { margin: 0 !important; padding: 10px 12px !important; }
+.le-texte .partenaire-carte .partenaire-points li::before, .le-texte .partenaire-carte .partenaire-points li::marker { content: none !important; display: none !important; }

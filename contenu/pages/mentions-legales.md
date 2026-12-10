@@ -30,6 +30,10 @@ Les textes, guides et la présentation du site sont la propriété de l'éditeur
 
 Un organisme qui souhaite corriger une information ou ne plus apparaître peut écrire à {{ site.email }} : la demande est traitée sous 7 jours.
 
+## Liens affiliés
+
+Quelques pages présentent l'offre d'un partenaire utile aux animateurs, aux parents ou aux structures. Ces liens sont **affiliés** : le partenaire verse une commission à Fil Roug'Anim si vous passez par eux, sans surcoût pour vous. Chacun est signalé « Lien affilié » à côté du bouton. L'affiliation ne touche jamais aux formations, aux organismes ni aux structures : aucun d'eux ne paie pour apparaître, et le classement des sessions n'en dépend pas.
+
 ## Responsabilité
 
 Les informations sont données à titre indicatif et peuvent changer à tout moment chez l'organisme. Elles ne remplacent pas la page de l'organisme ni les textes officiels. Voir les [conditions d'utilisation](/conditions-utilisation/).

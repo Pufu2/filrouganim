@@ -114,3 +114,22 @@ comptes_ouverts: true
 email_alertes: alertes@filrouganim.fr
 # Adresse d'envoi des e-mails de connexion (outils/configurer_emails.py), sur le domaine authentifié dans Brevo.
 email_connexion: connexion@filrouganim.fr
+
+# Partenaires affiliés (Affilae) : un encadré « Lien affilié » sur les pages qui les citent (front matter
+# partenaire: <clé>). Règle : jamais sur les formations, les organismes ni les structures (docs/CHARTE.md).
+# Sans url, l'encadré ne s'affiche pas.
+partenaires:
+  legalplace:
+    nom: LegalPlace
+    initiale: L
+    surtitre: Le bon plan des structures
+    sujet: Créer son association
+    texte: "Vous n'avez pas encore de structure pour organiser vos accueils ? LegalPlace prépare en ligne les statuts et la déclaration de votre association en préfecture."
+    bouton: Créer mon association
+    logo: illus/partenaires/legalplace.svg
+    # ce que LegalPlace inclut, d'après sa page « Création d'association » (vérifiée le 10/12/2026)
+    points:
+      - { icone: statuts, texte: "Statuts et PV d'assemblée générale rédigés" }
+      - { icone: signature, texte: "Signature des documents en ligne" }
+      - { icone: prefecture, texte: "Démarches faites auprès de l'administration" }
+    url: "https://creation.legalplace.fr/product/creation-association?utm_source=affilae&utm_medium=partner&utm_campaign=Fil%20Roug%27Anim&ae=1937"

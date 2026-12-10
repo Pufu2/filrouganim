@@ -6,6 +6,7 @@ resume: "Quels accueils déclarer, la fiche initiale deux mois avant, la fiche c
 description: "Comment déclarer un accueil collectif de mineurs (accueil de loisirs, séjour de vacances, périscolaire) : les accueils concernés, la télédéclaration TAM, la fiche initiale deux mois avant, la fiche complémentaire huit jours avant, et les pièges à éviter."
 ordre: 1
 mis_a_jour: 2026-11-25
+partenaire: legalplace
 ---
 
 Un accueil collectif de mineurs (ACM) se **déclare à l'État avant d'ouvrir**. C'est l'organisateur qui déclare, en ligne, auprès du service départemental à la jeunesse, à l'engagement et aux sports (**SDJES**) du lieu de l'accueil. Sans déclaration complète, l'accueil n'est pas légal.
