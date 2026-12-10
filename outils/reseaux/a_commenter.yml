@@ -1,0 +1,27 @@
+# Commentaires à poster par Pufu2 (TikTok n'a pas d'outil pour commenter automatiquement).
+# Chaque jeudi (production hebdo) : `python3 outils/reseaux/a_commenter.py`, choisir 5 vidéos récentes et utiles,
+# écrire pour chacune un commentaire sincère, précis sur la vidéo, sans lien ni pub, vouvoiement sauf si le créateur
+# tutoie son public ; jamais deux fois le même texte, rien qui sonne IA. Remplacer la liste « tiktok ».
+createurs: [petitslutinscreatifs, jadoubicyclette, jeux_enfants_sports, lafamillemoliere, synergiefamily, coulissesdelanimation, education_gouv]
+semaine: 2026-12-07
+tiktok:
+- id: "7716847039941741857"
+  auteur: petitslutinscreatifs
+  sujet: Hommage aux animateurs
+  commentaire: "Merci pour cette vidéo. On oublie souvent tout ce qu'il y a derrière une journée réussie : la préparation, l'énergie, les imprévus gérés avec le sourire. Les animateurs méritent d'être bien plus reconnus 👏"
+- id: "7715835140328475926"
+  auteur: jeux_enfants_sports
+  sujet: Le jeu Accroche-décroche
+  commentaire: "Le genre de jeu à garder en tête pour les jours où le sac de matériel est vide. Merci pour l'explication étape par étape, c'est très clair même pour un animateur qui débute."
+- id: "7714800070205639958"
+  auteur: jeux_enfants_sports
+  sujet: Le jeu Béret & Math
+  commentaire: "Bonne idée de mélanger le béret et le calcul mental, ils révisent sans s'en rendre compte ! Vous adaptez les calculs pour les plus jeunes ?"
+- id: "7712790851658747175"
+  auteur: jadoubicyclette
+  sujet: Le rangement de fin de colo
+  commentaire: "Le rangement de fin de séjour, le moment que personne ne voit et que l'équipe de l'année suivante remercie ! Bravo pour le boulot 👏"
+- id: "7715118799367851303"
+  auteur: synergiefamily
+  sujet: Pourquoi travailler chez Synergie Family
+  commentaire: "Ça fait plaisir d'entendre une équipe parler de son travail avec autant d'envie. C'est ce genre de témoignage qui donne envie aux jeunes de se lancer dans l'animation."

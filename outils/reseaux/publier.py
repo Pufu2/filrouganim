@@ -363,6 +363,12 @@ def exporter_programme(calendrier, journal):
                                 "lien": x.get("cherche") or x.get("url") or profils[reseau].format(x["compte"]),
                                 "recherche": bool(x.get("cherche"))}
                                for x in liste]
+    # vidéos à commenter par Pufu2, avec le commentaire à copier (a_commenter.yml)
+    ac = yaml.safe_load((ICI / "a_commenter.yml").read_text()) if (ICI / "a_commenter.yml").exists() else {}
+    abonnements["commenter_tiktok"] = [{"id": str(x["id"]), "nom": "@" + x["auteur"], "sujet": x.get("sujet"),
+                                        "lien": f"https://www.tiktok.com/@{x['auteur']}/video/{x['id']}",
+                                        "commentaire": x["commentaire"], "recherche": False}
+                                       for x in (ac or {}).get("tiktok") or []]
     # le message du jour pour un groupe Facebook (groupes.yml), sinon le prochain
     gr = yaml.safe_load((ICI / "groupes.yml").read_text()) if (ICI / "groupes.yml").exists() else {}
     plan = [x for x in (gr or {}).get("plan", []) if str(x.get("date")) >= str(auj) and not x.get("fait")]
