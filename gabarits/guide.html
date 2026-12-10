@@ -17,8 +17,9 @@
   {% set pa = (site.partenaires or {}).get(page.entete.partenaire) if page.entete.partenaire else none %}
   {% if pa and pa.url %}
   <aside class="partenaire-carte" aria-label="Offre partenaire">
-    <p class="partenaire-tete"><span class="partenaire-ini" aria-hidden="true">{{ pa.initiale }}</span><span class="partenaire-titre">{{ pa.sujet }} <em>avec {{ pa.nom }}</em></span><span class="partenaire-etiquette">Lien affilié</span></p>
+    <p class="partenaire-tete">{% if pa.logo %}<img class="partenaire-logo" src="{{ statique(pa.logo) }}" alt="{{ pa.nom }}" width="44" height="44" loading="lazy">{% else %}<span class="partenaire-ini" aria-hidden="true">{{ pa.initiale }}</span>{% endif %}<span class="partenaire-titre">{% if pa.surtitre %}<span class="partenaire-sur">{{ pa.surtitre }}</span>{% endif %}{{ pa.sujet }} <em>avec {{ pa.nom }}</em></span><span class="partenaire-etiquette"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>Lien affilié</span></p>
     <p class="partenaire-texte">{{ pa.texte }}</p>
+    {% if pa.points %}<ul class="partenaire-points">{% for x in pa.points %}<li><span class="partenaire-pic" aria-hidden="true">{% if x.icone == "statuts" %}<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>{% elif x.icone == "signature" %}<svg viewBox="0 0 24 24"><path d="M4 20h16M15.5 4.5l4 4L9 19l-4.5.5L5 15z"/></svg>{% else %}<svg viewBox="0 0 24 24"><path d="M3 21h18M4 10h16M12 3l8 5H4zM6 10v8M10 10v8M14 10v8M18 10v8"/></svg>{% endif %}</span>{{ x.texte }}</li>{% endfor %}</ul>{% endif %}
     <a class="partenaire-bouton" href="{{ pa.url }}" target="_blank" rel="sponsored noopener">{{ pa.bouton }} <span aria-hidden="true">→</span></a>
     <p class="partenaire-note">{{ pa.nom }} verse une commission à Fil Roug'Anim si vous passez par ce lien, sans surcoût pour vous. Le reste du site n'en dépend pas : aucun organisme de formation ni aucune structure ne paie pour y apparaître.</p>
   </aside>

@@ -59,3 +59,22 @@
 .partenaire-note { margin-top: 12px !important; font-size: .8rem; line-height: 1.5; color: #6b6f77; }
 @media (max-width: 520px) { .partenaire-tete { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 6px 14px; align-items: start; }
   .partenaire-ini { grid-row: 1 / span 2; } .partenaire-titre { font-size: 1.12rem; } .partenaire-etiquette { grid-column: 2; justify-self: start; margin: 0; } }
+
+/* encadré partenaire : logo, surtitre, étiquette avec icône, points avec icônes */
+.partenaire-logo { flex: none; width: 44px; height: 44px; border-radius: 14px; background: #fff; border: 1px solid rgba(23, 25, 29, .08);
+  padding: 7px; box-shadow: 0 10px 20px -14px rgba(23, 25, 29, .5); }
+.partenaire-titre { display: flex; flex-direction: column; }
+.partenaire-sur { margin-bottom: 3px; font: 600 .7rem/1.2 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #d61f35; }
+.partenaire-etiquette { display: inline-flex; align-items: center; gap: 5px; }
+.partenaire-etiquette svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.partenaire-points { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0 0; padding: 0; }
+.partenaire-points li { display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px 12px; border-radius: 14px; background: rgba(251, 248, 242, .9);
+  border: 1px solid rgba(23, 25, 29, .06); font-size: .88rem; line-height: 1.35; color: #2f3239; }
+.partenaire-points li::before { display: none; }
+.partenaire-pic { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: rgba(214, 31, 53, .08); color: #d61f35; }
+.partenaire-pic svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 760px) { .partenaire-points { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .partenaire-logo { grid-row: 1 / span 2; } }
+.le-texte .partenaire-carte .partenaire-points { margin: 16px 0 0 !important; padding: 0 !important; }
+.le-texte .partenaire-carte .partenaire-points li { margin: 0 !important; padding: 10px 12px !important; }
+.le-texte .partenaire-carte .partenaire-points li::before, .le-texte .partenaire-carte .partenaire-points li::marker { content: none !important; display: none !important; }
