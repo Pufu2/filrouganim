@@ -57,3 +57,8 @@ a_suivre:
 - Job 2026 - Animateurs En CDD ou CDI
 - Les animateurs et animatrices de colonies de vacances
 groupes_ajoutes_par_pufu2: à compléter (noms à demander)
+groupe_a_creer:
+  nom: Missions d'animation
+  public: animateurs et directeurs qui cherchent une mission
+  condition: 10 offres actives dans donnees/offres.yml (vérifié chaque jeudi)
+  propose: non
