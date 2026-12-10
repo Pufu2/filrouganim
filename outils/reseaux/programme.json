@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-10T16:32+01:00",
+ "maj": "2026-12-10T16:41+01:00",
  "posts": [
   {
    "date": "2026-12-03",
@@ -366,7 +366,7 @@
    "tiktok": 3,
    "linkedin": 3,
    "x": 3,
-   "facebook": 1
+   "facebook": 3
   },
   "instagram": [
    {
@@ -564,8 +564,96 @@
     "nom": "UFCV",
     "compte": null,
     "fait": null,
-    "lien": "https://www.linkedin.com/search/results/companies/?keywords=UFCV",
-    "recherche": true
+    "lien": "https://www.linkedin.com/company/ufcv",
+    "recherche": false
+   },
+   {
+    "id": "Ceméa",
+    "nom": "Ceméa",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.linkedin.com/company/c%C3%A9m%C3%A9a",
+    "recherche": false
+   },
+   {
+    "id": "JPA (Jeunesse au plein air)",
+    "nom": "JPA (Jeunesse au plein air)",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.linkedin.com/company/jeunesse-au-plein-air",
+    "recherche": false
+   },
+   {
+    "id": "UNAT",
+    "nom": "UNAT",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.linkedin.com/company/union-nationale-des-associations-de-tourisme-et-de-plein-air/",
+    "recherche": false
+   },
+   {
+    "id": "IFAC",
+    "nom": "IFAC",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.linkedin.com/company/ifac-association",
+    "recherche": false
+   },
+   {
+    "id": "DJEPVA (direction de la jeunesse)",
+    "nom": "DJEPVA (direction de la jeunesse)",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.linkedin.com/company/djepva-direction-jeunesse-education-populaire/",
+    "recherche": false
+   },
+   {
+    "id": "Éclaireuses Éclaireurs de France",
+    "nom": "Éclaireuses Éclaireurs de France",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.linkedin.com/company/eclaireuses-eclaireurs-de-france-eedf-/",
+    "recherche": false
+   },
+   {
+    "id": "Familles Rurales",
+    "nom": "Familles Rurales",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.linkedin.com/company/f-d-ration-nationale-familles-rurales/",
+    "recherche": false
+   },
+   {
+    "id": "Planète Sciences",
+    "nom": "Planète Sciences",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.linkedin.com/company/planete-sciences/",
+    "recherche": false
+   },
+   {
+    "id": "Cotravaux",
+    "nom": "Cotravaux",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.linkedin.com/company/cotravaux-reseau-d",
+    "recherche": false
+   },
+   {
+    "id": "MRJC",
+    "nom": "MRJC",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.linkedin.com/company/mrjc-jeunes-ruraux/",
+    "recherche": false
+   },
+   {
+    "id": "Aroeven",
+    "nom": "Aroeven",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.linkedin.com/company/aroeven-cr",
+    "recherche": false
    },
    {
     "id": "Les Francas",
@@ -573,14 +661,6 @@
     "compte": null,
     "fait": null,
     "lien": "https://www.linkedin.com/search/results/companies/?keywords=Francas",
-    "recherche": true
-   },
-   {
-    "id": "Ceméa",
-    "nom": "Ceméa",
-    "compte": null,
-    "fait": null,
-    "lien": "https://www.linkedin.com/search/results/companies/?keywords=Cem%C3%A9a",
     "recherche": true
    },
    {
@@ -598,65 +678,41 @@
     "fait": null,
     "lien": "https://www.linkedin.com/search/results/companies/?keywords=L%C3%A9o%20Lagrange",
     "recherche": true
-   },
-   {
-    "id": "JPA (Jeunesse au plein air)",
-    "nom": "JPA (Jeunesse au plein air)",
-    "compte": null,
-    "fait": null,
-    "lien": "https://www.linkedin.com/search/results/companies/?keywords=Jeunesse%20au%20plein%20air",
-    "recherche": true
-   },
-   {
-    "id": "UNAT",
-    "nom": "UNAT",
-    "compte": null,
-    "fait": null,
-    "lien": "https://www.linkedin.com/search/results/companies/?keywords=UNAT",
-    "recherche": true
-   },
-   {
-    "id": "IFAC",
-    "nom": "IFAC",
-    "compte": null,
-    "fait": null,
-    "lien": "https://www.linkedin.com/search/results/companies/?keywords=IFAC%20animation",
-    "recherche": true
-   },
-   {
-    "id": "Vacances pour tous",
-    "nom": "Vacances pour tous",
-    "compte": null,
-    "fait": null,
-    "lien": "https://www.linkedin.com/search/results/companies/?keywords=Vacances%20pour%20tous",
-    "recherche": true
-   },
-   {
-    "id": "INJEP",
-    "nom": "INJEP",
-    "compte": null,
-    "fait": null,
-    "lien": "https://www.linkedin.com/search/results/companies/?keywords=INJEP",
-    "recherche": true
-   },
-   {
-    "id": "Directeurs d'accueils de loisirs (personnes)",
-    "nom": "Directeurs d'accueils de loisirs (personnes)",
-    "compte": null,
-    "fait": null,
-    "lien": "https://www.linkedin.com/search/results/people/?keywords=directeur%20accueil%20de%20loisirs",
-    "recherche": true
-   },
-   {
-    "id": "Coordinateurs enfance-jeunesse en mairie (personnes)",
-    "nom": "Coordinateurs enfance-jeunesse en mairie (personnes)",
-    "compte": null,
-    "fait": null,
-    "lien": "https://www.linkedin.com/search/results/people/?keywords=coordinateur%20enfance%20jeunesse",
-    "recherche": true
    }
   ],
   "x": [
+   {
+    "id": "FrancasFede",
+    "nom": "Les Francas",
+    "compte": "FrancasFede",
+    "fait": null,
+    "lien": "https://x.com/FrancasFede",
+    "recherche": false
+   },
+   {
+    "id": "jpa_nationale",
+    "nom": "JPA (Jeunesse au plein air)",
+    "compte": "jpa_nationale",
+    "fait": null,
+    "lien": "https://x.com/jpa_nationale",
+    "recherche": false
+   },
+   {
+    "id": "afocal",
+    "nom": "Afocal",
+    "compte": "afocal",
+    "fait": null,
+    "lien": "https://x.com/afocal",
+    "recherche": false
+   },
+   {
+    "id": "cnaf_actus",
+    "nom": "Cnaf (les CAF)",
+    "compte": "cnaf_actus",
+    "fait": null,
+    "lien": "https://x.com/cnaf_actus",
+    "recherche": false
+   },
    {
     "id": "UFCV",
     "nom": "UFCV",
@@ -666,35 +722,11 @@
     "recherche": true
    },
    {
-    "id": "Les Francas",
-    "nom": "Les Francas",
-    "compte": null,
-    "fait": null,
-    "lien": "https://x.com/search?q=Francas&f=user",
-    "recherche": true
-   },
-   {
     "id": "Ceméa",
     "nom": "Ceméa",
     "compte": null,
     "fait": null,
     "lien": "https://x.com/search?q=Cem%C3%A9a&f=user",
-    "recherche": true
-   },
-   {
-    "id": "La Ligue de l'enseignement",
-    "nom": "La Ligue de l'enseignement",
-    "compte": null,
-    "fait": null,
-    "lien": "https://x.com/search?q=Ligue%20de%20l%27enseignement&f=user",
-    "recherche": true
-   },
-   {
-    "id": "JPA",
-    "nom": "JPA",
-    "compte": null,
-    "fait": null,
-    "lien": "https://x.com/search?q=Jeunesse%20au%20plein%20air&f=user",
     "recherche": true
    },
    {
@@ -707,6 +739,144 @@
    }
   ],
   "facebook": [
+   {
+    "id": "UFCV",
+    "nom": "UFCV",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.facebook.com/AssoUfcv/",
+    "recherche": false
+   },
+   {
+    "id": "Les Francas",
+    "nom": "Les Francas",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.facebook.com/FrancasFede",
+    "recherche": false
+   },
+   {
+    "id": "Ceméa",
+    "nom": "Ceméa",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.facebook.com/CemeaFr/",
+    "recherche": false
+   },
+   {
+    "id": "La Ligue de l'enseignement",
+    "nom": "La Ligue de l'enseignement",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.facebook.com/laliguedelenseignementnationale/",
+    "recherche": false
+   },
+   {
+    "id": "Fédération Léo Lagrange",
+    "nom": "Fédération Léo Lagrange",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.facebook.com/federationleolagrange/",
+    "recherche": false
+   },
+   {
+    "id": "JPA (Jeunesse au plein air)",
+    "nom": "JPA (Jeunesse au plein air)",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.facebook.com/jpa.asso.fr/",
+    "recherche": false
+   },
+   {
+    "id": "IFAC",
+    "nom": "IFAC",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.facebook.com/ifac.asso.fr",
+    "recherche": false
+   },
+   {
+    "id": "Scouts et Guides de France",
+    "nom": "Scouts et Guides de France",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.facebook.com/scoutsetguides",
+    "recherche": false
+   },
+   {
+    "id": "Éclaireuses Éclaireurs de France",
+    "nom": "Éclaireuses Éclaireurs de France",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.facebook.com/EEDF.pageofficielle/",
+    "recherche": false
+   },
+   {
+    "id": "Afocal",
+    "nom": "Afocal",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.facebook.com/AfocalOfficiel/",
+    "recherche": false
+   },
+   {
+    "id": "Familles Rurales",
+    "nom": "Familles Rurales",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.facebook.com/famillesrurales.federationnationale",
+    "recherche": false
+   },
+   {
+    "id": "Jeunes.gouv.fr",
+    "nom": "Jeunes.gouv.fr",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.facebook.com/jeunes.gouv.fr",
+    "recherche": false
+   },
+   {
+    "id": "Caf (allocations familiales)",
+    "nom": "Caf (allocations familiales)",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.facebook.com/cafallocationsfamiliales/",
+    "recherche": false
+   },
+   {
+    "id": "Ternélia",
+    "nom": "Ternélia",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.facebook.com/vacancesternelia",
+    "recherche": false
+   },
+   {
+    "id": "Planète Sciences",
+    "nom": "Planète Sciences",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.facebook.com/PlaneteSciences/",
+    "recherche": false
+   },
+   {
+    "id": "Cotravaux",
+    "nom": "Cotravaux",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.facebook.com/ChantiersInternationauxBenevoles",
+    "recherche": false
+   },
+   {
+    "id": "MRJC",
+    "nom": "MRJC",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.facebook.com/MRJCjeunesruraux/",
+    "recherche": false
+   }
+  ],
+  "facebook_groupes": [
    {
     "id": "Animateurs et Directeurs : Jobs & Réseau",
     "nom": "Animateurs et Directeurs : Jobs & Réseau",
