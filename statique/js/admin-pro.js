@@ -1627,10 +1627,12 @@
     { k: "facebook", nom: "Facebook", url: "https://www.facebook.com/filrouganim", gerer: ["Meta Business Suite", ADMIN_META], cible: 6, objectif: "+20 abonnés par semaine",
       auto: ["Un post chaque jour à 12h15, du lundi au samedi", "La story du post, en même temps", "Le Reel, 3 jours après le post", "Les réponses aux commentaires"],
       taches: [{ id: "groupe", f: "jour", groupe: true, t: "Poster dans le groupe du jour", pourquoi: "Un message écrit pour ce groupe-là, pas un copier-coller du post : c'est ce qui fait réagir dans les groupes.",
-                 etapes: ["Copiez le message ci-dessous : il est écrit pour ce groupe.", "Ouvrez le groupe avec votre profil personnel.", "Créez une publication, collez le message et publiez. Revenez répondre aux commentaires dans la journée."],
+                 etapes: ["Copiez le message ci-dessous : il est écrit pour ce groupe.", "Ouvrez le groupe en tant que Page Fil Roug'Anim.", "Créez une publication, collez le message et publiez. Revenez répondre aux commentaires dans la journée."],
                  bouton: "Ouvrir le groupe" },
-               { id: "rejoindre", f: "semaine", abo: true, t: "Rejoindre un groupe de plus", pourquoi: "Chaque nouveau groupe, c'est un public de plus pour le message du jour.",
-                 etapes: ["Cliquez sur « Ouvrir » : la recherche Facebook du groupe s'ouvre.", "Demandez à rejoindre le groupe avec votre profil perso et répondez aux questions d'entrée.", "Lisez ses règles (onglet « À propos ») et dites-moi si la pub ou les liens sont interdits : j'adapterai les messages."] },
+               { id: "abonnements", f: "jour", abo: true, t: "Suivre des pages du secteur", pourquoi: "Une Page qui ne suit personne fait vide. En suivant les fédérations et les organismes, la Page a un fil d'actualité à partager, et ces pages voient passer Fil Roug'Anim.",
+                 etapes: ["En haut à droite de Facebook, passez sur la Page Fil Roug'Anim (cliquez sur votre photo, puis sur la Page).", "Cliquez sur « Ouvrir » à côté d'une page : c'est son adresse officielle.", "Cliquez sur « Suivre » (ou « J'aime »), puis revenez ici et cliquez sur « Abonné » : la page suivante apparaît."] },
+               { id: "rejoindre", f: "semaine", abo: true, liste: "facebook_groupes", t: "Rejoindre un groupe de plus", pourquoi: "Chaque nouveau groupe, c'est un public de plus pour le message du jour.",
+                 etapes: ["Passez sur la Page Fil Roug'Anim, puis cliquez sur « Ouvrir » : la recherche Facebook du groupe s'ouvre.", "Demandez à rejoindre le groupe en tant que Page et répondez aux questions d'entrée.", "Envoyez-moi une capture de l'onglet « À propos » (avec les règles) : j'écrirai des messages qui les respectent."] },
                { id: "messages", f: "jour", t: "Répondre aux messages privés", pourquoi: "Je réponds aux commentaires, pas aux messages privés : Meta ne donne pas encore cet accès à mon outil. Cette boîte regroupe Facebook et Instagram.",
                  etapes: ["Ouvrez la boîte de réception de Meta Business Suite.", "Lisez les nouveaux messages (Facebook et Instagram sont au même endroit).", "Répondez en vouvoyant. Une question sur une offre ou une inscription : donnez le lien de la page du site."],
                  lien: INBOX, bouton: "Ouvrir la boîte de réception" }] },
@@ -1645,7 +1647,7 @@
                  lien: "https://www.threads.com/search?q=BAFA", bouton: "Chercher « BAFA »" }] },
     { k: "linkedin", nom: "LinkedIn", url: "https://www.linkedin.com/company/filrouganim/", gerer: ["Administrer la Page", ADMIN_LI], cible: 6, objectif: "+15 abonnés à la Page par semaine",
       auto: ["Un post chaque jour sur la Page, du lundi au samedi", "Un post par semaine sur votre profil perso, écrit pour l'occasion, avec le lien d'un post de la Page"],
-      taches: [{ id: "abonnements", f: "jour", abo: true, t: "S'abonner à des comptes du secteur", pourquoi: "Les comptes qu'on suit regardent souvent qui les suit, et reviennent vers nous. Ce sont aussi eux qui partageront nos posts.", etapes: ["Cliquez sur « Ouvrir » à côté d'un compte : son profil s'ouvre (ou une recherche, si je n'ai pas pu vérifier son adresse exacte).", "Abonnez-vous depuis le compte Fil Roug'Anim, pas depuis votre compte perso.", "Revenez ici et cliquez sur « Abonné » : le compte suivant apparaît."] },
+      taches: [{ id: "abonnements", f: "jour", abo: true, t: "S'abonner à des comptes du secteur", pourquoi: "Les comptes qu'on suit regardent souvent qui les suit, et reviennent vers nous. Ce sont aussi eux qui partageront nos posts.", etapes: ["Cliquez sur « Ouvrir » à côté d'une page : c'est son adresse officielle (ou une recherche, si je ne l'ai pas trouvée).", "Cliquez sur « Suivre » avec votre profil perso : sur LinkedIn, une Page ne peut pas suivre d'autres pages, et c'est votre profil qui publie chaque mercredi.", "Revenez ici et cliquez sur « Abonné » : la page suivante apparaît."] },
                { id: "invitations", f: "semaine", t: "Inviter 20 relations à suivre la Page", pourquoi: "LinkedIn donne des invitations gratuites chaque mois : ce sont les abonnés les plus faciles à gagner.",
                  etapes: ["Ouvrez l'administration de la Page.", "Cliquez sur « Développer la Page », puis « Inviter à suivre ».", "Cochez 20 relations du secteur (animation, jeunesse, collectivités, éducation) et envoyez."],
                  lien: ADMIN_LI, bouton: "Administrer la Page" },
@@ -1726,11 +1728,11 @@
     // abonnements : la liste du réseau (programme.json), ceux déjà suivis (admin_posts « suivi:… »), l'objectif du jour ou de la semaine
     var AB = (PROG && PROG.abonnements) || {}, suivis = (PUB || []).filter(function (x) { return /^suivi:/.test(x.cle); });
     var aboEtat = function (r, t) {
-      var liste = AB[r.k] || [], deja = {}; suivis.forEach(function (x) { deja[x.cle] = x; });
-      var depuisQuand = t.f === "jour" ? AUJ : l1, n = t.f === "jour" ? ((AB.par_jour || {})[r.k] || 3) : 1;
-      var faitsP = compte(suivis, function (x) { return x.cle.indexOf("suivi:" + r.k + ":") === 0 && iso(x.publie_le) >= depuisQuand; });
-      var restants = liste.filter(function (x) { return !x.fait && !deja["suivi:" + r.k + ":" + x.id]; });
-      return { n: n, faits: faitsP, restants: restants, fini: faitsP >= n || !restants.length };
+      var k = t.liste || r.k, liste = AB[k] || [], deja = {}; suivis.forEach(function (x) { deja[x.cle] = x; });
+      var depuisQuand = t.f === "jour" ? AUJ : l1, n = t.f === "jour" ? ((AB.par_jour || {})[k] || 3) : 1;
+      var faitsP = compte(suivis, function (x) { return x.cle.indexOf("suivi:" + k + ":") === 0 && iso(x.publie_le) >= depuisQuand; });
+      var restants = liste.filter(function (x) { return !x.fait && !deja["suivi:" + k + ":" + x.id]; });
+      return { k: k, n: n, faits: faitsP, restants: restants, fini: faitsP >= n || !restants.length };
     };
     var groupePlusTard = function (t) { return t.groupe && (!PROG || !PROG.groupe || PROG.groupe.date > AUJ); };
     var estFait = function (r, t) { return t.abo ? aboEtat(r, t).fini : groupePlusTard(t) || !!fait[cleTache(r.k, t)]; };
@@ -1795,9 +1797,10 @@
       if (ab) {
         ab.restants.slice(0, Math.max(1, ab.n - ab.faits)).forEach(function (x) {
           var d = el("div", "ap-ix-l"); var tt = el("div", "ap-ix-t"); tt.appendChild(el("b", null, x.nom));
-          tt.appendChild(el("small", null, x.compte ? "@" + x.compte : r.k === "facebook" ? "recherche Facebook : choisissez le groupe qui porte ce nom" : "recherche : choisissez le compte officiel")); d.appendChild(tt);
-          d.appendChild(actions([["Ouvrir", null, x.lien], [r.k === "facebook" ? "Demande envoyée ✓" : "Abonné ✓", async function () {
-            var q = await E.sb.from("admin_posts").upsert({ cle: "suivi:" + r.k + ":" + x.id, reseau: r.nom, titre: "Abonnement : " + x.nom, texte: x.lien, publie_le: new Date().toISOString() });
+          var grp = ab.k === "facebook_groupes";
+          tt.appendChild(el("small", null, x.compte ? "@" + x.compte : grp ? "recherche Facebook : choisissez le groupe qui porte ce nom" : x.recherche ? "recherche : choisissez le compte officiel" : "page officielle")); d.appendChild(tt);
+          d.appendChild(actions([["Ouvrir", null, x.lien], [grp ? "Demande envoyée ✓" : "Abonné ✓", async function () {
+            var q = await E.sb.from("admin_posts").upsert({ cle: "suivi:" + ab.k + ":" + x.id, reseau: r.nom, titre: "Abonnement : " + x.nom, texte: x.lien, publie_le: new Date().toISOString() });
             if (q.error) return E.message(E.erreur(q.error), true); await lirePosts(); reseaux(); }]]));
           g.appendChild(d);
         });
