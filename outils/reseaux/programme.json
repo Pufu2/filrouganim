@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-08T21:48+01:00",
+ "maj": "2026-12-10T11:18+01:00",
  "posts": [
   {
    "date": "2026-12-03",
@@ -225,8 +225,562 @@
    "reseau": "x",
    "cle": "ete-des-l-hiver",
    "le": "2026-12-08"
+  },
+  {
+   "reseau": "facebook",
+   "cle": "ce-qui-reste-chez-vous",
+   "le": "2026-12-09",
+   "lien": "https://www.facebook.com/1502035072989837_122110290561561110"
+  },
+  {
+   "reseau": "instagram",
+   "cle": "ce-qui-reste-chez-vous",
+   "le": "2026-12-09",
+   "lien": "https://www.instagram.com/p/DgucxrzFOv6/"
+  },
+  {
+   "reseau": "threads",
+   "cle": "ce-qui-reste-chez-vous",
+   "le": "2026-12-09",
+   "lien": "https://www.threads.com/@filrouganim/post/DguczYNm2y3"
+  },
+  {
+   "reseau": "linkedin",
+   "cle": "ce-qui-reste-chez-vous",
+   "le": "2026-12-09"
+  },
+  {
+   "reseau": "pinterest",
+   "cle": "ce-qui-reste-chez-vous",
+   "le": "2026-12-09"
+  },
+  {
+   "reseau": "telegram",
+   "cle": "ce-qui-reste-chez-vous",
+   "le": "2026-12-09"
+  },
+  {
+   "reseau": "bluesky",
+   "cle": "ce-qui-reste-chez-vous",
+   "le": "2026-12-09"
+  },
+  {
+   "reseau": "x",
+   "cle": "ce-qui-reste-chez-vous",
+   "le": "2026-12-09"
   }
  ],
  "commentaires_pour_toi": [],
- "commentaires_repondus": 0
+ "commentaires_repondus": 0,
+ "abonnements": {
+  "par_jour": {
+   "instagram": 3,
+   "threads": 3,
+   "tiktok": 3,
+   "linkedin": 3,
+   "x": 3,
+   "facebook": 1
+  },
+  "instagram": [
+   {
+    "id": "cemeafrance",
+    "nom": "Ceméa France",
+    "compte": "cemeafrance",
+    "fait": null,
+    "lien": "https://www.instagram.com/cemeafrance/",
+    "recherche": false
+   },
+   {
+    "id": "cemea_idf",
+    "nom": "Ceméa Île-de-France",
+    "compte": "cemea_idf",
+    "fait": null,
+    "lien": "https://www.instagram.com/cemea_idf/",
+    "recherche": false
+   },
+   {
+    "id": "ligue_enseignement",
+    "nom": "La Ligue de l'enseignement",
+    "compte": "ligue_enseignement",
+    "fait": null,
+    "lien": "https://www.instagram.com/ligue_enseignement/",
+    "recherche": false
+   },
+   {
+    "id": "fedeleolagrange",
+    "nom": "Fédération Léo Lagrange",
+    "compte": "fedeleolagrange",
+    "fait": null,
+    "lien": "https://www.instagram.com/fedeleolagrange/",
+    "recherche": false
+   },
+   {
+    "id": "vacancespourtous",
+    "nom": "Vacances pour tous",
+    "compte": "vacancespourtous",
+    "fait": null,
+    "lien": "https://www.instagram.com/vacancespourtous/",
+    "recherche": false
+   },
+   {
+    "id": "scoutsetguidesdefrance",
+    "nom": "Scouts et Guides de France",
+    "compte": "scoutsetguidesdefrance",
+    "fait": null,
+    "lien": "https://www.instagram.com/scoutsetguidesdefrance/",
+    "recherche": false
+   },
+   {
+    "id": "eedf_officiel",
+    "nom": "Les Éclaireuses Éclaireurs de France",
+    "compte": "eedf_officiel",
+    "fait": null,
+    "lien": "https://www.instagram.com/eedf_officiel/",
+    "recherche": false
+   },
+   {
+    "id": "ternelia",
+    "nom": "Ternélia",
+    "compte": "ternelia",
+    "fait": null,
+    "lien": "https://www.instagram.com/ternelia/",
+    "recherche": false
+   },
+   {
+    "id": "cotravaux",
+    "nom": "Cotravaux",
+    "compte": "cotravaux",
+    "fait": null,
+    "lien": "https://www.instagram.com/cotravaux/",
+    "recherche": false
+   },
+   {
+    "id": "infojeunes",
+    "nom": "Info Jeunes Auvergne-Rhône-Alpes",
+    "compte": "infojeunes",
+    "fait": null,
+    "lien": "https://www.instagram.com/infojeunes/",
+    "recherche": false
+   },
+   {
+    "id": "education_gouv",
+    "nom": "Ministère de l'Éducation nationale",
+    "compte": "education_gouv",
+    "fait": null,
+    "lien": "https://www.instagram.com/education_gouv/",
+    "recherche": false
+   }
+  ],
+  "threads": [
+   {
+    "id": "cemeafrance",
+    "nom": "Ceméa France",
+    "compte": "cemeafrance",
+    "fait": null,
+    "lien": "https://www.threads.com/@cemeafrance",
+    "recherche": false
+   },
+   {
+    "id": "ligue_enseignement",
+    "nom": "La Ligue de l'enseignement",
+    "compte": "ligue_enseignement",
+    "fait": null,
+    "lien": "https://www.threads.com/@ligue_enseignement",
+    "recherche": false
+   },
+   {
+    "id": "scoutsetguidesdefrance",
+    "nom": "Scouts et Guides de France",
+    "compte": "scoutsetguidesdefrance",
+    "fait": null,
+    "lien": "https://www.threads.com/@scoutsetguidesdefrance",
+    "recherche": false
+   },
+   {
+    "id": "eedf_officiel",
+    "nom": "Les Éclaireuses Éclaireurs de France",
+    "compte": "eedf_officiel",
+    "fait": null,
+    "lien": "https://www.threads.com/@eedf_officiel",
+    "recherche": false
+   },
+   {
+    "id": "vacancespourtous",
+    "nom": "Vacances pour tous",
+    "compte": "vacancespourtous",
+    "fait": null,
+    "lien": "https://www.threads.com/@vacancespourtous",
+    "recherche": false
+   },
+   {
+    "id": "fedeleolagrange",
+    "nom": "Fédération Léo Lagrange",
+    "compte": "fedeleolagrange",
+    "fait": null,
+    "lien": "https://www.threads.com/@fedeleolagrange",
+    "recherche": false
+   }
+  ],
+  "tiktok": [
+   {
+    "id": "scoutsetguidesdefrance",
+    "nom": "Scouts et Guides de France",
+    "compte": "scoutsetguidesdefrance",
+    "fait": null,
+    "lien": "https://www.tiktok.com/@scoutsetguidesdefrance",
+    "recherche": false
+   },
+   {
+    "id": "vacancespourtous",
+    "nom": "Vacances pour tous",
+    "compte": "vacancespourtous",
+    "fait": null,
+    "lien": "https://www.tiktok.com/@vacancespourtous",
+    "recherche": false
+   },
+   {
+    "id": "education_gouv",
+    "nom": "Ministère de l'Éducation nationale",
+    "compte": "education_gouv",
+    "fait": null,
+    "lien": "https://www.tiktok.com/@education_gouv",
+    "recherche": false
+   },
+   {
+    "id": "Animateurs qui postent sous #bafa (3 vidéos récentes)",
+    "nom": "Animateurs qui postent sous #bafa (3 vidéos récentes)",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.tiktok.com/tag/bafa",
+    "recherche": true
+   },
+   {
+    "id": "Animateurs qui postent sous #colo",
+    "nom": "Animateurs qui postent sous #colo",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.tiktok.com/tag/colo",
+    "recherche": true
+   },
+   {
+    "id": "Animateurs qui postent sous #animateur",
+    "nom": "Animateurs qui postent sous #animateur",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.tiktok.com/tag/animateur",
+    "recherche": true
+   }
+  ],
+  "linkedin": [
+   {
+    "id": "UFCV",
+    "nom": "UFCV",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.linkedin.com/search/results/companies/?keywords=UFCV",
+    "recherche": true
+   },
+   {
+    "id": "Les Francas",
+    "nom": "Les Francas",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.linkedin.com/search/results/companies/?keywords=Francas",
+    "recherche": true
+   },
+   {
+    "id": "Ceméa",
+    "nom": "Ceméa",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.linkedin.com/search/results/companies/?keywords=Cem%C3%A9a",
+    "recherche": true
+   },
+   {
+    "id": "La Ligue de l'enseignement",
+    "nom": "La Ligue de l'enseignement",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.linkedin.com/search/results/companies/?keywords=Ligue%20de%20l%27enseignement",
+    "recherche": true
+   },
+   {
+    "id": "Fédération Léo Lagrange",
+    "nom": "Fédération Léo Lagrange",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.linkedin.com/search/results/companies/?keywords=L%C3%A9o%20Lagrange",
+    "recherche": true
+   },
+   {
+    "id": "JPA (Jeunesse au plein air)",
+    "nom": "JPA (Jeunesse au plein air)",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.linkedin.com/search/results/companies/?keywords=Jeunesse%20au%20plein%20air",
+    "recherche": true
+   },
+   {
+    "id": "UNAT",
+    "nom": "UNAT",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.linkedin.com/search/results/companies/?keywords=UNAT",
+    "recherche": true
+   },
+   {
+    "id": "IFAC",
+    "nom": "IFAC",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.linkedin.com/search/results/companies/?keywords=IFAC%20animation",
+    "recherche": true
+   },
+   {
+    "id": "Vacances pour tous",
+    "nom": "Vacances pour tous",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.linkedin.com/search/results/companies/?keywords=Vacances%20pour%20tous",
+    "recherche": true
+   },
+   {
+    "id": "INJEP",
+    "nom": "INJEP",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.linkedin.com/search/results/companies/?keywords=INJEP",
+    "recherche": true
+   },
+   {
+    "id": "Directeurs d'accueils de loisirs (personnes)",
+    "nom": "Directeurs d'accueils de loisirs (personnes)",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.linkedin.com/search/results/people/?keywords=directeur%20accueil%20de%20loisirs",
+    "recherche": true
+   },
+   {
+    "id": "Coordinateurs enfance-jeunesse en mairie (personnes)",
+    "nom": "Coordinateurs enfance-jeunesse en mairie (personnes)",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.linkedin.com/search/results/people/?keywords=coordinateur%20enfance%20jeunesse",
+    "recherche": true
+   }
+  ],
+  "x": [
+   {
+    "id": "UFCV",
+    "nom": "UFCV",
+    "compte": null,
+    "fait": null,
+    "lien": "https://x.com/search?q=UFCV&f=user",
+    "recherche": true
+   },
+   {
+    "id": "Les Francas",
+    "nom": "Les Francas",
+    "compte": null,
+    "fait": null,
+    "lien": "https://x.com/search?q=Francas&f=user",
+    "recherche": true
+   },
+   {
+    "id": "Ceméa",
+    "nom": "Ceméa",
+    "compte": null,
+    "fait": null,
+    "lien": "https://x.com/search?q=Cem%C3%A9a&f=user",
+    "recherche": true
+   },
+   {
+    "id": "La Ligue de l'enseignement",
+    "nom": "La Ligue de l'enseignement",
+    "compte": null,
+    "fait": null,
+    "lien": "https://x.com/search?q=Ligue%20de%20l%27enseignement&f=user",
+    "recherche": true
+   },
+   {
+    "id": "JPA",
+    "nom": "JPA",
+    "compte": null,
+    "fait": null,
+    "lien": "https://x.com/search?q=Jeunesse%20au%20plein%20air&f=user",
+    "recherche": true
+   },
+   {
+    "id": "INJEP",
+    "nom": "INJEP",
+    "compte": null,
+    "fait": null,
+    "lien": "https://x.com/search?q=INJEP&f=user",
+    "recherche": true
+   }
+  ],
+  "facebook": [
+   {
+    "id": "Animateurs et Directeurs : Jobs & Réseau",
+    "nom": "Animateurs et Directeurs : Jobs & Réseau",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.facebook.com/search/groups/?q=Animateurs%20et%20Directeurs%20Jobs%20R%C3%A9seau",
+    "recherche": true
+   },
+   {
+    "id": "Job animation : Recrutement",
+    "nom": "Job animation : Recrutement",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.facebook.com/search/groups/?q=Job%20animation%20Recrutement",
+    "recherche": true
+   },
+   {
+    "id": "Séjours adaptés : Recrutement directeurs & animateurs",
+    "nom": "Séjours adaptés : Recrutement directeurs & animateurs",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.facebook.com/search/groups/?q=S%C3%A9jours%20adapt%C3%A9s%20recrutement",
+    "recherche": true
+   },
+   {
+    "id": "Réseau d'animation",
+    "nom": "Réseau d'animation",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.facebook.com/search/groups/?q=R%C3%A9seau%20d%27animation",
+    "recherche": true
+   },
+   {
+    "id": "Passion Animation",
+    "nom": "Passion Animation",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.facebook.com/search/groups/?q=Passion%20Animation",
+    "recherche": true
+   },
+   {
+    "id": "Job 2026 - Animateurs En CDD ou CDI",
+    "nom": "Job 2026 - Animateurs En CDD ou CDI",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.facebook.com/search/groups/?q=Job%202026%20Animateurs",
+    "recherche": true
+   },
+   {
+    "id": "Les animateurs et animatrices de colonies de vacances",
+    "nom": "Les animateurs et animatrices de colonies de vacances",
+    "compte": null,
+    "fait": null,
+    "lien": "https://www.facebook.com/search/groups/?q=animateurs%20colonies%20de%20vacances",
+    "recherche": true
+   }
+  ],
+  "bluesky": [
+   {
+    "id": "francasfede.bsky.social",
+    "nom": "francasfede.bsky.social",
+    "compte": "francasfede.bsky.social",
+    "fait": "2026-12-10",
+    "lien": "https://bsky.app/profile/francasfede.bsky.social",
+    "recherche": false
+   },
+   {
+    "id": "ufcv.bsky.social",
+    "nom": "ufcv.bsky.social",
+    "compte": "ufcv.bsky.social",
+    "fait": "2026-12-10",
+    "lien": "https://bsky.app/profile/ufcv.bsky.social",
+    "recherche": false
+   },
+   {
+    "id": "francas93.bsky.social",
+    "nom": "francas93.bsky.social",
+    "compte": "francas93.bsky.social",
+    "fait": "2026-12-10",
+    "lien": "https://bsky.app/profile/francas93.bsky.social",
+    "recherche": false
+   },
+   {
+    "id": "injep.bsky.social",
+    "nom": "injep.bsky.social",
+    "compte": "injep.bsky.social",
+    "fait": "2026-12-10",
+    "lien": "https://bsky.app/profile/injep.bsky.social",
+    "recherche": false
+   },
+   {
+    "id": "gocolo.bsky.social",
+    "nom": "gocolo.bsky.social",
+    "compte": "gocolo.bsky.social",
+    "fait": "2026-12-10",
+    "lien": "https://bsky.app/profile/gocolo.bsky.social",
+    "recherche": false
+   },
+   {
+    "id": "ligueparis.bsky.social",
+    "nom": "ligueparis.bsky.social",
+    "compte": "ligueparis.bsky.social",
+    "fait": "2026-12-10",
+    "lien": "https://bsky.app/profile/ligueparis.bsky.social",
+    "recherche": false
+   },
+   {
+    "id": "fsgtofficiel.bsky.social",
+    "nom": "fsgtofficiel.bsky.social",
+    "compte": "fsgtofficiel.bsky.social",
+    "fait": null,
+    "lien": "https://bsky.app/profile/fsgtofficiel.bsky.social",
+    "recherche": false
+   },
+   {
+    "id": "usep94.bsky.social",
+    "nom": "usep94.bsky.social",
+    "compte": "usep94.bsky.social",
+    "fait": null,
+    "lien": "https://bsky.app/profile/usep94.bsky.social",
+    "recherche": false
+   },
+   {
+    "id": "vincentdebourbe.bsky.social",
+    "nom": "vincentdebourbe.bsky.social",
+    "compte": "vincentdebourbe.bsky.social",
+    "fait": null,
+    "lien": "https://bsky.app/profile/vincentdebourbe.bsky.social",
+    "recherche": false
+   },
+   {
+    "id": "jeandavidcemea.bsky.social",
+    "nom": "jeandavidcemea.bsky.social",
+    "compte": "jeandavidcemea.bsky.social",
+    "fait": null,
+    "lien": "https://bsky.app/profile/jeandavidcemea.bsky.social",
+    "recherche": false
+   },
+   {
+    "id": "charlesrb.bsky.social",
+    "nom": "charlesrb.bsky.social",
+    "compte": "charlesrb.bsky.social",
+    "fait": null,
+    "lien": "https://bsky.app/profile/charlesrb.bsky.social",
+    "recherche": false
+   },
+   {
+    "id": "usep31.bsky.social",
+    "nom": "usep31.bsky.social",
+    "compte": "usep31.bsky.social",
+    "fait": null,
+    "lien": "https://bsky.app/profile/usep31.bsky.social",
+    "recherche": false
+   }
+  ]
+ },
+ "groupe": {
+  "date": "2026-12-11",
+  "groupe": "BAFA/BAFD Animateurs / Directeurs",
+  "url": "https://www.facebook.com/groups/373264892856568",
+  "message": "Directeurs qui recrutez pour les vacances d'hiver : petit rappel sur le CEE, parce que les mêmes questions reviennent chaque saison.\n\nCe que le contrat doit indiquer noir sur blanc :\n- la rémunération, et les avantages en nature (repas, logement)\n- le nombre de jours travaillés et les jours de repos\n- la durée du contrat et les conditions de rupture\n\nEt deux points qu'on oublie souvent :\n- les 80 jours max sur 12 mois se cumulent sur TOUS les CEE de l'animateur. Demandez-lui combien il en a déjà fait cette année.\n- le repos de 24 h consécutives par période de 7 jours, à caler dès le planning.\n\nJ'ai mis tout ça sur une page, avec un calculateur de salaire, pour éviter de refaire le calcul à chaque contrat :\nhttps://filrouganim.fr/trouver-un-poste/contrat-d-engagement-educatif/?utm_source=facebook&utm_medium=groupe&utm_campaign=cee-bafa-bafd",
+  "conseil": null
+ }
 }
