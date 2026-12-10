@@ -2074,3 +2074,14 @@ html.tel-espace .assistant .cases > label { font-family: "Satoshi", sans-serif !
 .tel-zoom-aide { position: absolute; left: 10px; bottom: 10px; margin: 0; padding: 5px 10px; border-radius: 99px; background: rgba(23, 25, 29, .72); color: #fff; font: 600 11.5px/1.2 "Satoshi", sans-serif; pointer-events: none; transition: opacity .3s; }
 .tel-zoome .tel-zoom-aide, .tel-zoom-aide.tel-cache { opacity: 0; }
 .tel-idf { display: none !important; }
+/* la courbe des chiffres : le dessin, les points et les dates dans la même zone, rien de coupé sur les bords */
+html.tel-cj main .cj-courbe { --cj-g: 26px; --cj-h: 30px; --cj-b: 34px; height: 230px !important; padding: 0 !important; }
+html.tel-cj main .cj-courbe svg { inset: var(--cj-h) var(--cj-g) var(--cj-b) !important; width: calc(100% - 2 * var(--cj-g)) !important; height: calc(100% - var(--cj-h) - var(--cj-b)) !important; }
+html.tel-cj main .cj-courbe svg .cj-ligne { stroke: #d61f35 !important; stroke-width: 2.2; }
+html.tel-cj main .cj-courbe .cj-pt { left: calc(var(--cj-g) + (100% - 2 * var(--cj-g)) * var(--x) / 100) !important; top: calc(var(--cj-h) + (100% - var(--cj-h) - var(--cj-b)) * var(--y) / 100) !important; width: 9px !important; height: 9px !important; margin: -4.5px 0 0 -4.5px !important; background: #fff !important; border: 2px solid #d61f35 !important; box-shadow: none !important; }
+html.tel-cj main .cj-courbe .cj-pt b { bottom: 10px !important; font-weight: 600 !important; }
+html.tel-cj main .cj-courbe .cj-pt-der { width: 12px !important; height: 12px !important; margin: -6px 0 0 -6px !important; background: #d61f35 !important; box-shadow: 0 0 0 6px rgba(214, 31, 53, .14) !important; }
+html.tel-cj main .cj-courbe .cj-pt-der b { left: auto !important; right: -6px; transform: none !important; padding: 2px 8px; border-radius: 99px; background: #17191d; color: #fff !important; }
+html.tel-cj main .cj-courbe .cj-pt:first-of-type b { left: -6px; transform: none; }
+html.tel-cj main .cj-courbe .cj-mois { left: calc(var(--cj-g) + (100% - 2 * var(--cj-g)) * var(--x) / 100) !important; bottom: 10px !important; display: block !important; }
+html.tel-cj main .cj-courbe .cj-mois-der { transform: translateX(-80%) !important; color: #17191d !important; font-weight: 600; }

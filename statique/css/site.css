@@ -2910,7 +2910,9 @@ body.en-app #co-bascule a[aria-current] { color: var(--fil-fonce); background: #
 .cj-x-t { margin: 10px 0 0; font-size: .9rem; line-height: 1.4; color: #dfdfe3; }
 .cj-courbe { position: relative; height: 270px; margin: 34px 0 44px; }
 .cj-courbe svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.cj-aire { fill: url(#cj-aire); }
+.cj-aire { fill: url(#cj-aire); stroke: none; }
+.cj-grille line { stroke: rgba(23, 25, 29, .08); stroke-width: 1; stroke-dasharray: 3 5; }
+.cj-mois-der { transform: translateX(-100%); }
 .cj-ligne { fill: none; stroke: var(--fil-clair); stroke-width: 2.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .cj-pt { position: absolute; width: 11px; height: 11px; margin: -6px 0 0 -6px; border-radius: 50%; background: #232329; border: 2px solid var(--fil-clair); }
 .cj-pt b { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font: 700 .85rem var(--texte); color: #fff; white-space: nowrap; }

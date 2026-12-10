@@ -2404,35 +2404,44 @@ class Site:
         if getattr(self, "_cp", None) is not None:
             return self._cp
         a = self.audience()
-        # la courbe : par mois s'il y a au moins trois mois avec des affichages, sinon par semaine
-        mois = [x for x in a.get("impressions_par_mois") or [] if x.get("n")]
+        # la courbe : des périodes complètes qui finissent le dernier jour connu de Google (jamais de période en cours, qui
+        # ferait plonger la courbe) : 7 jours glissants tant qu'il y a moins de 12 semaines mesurées, 28 jours ensuite.
         jours = a.get("impressions_par_jour") or []
-        serie, unite = [], "mois"
-        if len(mois) >= 3 or not jours:
-            for x in mois[-6:]:
-                serie.append({"l": MOIS_COURTS[int(x["mois"][5:7]) - 1].rstrip("."), "n": x["n"], "en_cours": bool(x.get("en_cours"))})
+        serie, unite = [], "semaine"
+        debut = next((dt.date.fromisoformat(j[0]) for j in jours if j[1]), None)
+        if debut:
+            fin = dt.date.fromisoformat(jours[-1][0])
+            parj = {j[0]: j[1] for j in jours}
+            pas = 7 if (fin - debut).days + 1 < 7 * 12 else 28
+            unite = "semaine" if pas == 7 else "28j"
+            f = fin
+            while f - dt.timedelta(days=pas - 1) >= debut and len(serie) < 10:
+                n = sum(parj.get((f - dt.timedelta(days=k)).isoformat(), 0) for k in range(pas))
+                serie.insert(0, {"l": f"{f.day} {MOIS_COURTS[f.month - 1].rstrip('.')}", "n": n, "en_cours": False})
+                f -= dt.timedelta(days=pas)
         else:
-            unite = "semaine"
-            debut = next((dt.date.fromisoformat(j[0]) for j in jours if j[1]), None)
-            if debut:
-                fin = dt.date.fromisoformat(jours[-1][0])
-                parj = {j[0]: j[1] for j in jours}
-                d = debut
-                while d <= fin:
-                    n = sum(parj.get((d + dt.timedelta(days=k)).isoformat(), 0) for k in range(7))
-                    serie.append({"l": f"{d.day} {MOIS_COURTS[d.month - 1].rstrip('.')}", "n": n, "en_cours": d + dt.timedelta(days=6) > fin})
-                    d += dt.timedelta(days=7)
-                serie = serie[-8:]
-        complets = [x for x in serie if not x["en_cours"]]
+            unite = "mois"
+            for x in [x for x in a.get("impressions_par_mois") or [] if x.get("n") and not x.get("en_cours")][-6:]:
+                serie.append({"l": MOIS_COURTS[int(x["mois"][5:7]) - 1].rstrip("."), "n": x["n"], "en_cours": False})
         multi = None
-        if len(complets) >= 2 and complets[0]["n"] and complets[-1]["n"] / complets[0]["n"] >= 1.2:
-            multi = {"x": f"{complets[-1]['n'] / complets[0]['n']:.1f}".replace(".", ","),
-                     "fin": complets[-1]["l"], "debut": complets[0]["l"], "unite": unite}
-        # les points du graphe (coordonnées en pour cent, pour un SVG qui s'étire)
+        if len(serie) >= 2 and serie[0]["n"] and serie[-1]["n"] / serie[0]["n"] >= 1.2:
+            multi = {"x": f"{serie[-1]['n'] / serie[0]['n']:.1f}".replace(".", ","),
+                     "fin": serie[-1]["l"], "debut": serie[0]["l"], "unite": unite}
+        # les points du graphe (coordonnées en pour cent, pour un SVG qui s'étire) et une courbe lissée qui passe par eux
         maxi = max((x["n"] for x in serie), default=0) or 1
         for i, x in enumerate(serie):
             x["x"] = round(3 + 94 * (i / (len(serie) - 1) if len(serie) > 1 else 0.5), 2)
-            x["y"] = round(88 - 76 * x["n"] / maxi, 2)
+            x["y"] = round(86 - 70 * x["n"] / maxi, 2)
+        chemin = ""
+        if serie:
+            chemin = f"M{serie[0]['x']} {serie[0]['y']}"
+            for i in range(len(serie) - 1):
+                p0, p1, p2 = serie[max(i - 1, 0)], serie[i], serie[i + 1]
+                p3 = serie[min(i + 2, len(serie) - 1)]
+                c1 = (p1["x"] + (p2["x"] - p0["x"]) / 6, p1["y"] + (p2["y"] - p0["y"]) / 6)
+                c2 = (p2["x"] - (p3["x"] - p1["x"]) / 6, p2["y"] - (p3["y"] - p1["y"]) / 6)
+                c1 = (c1[0], min(max(c1[1], 4), 98)); c2 = (c2[0], min(max(c2[1], 4), 98))
+                chemin += f" C{c1[0]:.2f} {c1[1]:.2f} {c2[0]:.2f} {c2[1]:.2f} {p2['x']} {p2['y']}"
         # les demandes et candidatures reçues (la base ne donne ni nom ni message)
         brut = self.lire_supabase("rpc/chiffres_publics", "chiffres publics des demandes")
         dem = (brut or {}).get("demandes") if isinstance(brut, dict) else []
@@ -2458,7 +2467,7 @@ class Site:
         onglets = [(cle, nom, par_famille[cle]) for cle, nom in self.FAMILLES_GOOGLE if cle != "conseils"]
         cm = self.aujourdhui
         en_cours = next((x for x in a.get("impressions_par_mois") or [] if x.get("en_cours")), None)
-        self._cp = {"serie": serie, "unite": unite, "multi": multi, "demandes": dem or [], "postes": self.POSTES_DEMANDE,
+        self._cp = {"serie": serie, "unite": unite, "multi": multi, "chemin": chemin, "demandes": dem or [], "postes": self.POSTES_DEMANDE,
                     "deps": {d["code"]: d["nom"] for d in self.departements.values()},
                     "structures_dep": (brut or {}).get("structures_par_dep") if isinstance(brut, dict) else {},
                     "familles": (brut or {}).get("familles") or [] if isinstance(brut, dict) else [],
