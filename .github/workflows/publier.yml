@@ -32,6 +32,19 @@ jobs:
         run: pip install -r requirements.txt
       - name: Fabriquer le site
         run: python3 build.py
+      # IndexNow : l'état du passage précédent, puis la liste des pages nouvelles ou modifiées
+      - uses: actions/cache/restore@v4
+        with:
+          path: indexnow
+          key: indexnow-${{ github.run_id }}
+          restore-keys: indexnow-
+      - name: Pages à signaler aux moteurs
+        run: python3 outils/indexnow.py preparer _site indexnow
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indexnow
+          path: indexnow
+          retention-days: 1
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -46,3 +59,15 @@ jobs:
     steps:
       - id: deploiement
         uses: actions/deploy-pages@v4
+      # une fois les pages en ligne : on prévient Bing (Copilot, DuckDuckGo, Ecosia…) des pages modifiées
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: indexnow
+          path: indexnow
+      - name: Prévenir les moteurs (IndexNow)
+        run: pip install -q pyyaml && python3 outils/indexnow.py envoyer indexnow
+      - uses: actions/cache/save@v4
+        with:
+          path: indexnow
+          key: indexnow-${{ github.run_id }}

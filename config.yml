@@ -7,6 +7,9 @@ description: >-
   et prix, avec le lien vers chaque organisme. Gratuit, sans inscription.
 
 url: https://filrouganim.fr
+# IndexNow : prévient Bing (donc Copilot, DuckDuckGo, Ecosia…) des pages modifiées à chaque mise en ligne.
+# La clé est publique par nature : le même texte est servi à /<clé>.txt (statique/).
+indexnow: 18bd9a0f01103e0fef7541394b573070
 # Domaine acheté chez OVHcloud le 24 octobre 2026. Le fichier CNAME est créé à la fabrication.
 nom_de_domaine: filrouganim.fr
 chemin_de_base: ""
