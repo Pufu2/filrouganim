@@ -114,3 +114,15 @@ comptes_ouverts: true
 email_alertes: alertes@filrouganim.fr
 # Adresse d'envoi des e-mails de connexion (outils/configurer_emails.py), sur le domaine authentifié dans Brevo.
 email_connexion: connexion@filrouganim.fr
+
+# Partenaires affiliés (Affilae) : un encadré « Lien affilié » sur les pages qui les citent (front matter
+# partenaire: <clé>). Règle : jamais sur les formations, les organismes ni les structures (docs/CHARTE.md).
+# Sans url, l'encadré ne s'affiche pas.
+partenaires:
+  legalplace:
+    nom: LegalPlace
+    initiale: L
+    sujet: Créer son association
+    texte: "Vous n'avez pas encore de structure pour organiser vos accueils ? LegalPlace prépare en ligne les statuts et la déclaration de votre association en préfecture."
+    bouton: Créer mon association
+    url: ""
