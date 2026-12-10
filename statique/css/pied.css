@@ -1,0 +1,37 @@
+/* Le pied de page, refait : la marque et la lettre en haut, côte à côte ; les cinq colonnes de liens sur toute
+   la largeur en dessous ; la note sur les sources juste au-dessus des mentions légales.
+   (Sur téléphone, le pied de page est remplacé par la barre d'onglets : voir telephone.css.) */
+.ft .ft-hero { display: block; padding-bottom: 34px; }
+.ft .ft-haut { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 56px; align-items: start;
+  padding-bottom: 34px; margin-bottom: 34px; border-bottom: 1px solid rgba(23, 25, 29, .08); }
+.ft .ft-brand { gap: 16px; }
+.ft p.ft-brand-desc { max-width: 430px; font-size: 14.5px; line-height: 1.65; }
+.ft .ft-social { flex-wrap: wrap; gap: 7px; max-width: none; }
+.ft .ft-social a { width: 36px; height: 36px; }
+.ft .ft-social svg { width: 16px; height: 16px; }
+
+/* la lettre : une carte à part, à droite */
+.ft .ft-lettre { justify-self: end; width: 100%; max-width: 470px; padding: 22px 24px 18px; border-radius: 22px;
+  background: linear-gradient(180deg, #fff 0%, #fff7f5 100%); border: 1px solid rgba(214, 31, 53, .12); box-shadow: 0 14px 34px rgba(60, 30, 10, .06); }
+.ft .ft-lettre .lettre-f { margin: 0; max-width: none; }
+.ft .ft-lettre .lettre-t { font-size: 1.2rem; margin-bottom: 12px; }
+
+/* les liens : cinq colonnes larges, titres sur une ligne */
+.ft .ft-cols { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 26px 32px; }
+.ft .ft-cat { gap: 9px; }
+.ft .ft-cat-t { letter-spacing: 1.2px; margin-bottom: 6px; white-space: nowrap; }
+.ft .ft-cat a { font-size: 14px; line-height: 1.45; }
+
+/* la note sur les sources, en petit, sur toute la largeur */
+.ft p.ft-brand-note { max-width: none; margin: 0; padding: 22px 0 0; border-top: 1px solid rgba(23, 25, 29, .08); font-size: 12px; line-height: 1.6; }
+.ft .ft-baseline { padding-top: 14px; }
+
+@media (max-width: 1180px) {
+  .ft .ft-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 32px; }
+  .ft .ft-cat-t { white-space: normal; }
+}
+@media (max-width: 900px) {
+  .ft .ft-haut { grid-template-columns: 1fr; }
+  .ft .ft-lettre { justify-self: start; max-width: 560px; }
+  .ft .ft-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
