@@ -38,3 +38,32 @@
     - { type: liste, duree: 3.8, titre: "Comment", fin: ça marche, items: ["Vous envoyez votre brochure", "On met le séjour en ligne", "Vous relisez, c'est tout"] }
     - { type: phrase, duree: 2.3, titre: "C'est gratuit.", fin: "Sans engagement." }
     - { type: fin, duree: 2.4, texte: "Écrivez-nous : contact@filrouganim.fr", lien: filrouganim.fr }
+
+# 07 : taux d'encadrement (contenu/blog/taux-d-encadrement-les-regles.md, art. R227-15 et R227-16 du CASF)
+- cle: 07-taux-encadrement
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Directeurs et organisateurs, titre: "Combien d'enfants", fin: "par animateur ?" }
+    - { type: liste, duree: 4.2, titre: "Les taux", fin: à retenir, items: ["Colo, loisirs : 1 pour 8 avant 6 ans", "1 pour 12 à partir de 6 ans", "Périscolaire : 1 pour 10, puis 1 pour 14"] }
+    - { type: phrase, duree: 2.5, titre: "Au moins 50 %", fin: "de diplômés BAFA.", note: "Au plus 20 % sans qualification." }
+    - { type: fin, duree: 2.4, texte: "Calculez votre équipe, gratuitement, sur" }
+
+- cle: 08-recrutez-l-ete
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Pour les structures, titre: "Vos animateurs d'été,", fin: c'est maintenant. }
+    - { type: liste, duree: 3.8, titre: "Votre offre", fin: d'emploi, items: ["Comprise avec votre page", "Gratuite, sans commission", "Vue par les jeunes en BAFA près de chez vous"] }
+    - { type: phrase, duree: 2.5, titre: "Les meilleurs profils", fin: "signent dès l'hiver." }
+    - { type: fin, duree: 2.4, texte: "Publiez votre offre sur" }
+
+- cle: 09-remplir-sejours
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Pour les organisateurs, titre: "Ce qui décide", fin: les familles. }
+    - { type: liste, duree: 4.4, titre: "Avant le", fin: programme, items: ["Une journée type, heure par heure", "Qui encadre, avec quels diplômes", "Les aides acceptées", "Une réponse dans la journée"] }
+    - { type: phrase, duree: 2.4, titre: "8 leviers", fin: "pour remplir vos séjours." }
+    - { type: fin, duree: 2.4, texte: "Le guide complet, gratuit, sur" }
+
+- cle: 10-page-structure
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Pour les structures, titre: "Pas de site ?", fin: "Votre page est prête." }
+    - { type: liste, duree: 4.0, titre: "Sur votre", fin: page, items: ["Votre projet", "Vos séjours et accueils", "Vos offres d'emploi", "Le badge « vérifiée »"] }
+    - { type: phrase, duree: 2.4, titre: "Gratuite,", fin: "vérifiée sous 2 jours." }
+    - { type: fin, duree: 2.4, texte: "Voir l'exemple sur" }
