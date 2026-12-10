@@ -1619,7 +1619,7 @@
 
   /* ---------- Réseaux sociaux : nos comptes, objectifs et actions ---------- */
   var PROG = null, progLu = false;
-  var ADMIN_META = "https://business.facebook.com/latest/home", ADMIN_LI = "https://www.linkedin.com/company/filrouganim/admin/";
+  var ADMIN_META = "https://business.facebook.com/latest/home", ADMIN_LI = "https://www.linkedin.com/company/147095019/admin/dashboard/";
   // auto : ce que je publie et fais seul ; cible : publications automatiques visées par semaine ;
   // taches : ce que vous faites à la main, pas à pas (f : "jour" ou "semaine" ; copie : texte à copier ; lien/bouton : où le faire)
   var INBOX = "https://business.facebook.com/latest/inbox";
@@ -1645,7 +1645,7 @@
                { id: "echanges", f: "semaine", t: "Participer à 5 conversations", pourquoi: "Sur Threads, on se fait connaître en répondant aux autres, pas seulement en publiant.",
                  etapes: ["Ouvrez la recherche Threads (le bouton cherche déjà « BAFA » ; essayez aussi « colo » ou « animateur »).", "Choisissez 5 posts récents d'animateurs, de directeurs ou de parents.", "Répondez avec un conseil ou une expérience, en une ou deux phrases. Pas de lien ni de pub."],
                  lien: "https://www.threads.com/search?q=BAFA", bouton: "Chercher « BAFA »" }] },
-    { k: "linkedin", nom: "LinkedIn", url: "https://www.linkedin.com/company/filrouganim/", gerer: ["Administrer la Page", ADMIN_LI], cible: 6, objectif: "+15 abonnés à la Page par semaine",
+    { k: "linkedin", nom: "LinkedIn", url: "https://www.linkedin.com/company/147095019/", gerer: ["Administrer la Page", ADMIN_LI], cible: 6, objectif: "+15 abonnés à la Page par semaine",
       auto: ["Un post chaque jour sur la Page, du lundi au samedi", "Un post par semaine sur votre profil perso, écrit pour l'occasion, avec le lien d'un post de la Page"],
       taches: [{ id: "abonnements", f: "jour", abo: true, t: "S'abonner à des comptes du secteur", pourquoi: "Les comptes qu'on suit regardent souvent qui les suit, et reviennent vers nous. Ce sont aussi eux qui partageront nos posts.", etapes: ["Cliquez sur « Ouvrir » à côté d'une page : c'est son adresse officielle (ou une recherche, si je ne l'ai pas trouvée).", "Cliquez sur « Suivre » avec votre profil perso : sur LinkedIn, une Page ne peut pas suivre d'autres pages, et c'est votre profil qui publie chaque mercredi.", "Revenez ici et cliquez sur « Abonné » : la page suivante apparaît."] },
                { id: "invitations", f: "semaine", t: "Inviter 20 relations à suivre la Page", pourquoi: "LinkedIn donne des invitations gratuites chaque mois : ce sont les abonnés les plus faciles à gagner.",
@@ -1653,7 +1653,7 @@
                  lien: ADMIN_LI, bouton: "Administrer la Page" },
                { id: "reponses", f: "semaine", t: "Répondre aux commentaires", pourquoi: "LinkedIn ne me laisse pas répondre à votre place.",
                  etapes: ["Ouvrez les posts publiés de la Page.", "Ouvrez ceux qui ont des commentaires.", "Vérifiez que vous répondez bien en tant que « Fil Roug'Anim » (photo en bas du commentaire), puis répondez en vouvoyant."],
-                 lien: "https://www.linkedin.com/company/filrouganim/admin/page-posts/published/", bouton: "Voir les posts publiés" }] },
+                 lien: "https://www.linkedin.com/company/147095019/admin/page-posts/published/", bouton: "Voir les posts publiés" }] },
     { k: "pinterest", nom: "Pinterest", url: "https://www.pinterest.com/filrouganim/", gerer: ["Statistiques", "https://analytics.pinterest.com/"], cible: 6, objectif: "1 000 affichages par semaine",
       auto: ["Une épingle chaque jour, avec le lien vers le site"], taches: [] },
     { k: "youtube", nom: "YouTube", url: "https://www.youtube.com/@filrouganim", gerer: ["YouTube Studio", "https://studio.youtube.com/"], cible: 1, objectif: "+5 abonnés par semaine",
