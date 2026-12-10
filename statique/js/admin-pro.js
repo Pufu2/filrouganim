@@ -1664,9 +1664,8 @@
                  etapes: ["Ouvrez l'appli TikTok sur le compte @filrouganim.", "Allez dans « Boîte de réception », puis « Activité » et « Commentaires ».", "Répondez simplement. Si une question revient souvent, répondez en vidéo (icône caméra sur le commentaire)."],
                  lien: "https://www.tiktok.com/@filrouganim", bouton: "Ouvrir TikTok" },
                { id: "abonnements", f: "jour", abo: true, t: "S'abonner à des comptes du secteur", pourquoi: "Les comptes qu'on suit regardent souvent qui les suit, et reviennent vers nous. Ce sont aussi eux qui partageront nos posts.", etapes: ["Cliquez sur « Ouvrir » à côté d'un compte : son profil s'ouvre (ou une recherche, si je n'ai pas pu vérifier son adresse exacte).", "Abonnez-vous depuis le compte Fil Roug'Anim, pas depuis votre compte perso.", "Revenez ici et cliquez sur « Abonné » : le compte suivant apparaît."] },
-               { id: "commentaires", f: "semaine", t: "Commenter 5 vidéos dans la semaine", pourquoi: "Commenter des vidéos du milieu fait venir des abonnés. TikTok n'a pas d'outil pour le faire automatiquement, et des commentaires automatiques seraient vus comme du spam : 5 dans la semaine suffisent.",
-                 etapes: ["Ouvrez le hashtag #bafa (ou #colo, #animateur).", "Commentez 5 vidéos récentes avec une phrase sincère : un conseil, un encouragement.", "Pas de lien ni de pub dans les commentaires."],
-                 lien: "https://www.tiktok.com/tag/bafa", bouton: "Ouvrir #bafa" }] },
+               { id: "commentaires", f: "semaine", abo: true, liste: "commenter_tiktok", n: 5, t: "Commenter 5 vidéos dans la semaine", pourquoi: "Commenter des vidéos du milieu fait venir des abonnés. TikTok n'a pas d'outil pour le faire automatiquement, et des commentaires automatiques seraient vus comme du spam : 5 dans la semaine suffisent.",
+                 etapes: ["Je choisis chaque semaine 5 vidéos récentes de créateurs du milieu, avec un commentaire écrit pour chacune.", "Cliquez sur « Copier le commentaire », puis sur « Ouvrir » : la vidéo s'ouvre. Collez le commentaire depuis le compte @filrouganim et publiez.", "Revenez ici et cliquez sur « Commenté » : la vidéo suivante apparaît."] }] },
     { k: "bluesky", nom: "Bluesky", url: "https://bsky.app/profile/filrouganim.bsky.social", gerer: ["Buffer", "https://publish.buffer.com/"], cible: 6, objectif: "+5 abonnés par semaine",
       auto: ["Un post chaque jour à 12h15, du lundi au samedi", "Les réponses aux commentaires", "Les abonnements aux comptes du secteur (Francas, UFCV, INJEP…), 2 par jour"], taches: [] },
     { k: "x", nom: "X", url: "https://x.com/filrouganim", gerer: ["Buffer", "https://publish.buffer.com/"], cible: 6, objectif: "+5 abonnés par semaine",
@@ -1729,7 +1728,7 @@
     var AB = (PROG && PROG.abonnements) || {}, suivis = (PUB || []).filter(function (x) { return /^suivi:/.test(x.cle); });
     var aboEtat = function (r, t) {
       var k = t.liste || r.k, liste = AB[k] || [], deja = {}; suivis.forEach(function (x) { deja[x.cle] = x; });
-      var depuisQuand = t.f === "jour" ? AUJ : l1, n = t.f === "jour" ? ((AB.par_jour || {})[k] || 3) : 1;
+      var depuisQuand = t.f === "jour" ? AUJ : l1, n = t.n || (t.f === "jour" ? ((AB.par_jour || {})[k] || 3) : 1);
       var faitsP = compte(suivis, function (x) { return x.cle.indexOf("suivi:" + k + ":") === 0 && iso(x.publie_le) >= depuisQuand; });
       var restants = liste.filter(function (x) { return !x.fait && !deja["suivi:" + k + ":" + x.id]; });
       return { k: k, n: n, faits: faitsP, restants: restants, fini: faitsP >= n || !restants.length };
@@ -1798,11 +1797,12 @@
         ab.restants.slice(0, Math.max(1, ab.n - ab.faits)).forEach(function (x) {
           var d = el("div", "ap-ix-l"); var tt = el("div", "ap-ix-t"); tt.appendChild(el("b", null, x.nom));
           var grp = ab.k === "facebook_groupes";
-          tt.appendChild(el("small", null, x.compte ? "@" + x.compte : grp ? "recherche Facebook : choisissez le groupe qui porte ce nom" : x.recherche ? "recherche : choisissez le compte officiel" : "page officielle")); d.appendChild(tt);
-          d.appendChild(actions([["Ouvrir", null, x.lien], [grp ? "Demande envoyée ✓" : "Abonné ✓", async function () {
+          tt.appendChild(el("small", null, x.commentaire ? (x.sujet || "vidéo à commenter") : x.compte ? "@" + x.compte : grp ? "recherche Facebook : choisissez le groupe qui porte ce nom" : x.recherche ? "recherche : choisissez le compte officiel" : "page officielle")); d.appendChild(tt);
+          d.appendChild(actions([["Ouvrir", null, x.lien], [grp ? "Demande envoyée ✓" : x.commentaire ? "Commenté ✓" : "Abonné ✓", async function () {
             var q = await E.sb.from("admin_posts").upsert({ cle: "suivi:" + ab.k + ":" + x.id, reseau: r.nom, titre: "Abonnement : " + x.nom, texte: x.lien, publie_le: new Date().toISOString() });
             if (q.error) return E.message(E.erreur(q.error), true); await lirePosts(); reseaux(); }]]));
           g.appendChild(d);
+          if (x.commentaire) { var cpc = el("div", "ap-copie"); cpc.appendChild(el("p", null, x.commentaire)); cpc.appendChild(boutonCopier(x.commentaire, "Copier le commentaire")); g.appendChild(cpc); }
         });
         s.appendChild(g); return;
       }
