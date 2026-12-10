@@ -350,9 +350,29 @@ def exporter_programme(calendrier, journal):
     pour_toi = [{"reseau": k.split(":")[0], **{c: v[c] for c in ("auteur", "texte", "raison", "post", "lien", "le") if v.get(c)}}
                 for k, v in (suivi or {}).items() if v.get("etat") == "a_toi"]
     repondus = sum(1 for v in (suivi or {}).values() if v.get("etat") == "repondu")
+    # comptes à suivre (abonnements.yml) : lien direct vers le profil, ou vers une recherche
+    profils = {"instagram": "https://www.instagram.com/{}/", "threads": "https://www.threads.com/@{}",
+               "tiktok": "https://www.tiktok.com/@{}", "bluesky": "https://bsky.app/profile/{}"}
+    ab = yaml.safe_load((ICI / "abonnements.yml").read_text()) if (ICI / "abonnements.yml").exists() else {}
+    abonnements = {"par_jour": ab.get("par_jour", {})}
+    for reseau, liste in ab.items():
+        if reseau == "par_jour":
+            continue
+        abonnements[reseau] = [{"id": x.get("compte") or x["nom"], "nom": x.get("nom") or x["compte"],
+                                "compte": x.get("compte"), "fait": str(x["fait"]) if x.get("fait") else None,
+                                "lien": x.get("cherche") or profils[reseau].format(x["compte"]), "recherche": bool(x.get("cherche"))}
+                               for x in liste]
+    # le message du jour pour un groupe Facebook (groupes.yml), sinon le prochain
+    gr = yaml.safe_load((ICI / "groupes.yml").read_text()) if (ICI / "groupes.yml").exists() else {}
+    plan = [x for x in (gr or {}).get("plan", []) if str(x.get("date")) >= str(auj) and not x.get("fait")]
+    groupe = plan[0] if plan else None
+    if groupe:
+        groupe = {"date": str(groupe["date"]), "groupe": groupe["groupe"], "url": groupe.get("url"),
+                  "message": groupe["message"], "conseil": groupe.get("conseil")}
     (ICI / "programme.json").write_text(json.dumps({"maj": datetime.datetime.now(PARIS).isoformat(timespec="minutes"),
                                                    "posts": posts, "faites": faites, "commentaires_pour_toi": pour_toi,
-                                                   "commentaires_repondus": repondus}, ensure_ascii=False, indent=1) + "\n")
+                                                   "commentaires_repondus": repondus, "abonnements": abonnements,
+                                                   "groupe": groupe}, ensure_ascii=False, indent=1) + "\n")
 
 
 def main(args):

@@ -1626,23 +1626,27 @@
   var COMPTES = [
     { k: "facebook", nom: "Facebook", url: "https://www.facebook.com/filrouganim", gerer: ["Meta Business Suite", ADMIN_META], cible: 6, objectif: "+20 abonnés par semaine",
       auto: ["Un post chaque jour à 12h15, du lundi au samedi", "La story du post, en même temps", "Le Reel, 3 jours après le post", "Les réponses aux commentaires"],
-      taches: [{ id: "groupes", f: "jour", t: "Partager le post du jour dans 2 groupes", pourquoi: "Les groupes d'animateurs et de directeurs touchent bien plus de monde que la Page, qui démarre.",
-                 etapes: ["Copiez le texte ci-dessous (bouton « Copier »).", "Téléchargez l'image du post (bouton « Image du post »).", "Ouvrez vos groupes Facebook depuis votre profil personnel.", "Choisissez 2 groupes d'animation, de colo ou de direction, pas les mêmes qu'hier.", "Créez une publication : collez le texte, ajoutez l'image, publiez."],
-                 copie: "groupes", image: true, lien: "https://www.facebook.com/groups/feed/", bouton: "Ouvrir mes groupes" },
-               { id: "messages", f: "jour", t: "Répondre aux messages privés", pourquoi: "Je réponds aux commentaires, mais Meta ne me laisse pas répondre aux messages privés. Cette boîte regroupe Facebook et Instagram.",
+      taches: [{ id: "groupe", f: "jour", groupe: true, t: "Poster dans le groupe du jour", pourquoi: "Un message écrit pour ce groupe-là, pas un copier-coller du post : c'est ce qui fait réagir dans les groupes.",
+                 etapes: ["Copiez le message ci-dessous : il est écrit pour ce groupe.", "Ouvrez le groupe avec votre profil personnel.", "Créez une publication, collez le message et publiez. Revenez répondre aux commentaires dans la journée."],
+                 bouton: "Ouvrir le groupe" },
+               { id: "rejoindre", f: "semaine", abo: true, t: "Rejoindre un groupe de plus", pourquoi: "Chaque nouveau groupe, c'est un public de plus pour le message du jour.",
+                 etapes: ["Cliquez sur « Ouvrir » : la recherche Facebook du groupe s'ouvre.", "Demandez à rejoindre le groupe avec votre profil perso et répondez aux questions d'entrée.", "Lisez ses règles (onglet « À propos ») et dites-moi si la pub ou les liens sont interdits : j'adapterai les messages."] },
+               { id: "messages", f: "jour", t: "Répondre aux messages privés", pourquoi: "Je réponds aux commentaires, pas aux messages privés : Meta ne donne pas encore cet accès à mon outil. Cette boîte regroupe Facebook et Instagram.",
                  etapes: ["Ouvrez la boîte de réception de Meta Business Suite.", "Lisez les nouveaux messages (Facebook et Instagram sont au même endroit).", "Répondez en vouvoyant. Une question sur une offre ou une inscription : donnez le lien de la page du site."],
                  lien: INBOX, bouton: "Ouvrir la boîte de réception" }] },
     { k: "instagram", nom: "Instagram", url: "https://www.instagram.com/filrouganim/", gerer: ["Meta Business Suite", ADMIN_META], cible: 6, objectif: "+15 abonnés par semaine",
       auto: ["Un post chaque jour à 12h15, du lundi au samedi", "La story du post, en même temps", "Le Reel, 3 jours après le post", "Les réponses aux commentaires"],
-      note: "Les messages privés Instagram arrivent dans la même boîte que ceux de Facebook : ils sont dans la fiche Facebook.", taches: [] },
+      note: "Les messages privés Instagram arrivent dans la même boîte que ceux de Facebook : ils sont dans la fiche Facebook.", taches: [{ id: "abonnements", f: "jour", abo: true, t: "S'abonner à des comptes du secteur", pourquoi: "Les comptes qu'on suit regardent souvent qui les suit, et reviennent vers nous. Ce sont aussi eux qui partageront nos posts.", etapes: ["Cliquez sur « Ouvrir » à côté d'un compte : son profil s'ouvre (ou une recherche, si je n'ai pas pu vérifier son adresse exacte).", "Abonnez-vous depuis le compte Fil Roug'Anim, pas depuis votre compte perso.", "Revenez ici et cliquez sur « Abonné » : le compte suivant apparaît."] }] },
     { k: "threads", nom: "Threads", url: "https://www.threads.com/@filrouganim", cible: 6, objectif: "+10 abonnés par semaine",
       auto: ["Un post chaque jour à 12h15, du lundi au samedi", "Les réponses aux commentaires"],
-      taches: [{ id: "echanges", f: "semaine", t: "Participer à 5 conversations", pourquoi: "Sur Threads, on se fait connaître en répondant aux autres, pas seulement en publiant.",
+      taches: [{ id: "abonnements", f: "jour", abo: true, t: "S'abonner à des comptes du secteur", pourquoi: "Les comptes qu'on suit regardent souvent qui les suit, et reviennent vers nous. Ce sont aussi eux qui partageront nos posts.", etapes: ["Cliquez sur « Ouvrir » à côté d'un compte : son profil s'ouvre (ou une recherche, si je n'ai pas pu vérifier son adresse exacte).", "Abonnez-vous depuis le compte Fil Roug'Anim, pas depuis votre compte perso.", "Revenez ici et cliquez sur « Abonné » : le compte suivant apparaît."] },
+               { id: "echanges", f: "semaine", t: "Participer à 5 conversations", pourquoi: "Sur Threads, on se fait connaître en répondant aux autres, pas seulement en publiant.",
                  etapes: ["Ouvrez la recherche Threads (le bouton cherche déjà « BAFA » ; essayez aussi « colo » ou « animateur »).", "Choisissez 5 posts récents d'animateurs, de directeurs ou de parents.", "Répondez avec un conseil ou une expérience, en une ou deux phrases. Pas de lien ni de pub."],
                  lien: "https://www.threads.com/search?q=BAFA", bouton: "Chercher « BAFA »" }] },
     { k: "linkedin", nom: "LinkedIn", url: "https://www.linkedin.com/company/filrouganim/", gerer: ["Administrer la Page", ADMIN_LI], cible: 6, objectif: "+15 abonnés à la Page par semaine",
       auto: ["Un post chaque jour sur la Page, du lundi au samedi"],
-      taches: [{ id: "perso", f: "semaine", t: "Republier 2 posts sur votre profil", pourquoi: "Votre profil porte beaucoup plus loin que la Page, surtout au début.",
+      taches: [{ id: "abonnements", f: "jour", abo: true, t: "S'abonner à des comptes du secteur", pourquoi: "Les comptes qu'on suit regardent souvent qui les suit, et reviennent vers nous. Ce sont aussi eux qui partageront nos posts.", etapes: ["Cliquez sur « Ouvrir » à côté d'un compte : son profil s'ouvre (ou une recherche, si je n'ai pas pu vérifier son adresse exacte).", "Abonnez-vous depuis le compte Fil Roug'Anim, pas depuis votre compte perso.", "Revenez ici et cliquez sur « Abonné » : le compte suivant apparaît."] },
+               { id: "perso", f: "semaine", t: "Republier 2 posts sur votre profil", pourquoi: "Votre profil porte beaucoup plus loin que la Page, surtout au début.",
                  etapes: ["Copiez le petit mot ci-dessous.", "Ouvrez les posts de la Page.", "Sous un post, cliquez sur « Republier », puis « Republier avec votre avis ».", "Collez le mot et publiez. Faites-en un 2e dans la semaine."],
                  copie: "perso", lien: "https://www.linkedin.com/company/filrouganim/posts/", bouton: "Voir les posts de la Page" },
                { id: "invitations", f: "semaine", t: "Inviter 20 relations à suivre la Page", pourquoi: "LinkedIn donne des invitations gratuites chaque mois : ce sont les abonnés les plus faciles à gagner.",
@@ -1660,24 +1664,21 @@
       taches: [{ id: "reponses", f: "jour", t: "Répondre aux commentaires", pourquoi: "TikTok ne permet pas de répondre automatiquement.",
                  etapes: ["Ouvrez l'appli TikTok sur le compte @filrouganim.", "Allez dans « Boîte de réception », puis « Activité » et « Commentaires ».", "Répondez simplement. Si une question revient souvent, répondez en vidéo (icône caméra sur le commentaire)."],
                  lien: "https://www.tiktok.com/@filrouganim", bouton: "Ouvrir TikTok" },
-               { id: "commentaires", f: "jour", t: "10 minutes à commenter d'autres vidéos", pourquoi: "Commenter des vidéos du milieu fait venir des abonnés vers le compte.",
-                 etapes: ["Ouvrez le hashtag #bafa (ou #colo, #animateur).", "Commentez 5 à 10 vidéos récentes avec une phrase sincère : un conseil, un encouragement.", "Pas de lien ni de pub dans les commentaires."],
+               { id: "abonnements", f: "jour", abo: true, t: "S'abonner à des comptes du secteur", pourquoi: "Les comptes qu'on suit regardent souvent qui les suit, et reviennent vers nous. Ce sont aussi eux qui partageront nos posts.", etapes: ["Cliquez sur « Ouvrir » à côté d'un compte : son profil s'ouvre (ou une recherche, si je n'ai pas pu vérifier son adresse exacte).", "Abonnez-vous depuis le compte Fil Roug'Anim, pas depuis votre compte perso.", "Revenez ici et cliquez sur « Abonné » : le compte suivant apparaît."] },
+               { id: "commentaires", f: "semaine", t: "Commenter 5 vidéos dans la semaine", pourquoi: "Commenter des vidéos du milieu fait venir des abonnés. TikTok n'a pas d'outil pour le faire automatiquement, et des commentaires automatiques seraient vus comme du spam : 5 dans la semaine suffisent.",
+                 etapes: ["Ouvrez le hashtag #bafa (ou #colo, #animateur).", "Commentez 5 vidéos récentes avec une phrase sincère : un conseil, un encouragement.", "Pas de lien ni de pub dans les commentaires."],
                  lien: "https://www.tiktok.com/tag/bafa", bouton: "Ouvrir #bafa" }] },
     { k: "bluesky", nom: "Bluesky", url: "https://bsky.app/profile/filrouganim.bsky.social", gerer: ["Buffer", "https://publish.buffer.com/"], cible: 6, objectif: "+5 abonnés par semaine",
-      auto: ["Un post chaque jour à 12h15, du lundi au samedi", "Les réponses aux commentaires"],
-      taches: [{ id: "suivre", f: "semaine", t: "Suivre 10 comptes du secteur", pourquoi: "Sur Bluesky, les comptes qu'on suit suivent souvent en retour.",
-                 etapes: ["Ouvrez la recherche « éducation populaire ».", "Suivez 10 comptes d'associations, de fédérations ou d'animateurs.", "Aimez ou repostez 2 ou 3 de leurs posts."],
-                 lien: "https://bsky.app/search?q=%C3%A9ducation%20populaire", bouton: "Chercher sur Bluesky" }] },
+      auto: ["Un post chaque jour à 12h15, du lundi au samedi", "Les réponses aux commentaires", "Les abonnements aux comptes du secteur (Francas, UFCV, INJEP…), 2 par jour"], taches: [] },
     { k: "x", nom: "X", url: "https://x.com/filrouganim", gerer: ["Buffer", "https://publish.buffer.com/"], cible: 6, objectif: "+5 abonnés par semaine",
       auto: ["Un post chaque jour à 12h15, du lundi au samedi"],
-      taches: [{ id: "reponses", f: "semaine", t: "Répondre aux commentaires et aux mentions", pourquoi: "X ne me laisse pas répondre automatiquement.",
+      taches: [{ id: "abonnements", f: "jour", abo: true, t: "S'abonner à des comptes du secteur", pourquoi: "Les comptes qu'on suit regardent souvent qui les suit, et reviennent vers nous. Ce sont aussi eux qui partageront nos posts.", etapes: ["Cliquez sur « Ouvrir » à côté d'un compte : son profil s'ouvre (ou une recherche, si je n'ai pas pu vérifier son adresse exacte).", "Abonnez-vous depuis le compte Fil Roug'Anim, pas depuis votre compte perso.", "Revenez ici et cliquez sur « Abonné » : le compte suivant apparaît."] },
+               { id: "reponses", f: "semaine", t: "Répondre aux commentaires et aux mentions", pourquoi: "X ne me laisse pas répondre automatiquement.",
                  etapes: ["Ouvrez les notifications de @filrouganim.", "Répondez aux commentaires et aux mentions, en vouvoyant.", "Bloquez le spam sans y répondre."],
                  lien: "https://x.com/notifications", bouton: "Ouvrir les notifications" }] },
     { k: "telegram", nom: "Telegram", url: "https://t.me/filrouganim", cible: 6, objectif: "+10 abonnés par semaine",
       auto: ["Un post chaque jour à 12h15, du lundi au samedi"],
-      taches: [{ id: "partage", f: "semaine", t: "Faire connaître la chaîne", pourquoi: "Telegram ne met pas les chaînes en avant : il faut partager le lien soi-même.",
-                 etapes: ["Copiez le message ci-dessous.", "Collez-le dans un groupe Facebook, une conversation WhatsApp d'animateurs ou une story.", "Une fois par semaine suffit."],
-                 copie: "telegram" }] }
+      note: "Telegram, c'est une chaîne : comme une newsletter dans l'appli Telegram. Les abonnés reçoivent nos posts en notification. Je publie tout seul : rien à faire pour vous.", taches: [] }
   ];
   // logos des applis (Simple Icons, CC0) : [couleur de fond, identifiant, tracé SVG 24×24]
   var LOGOS = {
@@ -1725,7 +1726,18 @@
     var l1 = lundi(), faites = (PROG && PROG.faites) || [], p = postDuJour();
     var fait = {}; taches.forEach(function (x) { fait[x.cle] = x; });
     var cleTache = function (k, t) { return "tache:" + k + ":" + t.id + ":" + (t.f === "jour" ? AUJ : l1); };
-    var reste = function (r) { return r.taches.filter(function (t) { return !fait[cleTache(r.k, t)]; }).length; };
+    // abonnements : la liste du réseau (programme.json), ceux déjà suivis (admin_posts « suivi:… »), l'objectif du jour ou de la semaine
+    var AB = (PROG && PROG.abonnements) || {}, suivis = (PUB || []).filter(function (x) { return /^suivi:/.test(x.cle); });
+    var aboEtat = function (r, t) {
+      var liste = AB[r.k] || [], deja = {}; suivis.forEach(function (x) { deja[x.cle] = x; });
+      var depuisQuand = t.f === "jour" ? AUJ : l1, n = t.f === "jour" ? ((AB.par_jour || {})[r.k] || 3) : 1;
+      var faitsP = compte(suivis, function (x) { return x.cle.indexOf("suivi:" + r.k + ":") === 0 && iso(x.publie_le) >= depuisQuand; });
+      var restants = liste.filter(function (x) { return !x.fait && !deja["suivi:" + r.k + ":" + x.id]; });
+      return { n: n, faits: faitsP, restants: restants, fini: faitsP >= n || !restants.length };
+    };
+    var groupePlusTard = function (t) { return t.groupe && (!PROG || !PROG.groupe || PROG.groupe.date > AUJ); };
+    var estFait = function (r, t) { return t.abo ? aboEtat(r, t).fini : groupePlusTard(t) || !!fait[cleTache(r.k, t)]; };
+    var reste = function (r) { return r.taches.filter(function (t) { return !estFait(r, t); }).length; };
     var nReste = 0; COMPTES.forEach(function (r) { nReste += reste(r); });
     if (!COMPTES.some(function (r) { return r.k === rsSel; })) rsSel = (COMPTES.filter(function (r) { return reste(r); })[0] || COMPTES[0]).k;
     // les applis : un clic ouvre la fiche
@@ -1772,21 +1784,42 @@
     if (r.note) s.appendChild(el("p", "ap-compte-rien", r.note));
     else if (!r.taches.length) s.appendChild(el("p", "ap-compte-rien", "Rien à faire : tout part seul. Passez voir de temps en temps."));
     r.taches.forEach(function (t, j) {
-      var cle = cleTache(r.k, t), ok = !!fait[cle];
+      var cle = cleTache(r.k, t), ab = t.abo ? aboEtat(r, t) : null, ok = estFait(r, t) && !groupePlusTard(t);
       var g = el("div", "ap-guide" + (ok ? " ap-guide-ok" : ""));
       var gh = el("div", "ap-guide-h"); gh.appendChild(el("span", "ap-guide-num", ok ? "✓" : String(j + 1)));
       var gt = el("div"); gt.appendChild(el("h4", null, t.t)); gt.appendChild(el("small", null, (t.f === "jour" ? "Chaque jour" : "Cette semaine") + (ok ? " · fait" : ""))); gh.appendChild(gt); g.appendChild(gh);
+      if (ab) gt.lastChild.textContent = (t.f === "jour" ? "Chaque jour" : "Cette semaine") + " · " + Math.min(ab.faits, ab.n) + " / " + ab.n + (ab.restants.length ? "" : " · liste terminée, la suite arrive avec la prochaine mise à jour");
+      if (ok && ab) { s.appendChild(g); return; }
       if (ok) { var defaire = el("button", "ap-lien-b", "Annuler"); defaire.type = "button"; gh.appendChild(defaire);
         defaire.addEventListener("click", async function () { var q = await E.sb.from("admin_posts").delete().eq("cle", cle); if (q.error) return E.message(E.erreur(q.error), true); await lirePosts(); reseaux(); });
         s.appendChild(g); return; }
       g.appendChild(el("p", "ap-guide-pq", t.pourquoi));
       var ol = el("ol", "ap-etapes"); t.etapes.forEach(function (e) { ol.appendChild(el("li", null, e)); }); g.appendChild(ol);
-      var txt = texteACopier(t, p);
+      if (ab) {
+        ab.restants.slice(0, Math.max(1, ab.n - ab.faits)).forEach(function (x) {
+          var d = el("div", "ap-ix-l"); var tt = el("div", "ap-ix-t"); tt.appendChild(el("b", null, x.nom));
+          tt.appendChild(el("small", null, x.compte ? "@" + x.compte : r.k === "facebook" ? "recherche Facebook : choisissez le groupe qui porte ce nom" : "recherche : choisissez le compte officiel")); d.appendChild(tt);
+          d.appendChild(actions([["Ouvrir", null, x.lien], [r.k === "facebook" ? "Demande envoyée ✓" : "Abonné ✓", async function () {
+            var q = await E.sb.from("admin_posts").upsert({ cle: "suivi:" + r.k + ":" + x.id, reseau: r.nom, titre: "Abonnement : " + x.nom, texte: x.lien, publie_le: new Date().toISOString() });
+            if (q.error) return E.message(E.erreur(q.error), true); await lirePosts(); reseaux(); }]]));
+          g.appendChild(d);
+        });
+        s.appendChild(g); return;
+      }
+      var G0 = t.groupe ? (PROG && PROG.groupe) : null;
+      if (t.groupe) {
+        if (!G0) { g.appendChild(el("p", "ap-petit", "Pas de message de groupe prévu pour l'instant : je l'écris avec le prochain rappel.")); s.appendChild(g); return; }
+        gt.firstChild.textContent = "Poster dans « " + G0.groupe + " »";
+        if (G0.date > AUJ) gt.lastChild.textContent = "Prévu le " + E.dateFr(G0.date);
+        if (G0.conseil) g.appendChild(el("p", "ap-compte-rien", G0.conseil));
+      }
+      var txt = G0 ? G0.message : texteACopier(t, p);
       if (txt) { var cp = el("div", "ap-copie"); cp.appendChild(el("p", null, txt)); cp.appendChild(boutonCopier(txt, "Copier")); g.appendChild(cp); }
       else if (t.copie) g.appendChild(el("p", "ap-petit", "Le texte du jour arrive avec le prochain post."));
       var bt = el("div", "ap-boutons");
       if (t.image && p) { var im = el("a", "ap-lien-b", "Image du post"); im.href = p.image; im.target = "_blank"; im.rel = "noopener"; im.setAttribute("download", ""); bt.appendChild(im); }
-      if (t.lien) { var a = el("a", "ap-lien-b", t.bouton || "Y aller"); a.href = t.lien; a.target = "_blank"; a.rel = "noopener"; bt.appendChild(a); }
+      var ouLien = G0 ? (G0.url || "https://www.facebook.com/search/groups/?q=" + encodeURIComponent(G0.groupe)) : t.lien;
+      if (ouLien) { var a = el("a", "ap-lien-b", t.bouton || "Y aller"); a.href = ouLien; a.target = "_blank"; a.rel = "noopener"; bt.appendChild(a); }
       var fin = el("button", "ap-bouton", "C'est fait"); fin.type = "button"; bt.appendChild(fin);
       fin.addEventListener("click", async function () {
         var q = await E.sb.from("admin_posts").upsert({ cle: cle, reseau: r.nom, titre: t.t, texte: t.t, publie_le: new Date().toISOString() });

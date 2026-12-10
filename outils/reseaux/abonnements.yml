@@ -1,0 +1,72 @@
+# Comptes à suivre depuis les comptes Fil Roug'Anim, réseau par réseau (lus par le tableau de bord via programme.json).
+# Comptes vérifiés le 10/12/2026 (Instagram : API Business Discovery ; TikTok : page publique ; Bluesky : API publique).
+# Quand un lien est une recherche (« cherche: »), la personne choisit le bon compte dans les résultats.
+# Bluesky : je m'abonne seul (scénario Make 9066180, action suivre_bsky), « fait » = date.
+par_jour: {instagram: 3, threads: 3, tiktok: 3, linkedin: 3, x: 3, facebook: 1}
+instagram:
+- {nom: Ceméa France, compte: cemeafrance}
+- {nom: Ceméa Île-de-France, compte: cemea_idf}
+- {nom: La Ligue de l'enseignement, compte: ligue_enseignement}
+- {nom: Fédération Léo Lagrange, compte: fedeleolagrange}
+- {nom: Vacances pour tous, compte: vacancespourtous}
+- {nom: Scouts et Guides de France, compte: scoutsetguidesdefrance}
+- {nom: Les Éclaireuses Éclaireurs de France, compte: eedf_officiel}
+- {nom: Ternélia, compte: ternelia}
+- {nom: Cotravaux, compte: cotravaux}
+- {nom: Info Jeunes Auvergne-Rhône-Alpes, compte: infojeunes}
+- {nom: Ministère de l'Éducation nationale, compte: education_gouv}
+threads:
+- {nom: Ceméa France, compte: cemeafrance}
+- {nom: La Ligue de l'enseignement, compte: ligue_enseignement}
+- {nom: Scouts et Guides de France, compte: scoutsetguidesdefrance}
+- {nom: Les Éclaireuses Éclaireurs de France, compte: eedf_officiel}
+- {nom: Vacances pour tous, compte: vacancespourtous}
+- {nom: Fédération Léo Lagrange, compte: fedeleolagrange}
+tiktok:
+- {nom: Scouts et Guides de France, compte: scoutsetguidesdefrance}
+- {nom: Vacances pour tous, compte: vacancespourtous}
+- {nom: Ministère de l'Éducation nationale, compte: education_gouv}
+- {nom: "Animateurs qui postent sous #bafa (3 vidéos récentes)", cherche: "https://www.tiktok.com/tag/bafa"}
+- {nom: "Animateurs qui postent sous #colo", cherche: "https://www.tiktok.com/tag/colo"}
+- {nom: "Animateurs qui postent sous #animateur", cherche: "https://www.tiktok.com/tag/animateur"}
+linkedin:
+- {nom: UFCV, cherche: "https://www.linkedin.com/search/results/companies/?keywords=UFCV"}
+- {nom: Les Francas, cherche: "https://www.linkedin.com/search/results/companies/?keywords=Francas"}
+- {nom: Ceméa, cherche: "https://www.linkedin.com/search/results/companies/?keywords=Cem%C3%A9a"}
+- {nom: La Ligue de l'enseignement, cherche: "https://www.linkedin.com/search/results/companies/?keywords=Ligue%20de%20l%27enseignement"}
+- {nom: Fédération Léo Lagrange, cherche: "https://www.linkedin.com/search/results/companies/?keywords=L%C3%A9o%20Lagrange"}
+- {nom: JPA (Jeunesse au plein air), cherche: "https://www.linkedin.com/search/results/companies/?keywords=Jeunesse%20au%20plein%20air"}
+- {nom: UNAT, cherche: "https://www.linkedin.com/search/results/companies/?keywords=UNAT"}
+- {nom: IFAC, cherche: "https://www.linkedin.com/search/results/companies/?keywords=IFAC%20animation"}
+- {nom: Vacances pour tous, cherche: "https://www.linkedin.com/search/results/companies/?keywords=Vacances%20pour%20tous"}
+- {nom: INJEP, cherche: "https://www.linkedin.com/search/results/companies/?keywords=INJEP"}
+- {nom: "Directeurs d'accueils de loisirs (personnes)", cherche: "https://www.linkedin.com/search/results/people/?keywords=directeur%20accueil%20de%20loisirs"}
+- {nom: "Coordinateurs enfance-jeunesse en mairie (personnes)", cherche: "https://www.linkedin.com/search/results/people/?keywords=coordinateur%20enfance%20jeunesse"}
+x:
+- {nom: UFCV, cherche: "https://x.com/search?q=UFCV&f=user"}
+- {nom: Les Francas, cherche: "https://x.com/search?q=Francas&f=user"}
+- {nom: Ceméa, cherche: "https://x.com/search?q=Cem%C3%A9a&f=user"}
+- {nom: La Ligue de l'enseignement, cherche: "https://x.com/search?q=Ligue%20de%20l%27enseignement&f=user"}
+- {nom: JPA, cherche: "https://x.com/search?q=Jeunesse%20au%20plein%20air&f=user"}
+- {nom: INJEP, cherche: "https://x.com/search?q=INJEP&f=user"}
+facebook:
+- {nom: "Animateurs et Directeurs : Jobs & Réseau", cherche: "https://www.facebook.com/search/groups/?q=Animateurs%20et%20Directeurs%20Jobs%20R%C3%A9seau"}
+- {nom: "Job animation : Recrutement", cherche: "https://www.facebook.com/search/groups/?q=Job%20animation%20Recrutement"}
+- {nom: "Séjours adaptés : Recrutement directeurs & animateurs", cherche: "https://www.facebook.com/search/groups/?q=S%C3%A9jours%20adapt%C3%A9s%20recrutement"}
+- {nom: Réseau d'animation, cherche: "https://www.facebook.com/search/groups/?q=R%C3%A9seau%20d%27animation"}
+- {nom: Passion Animation, cherche: "https://www.facebook.com/search/groups/?q=Passion%20Animation"}
+- {nom: Job 2026 - Animateurs En CDD ou CDI, cherche: "https://www.facebook.com/search/groups/?q=Job%202026%20Animateurs"}
+- {nom: Les animateurs et animatrices de colonies de vacances, cherche: "https://www.facebook.com/search/groups/?q=animateurs%20colonies%20de%20vacances"}
+bluesky:
+- {compte: francasfede.bsky.social, did: "did:plc:2qmfck7i7hd6bi6k2tv7geo6", fait: "2026-12-10"}
+- {compte: ufcv.bsky.social, did: "did:plc:f5yeoq3zwf3dw4p5n3vruksu", fait: "2026-12-10"}
+- {compte: francas93.bsky.social, did: "did:plc:d2pvh2ozfazsx5zdjyjz4akd", fait: "2026-12-10"}
+- {compte: injep.bsky.social, did: "did:plc:nku7436mbthclrwq2run5fms", fait: "2026-12-10"}
+- {compte: gocolo.bsky.social, did: "did:plc:kwpxch6jn5vepvrvqmajs2mv", fait: "2026-12-10"}
+- {compte: ligueparis.bsky.social, did: "did:plc:5u2i7p7oa7mtwwohjbmjdvyq", fait: "2026-12-10"}
+- {compte: fsgtofficiel.bsky.social, did: "did:plc:374xgr3ggy6c4dq2rbhywfmq"}
+- {compte: usep94.bsky.social, did: "did:plc:zw4xlsoucxmtopouvdhponnv"}
+- {compte: vincentdebourbe.bsky.social, did: "did:plc:hkmezic3dbqnqx6qbi4ilwot"}
+- {compte: jeandavidcemea.bsky.social, did: "did:plc:ped3nihltoxmvs5cnvee74p3"}
+- {compte: charlesrb.bsky.social, did: "did:plc:mxpciovsyv65bjxb56m5c5be"}
+- {compte: usep31.bsky.social, did: "did:plc:qpjap5axytjybqaktom3cxkk"}
