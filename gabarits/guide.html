@@ -14,7 +14,7 @@
     <div><p class="renard-conseil-t">Le conseil du renard</p><p>{{ page.entete.renard }}</p></div>
   </aside>
   {{ morceaux[1] | safe }}{% endif %}
-  {% set pa = (site.partenaires or {}).get(page.entete.partenaire) if page.entete.partenaire else none %}
+  {% set pa = (site.affilies or {}).get(page.entete.partenaire) if page.entete.partenaire else none %}
   {% if pa and pa.url %}
   <aside class="partenaire-carte" aria-label="Offre partenaire">
     <p class="partenaire-tete">{% if pa.logo %}<img class="partenaire-logo" src="{{ statique(pa.logo) }}" alt="{{ pa.nom }}" width="44" height="44" loading="lazy">{% else %}<span class="partenaire-ini" aria-hidden="true">{{ pa.initiale }}</span>{% endif %}<span class="partenaire-titre">{% if pa.surtitre %}<span class="partenaire-sur">{{ pa.surtitre }}</span>{% endif %}{{ pa.sujet }} <em>avec {{ pa.nom }}</em></span><span class="partenaire-etiquette"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>Lien affilié</span></p>
