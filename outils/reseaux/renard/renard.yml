@@ -15,3 +15,12 @@ videos:
       - { haut: Minimum légal en CEE, valeur: "53,79", unite: "€", bas: brut par jour, de: 4.4, a: 8.0 }
       - { haut: Une colo de 14 jours, valeur: "753", unite: "€", bas: "brut, au minimum", de: 9.4, a: 12.2 }
     fin: { titre: Le calcul exact, em: pour votre contrat }
+  - cle: bafa-prix   # prix médians relevés sur 5 886 sessions (blog/combien-coute-le-bafa, 10/12/2026)
+    musique: 158
+    question: { texte: "Le BAFA coûte", fin: "combien ?", de: 0.15, a: 2.9 }
+    cartes:
+      - { haut: Formation générale, valeur: "405", unite: "€", bas: prix médian, de: 3.0, a: 5.75 }
+      - { haut: Approfondissement, valeur: "352", unite: "€", bas: prix médian, de: 5.85, a: 7.9 }
+      - { haut: Aide de la CAF, valeur: "– 200", unite: "€", bas: après la dernière session, de: 8.0, a: 10.3 }
+      - { haut: Reste à payer, valeur: "557", unite: "€", bas: environ, de: 10.4, a: 12.9 }
+    fin: { titre: Comparez les sessions, em: près de chez vous }

@@ -65,3 +65,46 @@
     - [maison, "Horaires, tarifs, inscription"]
   bouton: Publication gratuite
   pied: filrouganim.fr
+
+- cle: 07-taux-encadrement
+  etiquette: Directeurs et organisateurs
+  titre: "Combien d'enfants"
+  titre_fin: "par animateur ?"
+  liste:
+    - [tente, "Colo, centre de loisirs : 1 pour 8 avant 6 ans, 1 pour 12 après"]
+    - [cartable, "Périscolaire : 1 pour 10 avant 6 ans, 1 pour 14 après"]
+    - [coche, "Au moins 50 % de diplômés BAFA"]
+  bouton: Calculez votre équipe
+  pied: filrouganim.fr
+
+- cle: 08-recrutez-l-ete
+  etiquette: Pour les structures
+  titre: "Vos animateurs d'été,"
+  titre_fin: "c'est maintenant."
+  icone: poignee
+  texte: "Votre offre d'emploi est comprise avec votre page, gratuitement. Elle est vue par les jeunes qui passent leur BAFA près de chez vous."
+  bouton: Publiez votre offre
+  pied: filrouganim.fr
+
+- cle: 09-remplir-sejours
+  etiquette: Pour les organisateurs
+  titre: "Ce qui décide"
+  titre_fin: "les familles."
+  liste:
+    - [soleil, "Une journée type, heure par heure"]
+    - [poignee, "Qui encadre, avec quels diplômes"]
+    - [euro, "Les aides acceptées et le reste à payer"]
+    - [enveloppe, "Une réponse dans la journée"]
+  bouton: Les 8 leviers
+  pied: filrouganim.fr
+
+- cle: 10-page-structure
+  etiquette: Pour les structures
+  titre: "Pas de site ?"
+  titre_fin: "Votre page est prête."
+  taille: 86
+  fil_haut: 990
+  telephone: https://filrouganim.fr/recruter/exemple-de-page-structure/
+  puces: [Votre projet, "Séjours et accueils", Offres d'emploi, Structure vérifiée]
+  bouton: Voir l'exemple
+  pied: filrouganim.fr
