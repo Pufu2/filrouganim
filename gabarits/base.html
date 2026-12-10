@@ -94,15 +94,18 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
 {% if page.url != '/compte/' %}
 <footer class="pied ft">
   <div class="cadre ft-in">
+    <div class="ft-lum" aria-hidden="true"><span class="ft-lum-a"></span><span class="ft-lum-b"></span><span class="ft-lum-c"></span></div>
     <div class="ft-hero">
       <div class="ft-haut">
       <div class="ft-brand">
         <a class="ft-brand-logo" href="{{ lien('/') }}" aria-label="Fil Roug'Anim, accueil">{% include "svg/logo-titre.svg" %}</a>
-        <p class="ft-brand-desc">{{ site.accroche }}. Se former, trouver un stage ou un job, recruter : l'animation, sur un seul fil. Gratuit pour les jeunes, sans publicité.</p>
+        {% set mots = site.accroche.split(' ') %}
+        <p class="ft-brand-desc"><span class="ft-accroche">{{ mots[:-3] | join(' ') }} <em>{{ mots[-3:] | join(' ') }}</em>.</span> Se former, trouver un stage ou un job, recruter : l'animation, sur un seul fil. Gratuit pour les jeunes, sans publicité.</p>
         {% if site.reseaux %}<p class="ft-social">{% for r in site.reseaux %}<a href="{{ r.url }}" target="_blank" rel="noopener me" aria-label="Fil Roug'Anim sur {{ r.nom }}" title="{{ r.nom }}">{% include "svg/reseau-" ~ r.icone ~ ".svg" %}</a>{% endfor %}</p>{% endif %}
       </div>
-      {% if site.supabase and site.supabase.url and page.url not in ("/lettre/", "/compte/") %}<div class="ft-lettre">{% import "morceaux.html" as mx with context %}{{ mx.lettre("pied", ("animateurs",), "lettre-pied") }}</div>{% endif %}
+      {% if site.supabase and site.supabase.url and page.url not in ("/lettre/", "/compte/") %}<div class="ft-lettre"><img class="ft-renard" src="{{ statique('illus/renard/conseil.webp') }}" alt="" width="317" height="440" loading="lazy">{% import "morceaux.html" as mx with context %}{{ mx.lettre("pied", ("animateurs",), "lettre-pied") }}</div>{% endif %}
       </div>
+      <svg class="ft-fil" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 14 C 100 2, 200 26, 300 14 S 500 2, 600 14 S 800 26, 900 14 S 1100 2, 1200 14"/></svg>
       <div class="ft-cols">
         <nav class="ft-cat" aria-label="Se former">
           <h2 class="ft-cat-t">Se former</h2>
