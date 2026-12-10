@@ -48,17 +48,27 @@ def preparer(site, etat):
         if avant.get(u) != maintenant[u]:
             changees.append(u)
     etat.mkdir(parents=True, exist_ok=True)
-    avant_f.write_text(json.dumps(maintenant, sort_keys=True))
+    # gardé à part : il ne remplace l'état précédent qu'une fois l'envoi accepté (sinon, on renverra au passage suivant)
+    (etat / "empreintes-nouvelles.json").write_text(json.dumps(maintenant, sort_keys=True))
     (etat / "a-envoyer.json").write_text(json.dumps(changees[:MAX]))
     print(f"IndexNow : {len(maintenant)} pages, {len(changees)} nouvelles ou modifiées depuis le passage précédent.")
+
+
+def valider(etat):
+    nouv = etat / "empreintes-nouvelles.json"
+    if nouv.exists():
+        nouv.replace(etat / "empreintes.json")
 
 
 def envoyer(etat):
     config = yaml.safe_load((RACINE / "config.yml").read_text(encoding="utf-8"))
     cle, base = config.get("indexnow"), config["url"].rstrip("/")
     urls = json.loads((etat / "a-envoyer.json").read_text()) if (etat / "a-envoyer.json").exists() else []
-    if not cle or not urls:
+    if not cle:
+        return
+    if not urls:
         print("IndexNow : rien à envoyer.")
+        valider(etat)
         return
     hote = base.split("://", 1)[1]
     corps = json.dumps({"host": hote, "key": cle, "keyLocation": f"{base}/{cle}.txt", "urlList": urls}).encode()
@@ -67,6 +77,7 @@ def envoyer(etat):
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             print(f"IndexNow : {len(urls)} pages signalées (réponse {r.status}).")
+        valider(etat)
     except urllib.error.HTTPError as e:
         # un refus ne doit pas faire échouer la mise en ligne : on le note seulement
         print(f"IndexNow : refusé ({e.code}) : {e.read().decode(errors='ignore')[:300]}")
