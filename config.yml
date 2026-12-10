@@ -132,6 +132,26 @@ affilies:
       - { icone: statuts, texte: "Statuts et PV d'assemblée générale rédigés" }
       - { icone: signature, texte: "Signature des documents en ligne" }
       - { icone: prefecture, texte: "Démarches faites auprès de l'administration" }
+    public: structures
+    categorie: Création & juridique
+    titre_page: "Créer son association avec LegalPlace : statuts, signature, déclaration"
+    description: "Monter une association loi 1901 pour organiser vos accueils de loisirs ou vos séjours : ce que LegalPlace fait, les étapes, et quand le faire vous-même."
+    chapo: "Vous voulez organiser des accueils de loisirs, des mini-camps ou des séjours sous votre propre structure ? Beaucoup commencent par une association loi 1901. LegalPlace rédige les statuts, fait signer les documents en ligne et dépose le dossier auprès de l'administration."
+    pourquoi:
+      - { icone: temps, titre: "Du temps gagné", texte: "Un questionnaire en ligne au lieu de rédiger seul les statuts et le procès-verbal de l'assemblée constitutive. LegalPlace annonce un quart d'heure de votre côté, puis l'analyse du dossier en moins de 24 heures." }
+      - { icone: statuts, titre: "Des statuts adaptés", texte: "Plutôt qu'un modèle trouvé en ligne : des statuts rédigés pour votre cas (bureau, conseil d'administration, conditions d'adhésion), avec un conseiller joignable par chat et téléphone." }
+      - { icone: signature, titre: "Des signatures à distance", texte: "Les membres fondateurs signent en ligne : pas besoin de les réunir pour parapher chaque page." }
+    etapes:
+      - { titre: "Vous remplissez le questionnaire", texte: "Le nom, l'objet, le siège et les membres du bureau." }
+      - { titre: "Vous signez en ligne", texte: "Les statuts et le procès-verbal d'assemblée générale préparés pour vous." }
+      - { titre: "LegalPlace dépose le dossier", texte: "Il vérifie que le dossier est conforme, puis fait la déclaration auprès de l'administration." }
+      - { titre: "L'association est créée", texte: "L'administration valide en quelques heures à 15 jours selon le département, d'après LegalPlace." }
+    soimeme: "La déclaration d'une association est gratuite quand vous la faites vous-même, en ligne sur service-public.fr, et sa publication au Journal officiel aussi. LegalPlace fait gagner du temps et sécurise la rédaction des statuts : si vous êtes à l'aise avec ces papiers, vous pouvez vous en passer."
+    pour_qui:
+      - "Un groupe d'animateurs qui veut organiser ses propres séjours"
+      - "Des parents ou une commune qui montent un accueil de loisirs associatif"
+      - "Un club sportif ou culturel qui veut ouvrir un accueil de mineurs à côté"
+    suite: ["Déclarer son accueil de mineurs", "/recruter/declarer-son-accueil/"]
     url: "https://creation.legalplace.fr/product/creation-association?utm_source=affilae&utm_medium=partner&utm_campaign=Fil%20Roug%27Anim&ae=1937"
   tiime:
     nom: Tiime
@@ -146,4 +166,22 @@ affilies:
       - { icone: statuts, texte: "Devis et factures illimités, gratuits" }
       - { icone: prefecture, texte: "Plateforme agréée par l'État pour la facturation électronique" }
       - { icone: signature, texte: "Suivi des paiements de vos clients" }
+    public: animateurs
+    categorie: Facturation
+    titre_page: "Facturer gratuitement avec Tiime : devis et factures pour animateurs indépendants"
+    description: "Animateur à votre compte ou intervenant payé sur facture : faire vos devis et factures gratuitement, conformes à la facturation électronique, avec Tiime."
+    chapo: "Animateur à votre compte, intervenant (sport, musique, théâtre, ateliers) ou petite structure en société : vous faites des devis et des factures. Tiime propose un logiciel de facturation gratuit, conforme à la facturation électronique."
+    pourquoi:
+      - { icone: statuts, titre: "Gratuit pour facturer", texte: "Devis, factures, acomptes et avoirs en illimité, sans engagement et sans carte bancaire avec l'offre gratuite, d'après Tiime." }
+      - { icone: prefecture, titre: "Conforme à la réforme", texte: "Tiime est une plateforme agréée par l'État pour envoyer et recevoir les factures électroniques." }
+      - { icone: suivi, titre: "Qui vous doit quoi", texte: "Le suivi des paiements montre les factures réglées et celles à relancer." }
+    etapes:
+      - { titre: "Créez votre compte gratuit", texte: "En ligne, sans carte bancaire." }
+      - { titre: "Enregistrez vos clients et vos prestations", texte: "Une séance, un atelier, une semaine d'intervention : vous facturez ensuite en un clic." }
+      - { titre: "Envoyez vos devis et vos factures", texte: "Et suivez ceux qui ont payé." }
+    soimeme: "Si vous êtes animateur en contrat d'engagement éducatif ou salarié, vous n'en avez pas besoin : c'est la structure qui vous paie, sans facture. Tiime sert quand vous facturez vous-même vos interventions. Les offres payantes (comptabilité complète, travail avec un expert-comptable) ne deviennent utiles que si votre activité grandit."
+    pour_qui:
+      - "Un animateur auto-entrepreneur qui intervient dans plusieurs accueils"
+      - "Un intervenant sportif ou artistique payé sur facture"
+      - "Une petite structure en société (SAS, SARL)"
     url: "https://lb.affilae.com/r/?p=651c0d1e40e2d575f87b3b27&af=1397&lp=https%3A%2F%2Fwww.tiime.fr%2Ffacturation-electronique-2026%3Futm_source%3Dother%26utm_medium%3Daffiliation%26utm_campaign%3DFil%2520Roug'Anim%26ae%3D1397%26program_id%3D651c0d1e40e2d575f87b3b27%26program_name%3DTiime"

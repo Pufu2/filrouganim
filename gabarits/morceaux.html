@@ -617,3 +617,21 @@
   <p class="lettre-retour" role="status" hidden></p>
 </form>
 {% endmacro %}
+
+{# ---- bons plans : partenaires affiliés (config.yml, affilies) ---- #}
+{% macro bp_icone(nom) %}{% if nom == "statuts" %}<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>{% elif nom == "signature" %}<svg viewBox="0 0 24 24"><path d="M4 20h16M15.5 4.5l4 4L9 19l-4.5.5L5 15z"/></svg>{% elif nom == "temps" %}<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{% elif nom == "suivi" %}<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>{% elif nom == "lien" %}<svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>{% else %}<svg viewBox="0 0 24 24"><path d="M3 21h18M4 10h16M12 3l8 5H4zM6 10v8M10 10v8M14 10v8M18 10v8"/></svg>{% endif %}{% endmacro %}
+
+{% macro bp_logo(pa) %}{% if pa.logo %}<img class="partenaire-logo" src="{{ statique(pa.logo) }}" alt="" width="44" height="44" loading="lazy">{% else %}<span class="partenaire-ini" aria-hidden="true">{{ pa.initiale }}</span>{% endif %}{% endmacro %}
+
+{% macro bp_etiquette() %}<span class="partenaire-etiquette">{{ bp_icone("lien") }}Lien affilié</span>{% endmacro %}
+
+{# une carte de partenaire : accueil, page des bons plans, « les autres bons plans » #}
+{% macro bp_carte(pa, cle, lien) %}
+<li class="bp-carte">
+  <p class="bp-tete">{{ bp_logo(pa) }}<span class="bp-nom">{{ pa.nom }}</span>{{ bp_etiquette() }}</p>
+  {% if pa.surtitre %}<p class="partenaire-sur">{{ pa.surtitre }}</p>{% endif %}
+  <h3 class="bp-titre"><a href="{{ lien('/bons-plans/' ~ cle ~ '/') }}">{{ pa.sujet }}</a></h3>
+  <p class="bp-texte">{{ pa.texte }}</p>
+  <p class="bp-actions"><a class="partenaire-bouton bp-bouton" href="{{ pa.url }}" target="_blank" rel="sponsored noopener">{{ pa.bouton }} <span aria-hidden="true">→</span></a><a class="bp-plus" href="{{ lien('/bons-plans/' ~ cle ~ '/') }}">En savoir plus</a></p>
+</li>
+{% endmacro %}

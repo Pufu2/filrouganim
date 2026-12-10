@@ -148,6 +148,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
           <a href="{{ lien('/lexique/') }}">Le lexique de l'animation</a>
           <a href="{{ lien('/se-former/questions-frequentes/') }}">Questions fréquentes</a>
           <a href="{{ lien('/outils/') }}">Outils gratuits</a>
+          {% if site.affilies %}<a href="{{ lien('/bons-plans/') }}">Bons plans partenaires</a>{% endif %}
           <a href="{{ lien('/chiffres/') }}">Les chiffres du site</a>
           <a href="{{ lien('/se-former/sessions/organismes/') }}">Les organismes</a>
         </nav>

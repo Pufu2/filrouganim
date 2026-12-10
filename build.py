@@ -1974,6 +1974,18 @@ class Site:
              "Calculez les dates limites de votre BAFA : stage pratique dans les 18 mois, parcours complet en 30 mois, et les sessions d'approfondissement à temps.", "parcours"),
         ]:
             self.ajouter(url, gab, titre=titre, h1=h1, intro=intro, description=description, outil=outil, fil=[OT, (h1, url)])
+        # ---- bons plans : les partenaires affiliés (config.yml, affilies), une page chacun.
+        # Jamais de formation, d'organisme ni de structure (docs/CHARTE.md) ; chaque lien est signalé « Lien affilié ».
+        affilies = {k: v for k, v in (self.config.get("affilies") or {}).items() if v.get("url")}
+        if affilies:
+            BP = ("Bons plans", "/bons-plans/")
+            self.ajouter("/bons-plans/", "bons-plans.html", titre="Bons plans pour l'animation : les services de nos partenaires",
+                         description="Créer son association, facturer ses interventions, équiper ses activités : les services que Fil Roug'Anim recommande aux structures, aux animateurs et aux parents. Chaque lien affilié est signalé.",
+                         h1="Les bons plans", fil=[BP])
+            for cle, pa in affilies.items():
+                self.ajouter(f"/bons-plans/{cle}/", "bon-plan.html", titre=pa.get("titre_page") or f"{pa['sujet']} avec {pa['nom']}",
+                             description=pa.get("description") or pa.get("texte"), pa=dict(pa, cle=cle),
+                             fil=[BP, (pa["nom"], f"/bons-plans/{cle}/")])
         if (self.config.get("supabase") or {}).get("url"):
             self.ajouter("/alertes/desabonnement/", "desabonnement.html", titre="Arrêter les alertes", indexer=False,
                          h1="Arrêter les alertes du lundi")
