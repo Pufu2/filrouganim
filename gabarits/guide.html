@@ -17,7 +17,7 @@
   {% set pa = (site.partenaires or {}).get(page.entete.partenaire) if page.entete.partenaire else none %}
   {% if pa and pa.url %}
   <aside class="partenaire-carte" aria-label="Offre partenaire">
-    <p class="partenaire-tete"><span class="partenaire-ini" aria-hidden="true">{{ pa.initiale }}</span><span><span class="partenaire-sur">{{ pa.sujet }}</span><b>{{ pa.nom }}</b></span><span class="partenaire-etiquette">Lien affilié</span></p>
+    <p class="partenaire-tete"><span class="partenaire-ini" aria-hidden="true">{{ pa.initiale }}</span><span class="partenaire-titre">{{ pa.sujet }} <em>avec {{ pa.nom }}</em></span><span class="partenaire-etiquette">Lien affilié</span></p>
     <p class="partenaire-texte">{{ pa.texte }}</p>
     <a class="partenaire-bouton" href="{{ pa.url }}" target="_blank" rel="sponsored noopener">{{ pa.bouton }} <span aria-hidden="true">→</span></a>
     <p class="partenaire-note">{{ pa.nom }} verse une commission à Fil Roug'Anim si vous passez par ce lien, sans surcoût pour vous. Le reste du site n'en dépend pas : aucun organisme de formation ni aucune structure ne paie pour y apparaître.</p>
