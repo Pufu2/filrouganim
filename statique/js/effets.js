@@ -7,7 +7,10 @@
     "courbe", "flottement", "renard", "images", "survol", "halo", "inclinaison", "fleches", "zoom", "reflet", "magnetique", "appui", "liens",
     "pulsation", "champs", "faq", "menus", "ecriture", "finitions", "espace-cascade", "espace-indicateur", "espace-progres", "espace-confettis",
     "espace-cloche", "espace-lignes", "espace-sparkline", "espace-messages", "tel-barre", "tel-appui"];
-  var FX = TOUS; // les effets retenus pour le site
+  // les effets retenus pour le site (les 30 recommandés ; les autres restent prêts, à essayer avec ?fx=)
+  var FX = ["transitions", "progression", "entete", "hautdepage", "ancres", "apparition", "soulignement", "compteurs", "courbe", "renard",
+    "images", "survol", "fleches", "zoom", "reflet", "appui", "champs", "faq", "menus", "finitions", "espace-cascade", "espace-indicateur",
+    "espace-progres", "espace-confettis", "espace-cloche", "espace-lignes", "espace-sparkline", "espace-messages", "tel-barre", "tel-appui"];
   var html = document.documentElement;
   var demande = new URLSearchParams(location.search).get("fx");
   try { if (demande) sessionStorage.setItem("fra-fx", demande); else demande = sessionStorage.getItem("fra-fx"); } catch (e) {}
