@@ -4,6 +4,7 @@
 # tutoie son public ; jamais deux fois le même texte, rien qui sonne IA. Remplacer la liste « tiktok ».
 createurs: [petitslutinscreatifs, jadoubicyclette, jeux_enfants_sports, lafamillemoliere, synergiefamily, coulissesdelanimation, education_gouv]
 semaine: 2026-12-07
+recherches_threads: [BAFA, animateur colo, animatrice, centre de loisirs, périscolaire, colonie de vacances, stage BAFA]
 tiktok:
 - id: "7716847039941741857"
   auteur: petitslutinscreatifs
@@ -25,3 +26,25 @@ tiktok:
   auteur: synergiefamily
   sujet: Pourquoi travailler chez Synergie Family
   commentaire: "Ça fait plaisir d'entendre une équipe parler de son travail avec autant d'envie. C'est ce genre de témoignage qui donne envie aux jeunes de se lancer dans l'animation."
+# Threads : 2 réponses le lundi, le mercredi et le vendredi (node outils/reseaux/a_commenter_threads.js pour trouver les posts)
+threads:
+- id: DgsuVpxjmjO
+  auteur: boideux
+  sujet: L'activité du canard en Lego
+  commentaire: "Super idée, merci du partage ! On l'a vue tourner en « chacun construit son canard, puis on compare » : aucun n'est pareil, et ça lance la discussion tout seul."
+- id: DgpAT7skkQA
+  auteur: occitanpixel
+  sujet: Souvenirs de colo et de classe verte
+  commentaire: "Le pull revenu sans son propriétaire, c'est tellement ça 😄 Et la lettre du premier soir, les parents la gardent souvent des années."
+- id: DgrwHpID67J
+  auteur: ucpa
+  sujet: Les Jeux Magwagui en Martinique
+  commentaire: "Bravo pour cette première édition ! Cinq jours d'entraide sur l'eau pour ces jeunes, c'est exactement ce qu'on aime voir dans l'animation."
+- id: Df2glWhiTch
+  auteur: decouvertesm
+  sujet: Un défi couleurs pour les petits
+  commentaire: "Une activité toute simple et tellement efficace ! Les petits adorent ce genre de défi, et on peut la reprendre avec des formes ou des lettres."
+- id: Den60lfAlKl
+  auteur: paulineptie
+  sujet: Premier jour de formation BAFA
+  commentaire: "Bienvenue dans l'animation ! Il n'y a pas d'âge pour le BAFA, et avoir quelques années de plus que le groupe, c'est souvent un vrai atout en stage."

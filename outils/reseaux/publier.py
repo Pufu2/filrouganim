@@ -369,13 +369,18 @@ def exporter_programme(calendrier, journal):
                                         "lien": f"https://www.tiktok.com/@{x['auteur']}/video/{x['id']}",
                                         "commentaire": x["commentaire"], "recherche": False}
                                        for x in (ac or {}).get("tiktok") or []]
+    abonnements["commenter_threads"] = [{"id": str(x["id"]), "nom": "@" + x["auteur"], "sujet": x.get("sujet"),
+                                         "lien": f"https://www.threads.com/@{x['auteur']}/post/{x['id']}",
+                                         "commentaire": x["commentaire"], "recherche": False}
+                                        for x in (ac or {}).get("threads") or []]
     # le message du jour pour un groupe Facebook (groupes.yml), sinon le prochain
     gr = yaml.safe_load((ICI / "groupes.yml").read_text()) if (ICI / "groupes.yml").exists() else {}
     plan = [x for x in (gr or {}).get("plan", []) if str(x.get("date")) >= str(auj) and not x.get("fait")]
     groupe = plan[0] if plan else None
     if groupe:
         groupe = {"date": str(groupe["date"]), "groupe": groupe["groupe"], "url": groupe.get("url"),
-                  "message": groupe["message"], "conseil": groupe.get("conseil")}
+                  "message": groupe["message"], "conseil": groupe.get("conseil"),
+                  "image": ("https://raw.githubusercontent.com/Pufu2/filrouganim/annuaire-inverse/outils/reseaux/" + groupe["image"]) if groupe.get("image") else None}
     (ICI / "programme.json").write_text(json.dumps({"maj": datetime.datetime.now(PARIS).isoformat(timespec="minutes"),
                                                    "posts": posts, "faites": faites, "commentaires_pour_toi": pour_toi,
                                                    "commentaires_repondus": repondus, "abonnements": abonnements,
