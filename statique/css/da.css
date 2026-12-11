@@ -2656,3 +2656,18 @@ main .ob-gt h3 small { font: 500 .95rem "Inter", system-ui, sans-serif !importan
 .ob-pc-bt { margin-top: auto; }
 .ob-pc-chips { margin-bottom: 14px; }
 html.tel-ab .ob-vue, html.tel-ab .ob-fin { display: none !important; }
+
+/* page 404 : la page parente la plus proche */
+main .tete .proche-404, .tete .proche-404 { margin: 18px 0 6px; padding: 14px 18px; border-radius: 16px; background: #fff; color: #4a4d55; max-width: 620px; box-shadow: 0 6px 24px rgba(30,20,40,.08); font-size: 1rem; }
+.tete .proche-404 a { color: #d7263d; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* demande sans structure dans la zone : les pistes, tout de suite */
+.dm-pistes { margin: 18px 0 8px; display: grid; gap: 10px; }
+.dm-pistes-titre { margin: 0 0 2px; font-weight: 700; color: #1f1d22; }
+.dm-piste { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; background: #fff; border: 1px solid rgba(30,20,40,.08); box-shadow: 0 4px 16px rgba(30,20,40,.05); text-decoration: none; color: #1f1d22; transition: transform .2s ease, box-shadow .2s ease; }
+.dm-piste:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(30,20,40,.09); }
+.dm-piste > span:nth-child(2) { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.dm-piste small { color: #6b6264; font-size: .9rem; line-height: 1.4; }
+.dm-piste-n { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #fde8eb; color: #d7263d; font-weight: 700; }
+.dm-piste-f { color: #d7263d; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .dm-piste { transition: none; } .dm-piste:hover { transform: none; } }

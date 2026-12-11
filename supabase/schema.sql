@@ -631,6 +631,9 @@ grant execute on function public.relayer_demandes() to service_role;
 revoke all on public.demandes from anon, authenticated;
 grant select, delete on public.demandes to authenticated;
 grant select, update (notifiees) on public.demandes to service_role;
+-- v60 : la date de l'e-mail de pistes envoyé aux demandes restées sans structure
+alter table public.demandes add column if not exists pistes_le timestamptz;
+grant select, update (notifiees, pistes_le) on public.demandes to service_role;
 grant select (id, nom, email_contact) on public.structures to service_role;
 
 drop policy if exists "mes demandes : lire"            on public.demandes;

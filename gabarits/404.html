@@ -3,4 +3,28 @@
 {% block h1 %}Page introuvable{% endblock %}
 {% block tete_chapo %}<p class="chapo">Bobine a dû emmêler le fil : cette page n'existe pas ou plus. Une session terminée ou une offre pourvue disparaît du site.</p>
 <p class="boutons"><a class="bouton-r" href="{{ lien('/') }}">Revenir à l'accueil <span aria-hidden="true">→</span></a> <a class="bouton-blanc" href="{{ lien('/se-former/sessions/') }}">Voir les sessions à venir</a></p>
+<p class="proche-404" hidden></p>
 <img class="renard renard-perdu" src="{{ statique('illus/renard/perdu.webp') }}" alt="" width="288" height="440">{% endblock %}
+{% block schema %}<script>window.goatcounter = { path: function () { return "/404" + location.pathname; } };</script>{% endblock %}
+{% block scripts %}<script>
+(function () {
+  // l'adresse demandée n'existe pas (session terminée, offre pourvue…) : on cherche la page parente la plus proche
+  var p = document.querySelector(".proche-404"), morceaux = location.pathname.split("/").filter(Boolean);
+  if (!p || morceaux.length < 2 || /404/.test(location.pathname)) return;
+  var essais = [];
+  for (var i = morceaux.length - 1; i >= 1; i--) essais.push("/" + morceaux.slice(0, i).join("/") + "/");
+  (function suivant() {
+    var u = essais.shift();
+    if (!u) return;
+    fetch(u, { method: "GET" }).then(function (r) {
+      if (!r.ok) return suivant();
+      return r.text().then(function (t) {
+        var m = t.match(/<title>([^<]*)<\/title>/), titre = m ? m[1].replace(/\s*\|\s*Fil Roug.Anim\s*$/, "") : u;
+        var d = document.createElement("textarea"); d.innerHTML = titre; titre = d.value;
+        var a = document.createElement("a"); a.href = u; a.textContent = titre;
+        p.textContent = "La page la plus proche : "; p.appendChild(a); p.hidden = false;
+      });
+    }).catch(function () {});
+  })();
+})();
+</script>{% endblock %}

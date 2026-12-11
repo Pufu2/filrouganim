@@ -92,6 +92,7 @@
       <p class="abo-sur">Demande envoyée</p>
       <h2 id="dm-fini-titre"></h2>
       <p id="dm-fini-texte"></p>
+      <div id="dm-pistes" class="dm-pistes" hidden></div>
       <p class="boutons"><a class="bouton-r" href="{{ lien('/compte/') }}">Suivre ma demande dans mon espace <span aria-hidden="true">→</span></a> <a class="bouton-texte" href="{{ lien('/trouver-un-poste/offres/') }}">Voir les offres</a></p>
       <p class="petit">Un profil complet (dates, talents, CV) aide les structures à vous répondre : vous pouvez le remplir depuis votre espace.</p>
     </div>
@@ -130,5 +131,5 @@
 <script type="application/json" id="dm-libelles">{{ {"postes": POSTES_D | map("first") | list, "postes_noms": POSTES_D | map(attribute=1) | list,
   "periodes": PERIODES, "diplomes": DIPLOMES, "experiences": EXPERIENCES,
   "regions": regions | map(attribute="id") | list, "deps_region": regions | map(attribute="deps") | map("map", attribute="code") | map("list") | list,
-  "noms_deps": departements | map(attribute="nom") | list, "deps": departements | map(attribute="code") | list,
+  "noms_deps": departements | map(attribute="nom") | list, "deps": departements | map(attribute="code") | list, "slugs_deps": departements | map(attribute="slug") | list,
   "lien_structures": lien('/trouver-un-poste/structures/')} | tojson }}</script>
