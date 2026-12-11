@@ -1,4 +1,4 @@
-/* ==================================================================================
+/* =========================================================================================
    FIL ROUG'ANIM SUR TÉLÉPHONE
    Cette feuille n'est chargée que sous 700px (media="(max-width: 700px)" dans base.html) : l'ordinateur ne peut pas bouger.
    L'esprit : une application, à la manière d'Airbnb. En haut, la recherche en pilule, les catégories de la partie qui
@@ -2089,7 +2089,7 @@ html.tel-ab.tel-carte .tel-onglets { transform: translateY(calc(100% + 30px)) !i
 .tel-onglets [aria-current] svg { stroke: #d61f35 !important; fill: rgba(214, 31, 53, .14) !important; stroke-width: 2 !important; }
 .tel-onglets [aria-current]::before { display: none !important; }
 .tel-onglet-logo img { height: 30px !important; }
-=======
+
 /* la courbe des chiffres : le dessin, les points et les dates dans la même zone, rien de coupé sur les bords */
 html.tel-cj main .cj-courbe { --cj-g: 26px; --cj-h: 30px; --cj-b: 34px; height: 230px !important; padding: 0 !important; }
 html.tel-cj main .cj-courbe svg { inset: var(--cj-h) var(--cj-g) var(--cj-b) !important; width: calc(100% - 2 * var(--cj-g)) !important; height: calc(100% - var(--cj-h) - var(--cj-b)) !important; }
