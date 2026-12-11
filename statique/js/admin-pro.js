@@ -1627,7 +1627,7 @@
     { k: "facebook", nom: "Facebook", url: "https://www.facebook.com/filrouganim", gerer: ["Meta Business Suite", ADMIN_META], cible: 6, objectif: "+20 abonnés par semaine",
       auto: ["Un post chaque jour à 12h15, du lundi au samedi", "La story du post, en même temps", "Le Reel, 3 jours après le post", "Les réponses aux commentaires"],
       taches: [{ id: "groupe", f: "jour", groupe: true, t: "Poster dans le groupe du jour", pourquoi: "Un message écrit pour ce groupe-là, pas un copier-coller du post : c'est ce qui fait réagir dans les groupes.",
-                 etapes: ["Copiez le message ci-dessous : il est écrit pour ce groupe.", "Ouvrez le groupe en tant que Page Fil Roug'Anim.", "Créez une publication, collez le message et publiez. Revenez répondre aux commentaires dans la journée."],
+                 etapes: ["Copiez le message ci-dessous : il est écrit pour ce groupe.", "Ouvrez le groupe en tant que Page Fil Roug'Anim.", "Créez une publication, collez le message, ajoutez l'image (bouton « Télécharger l'image ») et publiez. Revenez répondre aux commentaires dans la journée."],
                  bouton: "Ouvrir le groupe" },
                { id: "abonnements", f: "jour", abo: true, t: "Suivre des pages du secteur", pourquoi: "Une Page qui ne suit personne fait vide. En suivant les fédérations et les organismes, la Page a un fil d'actualité à partager, et ces pages voient passer Fil Roug'Anim.",
                  etapes: ["En haut à droite de Facebook, passez sur la Page Fil Roug'Anim (cliquez sur votre photo, puis sur la Page).", "Cliquez sur « Ouvrir » à côté d'une page : c'est son adresse officielle.", "Cliquez sur « Suivre » (ou « J'aime »), puis revenez ici et cliquez sur « Abonné » : la page suivante apparaît."] },
@@ -1642,9 +1642,8 @@
     { k: "threads", nom: "Threads", url: "https://www.threads.com/@filrouganim", cible: 6, objectif: "+10 abonnés par semaine",
       auto: ["Un post chaque jour à 12h15, du lundi au samedi", "Les réponses aux commentaires"],
       taches: [{ id: "abonnements", f: "jour", abo: true, t: "S'abonner à des comptes du secteur", pourquoi: "Les comptes qu'on suit regardent souvent qui les suit, et reviennent vers nous. Ce sont aussi eux qui partageront nos posts.", etapes: ["Cliquez sur « Ouvrir » à côté d'un compte : son profil s'ouvre (ou une recherche, si je n'ai pas pu vérifier son adresse exacte).", "Abonnez-vous depuis le compte Fil Roug'Anim, pas depuis votre compte perso.", "Revenez ici et cliquez sur « Abonné » : le compte suivant apparaît."] },
-               { id: "echanges", f: "jour", jours: [1, 3, 5], t: "Participer à 2 conversations", pourquoi: "Sur Threads, on se fait connaître en répondant aux autres, pas seulement en publiant.",
-                 etapes: ["Ouvrez la recherche Threads (le bouton cherche déjà « BAFA » ; essayez aussi « colo » ou « animateur »).", "Choisissez 2 posts récents d'animateurs, de directeurs ou de parents.", "Répondez avec un conseil ou une expérience, en une ou deux phrases. Pas de lien ni de pub."],
-                 lien: "https://www.threads.com/search?q=BAFA", bouton: "Chercher « BAFA »" }] },
+               { id: "echanges", f: "jour", jours: [1, 3, 5], n: 2, abo: true, liste: "commenter_threads", t: "Répondre à 2 posts", pourquoi: "Sur Threads, on se fait connaître en répondant aux autres, pas seulement en publiant.",
+                 etapes: ["Je choisis chaque semaine des posts récents d'animateurs, de parents ou de structures, avec une réponse écrite pour chacun.", "Cliquez sur « Copier le commentaire », puis sur « Ouvrir » : le post s'ouvre. Répondez depuis le compte @filrouganim en collant le texte.", "Revenez ici et cliquez sur « Commenté » : le suivant apparaît."] }] },
     { k: "linkedin", nom: "LinkedIn", url: "https://www.linkedin.com/company/147095019/", gerer: ["Administrer la Page", ADMIN_LI], cible: 6, objectif: "+15 abonnés à la Page par semaine",
       auto: ["Un post chaque jour sur la Page, du lundi au samedi", "Un post par semaine sur votre profil perso, écrit pour l'occasion, avec le lien d'un post de la Page"],
       taches: [{ id: "abonnements", f: "jour", abo: true, t: "S'abonner à des comptes du secteur", pourquoi: "Les comptes qu'on suit regardent souvent qui les suit, et reviennent vers nous. Ce sont aussi eux qui partageront nos posts.", etapes: ["Cliquez sur « Ouvrir » à côté d'une page : c'est son adresse officielle (ou une recherche, si je ne l'ai pas trouvée).", "Cliquez sur « Suivre » avec votre profil perso : sur LinkedIn, une Page ne peut pas suivre d'autres pages, et c'est votre profil qui publie chaque mercredi.", "Revenez ici et cliquez sur « Abonné » : la page suivante apparaît."] },
@@ -1817,6 +1816,15 @@
         gt.firstChild.textContent = "Poster dans « " + G0.groupe + " »";
         if (G0.date > AUJ) gt.lastChild.textContent = "Prévu le " + E.dateFr(G0.date);
         if (G0.conseil) g.appendChild(el("p", "ap-compte-rien", G0.conseil));
+        if (G0.image) {
+          var im = el("div", "ap-copie ap-groupe-img"); var vi = el("img"); vi.src = G0.image; vi.alt = "Image à joindre au message"; vi.loading = "lazy";
+          vi.style.cssText = "display:block;max-width:220px;width:100%;border-radius:12px;margin-bottom:8px"; im.appendChild(vi);
+          var bi = el("button", "ap-lien-b", "Télécharger l'image"); bi.type = "button";
+          bi.addEventListener("click", function () { fetch(G0.image).then(function (r) { return r.blob(); }).then(function (b) {
+            var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = G0.image.split("/").pop(); document.body.appendChild(a); a.click(); a.remove();
+          }).catch(function () { window.open(G0.image, "_blank", "noopener"); }); });
+          im.appendChild(bi); g.appendChild(im);
+        }
       }
       var txt = G0 ? G0.message : texteACopier(t, p);
       if (txt) { var cp = el("div", "ap-copie"); cp.appendChild(el("p", null, txt)); cp.appendChild(boutonCopier(txt, "Copier")); g.appendChild(cp); }

@@ -17,12 +17,11 @@ instagram:
 - {nom: Info Jeunes Auvergne-Rhône-Alpes, compte: infojeunes}
 - {nom: Ministère de l'Éducation nationale, compte: education_gouv}
 threads:
-- {nom: Ceméa France, compte: cemeafrance}
-- {nom: La Ligue de l'enseignement, compte: ligue_enseignement}
+# vérifiés le 11/12 : la plupart des comptes Instagram du secteur n'ont pas de profil Threads
 - {nom: Scouts et Guides de France, compte: scoutsetguidesdefrance}
-- {nom: Les Éclaireuses Éclaireurs de France, compte: eedf_officiel}
-- {nom: Vacances pour tous, compte: vacancespourtous}
-- {nom: Fédération Léo Lagrange, compte: fedeleolagrange}
+- {nom: UCPA, compte: ucpa}
+- {nom: Service Civique, compte: servicecivique}
+- {nom: "Xavier · jeux pour enfants", compte: jeux_enfants_sports}
 tiktok:
 - {nom: Scouts et Guides de France, compte: scoutsetguidesdefrance}
 - {nom: Vacances pour tous, compte: vacancespourtous}
@@ -89,7 +88,7 @@ bluesky:
 - {compte: injep.bsky.social, did: "did:plc:nku7436mbthclrwq2run5fms", fait: "2026-12-10"}
 - {compte: gocolo.bsky.social, did: "did:plc:kwpxch6jn5vepvrvqmajs2mv", fait: "2026-12-10"}
 - {compte: ligueparis.bsky.social, did: "did:plc:5u2i7p7oa7mtwwohjbmjdvyq", fait: "2026-12-10"}
-- {compte: fsgtofficiel.bsky.social, did: "did:plc:374xgr3ggy6c4dq2rbhywfmq"}
+- {compte: fsgtofficiel.bsky.social, did: "did:plc:374xgr3ggy6c4dq2rbhywfmq", fait: "2026-12-11"}
 - {compte: usep94.bsky.social, did: "did:plc:zw4xlsoucxmtopouvdhponnv"}
 - {compte: vincentdebourbe.bsky.social, did: "did:plc:hkmezic3dbqnqx6qbi4ilwot"}
 - {compte: jeandavidcemea.bsky.social, did: "did:plc:ped3nihltoxmvs5cnvee74p3"}
