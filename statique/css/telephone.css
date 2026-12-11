@@ -2101,3 +2101,5 @@ html.tel-cj main .cj-courbe .cj-pt-der b { left: auto !important; right: -6px; t
 html.tel-cj main .cj-courbe .cj-pt:first-of-type b { left: -6px; transform: none; }
 html.tel-cj main .cj-courbe .cj-mois { left: calc(var(--cj-g) + (100% - 2 * var(--cj-g)) * var(--x) / 100) !important; bottom: 10px !important; display: block !important; }
 html.tel-cj main .cj-courbe .cj-mois-der { transform: translateX(-80%) !important; color: #17191d !important; font-weight: 600; }
+/* pas de bouton « revenir en haut de la page » sur le téléphone (on remonte du doigt, ou en touchant le haut de l'écran) */
+.fx-haut { display: none !important; }
