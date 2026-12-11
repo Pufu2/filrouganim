@@ -2110,6 +2110,8 @@ body.en-app .assistant .as-plan-etapes li[data-verrou="1"] span::after { content
 .le-faq summary:hover { color: #a8162a; }
 .le-faq details p { margin: -4px 0 20px; max-width: 680px; color: #3a3d43; font-size: .97rem; line-height: 1.7; }
 .le-faq details a { color: #a8162a; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.le-texte .le-faq-art { margin: 8px 0 26px; padding: 2px 22px; border: 1px solid var(--fs-t); border-radius: 12px; background: #fbfbfa; }
+.le-texte .le-faq-art summary { font-size: 1rem; }
 
 /* le lexique */
 .le-def-t { margin: 6px 0 0 !important; font-size: 1.28rem; line-height: 1.6; color: var(--fs-e); }

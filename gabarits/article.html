@@ -8,7 +8,7 @@
 {% block le_puces %}<li class="fs-puce-fort">{{ cat }}</li>{% if contenu %}<li>{{ contenu | temps_lecture }} min de lecture</li>{% endif %}<li>{% if a.mis_a_jour %}Mis à jour le {{ a.mis_a_jour | date_fr }}{% else %}Publié le {{ a.date | date_fr }}{% endif %}</li>{% endblock %}
 {% block le_texte %}
 <article class="fs-carte le-texte">
-  {% if contenu %}{{ texte_rendu | safe }}{% else %}{% set b = a.bilan %}
+  {% if contenu %}{% set morceaux = texte_rendu.split('<h2 id="sources">', 1) %}{{ morceaux[0] | safe }}{% else %}{% set b = a.bilan %}
   <p>Chaque mois, Fil Roug'Anim fait le point sur les sessions relevées chez les organismes de formation. Voici la photo prise le {{ b.date | date_fr }}.</p>
   <h2 id="sessions">{{ b.total }} sessions à venir</h2>
   <p>Ce jour-là, le site comptait <strong>{{ b.total }} sessions</strong> à venir chez {{ b.organismes }} organismes : {{ b.fg.n }} formations générales du BAFA, {{ b.appro.n }} approfondissements, {{ b.qualif.n }} qualifications, {{ b.bafd.n }} sessions BAFD et {{ b.psc.n }} formations PSC.</p>
@@ -22,6 +22,12 @@
   {% if b.themes %}<h2 id="themes">Les thèmes d'approfondissement les plus proposés</h2>
   <ol>{% for t in b.themes[:6] %}<li><a href="{{ lien('/se-former/sessions/approfondissement/' ~ t.id ~ '/') }}">{{ t.nom }}</a> : {{ t.n }} sessions</li>{% endfor %}</ol>{% endif %}
   {% endif %}
+  {% if a.faq %}<h2 id="questions">Vos questions</h2>
+  <div class="le-faq le-faq-art">
+    {% for q in a.faq %}<details{% if loop.first %} open{% endif %}><summary>{{ q.q }}</summary><p>{{ q.r_rendu }}</p></details>
+    {% endfor %}
+  </div>{% endif %}
+  {% if contenu and morceaux | length > 1 %}<h2 id="sources">{{ morceaux[1] | safe }}{% endif %}
   <p class="le-maj">{{ cat }} · publié le {{ a.date | date_fr }}{% if a.mis_a_jour %}, mis à jour le {{ a.mis_a_jour | date_fr }}{% endif %}. Les chiffres cités sont recalculés chaque nuit à partir des sessions relevées.</p>
 </article>
 {% endblock %}
