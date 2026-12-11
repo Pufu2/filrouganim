@@ -74,22 +74,6 @@
     </div>
 
     {# ---------- la barre des sections, qui suit ---------- #}
-    <nav class="fs-sections" aria-label="Sections de la page">
-      <div class="fs-sections-liens">
-        <a href="#propose">Ce qu'elle propose</a>
-        {% if st.calendrier and premium %}<a href="#annee">L'année</a>{% endif %}
-        {% if st.journee %}<a href="#journee">Une journée</a>{% endif %}
-        <a href="#presentation">Présentation</a>
-        <a href="#equipe">{{ "L'équipe" if premium and (st.accueil_phrase or st.nb_animateurs or st.capacite) else "Vérifiée" }}</a>
-        <a href="#lieux">{{ "Les lieux" if st.centres else "Où" }}</a>
-        <a href="#questions">Questions</a>
-      </div>
-      <div class="fs-sections-boutons">
-        {% if st.maj_le %}<small class="fs-maj">Mise à jour le {{ st.maj_le[:10] | date_fr }}</small>{% endif %}
-        {% if familles %}<a class="fs-btn fs-btn-b" href="{{ lien(demande_url) if not st.exemple else '#familles' }}">Demander une place</a>{% endif %}
-        <a class="fs-btn fs-btn-r" data-stat="clic_candidater" href="{{ lien('/compte/') }}?inscription=1">Postuler</a>
-      </div>
-    </nav>
 
     {# ---------- deux façons de venir ---------- #}
     <section class="fs-s" id="propose" aria-labelledby="t-propose">

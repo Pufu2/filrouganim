@@ -47,7 +47,7 @@
   </div>
 </section>
 {% endblock %}
-{% block scripts %}{{ m.animateurs_scripts(lien) }}<script>
+{% block scripts %}{{ m.animateurs_scripts(lien) }}<script src="{{ statique('js/offres-bureau.js') }}" defer></script><script>
 (function () {
   var f = document.getElementById("filtres-offres"), voile = document.getElementById("of-ff");
   if (!f || !voile) return;
