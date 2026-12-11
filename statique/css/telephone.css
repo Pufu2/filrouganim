@@ -2074,6 +2074,22 @@ html.tel-espace .assistant .cases > label { font-family: "Satoshi", sans-serif !
 .tel-zoom-aide { position: absolute; left: 10px; bottom: 10px; margin: 0; padding: 5px 10px; border-radius: 99px; background: rgba(23, 25, 29, .72); color: #fff; font: 600 11.5px/1.2 "Satoshi", sans-serif; pointer-events: none; transition: opacity .3s; }
 .tel-zoome .tel-zoom-aide, .tel-zoom-aide.tel-cache { opacity: 0; }
 .tel-idf { display: none !important; }
+
+/* ===== la barre du bas du site : flottante, comme celle des espaces (et comme Instagram ou Threads), toujours là — elle ne
+   s'efface plus quand on lit. Les icônes seules ; le nom reste lu par les lecteurs d'écran. ===== */
+:root { --tel-onglets: 78px; }
+.tel-onglets { left: 16px !important; right: 16px !important; bottom: calc(12px + env(safe-area-inset-bottom)) !important; height: 64px !important; padding: 0 8px !important;
+  border: 1.5px solid rgba(23, 25, 29, .1) !important; border-radius: 32px !important; background: rgba(255, 253, 249, .86) !important;
+  -webkit-backdrop-filter: saturate(1.6) blur(16px); backdrop-filter: saturate(1.6) blur(16px); box-shadow: 0 14px 34px -12px rgba(23, 25, 29, .35) !important; }
+html.tel-cache .tel-onglets { transform: none !important; }
+html.tel-ab.tel-carte .tel-onglets { transform: translateY(calc(100% + 30px)) !important; }
+.tel-onglets > a { padding: 0 !important; gap: 0 !important; }
+.tel-onglets > a > span:not(.tel-initiale) { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tel-onglets svg { width: 26px !important; height: 26px !important; stroke: #6c7077; }
+.tel-onglets [aria-current] svg { stroke: #d61f35 !important; fill: rgba(214, 31, 53, .14) !important; stroke-width: 2 !important; }
+.tel-onglets [aria-current]::before { display: none !important; }
+.tel-onglet-logo img { height: 30px !important; }
+
 /* la courbe des chiffres : le dessin, les points et les dates dans la même zone, rien de coupé sur les bords */
 html.tel-cj main .cj-courbe { --cj-g: 26px; --cj-h: 30px; --cj-b: 34px; height: 230px !important; padding: 0 !important; }
 html.tel-cj main .cj-courbe svg { inset: var(--cj-h) var(--cj-g) var(--cj-b) !important; width: calc(100% - 2 * var(--cj-g)) !important; height: calc(100% - var(--cj-h) - var(--cj-b)) !important; }
