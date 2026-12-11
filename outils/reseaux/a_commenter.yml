@@ -1,7 +1,8 @@
 # Commentaires à poster par Pufu2 (TikTok n'a pas d'outil pour commenter automatiquement).
 # Chaque jeudi (production hebdo) : `python3 outils/reseaux/a_commenter.py`, choisir 5 vidéos récentes et utiles,
-# écrire pour chacune un commentaire sincère, précis sur la vidéo, sans lien ni pub, vouvoiement sauf si le créateur
-# tutoie son public ; jamais deux fois le même texte, rien qui sonne IA. Remplacer la liste « tiktok ».
+# écrire pour chacune un commentaire comme le ferait une vraie personne (avis de Pufu2 le 11/12 : les premiers « faisaient trop IA ») :
+# une phrase courte, ton oral, un détail précis de la vidéo, un emoji au plus ; pas de « Merci pour cette vidéo », pas de
+# deux-points ni de phrase qui explique la morale, pas de compliment générique ; sans lien ni pub ; jamais deux fois le même texte. Remplacer la liste « tiktok ».
 createurs: [petitslutinscreatifs, jadoubicyclette, jeux_enfants_sports, lafamillemoliere, synergiefamily, coulissesdelanimation, education_gouv]
 semaine: 2026-12-07
 recherches_threads: [BAFA, animateur colo, animatrice, centre de loisirs, périscolaire, colonie de vacances, stage BAFA]
@@ -9,42 +10,42 @@ tiktok:
 - id: "7716847039941741857"
   auteur: petitslutinscreatifs
   sujet: Hommage aux animateurs
-  commentaire: "Merci pour cette vidéo. On oublie souvent tout ce qu'il y a derrière une journée réussie : la préparation, l'énergie, les imprévus gérés avec le sourire. Les animateurs méritent d'être bien plus reconnus 👏"
+  commentaire: "Tellement vrai 🥹 on voit jamais tout ce qu'il y a derrière une journée"
 - id: "7715835140328475926"
   auteur: jeux_enfants_sports
   sujet: Le jeu Accroche-décroche
-  commentaire: "Le genre de jeu à garder en tête pour les jours où le sac de matériel est vide. Merci pour l'explication étape par étape, c'est très clair même pour un animateur qui débute."
+  commentaire: "Zéro matériel, je garde ça pour les jours de pluie 👌"
 - id: "7714800070205639958"
   auteur: jeux_enfants_sports
   sujet: Le jeu Béret & Math
-  commentaire: "Bonne idée de mélanger le béret et le calcul mental, ils révisent sans s'en rendre compte ! Vous adaptez les calculs pour les plus jeunes ?"
+  commentaire: "Le béret avec du calcul mental j'y avais jamais pensé 😄 ça marche avec les petits aussi ?"
 - id: "7712790851658747175"
   auteur: jadoubicyclette
   sujet: Le rangement de fin de colo
-  commentaire: "Le rangement de fin de séjour, le moment que personne ne voit et que l'équipe de l'année suivante remercie ! Bravo pour le boulot 👏"
+  commentaire: "Le rangement de fin de colo, le vrai dernier défi 😅 bravo l'équipe"
 - id: "7715118799367851303"
   auteur: synergiefamily
   sujet: Pourquoi travailler chez Synergie Family
-  commentaire: "Ça fait plaisir d'entendre une équipe parler de son travail avec autant d'envie. C'est ce genre de témoignage qui donne envie aux jeunes de se lancer dans l'animation."
+  commentaire: "Ça donne envie de bosser avec vous 🙌"
 # Threads : 2 réponses le lundi, le mercredi et le vendredi (node outils/reseaux/a_commenter_threads.js pour trouver les posts)
 threads:
 - id: DgsuVpxjmjO
   auteur: boideux
   sujet: L'activité du canard en Lego
-  commentaire: "Super idée, merci du partage ! On l'a vue tourner en « chacun construit son canard, puis on compare » : aucun n'est pareil, et ça lance la discussion tout seul."
+  commentaire: "Je connaissais pas le coup du canard en lego, je note 😄"
 - id: DgpAT7skkQA
   auteur: occitanpixel
   sujet: Souvenirs de colo et de classe verte
-  commentaire: "Le pull revenu sans son propriétaire, c'est tellement ça 😄 Et la lettre du premier soir, les parents la gardent souvent des années."
+  commentaire: "Le pull sans propriétaire 😂 il y en a toujours un à la fin"
 - id: DgrwHpID67J
   auteur: ucpa
   sujet: Les Jeux Magwagui en Martinique
-  commentaire: "Bravo pour cette première édition ! Cinq jours d'entraide sur l'eau pour ces jeunes, c'est exactement ce qu'on aime voir dans l'animation."
+  commentaire: "Super projet 👏 la yole ronde ça devait être un sacré moment"
 - id: Df2glWhiTch
   auteur: decouvertesm
   sujet: Un défi couleurs pour les petits
-  commentaire: "Une activité toute simple et tellement efficace ! Les petits adorent ce genre de défi, et on peut la reprendre avec des formes ou des lettres."
+  commentaire: "Tout simple et ça marche à chaque fois, merci pour l'idée"
 - id: Den60lfAlKl
   auteur: paulineptie
   sujet: Premier jour de formation BAFA
-  commentaire: "Bienvenue dans l'animation ! Il n'y a pas d'âge pour le BAFA, et avoir quelques années de plus que le groupe, c'est souvent un vrai atout en stage."
+  commentaire: "22 ans c'est très bien pour le BAFA 😉 bonne suite !"
