@@ -1,0 +1,26 @@
+# Le renard, mascotte des réseaux Fil Roug'Anim (assumé : mention « voix générée par IA » sur chaque vidéo,
+# étiquette « contenu IA » cochée quand le réseau la propose).
+# Personnage de référence (Canva, média) : MAHdEiPpIik — casquette rouge, foulard rouge, sac à dos noir à sangles rouges,
+# sifflet argent sur cordon rouge. Toujours le passer en référence « presenter » (subject_kind fictional).
+# Génération (Canva create-video) : guide « generic », moteur h3max, style 3d-render, 9:16, 15 s, 768p,
+#   audio on-camera, français, voix d'homme jeune chaleureuse et enjouée, music: none (la musique est ajoutée ici).
+#   Décor : prairie de colo, tentes crème, guirlande de fanions rouges et blancs, lumière chaude de fin d'après-midi.
+#   Au plus 40 mots, 3 mots/s, dernière réplique finie 3 s avant la fin (clin d'œil / pouce levé).
+# Habillage : python3 outils/reseaux/renard/montage.py <clé> (temps en secondes dans la vidéo brute).
+videos:
+  - cle: salaire-cee
+    musique: 158
+    question: { texte: "Vous êtes payé", fin: "combien ?", de: 0.15, a: 2.95 }
+    cartes:
+      - { haut: Minimum légal en CEE, valeur: "53,79", unite: "€", bas: brut par jour, de: 4.4, a: 8.0 }
+      - { haut: Une colo de 14 jours, valeur: "753", unite: "€", bas: "brut, au minimum", de: 9.4, a: 12.2 }
+    fin: { titre: Le calcul exact, em: pour votre contrat }
+  - cle: bafa-prix   # prix médians relevés sur 5 886 sessions (blog/combien-coute-le-bafa, 10/12/2026)
+    musique: 158
+    question: { texte: "Le BAFA coûte", fin: "combien ?", de: 0.15, a: 2.9 }
+    cartes:
+      - { haut: Formation générale, valeur: "405", unite: "€", bas: prix médian, de: 3.0, a: 5.75 }
+      - { haut: Approfondissement, valeur: "352", unite: "€", bas: prix médian, de: 5.85, a: 7.9 }
+      - { haut: Aide de la CAF, valeur: "– 200", unite: "€", bas: après la dernière session, de: 8.0, a: 10.3 }
+      - { haut: Reste à payer, valeur: "557", unite: "€", bas: environ, de: 10.4, a: 12.9 }
+    fin: { titre: Comparez les sessions, em: près de chez vous }

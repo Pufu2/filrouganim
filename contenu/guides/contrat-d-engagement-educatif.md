@@ -2,10 +2,11 @@
 partie: trouver-un-poste
 titre: "Le contrat d'engagement éducatif (CEE) : salaire, repos, durée"
 court: Le contrat d'engagement éducatif
-resume: "Le contrat des animateurs de colo et de centre de loisirs : 52,93 € brut par jour minimum."
-description: "Le contrat d'engagement éducatif (CEE) en 2026 : au moins 52,93 € brut par jour, 80 jours au plus sur 12 mois, repos de 24 heures par semaine et de 11 heures par jour. Ce qu'il faut vérifier avant de signer."
+resume: "Le contrat des animateurs de colo et de centre de loisirs : 53,79 € brut par jour minimum."
+description: "Le contrat d'engagement éducatif (CEE) en 2026 : au moins 53,79 € brut par jour, 80 jours au plus sur 12 mois, repos de 24 heures par semaine et de 11 heures par jour. Ce qu'il faut vérifier avant de signer."
 ordre: 4
-mis_a_jour: 2026-10-25
+mis_a_jour: 2026-12-05
+renard: "Lisez votre contrat avant le départ : le salaire, les jours travaillés, les jours de repos. Et gardez-en une copie."
 ---
 
 Pour un stage pratique BAFA ou un job de colo, vous signerez souvent un **contrat d'engagement éducatif** (CEE). C'est un contrat de travail particulier, prévu pour l'animation **occasionnelle** en accueil collectif de mineurs. Il s'écarte du droit du travail habituel sur le temps de travail, le repos et la rémunération : voici ce qu'il faut savoir.
@@ -18,7 +19,7 @@ Les animateurs, les directeurs et les éducateurs qui travaillent **de façon oc
 
 | | |
 |---|---|
-| Salaire minimum | **52,93 € brut par jour** |
+| Salaire minimum | **53,79 € brut par jour** |
 | Durée maximale | **80 jours** sur 12 mois consécutifs, en additionnant tous vos contrats CEE |
 | Temps de travail | 48 heures par semaine au plus, en moyenne sur 6 mois |
 | Repos hebdomadaire | 24 heures consécutives au moins par période de 7 jours |

@@ -1,0 +1,91 @@
+# Bilan du mois, écrit par build.py --bilan (relevé de nuit) : ne pas modifier à la main.
+date: '2026-12-01'
+total: 5724
+organismes: 164
+fg:
+  n: 1620
+  med: 405
+  min: 305
+  max: 777
+appro:
+  n: 2104
+  med: 352
+  min: 170
+  max: 770
+qualif:
+  n: 107
+  med: 495
+  min: 50
+  max: 785
+bafd:
+  n: 308
+  med: 542
+  min: 370
+  max: 870
+psc:
+  n: 1365
+  med: 60
+  min: 40
+  max: 650
+deps_plus_fournis:
+- nom: Nord
+  slug: nord
+  n: 121
+- nom: Paris
+  slug: paris
+  n: 107
+- nom: Gironde
+  slug: gironde
+  n: 58
+- nom: Seine-Maritime
+  slug: seine-maritime
+  n: 57
+- nom: Haute-Garonne
+  slug: haute-garonne
+  n: 47
+themes:
+- nom: Jeux et grands jeux
+  id: jeux
+  n: 554
+- nom: Activités manuelles et créativité
+  id: activites-manuelles
+  n: 220
+- nom: Handicap et accueil inclusif
+  id: handicap
+  n: 209
+- nom: Petite enfance
+  id: petite-enfance
+  n: 197
+- nom: Séjours de vacances
+  id: sejours
+  n: 180
+- nom: Spectacle, expression et musique
+  id: expression-spectacle
+  n: 155
+- nom: Nature, mer et plein air
+  id: nature-plein-air
+  n: 149
+- nom: Sport et activités physiques
+  id: sport
+  n: 145
+- nom: Accueil de loisirs et périscolaire
+  id: accueil-de-loisirs
+  n: 142
+- nom: Multi activités
+  id: multi-activites
+  n: 101
+- nom: Les 6-12 ans
+  id: 6-12-ans
+  n: 94
+- nom: Assistant sanitaire
+  id: assistant-sanitaire
+  n: 92
+- nom: Préados et ados
+  id: ados
+  n: 62
+- nom: Gestion des conflits
+  id: conflits
+  n: 33
+- nom: Numérique, médias et sciences
+  id: numerique
+  n: 29

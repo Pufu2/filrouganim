@@ -1,0 +1,69 @@
+# Vidéos animées (Reels Instagram/Facebook, Shorts YouTube). Rendu : python3 outils/reseaux/motion/video.py <clé>
+# Règles : accroche lisible dès la 1re image, 10 à 15 s en tout, une idée par scène, appel à l'action à la fin.
+# Vouvoiement, chiffres vérifiés (source dans le commentaire).
+
+# salaire-cee : passée en vidéo du renard (outils/reseaux/renard/renard.yml)
+
+- cle: 03-ete-des-l-hiver
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Organisateurs de colos, titre: "Vos colos d'été", fin: se remplissent en hiver. }
+    - { type: liste, duree: 4.2, titre: "Ce que les familles", fin: regardent en premier, items: ["Les dates et l'âge", "Le prix, et les aides acceptées", "Une journée type", "Qui encadre"] }
+    - { type: phrase, duree: 2.5, titre: "Pass Colo, VACAF, CE :", fin: "c'est maintenant qu'elles comparent." }
+    - { type: fin, duree: 2.4, texte: "Publiez vos séjours d'été, gratuitement" }
+
+- cle: 04-ce-qui-reste-chez-vous
+  scenes:
+    - { type: titre, duree: 2.4, pastille: Pour les structures, titre: "Publier vos séjours", fin: sans rien lâcher. }
+    - { type: liste, duree: 4.2, titre: "Ce qui reste", fin: chez vous, items: ["L'inscription et le paiement", "Vos tarifs : 0 commission", "Vos familles, jamais revendues", "Votre liberté : sans engagement"] }
+    - { type: phrase, duree: 2.4, titre: "Chaque structure", fin: "est vérifiée à la main." }
+    - { type: fin, duree: 2.4, texte: "Publication gratuite sur" }
+
+- cle: 05-la-fiche-sejour
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Pour les organisateurs, titre: "Une fiche séjour", fin: qui donne envie. }
+    - { type: liste, duree: 4.2, titre: "Ce que voit", fin: la famille, items: ["Photos et programme", "Départs et transport", "Prix et reste à payer", "« Demander une place »"] }
+    - { type: phrase, duree: 2.5, titre: "Vous recevez la demande", fin: "avec l'âge et les aides.", note: "Par e-mail, avec des réponses toutes prêtes." }
+    - { type: fin, duree: 2.4, texte: "Voir l'exemple de fiche sur" }
+
+- cle: 06-mairies
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Mairies, titre: "Les nouveaux parents", fin: cherchent votre mercredi. }
+    - { type: liste, duree: 3.8, titre: "Sur une seule", fin: fiche, items: ["Horaires et tarifs", "Comment inscrire", "Périscolaire matin, midi, soir"] }
+    - { type: phrase, duree: 2.5, titre: "Et une offre d'emploi", fin: "pour vos animateurs, comprise." }
+    - { type: fin, duree: 2.4, texte: "Publication gratuite sur" }
+
+- cle: 02-on-publie-pour-vous
+  scenes:
+    - { type: titre, duree: 2.5, pastille: "Pas le temps ?", titre: "On publie votre séjour", fin: à votre place. }
+    - { type: liste, duree: 3.8, titre: "Comment", fin: ça marche, items: ["Vous envoyez votre brochure", "On met le séjour en ligne", "Vous relisez, c'est tout"] }
+    - { type: phrase, duree: 2.3, titre: "C'est gratuit.", fin: "Sans engagement." }
+    - { type: fin, duree: 2.4, texte: "Écrivez-nous : contact@filrouganim.fr", lien: filrouganim.fr }
+
+# 07 : taux d'encadrement (contenu/blog/taux-d-encadrement-les-regles.md, art. R227-15 et R227-16 du CASF)
+- cle: 07-taux-encadrement
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Directeurs et organisateurs, titre: "Combien d'enfants", fin: "par animateur ?" }
+    - { type: liste, duree: 4.2, titre: "Les taux", fin: à retenir, items: ["Colo, loisirs : 1 pour 8 avant 6 ans", "1 pour 12 à partir de 6 ans", "Périscolaire : 1 pour 10, puis 1 pour 14"] }
+    - { type: phrase, duree: 2.5, titre: "Au moins 50 %", fin: "de diplômés BAFA.", note: "Au plus 20 % sans qualification." }
+    - { type: fin, duree: 2.4, texte: "Calculez votre équipe, gratuitement, sur" }
+
+- cle: 08-recrutez-l-ete
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Pour les structures, titre: "Vos animateurs d'été,", fin: c'est maintenant. }
+    - { type: liste, duree: 3.8, titre: "Votre offre", fin: d'emploi, items: ["Comprise avec votre page", "Gratuite, sans commission", "Vue par les jeunes en BAFA près de chez vous"] }
+    - { type: phrase, duree: 2.5, titre: "Les meilleurs profils", fin: "signent dès l'hiver." }
+    - { type: fin, duree: 2.4, texte: "Publiez votre offre sur" }
+
+- cle: 09-remplir-sejours
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Pour les organisateurs, titre: "Ce qui décide", fin: les familles. }
+    - { type: liste, duree: 4.4, titre: "Avant le", fin: programme, items: ["Une journée type, heure par heure", "Qui encadre, avec quels diplômes", "Les aides acceptées", "Une réponse dans la journée"] }
+    - { type: phrase, duree: 2.4, titre: "8 leviers", fin: "pour remplir vos séjours." }
+    - { type: fin, duree: 2.4, texte: "Le guide complet, gratuit, sur" }
+
+- cle: 10-page-structure
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Pour les structures, titre: "Pas de site ?", fin: "Votre page est prête." }
+    - { type: liste, duree: 4.0, titre: "Sur votre", fin: page, items: ["Votre projet", "Vos séjours et accueils", "Vos offres d'emploi", "Le badge « vérifiée »"] }
+    - { type: phrase, duree: 2.4, titre: "Gratuite,", fin: "vérifiée sous 2 jours." }
+    - { type: fin, duree: 2.4, texte: "Voir l'exemple sur" }

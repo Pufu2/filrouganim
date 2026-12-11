@@ -7,6 +7,9 @@ description: >-
   et prix, avec le lien vers chaque organisme. Gratuit, sans inscription.
 
 url: https://filrouganim.fr
+# IndexNow : prévient Bing (donc Copilot, DuckDuckGo, Ecosia…) des pages modifiées à chaque mise en ligne.
+# La clé est publique par nature : le même texte est servi à /<clé>.txt (statique/).
+indexnow: 18bd9a0f01103e0fef7541394b573070
 # Domaine acheté chez OVHcloud le 24 octobre 2026. Le fichier CNAME est créé à la fabrication.
 nom_de_domaine: filrouganim.fr
 chemin_de_base: ""
@@ -21,6 +24,20 @@ search_console: "sc-domain:filrouganim.fr"
 
 # Adresse de contact affichée sur le site. En attendant une adresse @filrouganim.fr : celle de Jeuphorie.
 email: contact@filrouganim.fr
+
+# Réseaux sociaux (icônes du pied de page et « sameAs » de la page d'accueil pour Google).
+# LinkedIn : à ajouter quand la page entreprise existera (icone: linkedin).
+reseaux:
+  - { nom: Instagram, icone: instagram, url: "https://www.instagram.com/filrouganim/" }
+  - { nom: Facebook, icone: facebook, url: "https://www.facebook.com/filrouganim" }
+  - { nom: LinkedIn, icone: linkedin, url: "https://www.linkedin.com/company/147095019/" }
+  - { nom: YouTube, icone: youtube, url: "https://www.youtube.com/@filrouganim" }
+  - { nom: Pinterest, icone: pinterest, url: "https://www.pinterest.com/filrouganim/" }
+  - { nom: Threads, icone: threads, url: "https://www.threads.com/@filrouganim" }
+  - { nom: TikTok, icone: tiktok, url: "https://www.tiktok.com/@filrouganim" }
+  - { nom: Telegram, icone: telegram, url: "https://t.me/filrouganim" }
+  - { nom: Bluesky, icone: bluesky, url: "https://bsky.app/profile/filrouganim.bsky.social" }
+  - { nom: X, icone: x, url: "https://x.com/filrouganim" }
 
 # Lien vers Jeuphorie (encart discret sur les guides et les pages de sessions)
 jeuphorie:
@@ -97,3 +114,74 @@ comptes_ouverts: true
 email_alertes: alertes@filrouganim.fr
 # Adresse d'envoi des e-mails de connexion (outils/configurer_emails.py), sur le domaine authentifié dans Brevo.
 email_connexion: connexion@filrouganim.fr
+
+# Partenaires affiliés (Affilae) : un encadré « Lien affilié » sur les pages qui les citent (front matter
+# partenaire: <clé>). Règle : jamais sur les formations, les organismes ni les structures (docs/CHARTE.md).
+# Sans url, l'encadré ne s'affiche pas.
+affilies:
+  legalplace:
+    nom: LegalPlace
+    initiale: L
+    surtitre: Le bon plan des structures
+    sujet: Créer son association
+    texte: "Vous n'avez pas encore de structure pour organiser vos accueils ? LegalPlace prépare en ligne les statuts et la déclaration de votre association en préfecture."
+    bouton: Créer mon association
+    logo: illus/partenaires/legalplace.svg
+    # ce que LegalPlace inclut, d'après sa page « Création d'association » (vérifiée le 10/12/2026)
+    points:
+      - { icone: statuts, texte: "Statuts et PV d'assemblée générale rédigés" }
+      - { icone: signature, texte: "Signature des documents en ligne" }
+      - { icone: prefecture, texte: "Démarches faites auprès de l'administration" }
+    public: structures
+    categorie: Création & juridique
+    titre_page: "Créer son association avec LegalPlace : statuts, signature, déclaration"
+    description: "Monter une association loi 1901 pour organiser vos accueils de loisirs ou vos séjours : ce que LegalPlace fait, les étapes, et quand le faire vous-même."
+    chapo: "Vous voulez organiser des accueils de loisirs, des mini-camps ou des séjours sous votre propre structure ? Beaucoup commencent par une association loi 1901. LegalPlace rédige les statuts, fait signer les documents en ligne et dépose le dossier auprès de l'administration."
+    pourquoi:
+      - { icone: temps, titre: "Du temps gagné", texte: "Un questionnaire en ligne au lieu de rédiger seul les statuts et le procès-verbal de l'assemblée constitutive. LegalPlace annonce un quart d'heure de votre côté, puis l'analyse du dossier en moins de 24 heures." }
+      - { icone: statuts, titre: "Des statuts adaptés", texte: "Plutôt qu'un modèle trouvé en ligne : des statuts rédigés pour votre cas (bureau, conseil d'administration, conditions d'adhésion), avec un conseiller joignable par chat et téléphone." }
+      - { icone: signature, titre: "Des signatures à distance", texte: "Les membres fondateurs signent en ligne : pas besoin de les réunir pour parapher chaque page." }
+    etapes:
+      - { titre: "Vous remplissez le questionnaire", texte: "Le nom, l'objet, le siège et les membres du bureau." }
+      - { titre: "Vous signez en ligne", texte: "Les statuts et le procès-verbal d'assemblée générale préparés pour vous." }
+      - { titre: "LegalPlace dépose le dossier", texte: "Il vérifie que le dossier est conforme, puis fait la déclaration auprès de l'administration." }
+      - { titre: "L'association est créée", texte: "L'administration valide en quelques heures à 15 jours selon le département, d'après LegalPlace." }
+    soimeme: "Avant de remplir le questionnaire, mettez-vous d'accord entre membres fondateurs sur l'objet de l'association et sur le bureau. Écrivez dans l'objet que l'association organise des accueils collectifs de mineurs (accueils de loisirs, séjours de vacances) : vous n'aurez pas à modifier vos statuts plus tard pour lancer vos accueils."
+    pour_qui:
+      - "Un groupe d'animateurs qui veut organiser ses propres séjours"
+      - "Des parents ou une commune qui montent un accueil de loisirs associatif"
+      - "Un club sportif ou culturel qui veut ouvrir un accueil de mineurs à côté"
+    suite: ["Déclarer son accueil de mineurs", "/recruter/declarer-son-accueil/"]
+    url: "https://creation.legalplace.fr/product/creation-association?utm_source=affilae&utm_medium=partner&utm_campaign=Fil%20Roug%27Anim&ae=1937"
+  tiime:
+    nom: Tiime
+    initiale: T
+    surtitre: Le bon plan des indépendants
+    sujet: Facturer gratuitement
+    texte: "Animateur à votre compte, intervenant ou petite structure en société ? Tiime crée vos devis et vos factures gratuitement, conformes à la facturation électronique."
+    bouton: Être prêt pour la facturation électronique
+    logo: illus/partenaires/tiime.webp
+    # d'après sa page « Facturation électronique » (vérifiée le 10/12/2026)
+    points:
+      - { icone: statuts, texte: "Devis et factures illimités, gratuits" }
+      - { icone: prefecture, texte: "Plateforme agréée par l'État pour la facturation électronique" }
+      - { icone: signature, texte: "Suivi des paiements de vos clients" }
+    public: animateurs
+    categorie: Facturation
+    titre_page: "Facturer gratuitement avec Tiime : devis et factures pour animateurs indépendants"
+    description: "Animateur à votre compte ou intervenant payé sur facture : faire vos devis et factures gratuitement, conformes à la facturation électronique, avec Tiime."
+    chapo: "Animateur à votre compte, intervenant (sport, musique, théâtre, ateliers) ou petite structure en société : vous faites des devis et des factures. Tiime propose un logiciel de facturation gratuit, conforme à la facturation électronique."
+    pourquoi:
+      - { icone: statuts, titre: "Gratuit pour facturer", texte: "Devis, factures, acomptes et avoirs en illimité, sans engagement et sans carte bancaire avec l'offre gratuite, d'après Tiime." }
+      - { icone: prefecture, titre: "Conforme à la réforme", texte: "Tiime est une plateforme agréée par l'État pour envoyer et recevoir les factures électroniques." }
+      - { icone: suivi, titre: "Qui vous doit quoi", texte: "Le suivi des paiements montre les factures réglées et celles à relancer." }
+    etapes:
+      - { titre: "Créez votre compte gratuit", texte: "En ligne, sans carte bancaire." }
+      - { titre: "Enregistrez vos clients et vos prestations", texte: "Une séance, un atelier, une semaine d'intervention : vous facturez ensuite en un clic." }
+      - { titre: "Envoyez vos devis et vos factures", texte: "Et suivez ceux qui ont payé." }
+    soimeme: "Si vous êtes animateur en contrat d'engagement éducatif ou salarié, vous n'en avez pas besoin : c'est la structure qui vous paie, sans facture. Tiime sert quand vous facturez vous-même vos interventions : commencez par l'offre gratuite, et passez à une offre plus complète (comptabilité, compte pro) si votre activité grandit."
+    pour_qui:
+      - "Un animateur auto-entrepreneur qui intervient dans plusieurs accueils"
+      - "Un intervenant sportif ou artistique payé sur facture"
+      - "Une petite structure en société (SAS, SARL)"
+    url: "https://lb.affilae.com/r/?p=651c0d1e40e2d575f87b3b27&af=1397&lp=https%3A%2F%2Fwww.tiime.fr%2Ffacturation-electronique-2026%3Futm_source%3Dother%26utm_medium%3Daffiliation%26utm_campaign%3DFil%2520Roug'Anim%26ae%3D1397%26program_id%3D651c0d1e40e2d575f87b3b27%26program_name%3DTiime"

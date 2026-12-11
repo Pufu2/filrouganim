@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=block" rel="stylesheet">
+<style>
+@font-face { font-family: Satoshi; font-weight: 700; src: url({{ racine }}/statique/polices/satoshi-700.woff2); }
+@font-face { font-family: Satoshi; font-weight: 500; src: url({{ racine }}/statique/polices/satoshi-500.woff2); }
+body{margin:0;width:1080px;height:1890px;background:transparent;font-family:Satoshi,sans-serif;position:relative;overflow:hidden;color:#17191d}
+.c{display:none;position:absolute;inset:0}
+.verre{position:absolute;background:rgba(255,255,255,.62);border:2px solid rgba(255,255,255,.9);box-shadow:0 2px 4px rgba(0,0,0,.04),0 40px 80px -40px rgba(120,40,40,.55)}
+.masque .verre{background:#fff;border-color:#fff;box-shadow:none}
+.masque .verre *{visibility:hidden}
+.q{left:50%;transform:translateX(-50%);top:150px;border-radius:999px;padding:26px 58px;white-space:nowrap;font-family:Fraunces,serif;font-weight:600;font-size:70px;letter-spacing:-.02em}
+em{font-style:italic;color:#d61f35}
+.carte{left:50%;transform:translateX(-50%);bottom:140px;border-radius:56px;padding:38px 70px 40px;text-align:center;white-space:nowrap}
+.carte .h{font-weight:700;font-size:40px;color:#4a4e56;letter-spacing:.01em}
+.carte b{display:block;font-family:Fraunces,serif;font-weight:600;font-size:170px;line-height:1.02;letter-spacing:-.03em}
+.carte b em{font-size:.62em;font-style:normal;font-family:Satoshi,sans-serif;font-weight:700;margin-left:6px}
+.carte .s{font-weight:500;font-size:40px;color:#4a4e56}
+/* fin */
+.fin{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.fond{position:absolute;inset:-60px;background:url({{ dernier }}) center/cover;filter:blur(38px) saturate(1.1)}
+.voile{position:absolute;inset:0;background:rgba(246,244,239,.6)}
+.lum{position:absolute;border-radius:50%;filter:blur(40px)}
+.la{width:900px;height:900px;top:-300px;left:-260px;background:radial-gradient(circle,rgba(214,31,53,.42),transparent 65%)}
+.lb{width:860px;height:860px;top:-200px;right:-300px;background:radial-gradient(circle,rgba(238,138,47,.45),transparent 65%)}
+.lc{width:760px;height:760px;bottom:-160px;left:20%;background:radial-gradient(circle,rgba(240,120,160,.32),transparent 65%)}
+.fc{position:relative;border-radius:64px;padding:70px 80px 76px;width:820px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center}
+.fc img{width:210px;height:210px;padding:24px;border-radius:50%;background:#fff;box-shadow:0 24px 50px -26px rgba(23,25,29,.45);margin-bottom:46px}
+.fc h2{margin:0;font-family:Fraunces,serif;font-weight:600;font-size:76px;line-height:1.08;letter-spacing:-.025em}
+.fc .l{margin-top:40px;background:#d61f35;color:#fff;font-weight:700;font-size:56px;padding:24px 56px;border-radius:999px;box-shadow:0 18px 36px -16px rgba(214,31,53,.8)}
+.ia{position:absolute;bottom:70px;left:0;right:0;font-size:30px;color:#6b6f77;font-weight:500}
+</style></head><body>
+<div class="c" id="q"><div class="verre q">{{ question.texte }}{% if question.fin %} <em>{{ question.fin }}</em>{% endif %}</div></div>
+{% for c in cartes %}<div class="c" id="c{{ loop.index0 }}"><div class="verre carte"><div class="h">{{ c.haut|upper }}</div><b>{{ c.valeur }}{% if c.unite %} <em>{{ c.unite }}</em>{% endif %}</b>{% if c.bas %}<div class="s">{{ c.bas }}</div>{% endif %}</div></div>
+{% endfor %}<div class="c fin" id="f"><div class="fond"></div><div class="voile"></div><span class="lum la"></span><span class="lum lb"></span><span class="lum lc"></span>
+<div class="verre fc" style="position:relative"><img src="{{ racine }}/statique/icone-512.png"><h2>{{ fin.titre }}{% if fin.em %} <em>{{ fin.em }}</em>{% endif %}</h2><div class="l">{{ fin.lien or "filrouganim.fr" }}</div></div>
+<p class="ia">Renard animé, voix générée par IA</p></div>
+</body></html>

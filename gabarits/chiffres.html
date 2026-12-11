@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% import "morceaux.html" as m with context %}
 {# La page des chiffres, bâtie comme jasonmarinho.com/chiffres (mêmes parties, même ordre, mêmes mesures), aux couleurs du site :
-   1. le haut foncé : le multiplicateur depuis le premier mois mesuré, la courbe des affichages Google, quatre cartes ;
+   1. le haut (clair, comme le reste du site) : le multiplicateur depuis le premier mois mesuré, la courbe des affichages Google, quatre cartes ;
    2. les demandes des animateurs (annuaire inversé et candidatures), en direct, sans rien sur la personne ;
    3. votre ville sur Google : les villes en première page, formation par formation, avec la place dans les résultats ;
    4. l'encart pour rejoindre l'annuaire. #}
@@ -21,19 +21,20 @@
         <p class="cj-chapo">Ce que filrouganim.fr reçoit vraiment de Google et des animateurs, mis à jour chaque jour. Données de Google Search Console et notre propre mesure des visites : rien d'arrondi, rien de caché.</p>
       </div>
       {% if cp.multi %}
-      <div class="cj-multi"><p class="cj-x"><span>×</span>{{ cp.multi.x }}</p><p class="cj-x-t">d'affichages dans Google {{ "la semaine du " ~ cp.multi.fin ~ " que celle du " ~ cp.multi.debut ~ ", la première semaine mesurée" if cp.multi.unite == "semaine" else "en " ~ cp.multi.fin ~ " qu'en " ~ cp.multi.debut ~ ", le premier mois mesuré" }}</p></div>
+      <div class="cj-multi"><p class="cj-x"><span>×</span>{{ cp.multi.x }}</p><p class="cj-x-t">d'affichages dans Google {{ "sur la dernière semaine (jusqu'au " ~ cp.multi.fin ~ ") que sur la première mesurée (jusqu'au " ~ cp.multi.debut ~ ")" if cp.multi.unite == "semaine" else ("sur les 28 derniers jours (jusqu'au " ~ cp.multi.fin ~ ") que sur les 28 premiers mesurés (jusqu'au " ~ cp.multi.debut ~ ")" if cp.multi.unite == "28j" else "en " ~ cp.multi.fin ~ " qu'en " ~ cp.multi.debut ~ ", le premier mois mesuré") }}</p></div>
       {% elif a.impressions_28j %}
       <div class="cj-multi"><p class="cj-x">{{ n(a.impressions_28j) }}</p><p class="cj-x-t">affichages dans Google sur 28 jours, le premier mois mesuré</p></div>
       {% endif %}
     </div>
     {% if cp.serie | length > 1 %}
-    <figure class="cj-courbe" aria-label="Affichages dans Google {{ 'semaine par semaine' if cp.unite == 'semaine' else 'mois par mois' }}">
+    <figure class="cj-courbe" aria-label="Affichages dans Google {{ 'par périodes de 7 jours' if cp.unite == 'semaine' else ('par périodes de 28 jours' if cp.unite == '28j' else 'mois par mois') }}, jusqu'au {{ cp.serie[-1].l }}">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         <defs><linearGradient id="cj-aire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7d8a" stop-opacity=".32"/><stop offset="1" stop-color="#ff7d8a" stop-opacity="0"/></linearGradient></defs>
-        <path class="cj-aire" d="M{{ cp.serie[0].x }} 100 {% for p in cp.serie %}L{{ p.x }} {{ p.y }} {% endfor %}L{{ cp.serie[-1].x }} 100Z"/>
-        <path class="cj-ligne" d="{% for p in cp.serie %}{{ 'M' if loop.first else 'L' }}{{ p.x }} {{ p.y }} {% endfor %}"/>
+        <g class="cj-grille">{% for y in [16, 39.3, 62.7, 86] %}<line x1="0" x2="100" y1="{{ y }}" y2="{{ y }}" vector-effect="non-scaling-stroke"/>{% endfor %}</g>
+        <path class="cj-aire" d="{{ cp.chemin }} L{{ cp.serie[-1].x }} 100 L{{ cp.serie[0].x }} 100Z"/>
+        <path class="cj-ligne" d="{{ cp.chemin }}" vector-effect="non-scaling-stroke"/>
       </svg>
-      {% for p in cp.serie %}<span class="cj-pt{{ ' cj-pt-der' if loop.last }}{{ ' cj-pt-cours' if p.en_cours }}" style="left: {{ p.x }}%; top: {{ p.y }}%"><b>{{ n(p.n) }}</b></span><span class="cj-mois" style="left: {{ p.x }}%">{{ p.l }}{{ ' (en cours)' if p.en_cours }}</span>{% endfor %}
+      {% for p in cp.serie %}<span class="cj-pt{{ ' cj-pt-der' if loop.last }}" style="left: {{ p.x }}%; top: {{ p.y }}%; --x: {{ p.x }}; --y: {{ p.y }}"><b>{{ n(p.n) }}</b></span><span class="cj-mois{{ ' cj-mois-der' if loop.last }}" style="left: {{ p.x }}%; --x: {{ p.x }}">{{ p.l }}</span>{% endfor %}
     </figure>
     {% endif %}
     <ul class="cj-cartes">

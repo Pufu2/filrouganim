@@ -1382,23 +1382,58 @@
     hero(c, "Indexation", "Vos pages ", "dans Google",
       "Une page qui n'est pas indexée ne sort jamais dans Google. Toutes les 6 heures, les pages du plan du site sont vérifiées auprès de Google (2 000 par jour au plus). Pour une page pas encore indexée : « Inspecter » ouvre la Search Console, cliquez sur « Demander l'indexation » (une dizaine par jour), puis « C'est fait » ici.",
       [bouton("Visibilité", "visibilite", true, "loupe")], cote);
-    choixCompte(c);
-    var g = grille(c, "ap-g4");
-    kpi(g, "base", "Pages du plan du site", fr(L.length), "dans sitemap.xml");
-    kpi(g, "coche", "Indexées", fr(n("indexee")), verifiees ? pct(n("indexee"), verifiees) + " des pages vérifiées" : "en attente du premier relevé", "ok");
-    kpi(g, "alerte", "Pas encore dans Google", fr(n("a_soumettre") + n("demandee")), n("demandee") + " déjà demandées", n("a_soumettre") ? "jaune" : null);
-    kpi(g, "horloge", "Pas encore vérifiées", fr(n("jamais")), "vues au fil des relevés");
+    // 3 chiffres, sans redire ceux du haut
+    var g = grille(c, "ap-g3");
+    kpi(g, "coche", "Indexées", fr(n("indexee")), "sur " + fr(L.length) + " pages du plan du site", "ok");
+    kpi(g, "alerte", "À demander", fr(n("a_soumettre")), "pas dans Google, jamais demandées", n("a_soumettre") ? "jaune" : null);
+    kpi(g, "horloge", "En attente chez Google", fr(n("demandee")), "demandées, pas encore indexées" + (n("jamais") ? " · " + fr(n("jamais")) + " pages pas encore vérifiées" : ""));
     if (!IDX || !IDX.length) {
       var v = carte(c, "Premier relevé à venir");
       v.appendChild(el("p", "ap-petit", "La vérification se fait dans « Relever les chiffres » (toutes les 6 heures), avec la même clé Search Console que vos chiffres. Les premiers résultats arrivent au prochain relevé ; tout le plan du site est vu en 2 à 3 jours."));
     }
+    var imp = {}; ((G && G.pages) || []).forEach(function (p) { imp["https://filrouganim.fr" + p[0]] = p[2]; });
+    var parImportance = function (a, b) { return (imp[b.url] || 0) - (imp[a.url] || 0) || a.url.length - b.url.length; };
+    var chemin = function (u) { return u.replace("https://filrouganim.fr", "") || "/"; };
+    var ligne = function (x, info, boutons) {
+      var d = el("div", "ap-ix-l"); var t = el("div", "ap-ix-t"); var a = el("a", null, chemin(x.url)); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; t.appendChild(a);
+      t.appendChild(el("small", null, info)); d.appendChild(t); d.appendChild(actions(boutons)); return d;
+    };
+    // 5. à revoir : demandées il y a 7 jours ou plus, revues par Google, toujours pas indexées
+    var revoir = L.filter(function (x) { return x.etatIx === "demandee" && x.verifie_le && x.verifie_le > x.demandee_le && (Date.now() - new Date(x.demandee_le)) / 864e5 >= 7; }).sort(parImportance);
+    if (revoir.length) {
+      var kr = carte(c, "À revoir", revoir.length + " page" + (revoir.length > 1 ? "s" : "") + " toujours absente" + (revoir.length > 1 ? "s" : "") + " 7 jours après la demande", "ap-a-toi");
+      kr.appendChild(el("p", "ap-petit", "Quand Google n'indexe pas une page malgré la demande, la cause est souvent sur la page : contenu trop court, trop proche d'une autre page, ou peu de liens vers elle. Voici ce que Google en dit."));
+      var plus = null;
+      revoir.slice(0, 30).forEach(function (x, j) {
+        var att = Math.round((Date.now() - new Date(x.demandee_le)) / 864e5);
+        if (j === 5) { plus = el("details", "ap-journal-d"); plus.appendChild(el("summary", null, "Voir les " + (Math.min(30, revoir.length) - 5) + " autres")); kr.appendChild(plus); }
+        (plus || kr).appendChild(ligne(x, "Google : " + couv(x.couverture) + " · demandée il y a " + att + " j", [lienInspecter(x), ["Redemandée", function () { demandee(x.url); }], ["Voir", null, x.url]]));
+      });
+      if (revoir.length > 30) kr.appendChild(el("p", "ap-petit", "Et " + (revoir.length - 30) + " autres dans la liste, filtre « Demandées »."));
+    }
+    // 1. à faire aujourd'hui : 10 demandes par jour, les pages qui comptent d'abord
+    var aujIx = iso(new Date().toISOString());
+    var faitesAuj = compte(L, function (x) { return x.demandee_le && iso(x.demandee_le) === aujIx; });
+    var restent = Math.max(0, 10 - faitesAuj);
+    var kf = carte(c, "À faire aujourd'hui", faitesAuj + " / 10 demandes faites aujourd'hui");
+    if (!n("a_soumettre")) kf.appendChild(el("p", "ap-compte-rien", "Rien à demander : toutes les pages vérifiées sont indexées ou déjà demandées."));
+    else if (!restent) kf.appendChild(el("p", "ap-compte-rien", "C'est bon pour aujourd'hui : Google n'accepte qu'une dizaine de demandes par jour. La suite demain."));
+    else {
+      kf.appendChild(el("p", "ap-petit", "Pour chaque page : « Inspecter » ouvre la Search Console, cliquez sur « Demander une indexation », puis « C'est fait » ici. Les pages les plus vues dans Google passent en premier."));
+      L.filter(function (x) { return x.etatIx === "a_soumettre"; }).sort(parImportance).slice(0, restent).forEach(function (x) {
+        kf.appendChild(ligne(x, rubrique(x.url) + " · " + couv(x.couverture) + (imp[x.url] ? " · " + fr(imp[x.url]) + " affichages" : ""), [lienInspecter(x), ["C'est fait", function () { demandee(x.url); }]]));
+      });
+    }
     journalIndexation(c, L);
-    // par rubrique
+    // 4. par rubrique : une barre par rubrique
     var rubs = {}; L.forEach(function (x) { var k = rubrique(x.url); rubs[k] = rubs[k] || [0, 0, 0]; rubs[k][0]++; if (x.etatIx === "indexee") rubs[k][1]++; if (x.etatIx !== "jamais") rubs[k][2]++; });
-    var cr = carte(c, "Par rubrique", "indexées / vérifiées");
-    tableau(cr, ["Rubrique", "Pages", "Vérifiées", "Indexées", "Part indexée"], Object.keys(rubs).sort(function (a, b) { return rubs[b][0] - rubs[a][0]; }).map(function (k) {
-      return [cellule(k), fr(rubs[k][0]), fr(rubs[k][2]), fr(rubs[k][1]), rubs[k][2] ? etiquette(pct(rubs[k][1], rubs[k][2]), rubs[k][1] / rubs[k][2] >= .8 ? "ok" : rubs[k][1] / rubs[k][2] >= .4 ? "jaune" : "rose") : "–"];
-    }));
+    var cr = carte(c, "Par rubrique", "pages indexées");
+    Object.keys(rubs).sort(function (a, b) { return rubs[b][0] - rubs[a][0]; }).forEach(function (k) {
+      var x = rubs[k], part = x[0] ? x[1] / x[0] : 0;
+      var d = el("div", "ap-ix-rub"); d.appendChild(el("span", null, k));
+      var pr = el("div", "ap-prog" + (part >= .8 ? " ap-prog-ok" : "")); var bar = el("span"); var i = el("i"); i.style.width = Math.round(part * 100) + "%"; bar.appendChild(i); pr.appendChild(bar);
+      pr.appendChild(el("b", null, fr(x[1]) + " / " + fr(x[0]))); d.appendChild(pr); cr.appendChild(d);
+    });
     // la liste
     var lc = carte(c, "Les pages");
     var on = el("div", "ap-puces"); lc.appendChild(on);
@@ -1429,6 +1464,7 @@
     q.addEventListener("input", function () { ix.q = q.value; remplir(); });
     sr.addEventListener("change", function () { ix.rub = sr.value; remplir(); });
     remplir();
+    var rg = el("details", "ap-journal-d"); rg.appendChild(el("summary", null, "Réglage : votre compte Google de la Search Console")); choixCompte(rg); lc.appendChild(rg);
     var p = document.querySelector('[data-pastille-admin="indexation"]'); if (p) { p.hidden = !n("a_soumettre"); p.textContent = n("a_soumettre") > 99 ? "99+" : n("a_soumettre"); }
   }
   /* Le journal de l'indexation, jour par jour : ce que vous avez demandé à Google (« C'est demandé ») et ce qu'il en a fait,
@@ -1444,10 +1480,14 @@
     var nOk = compte(dem, function (x) { return x.etatIx === "indexee"; });
     var k1 = carte(duo, "Vos demandes d'indexation", dem.length ? nOk + " indexée" + (nOk > 1 ? "s" : "") + " sur " + dem.length + " demandée" + (dem.length > 1 ? "s" : "") + " en 14 jours" : "14 derniers jours");
     if (!dem.length) k1.appendChild(el("p", "ap-petit", "Quand vous demandez l'indexation d'une page dans la Search Console, cliquez sur « C'est demandé » (dans « Inspecter » ou dans la liste) : la page apparaît ici, jour par jour, et le relevé vous dit chaque jour si Google l'a indexée."));
+    // les 2 derniers jours de demandes en clair, les précédents repliés
+    var avant = null, nJours = 0;
     jours14.forEach(function (d) {
       var l = dem.filter(function (x) { return jour(x.demandee_le) === d; }); if (!l.length) return;
-      k1.appendChild(el("p", "ap-journal-j", libJour(d) + " · " + l.length + " page" + (l.length > 1 ? "s" : "")));
-      var ul = el("ul", "ap-journal-l"); k1.appendChild(ul);
+      var ou = k1;
+      if (++nJours > 2) { if (!avant) { avant = el("details", "ap-journal-d"); avant.appendChild(el("summary", null, "Voir les jours précédents")); k1.appendChild(avant); } ou = avant; }
+      ou.appendChild(el("p", "ap-journal-j", libJour(d) + " · " + l.length + " page" + (l.length > 1 ? "s" : "")));
+      var ul = el("ul", "ap-journal-l"); ou.appendChild(ul);
       l.forEach(function (x) {
         var li = el("li"), a = el("a", null, chemin(x.url)); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; li.appendChild(a);
         var attente = Math.round((Date.now() - new Date(x.demandee_le)) / 864e5);
@@ -1577,53 +1617,247 @@
     cs.appendChild(el("p", "ap-petit", "Un article ou une section de guide qui répond exactement à l'une de ces recherches peut faire passer le site en première page."));
   }
 
+  /* ---------- Réseaux sociaux : nos comptes, objectifs et actions ---------- */
+  var PROG = null, progLu = false;
+  var ADMIN_META = "https://business.facebook.com/latest/home", ADMIN_LI = "https://www.linkedin.com/company/147095019/admin/dashboard/";
+  // auto : ce que je publie et fais seul ; cible : publications automatiques visées par semaine ;
+  // taches : ce que vous faites à la main, pas à pas (f : "jour" ; jours : les jours où elle revient, 0 = dimanche, sinon tous les jours ; copie : texte à copier ; lien/bouton : où le faire)
+  var INBOX = "https://business.facebook.com/latest/inbox";
+  var COMPTES = [
+    { k: "facebook", nom: "Facebook", url: "https://www.facebook.com/filrouganim", gerer: ["Meta Business Suite", ADMIN_META], cible: 6, objectif: "+20 abonnés par semaine",
+      auto: ["Un post chaque jour à 12h15, du lundi au samedi", "La story du post, en même temps", "Le Reel, 3 jours après le post", "Les réponses aux commentaires"],
+      taches: [{ id: "groupe", f: "jour", groupe: true, t: "Poster dans le groupe du jour", pourquoi: "Un message écrit pour ce groupe-là, pas un copier-coller du post : c'est ce qui fait réagir dans les groupes.",
+                 etapes: ["Copiez le message ci-dessous : il est écrit pour ce groupe.", "Ouvrez le groupe en tant que Page Fil Roug'Anim.", "Créez une publication, collez le message, ajoutez l'image (bouton « Télécharger l'image ») et publiez. Revenez répondre aux commentaires dans la journée."],
+                 bouton: "Ouvrir le groupe" },
+               { id: "abonnements", f: "jour", abo: true, t: "Suivre des pages du secteur", pourquoi: "Une Page qui ne suit personne fait vide. En suivant les fédérations et les organismes, la Page a un fil d'actualité à partager, et ces pages voient passer Fil Roug'Anim.",
+                 etapes: ["En haut à droite de Facebook, passez sur la Page Fil Roug'Anim (cliquez sur votre photo, puis sur la Page).", "Cliquez sur « Ouvrir » à côté d'une page : c'est son adresse officielle.", "Cliquez sur « Suivre » (ou « J'aime »), puis revenez ici et cliquez sur « Abonné » : la page suivante apparaît."] },
+               { id: "rejoindre", f: "jour", jours: [1], n: 1, abo: true, liste: "facebook_groupes", t: "Rejoindre un groupe de plus", pourquoi: "Chaque nouveau groupe, c'est un public de plus pour le message du jour.",
+                 etapes: ["Passez sur la Page Fil Roug'Anim, puis cliquez sur « Ouvrir » : la recherche Facebook du groupe s'ouvre.", "Demandez à rejoindre le groupe en tant que Page et répondez aux questions d'entrée.", "Envoyez-moi une capture de l'onglet « À propos » (avec les règles) : j'écrirai des messages qui les respectent."] },
+               { id: "messages", f: "jour", t: "Répondre aux messages privés", pourquoi: "Je réponds aux commentaires, pas aux messages privés : Meta ne donne pas encore cet accès à mon outil. Cette boîte regroupe Facebook et Instagram.",
+                 etapes: ["Ouvrez la boîte de réception de Meta Business Suite.", "Lisez les nouveaux messages (Facebook et Instagram sont au même endroit).", "Répondez en vouvoyant. Une question sur une offre ou une inscription : donnez le lien de la page du site."],
+                 lien: INBOX, bouton: "Ouvrir la boîte de réception" }] },
+    { k: "instagram", nom: "Instagram", url: "https://www.instagram.com/filrouganim/", gerer: ["Meta Business Suite", ADMIN_META], cible: 6, objectif: "+15 abonnés par semaine",
+      auto: ["Un post chaque jour à 12h15, du lundi au samedi", "La story du post, en même temps", "Le Reel, 3 jours après le post", "Les réponses aux commentaires"],
+      note: "Les messages privés Instagram arrivent dans la même boîte que ceux de Facebook : ils sont dans la fiche Facebook.", taches: [{ id: "abonnements", f: "jour", abo: true, t: "S'abonner à des comptes du secteur", pourquoi: "Les comptes qu'on suit regardent souvent qui les suit, et reviennent vers nous. Ce sont aussi eux qui partageront nos posts.", etapes: ["Cliquez sur « Ouvrir » à côté d'un compte : son profil s'ouvre (ou une recherche, si je n'ai pas pu vérifier son adresse exacte).", "Abonnez-vous depuis le compte Fil Roug'Anim, pas depuis votre compte perso.", "Revenez ici et cliquez sur « Abonné » : le compte suivant apparaît."] }] },
+    { k: "threads", nom: "Threads", url: "https://www.threads.com/@filrouganim", cible: 6, objectif: "+10 abonnés par semaine",
+      auto: ["Un post chaque jour à 12h15, du lundi au samedi", "Les réponses aux commentaires"],
+      taches: [{ id: "abonnements", f: "jour", abo: true, t: "S'abonner à des comptes du secteur", pourquoi: "Les comptes qu'on suit regardent souvent qui les suit, et reviennent vers nous. Ce sont aussi eux qui partageront nos posts.", etapes: ["Cliquez sur « Ouvrir » à côté d'un compte : son profil s'ouvre (ou une recherche, si je n'ai pas pu vérifier son adresse exacte).", "Abonnez-vous depuis le compte Fil Roug'Anim, pas depuis votre compte perso.", "Revenez ici et cliquez sur « Abonné » : le compte suivant apparaît."] },
+               { id: "echanges", f: "jour", jours: [1, 3, 5], n: 2, abo: true, liste: "commenter_threads", t: "Répondre à 2 posts", pourquoi: "Sur Threads, on se fait connaître en répondant aux autres, pas seulement en publiant.",
+                 etapes: ["Je choisis chaque semaine des posts récents d'animateurs, de parents ou de structures, avec une réponse écrite pour chacun.", "Cliquez sur « Copier le commentaire », puis sur « Ouvrir » : le post s'ouvre. Répondez depuis le compte @filrouganim en collant le texte.", "Revenez ici et cliquez sur « Commenté » : le suivant apparaît."] }] },
+    { k: "linkedin", nom: "LinkedIn", url: "https://www.linkedin.com/company/147095019/", gerer: ["Administrer la Page", ADMIN_LI], cible: 6, objectif: "+15 abonnés à la Page par semaine",
+      auto: ["Un post chaque jour sur la Page, du lundi au samedi", "Un post par semaine sur votre profil perso, écrit pour l'occasion, avec le lien d'un post de la Page"],
+      taches: [{ id: "abonnements", f: "jour", abo: true, t: "S'abonner à des comptes du secteur", pourquoi: "Les comptes qu'on suit regardent souvent qui les suit, et reviennent vers nous. Ce sont aussi eux qui partageront nos posts.", etapes: ["Cliquez sur « Ouvrir » à côté d'une page : c'est son adresse officielle (ou une recherche, si je ne l'ai pas trouvée).", "Cliquez sur « Suivre » avec votre profil perso : sur LinkedIn, une Page ne peut pas suivre d'autres pages, et c'est votre profil qui publie chaque mercredi.", "Revenez ici et cliquez sur « Abonné » : la page suivante apparaît."] },
+               { id: "invitations", f: "jour", jours: [2, 4], t: "Inviter 10 relations à suivre la Page", pourquoi: "LinkedIn donne des invitations gratuites chaque mois : ce sont les abonnés les plus faciles à gagner.",
+                 etapes: ["Ouvrez l'administration de la Page.", "Cliquez sur « Développer la Page », puis « Inviter à suivre ».", "Cochez 10 relations du secteur (animation, jeunesse, collectivités, éducation) et envoyez."],
+                 lien: ADMIN_LI, bouton: "Administrer la Page" },
+               { id: "reponses", f: "jour", jours: [2, 5], t: "Répondre aux commentaires", pourquoi: "LinkedIn ne me laisse pas répondre à votre place.",
+                 etapes: ["Ouvrez les posts publiés de la Page.", "Ouvrez ceux qui ont des commentaires.", "Vérifiez que vous répondez bien en tant que « Fil Roug'Anim » (photo en bas du commentaire), puis répondez en vouvoyant."],
+                 lien: "https://www.linkedin.com/company/147095019/admin/page-posts/published/", bouton: "Voir les posts publiés" }] },
+    { k: "pinterest", nom: "Pinterest", url: "https://www.pinterest.com/filrouganim/", gerer: ["Statistiques", "https://analytics.pinterest.com/"], cible: 6, objectif: "1 000 affichages par semaine",
+      auto: ["Une épingle chaque jour, avec le lien vers le site"], taches: [] },
+    { k: "youtube", nom: "YouTube", url: "https://www.youtube.com/@filrouganim", gerer: ["YouTube Studio", "https://studio.youtube.com/"], cible: 1, objectif: "+5 abonnés par semaine",
+      auto: ["Chaque vidéo en Short", "Les réponses aux commentaires"], taches: [] },
+    { k: "tiktok", nom: "TikTok", url: "https://www.tiktok.com/@filrouganim", gerer: ["Buffer", "https://publish.buffer.com/"], cible: 2, objectif: "+20 abonnés par semaine",
+      auto: ["Chaque vidéo (Reels et vidéos du renard)"],
+      taches: [{ id: "reponses", f: "jour", t: "Répondre aux commentaires", pourquoi: "TikTok ne permet pas de répondre automatiquement.",
+                 etapes: ["Ouvrez l'appli TikTok sur le compte @filrouganim.", "Allez dans « Boîte de réception », puis « Activité » et « Commentaires ».", "Répondez simplement. Si une question revient souvent, répondez en vidéo (icône caméra sur le commentaire)."],
+                 lien: "https://www.tiktok.com/@filrouganim", bouton: "Ouvrir TikTok" },
+               { id: "abonnements", f: "jour", abo: true, t: "S'abonner à des comptes du secteur", pourquoi: "Les comptes qu'on suit regardent souvent qui les suit, et reviennent vers nous. Ce sont aussi eux qui partageront nos posts.", etapes: ["Cliquez sur « Ouvrir » à côté d'un compte : son profil s'ouvre (ou une recherche, si je n'ai pas pu vérifier son adresse exacte).", "Abonnez-vous depuis le compte Fil Roug'Anim, pas depuis votre compte perso.", "Revenez ici et cliquez sur « Abonné » : le compte suivant apparaît."] },
+               { id: "commentaires", f: "jour", jours: [1, 2, 3, 4, 5], n: 1, abo: true, liste: "commenter_tiktok", t: "Commenter une vidéo", pourquoi: "Commenter des vidéos du milieu fait venir des abonnés. TikTok n'a pas d'outil pour le faire automatiquement, et des commentaires automatiques seraient vus comme du spam  : une par jour, du lundi au vendredi, suffit.",
+                 etapes: ["Je choisis chaque jour une vidéo récente d'un créateur du milieu, avec un commentaire écrit pour elle.", "Cliquez sur « Copier le commentaire », puis sur « Ouvrir » : la vidéo s'ouvre. Collez le commentaire depuis le compte @filrouganim et publiez.", "Revenez ici et cliquez sur « Commenté » : la suivante arrive demain."] }] },
+    { k: "bluesky", nom: "Bluesky", url: "https://bsky.app/profile/filrouganim.bsky.social", gerer: ["Buffer", "https://publish.buffer.com/"], cible: 6, objectif: "+5 abonnés par semaine",
+      auto: ["Un post chaque jour à 12h15, du lundi au samedi", "Les réponses aux commentaires", "Les abonnements aux comptes du secteur (Francas, UFCV, INJEP…), 2 par jour"], taches: [] },
+    { k: "x", nom: "X", url: "https://x.com/filrouganim", gerer: ["Buffer", "https://publish.buffer.com/"], cible: 6, objectif: "+5 abonnés par semaine",
+      auto: ["Un post chaque jour à 12h15, du lundi au samedi"],
+      taches: [{ id: "abonnements", f: "jour", abo: true, t: "S'abonner à des comptes du secteur", pourquoi: "Les comptes qu'on suit regardent souvent qui les suit, et reviennent vers nous. Ce sont aussi eux qui partageront nos posts.", etapes: ["Cliquez sur « Ouvrir » à côté d'un compte : son profil s'ouvre (ou une recherche, si je n'ai pas pu vérifier son adresse exacte).", "Abonnez-vous depuis le compte Fil Roug'Anim, pas depuis votre compte perso.", "Revenez ici et cliquez sur « Abonné » : le compte suivant apparaît."] },
+               { id: "reponses", f: "jour", jours: [1, 4], t: "Répondre aux commentaires et aux mentions", pourquoi: "X ne me laisse pas répondre automatiquement.",
+                 etapes: ["Ouvrez les notifications de @filrouganim.", "Répondez aux commentaires et aux mentions, en vouvoyant.", "Bloquez le spam sans y répondre."],
+                 lien: "https://x.com/notifications", bouton: "Ouvrir les notifications" }] },
+    { k: "telegram", nom: "Telegram", url: "https://t.me/filrouganim", cible: 6, objectif: "+10 abonnés par semaine",
+      auto: ["Un post chaque jour à 12h15, du lundi au samedi"],
+      note: "Telegram, c'est une chaîne : comme une newsletter dans l'appli Telegram. Les abonnés reçoivent nos posts en notification. Je publie tout seul : rien à faire pour vous.", taches: [] }
+  ];
+  // logos des applis (Simple Icons, CC0) : [couleur de fond, identifiant, tracé SVG 24×24]
+  var LOGOS = {
+    facebook: ["#0866FF", "/filrouganim", "M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"],
+    instagram: ["linear-gradient(45deg,#f9a825,#e1306c 45%,#833ab4)", "@filrouganim", "M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"],
+    threads: ["#101010", "@filrouganim", "M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"],
+    linkedin: ["#0A66C2", "Page entreprise", "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"],
+    pinterest: ["#E60023", "@filrouganim", "M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"],
+    youtube: ["#FF0000", "@filrouganim", "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"],
+    tiktok: ["#101010", "@filrouganim", "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"],
+    bluesky: ["#1185FE", "@filrouganim.bsky.social", "M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"],
+    x: ["#101010", "@filrouganim", "M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"],
+    telegram: ["#26A5E4", "t.me/filrouganim", "M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"]
+  };
+  function logo(k, classe) {
+    var l = LOGOS[k], s = el("span", "ap-logo" + (classe ? " " + classe : "")); if (!l) return s;
+    s.style.background = l[0]; s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + l[2] + '"/></svg>'; return s;
+  }
+  function lireProgramme() {
+    return fetch("https://raw.githubusercontent.com/" + DEPOT + "/annuaire-inverse/outils/reseaux/programme.json?t=" + Date.now())
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (d) { PROG = d || { posts: [], faites: [] }; });
+  }
+  function lundi() { var d = new Date(auj); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.toISOString().slice(0, 10); }
+  function postDuJour() {
+    var l = ((PROG && PROG.posts) || []).filter(function (p) { return p.date <= AUJ; });
+    return l.length ? l[l.length - 1] : null;
+  }
+  function texteACopier(t, p) {
+    if (t.copie === "telegram") return "Les missions, les colos et les conseils d'animation de Fil Roug'Anim arrivent aussi sur Telegram 👉 https://t.me/filrouganim";
+    if (!p) return null;
+    if (t.copie === "groupes") return p.groupes;
+    if (t.copie === "perso") return p.perso;
+    if (t.copie === "story") return p.lien + "?utm_source=instagram-story&utm_medium=social&utm_campaign=" + encodeURIComponent(p.cle);
+    return null;
+  }
+  function boutonCopier(texte, libelle) {
+    var b = el("button", "ap-lien-b", libelle || "Copier"); b.type = "button";
+    b.addEventListener("click", function () { if (navigator.clipboard) navigator.clipboard.writeText(texte).then(function () { var a = b.textContent; b.textContent = "Copié ✓"; setTimeout(function () { b.textContent = a; }, 2000); }); });
+    return b;
+  }
+  var rsSel = null;
+  try { rsSel = localStorage.getItem("ad-reseau"); } catch (e) { rsSel = null; }
+  function comptesReseaux(c, taches) {
+    if (!progLu) { progLu = true; lireProgramme().then(reseaux); }
+    var l1 = lundi(), faites = (PROG && PROG.faites) || [], p = postDuJour();
+    var fait = {}; taches.forEach(function (x) { fait[x.cle] = x; });
+    var cleTache = function (k, t) { return "tache:" + k + ":" + t.id + ":" + (t.f === "jour" ? AUJ : l1); };
+    // abonnements : la liste du réseau (programme.json), ceux déjà suivis (admin_posts « suivi:… »), l'objectif du jour ou de la semaine
+    var AB = (PROG && PROG.abonnements) || {}, suivis = (PUB || []).filter(function (x) { return /^suivi:/.test(x.cle); });
+    var aboEtat = function (r, t) {
+      var k = t.liste || r.k, liste = AB[k] || [], deja = {}; suivis.forEach(function (x) { deja[x.cle] = x; });
+      var depuisQuand = t.f === "jour" ? AUJ : l1, n = t.n || (t.f === "jour" ? ((AB.par_jour || {})[k] || 3) : 1);
+      var faitsP = compte(suivis, function (x) { return x.cle.indexOf("suivi:" + k + ":") === 0 && iso(x.publie_le) >= depuisQuand; });
+      var restants = liste.filter(function (x) { return !x.fait && !deja["suivi:" + k + ":" + x.id]; });
+      return { k: k, n: n, faits: faitsP, restants: restants, fini: faitsP >= n || !restants.length };
+    };
+    var groupePlusTard = function (t) { return t.groupe && (!PROG || !PROG.groupe || PROG.groupe.date > AUJ); };
+    var estFait = function (r, t) { return t.abo ? aboEtat(r, t).fini : groupePlusTard(t) || !!fait[cleTache(r.k, t)]; };
+    var JN = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"], jAuj = new Date(AUJ + "T12:00:00").getDay();
+    var duJour = function (t) { return !t.jours || t.jours.indexOf(jAuj) >= 0; };
+    var quand = function (t) { return !t.jours ? "Chaque jour" : t.jours.length === 5 && t.jours.indexOf(0) < 0 && t.jours.indexOf(6) < 0 ? "Du lundi au vendredi" : "Le " + t.jours.map(function (x) { return JN[x]; }).join(", le ").replace(/, le ([a-z]+)$/, " et le $1"); };
+    var reste = function (r) { return r.taches.filter(function (t) { return duJour(t) && !estFait(r, t); }).length; };
+    var nReste = 0; COMPTES.forEach(function (r) { nReste += reste(r); });
+    if (!COMPTES.some(function (r) { return r.k === rsSel; })) rsSel = (COMPTES.filter(function (r) { return reste(r); })[0] || COMPTES[0]).k;
+    // les applis : un clic ouvre la fiche
+    var k = carte(c, nReste ? nReste + " action" + (nReste > 1 ? "s" : "") + " pour vous" : "Tout est fait ✓", "cliquez sur une appli pour voir quoi faire et comment");
+    var grille = el("div", "ap-applis"); k.appendChild(grille);
+    COMPTES.forEach(function (r) {
+      var n = reste(r), b = el("button", "ap-appli"); b.type = "button"; b.setAttribute("aria-pressed", r.k === rsSel ? "true" : "false");
+      b.appendChild(logo(r.k, "ap-logo-grand")); b.appendChild(el("span", "ap-appli-n", r.nom));
+      b.appendChild(el("span", "ap-appli-e" + (n ? " ap-appli-a" : ""), n ? n + " à faire" : r.taches.some(duJour) ? "fait ✓" : r.taches.length ? "rien aujourd'hui" : "automatique"));
+      b.addEventListener("click", function () { rsSel = r.k; try { localStorage.setItem("ad-reseau", r.k); } catch (e) { /* rien */ } reseaux(); });
+      grille.appendChild(b);
+    });
+    // commentaires que je n'ai pas voulu traiter seul
+    var aToi = (PROG && PROG.commentaires_pour_toi) || [];
+    if (aToi.length) {
+      var ct = carte(c, "Commentaires à voir par vous", aToi.length + " en attente", "ap-a-toi");
+      ct.appendChild(el("p", "ap-petit", "Je n'y ai pas répondu (critique, sujet sensible ou données personnelles) : à vous de juger."));
+      aToi.forEach(function (x) {
+        var d = el("div", "ap-tache"); d.appendChild(logo(x.reseau));
+        var t = el("div", "ap-tache-t"); t.appendChild(el("span", null, "« " + (x.texte || "") + " »"));
+        t.appendChild(el("small", null, (x.auteur || "?") + " · " + (x.raison || "") + (x.le ? " · " + depuis(x.le) : "")));
+        var ou = x.lien || (x.reseau === "facebook" ? INBOX : null);
+        if (ou) { var bt = el("div", "ap-boutons"); var a = el("a", "ap-lien-b", "Y répondre"); a.href = ou; a.target = "_blank"; a.rel = "noopener"; bt.appendChild(a); t.appendChild(bt); }
+        d.appendChild(t); ct.appendChild(d);
+      });
+    }
+    // la fiche de l'appli choisie
+    var r = COMPTES.filter(function (x) { return x.k === rsSel; })[0];
+    var n = compte(faites, function (f) { return f.reseau === r.k && f.le >= l1; });
+    var dernier = faites.filter(function (f) { return f.reseau === r.k && f.lien; }).sort(function (a, b) { return b.le.localeCompare(a.le); })[0];
+    var s = el("section", "ap-carte ap-fiche");
+    var h = el("div", "ap-fiche-h"); h.appendChild(logo(r.k, "ap-logo-grand"));
+    var nm = el("div"); nm.appendChild(el("h3", null, r.nom)); nm.appendChild(el("small", null, LOGOS[r.k] ? LOGOS[r.k][1] : "")); h.appendChild(nm);
+    h.appendChild(actions([["Ouvrir " + r.nom, null, r.url], r.gerer ? [r.gerer[0], null, r.gerer[1]] : null, dernier ? ["Dernier post", null, dernier.lien] : null]));
+    s.appendChild(h);
+    var moi = el("div", "ap-fiche-moi");
+    moi.appendChild(el("p", "ap-compte-sous", "Ce que je fais seul"));
+    var ul = el("ul", "ap-auto"); r.auto.forEach(function (a) { ul.appendChild(el("li", null, a)); }); moi.appendChild(ul);
+    var pr = el("div", "ap-prog" + (n >= r.cible ? " ap-prog-ok" : "")); var bar = el("span"); var i = el("i"); i.style.width = Math.min(100, n / r.cible * 100) + "%"; bar.appendChild(i); pr.appendChild(bar);
+    pr.appendChild(el("b", null, n + " / " + r.cible + " publications")); moi.appendChild(pr);
+    moi.appendChild(el("p", "ap-petit", "Objectif : " + r.objectif + "."));
+    s.appendChild(moi);
+    var tAuj = r.taches.filter(duJour), tPlusTard = r.taches.filter(function (t) { return !duJour(t); });
+    s.appendChild(el("p", "ap-compte-sous", r.taches.length ? "Ce que vous faites aujourd'hui" : "Pour vous"));
+    if (r.note) s.appendChild(el("p", "ap-compte-rien", r.note));
+    else if (r.taches.length && !tAuj.length) s.appendChild(el("p", "ap-compte-rien", "Rien à faire aujourd'hui sur " + r.nom + "."));
+    else if (!r.taches.length) s.appendChild(el("p", "ap-compte-rien", "Rien à faire : tout part seul. Passez voir de temps en temps."));
+    tAuj.forEach(function (t, j) {
+      var cle = cleTache(r.k, t), ab = t.abo ? aboEtat(r, t) : null, ok = estFait(r, t) && !groupePlusTard(t);
+      var g = el("div", "ap-guide" + (ok ? " ap-guide-ok" : ""));
+      var gh = el("div", "ap-guide-h"); gh.appendChild(el("span", "ap-guide-num", ok ? "✓" : String(j + 1)));
+      var gt = el("div"); gt.appendChild(el("h4", null, t.t)); gt.appendChild(el("small", null, quand(t) + (ok ? " · fait" : ""))); gh.appendChild(gt); g.appendChild(gh);
+      if (ab) gt.lastChild.textContent = quand(t) + " · " + Math.min(ab.faits, ab.n) + " / " + ab.n + (ab.restants.length ? "" : " · liste terminée, la suite arrive avec la prochaine mise à jour");
+      if (ok && ab) { s.appendChild(g); return; }
+      if (ok) { var defaire = el("button", "ap-lien-b", "Annuler"); defaire.type = "button"; gh.appendChild(defaire);
+        defaire.addEventListener("click", async function () { var q = await E.sb.from("admin_posts").delete().eq("cle", cle); if (q.error) return E.message(E.erreur(q.error), true); await lirePosts(); reseaux(); });
+        s.appendChild(g); return; }
+      g.appendChild(el("p", "ap-guide-pq", t.pourquoi));
+      var ol = el("ol", "ap-etapes"); t.etapes.forEach(function (e) { ol.appendChild(el("li", null, e)); }); g.appendChild(ol);
+      if (ab) {
+        ab.restants.slice(0, Math.max(1, ab.n - ab.faits)).forEach(function (x) {
+          var d = el("div", "ap-ix-l"); var tt = el("div", "ap-ix-t"); tt.appendChild(el("b", null, x.nom));
+          var grp = ab.k === "facebook_groupes";
+          tt.appendChild(el("small", null, x.commentaire ? (x.sujet || "vidéo à commenter") : x.compte ? "@" + x.compte : grp ? "recherche Facebook : choisissez le groupe qui porte ce nom" : x.recherche ? "recherche : choisissez le compte officiel" : "page officielle")); d.appendChild(tt);
+          d.appendChild(actions([["Ouvrir", null, x.lien], [grp ? "Demande envoyée ✓" : x.commentaire ? "Commenté ✓" : "Abonné ✓", async function () {
+            var q = await E.sb.from("admin_posts").upsert({ cle: "suivi:" + ab.k + ":" + x.id, reseau: r.nom, titre: "Abonnement : " + x.nom, texte: x.lien, publie_le: new Date().toISOString() });
+            if (q.error) return E.message(E.erreur(q.error), true); await lirePosts(); reseaux(); }]]));
+          g.appendChild(d);
+          if (x.commentaire) { var cpc = el("div", "ap-copie"); cpc.appendChild(el("p", null, x.commentaire)); cpc.appendChild(boutonCopier(x.commentaire, "Copier le commentaire")); g.appendChild(cpc); }
+        });
+        s.appendChild(g); return;
+      }
+      var G0 = t.groupe ? (PROG && PROG.groupe) : null;
+      if (t.groupe) {
+        if (!G0) { g.appendChild(el("p", "ap-petit", "Pas de message de groupe prévu pour l'instant : je l'écris avec le prochain rappel.")); s.appendChild(g); return; }
+        gt.firstChild.textContent = "Poster dans « " + G0.groupe + " »";
+        if (G0.date > AUJ) gt.lastChild.textContent = "Prévu le " + E.dateFr(G0.date);
+        if (G0.conseil) g.appendChild(el("p", "ap-compte-rien", G0.conseil));
+        if (G0.image) {
+          var im = el("div", "ap-copie ap-groupe-img"); var vi = el("img"); vi.src = G0.image; vi.alt = "Image à joindre au message"; vi.loading = "lazy";
+          vi.style.cssText = "display:block;max-width:220px;width:100%;border-radius:12px;margin-bottom:8px"; im.appendChild(vi);
+          var bi = el("button", "ap-lien-b", "Télécharger l'image"); bi.type = "button";
+          bi.addEventListener("click", function () { fetch(G0.image).then(function (r) { return r.blob(); }).then(function (b) {
+            var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = G0.image.split("/").pop(); document.body.appendChild(a); a.click(); a.remove();
+          }).catch(function () { window.open(G0.image, "_blank", "noopener"); }); });
+          im.appendChild(bi); g.appendChild(im);
+        }
+      }
+      var txt = G0 ? G0.message : texteACopier(t, p);
+      if (txt) { var cp = el("div", "ap-copie"); cp.appendChild(el("p", null, txt)); cp.appendChild(boutonCopier(txt, "Copier")); g.appendChild(cp); }
+      else if (t.copie) g.appendChild(el("p", "ap-petit", "Le texte du jour arrive avec le prochain post."));
+      var bt = el("div", "ap-boutons");
+      if (t.image && p) { var im = el("a", "ap-lien-b", "Image du post"); im.href = p.image; im.target = "_blank"; im.rel = "noopener"; im.setAttribute("download", ""); bt.appendChild(im); }
+      var ouLien = G0 ? (G0.url || "https://www.facebook.com/search/groups/?q=" + encodeURIComponent(G0.groupe)) : t.lien;
+      if (ouLien) { var a = el("a", "ap-lien-b", t.bouton || "Y aller"); a.href = ouLien; a.target = "_blank"; a.rel = "noopener"; bt.appendChild(a); }
+      var fin = el("button", "ap-bouton", "C'est fait"); fin.type = "button"; bt.appendChild(fin);
+      fin.addEventListener("click", async function () {
+        var q = await E.sb.from("admin_posts").upsert({ cle: cle, reseau: r.nom, titre: t.t, texte: t.t, publie_le: new Date().toISOString() });
+        if (q.error) return E.message(E.erreur(q.error), true); await lirePosts(); reseaux(); });
+      g.appendChild(bt); s.appendChild(g);
+    });
+    if (tPlusTard.length) { var pt = el("p", "ap-petit ap-autres-jours", "Les autres jours : " + tPlusTard.map(function (t) { return t.t.charAt(0).toLowerCase() + t.t.slice(1) + " (" + quand(t).toLowerCase() + ")"; }).join(" · ") + "."); s.appendChild(pt); }
+    c.appendChild(s);
+  }
+
   /* ---------- Réseaux sociaux ---------- */
-  var RESEAUX = ["Instagram", "Facebook", "LinkedIn", "TikTok"];
-  var rs = { reseau: "Instagram" };
-  function lienPost(i) { return "https://filrouganim.fr" + i.lien + "?utm_source=" + rs.reseau.toLowerCase() + "&utm_medium=social&utm_campaign=" + encodeURIComponent(i.cle); }
   function reseaux() {
     var c = $("ad-reseaux"); if (!c) return; c.textContent = "";
-    var pub = PUB || [], idees = (POSTS && POSTS.idees) || [];
-    var dernier = pub.reduce(function (a, p) { return p.publie_le > a ? p.publie_le : a; }, "");
+    var taches = (PUB || []).filter(function (p) { return /^tache:/.test(p.cle); });
+    var auto = (PROG && PROG.faites) || [], p = postDuJour();
+    var dernier = auto.reduce(function (a, f) { return f.le > a ? f.le : a; }, "");
     var venus = D.structures.concat(D.profils).filter(function (x) { var k = canal(x.provenance); return k === "Facebook" || k === "Instagram" || k === "Autres réseaux"; }).length;
-    var cote = el("div", "ap-hero-cote"); cote.appendChild(el("p", "ap-mini-t", "Dernier post"));
-    cote.appendChild(el("p", "ap-cote-gros", dernier ? depuis(dernier) : "jamais"));
-    [["Posts sur 30 jours", String(compte(pub, function (p) { return iso(p.publie_le) >= joursAvant(29); }))], ["Inscrits venus des réseaux", String(venus)]].forEach(function (x) {
+    var cote = el("div", "ap-hero-cote"); cote.appendChild(el("p", "ap-mini-t", "Post du jour"));
+    cote.appendChild(el("p", "ap-cote-gros", p ? p.titre : "–"));
+    [["Publications sur 30 jours", String(compte(auto, function (f) { return f.le >= joursAvant(29); }))], ["Inscrits venus des réseaux", String(venus)], ["Dernière publication", dernier ? depuis(dernier) : "–"]].forEach(function (x) {
       var r = el("p", "ap-cote-l"); r.appendChild(el("span", null, x[0])); r.appendChild(el("b", null, x[1])); cote.appendChild(r); });
-    hero(c, "Réseaux sociaux", "Des posts prêts, ", "chaque semaine",
-      "Chaque publication du site prépare des idées de posts à partir des vraies sessions et des derniers articles. Choisissez le réseau, copiez le texte (le lien est suivi : vous verrez les visites et les inscriptions dans « Provenance »), publiez, puis « C'est publié ».",
+    hero(c, "Réseaux sociaux", "Présents partout, ", "chaque jour",
+      "Je publie seul chaque jour à 12h15 sur les 10 réseaux et je réponds aux commentaires quand c'est possible. Ce qui reste pour vous : cliquez sur une appli, tout y est expliqué pas à pas.",
       [bouton("Provenance", "provenance", true, "lien")], cote);
-    // calendrier des 5 dernières semaines
-    var cal = carte(c, "Vos 5 dernières semaines", "un point par jour où vous avez posté");
-    var jours = {}; pub.forEach(function (p) { var k = iso(p.publie_le); jours[k] = (jours[k] || 0) + 1; });
-    var gr = el("div", "ap-cal"); for (var i = 34; i >= 0; i--) { var j = joursAvant(i); var d = el("span", jours[j] ? "ap-cal-on" : null); d.title = E.dateFr(j) + (jours[j] ? " · " + jours[j] + " post" + (jours[j] > 1 ? "s" : "") : ""); gr.appendChild(d); }
-    cal.appendChild(gr);
-    cal.appendChild(el("p", "ap-petit", "Le bon rythme pour démarrer : 2 à 3 posts par semaine, surtout avant les vacances scolaires (c'est là que les jeunes cherchent leur BAFA et que les structures recrutent)."));
-    var on = el("div", "ap-puces"); c.appendChild(on);
-    RESEAUX.forEach(function (k) { var b = el("button", null, k); b.type = "button"; b.setAttribute("aria-pressed", rs.reseau === k ? "true" : "false"); b.addEventListener("click", function () { rs.reseau = k; reseaux(); }); on.appendChild(b); });
-    var g = el("div", "ap-posts"); c.appendChild(g);
-    if (!idees.length) g.appendChild(el("p", "ap-vide", "Les idées arrivent avec la prochaine publication du site."));
-    idees.forEach(function (i) {
-      var fait = pub.filter(function (p) { return p.cle === i.cle + ":" + rs.reseau.toLowerCase(); })[0];
-      var k = el("section", "ap-carte ap-post" + (fait ? " ap-post-fait" : ""));
-      var h = el("div", "ap-carte-h"); h.appendChild(el("h3", null, i.titre)); h.appendChild(etiquette({ jeunes: "jeunes en formation", structures: "structures", animateurs: "animateurs", familles: "familles" }[i.pour] || i.pour, "neutre")); k.appendChild(h);
-      var texte = i.texte + "\n" + lienPost(i);
-      var t = el("p", "ap-post-t", texte); k.appendChild(t);
-      var b = el("div", "ap-boutons");
-      var cp = el("button", "ap-bouton", "Copier le texte"); cp.type = "button";
-      cp.addEventListener("click", function () { if (navigator.clipboard) navigator.clipboard.writeText(texte).then(function () { cp.textContent = "Copié ✓"; setTimeout(function () { cp.textContent = "Copier le texte"; }, 2000); }); });
-      b.appendChild(cp);
-      if (fait) b.appendChild(etiquette("publié " + depuis(fait.publie_le) + " sur " + rs.reseau, "ok"));
-      else { var ok = el("button", "ap-lien-b", "C'est publié"); ok.type = "button"; ok.addEventListener("click", async function () {
-        var r = await E.sb.from("admin_posts").upsert({ cle: i.cle + ":" + rs.reseau.toLowerCase(), reseau: rs.reseau, titre: i.titre, texte: texte, publie_le: new Date().toISOString() });
-        if (r.error) return E.message(E.erreur(r.error), true); await lirePosts(); E.message("Bravo, c'est noté."); reseaux(); }); b.appendChild(ok); }
-      k.appendChild(b); g.appendChild(k);
-    });
-    var hist = carte(c, "Déjà publiés", pub.length + " au total");
-    tableau(hist, ["Post", "Réseau", "Publié", ""], pub.slice(0, 30).map(function (p) {
-      return [cellule(p.titre || p.cle), cellule(p.reseau), cellule(E.dateFr(iso(p.publie_le))),
-        actions([["Retirer", async function () { var r = await E.sb.from("admin_posts").delete().eq("cle", p.cle); if (r.error) return E.message(E.erreur(r.error), true); await lirePosts(); reseaux(); }, null, "ap-danger"]])];
-    }));
+    comptesReseaux(c, taches);
   }
   async function lirePosts() { var r = await E.sb.from("admin_posts").select("*").order("publie_le", { ascending: false }); PUB = (r && !r.error && r.data) || []; }
 

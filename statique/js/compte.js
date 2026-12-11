@@ -2392,7 +2392,7 @@
     var nouvelles = recues.filter(function (c) { return c.statut === "envoyee"; }).length;
     function evol(types) { var n = somme(types, d0), p = somme(types, dA, d0); return [n, p ? Math.round((n - p) / p * 100) : null]; }
     var vp = evol(["page"]), vo = evol(["offre"]);
-    [["Vues de votre page · " + tbJours + " j", vp[0], vp[1]], ["Vues de vos offres · " + tbJours + " j", vo[0], vo[1]],
+    [["Vues de votre page · " + tbJours + " j", vp[0], vp[1], null, ["page"]], ["Vues de vos offres · " + tbJours + " j", vo[0], vo[1], null, ["offre"]],
      ["Candidatures", recues.length, null, nouvelles ? "dont " + nouvelles + (nouvelles > 1 ? " nouvelles" : " nouvelle") : recues.length ? "toutes lues" : "aucune pour l'instant"],
      ["Offres en ligne", enLigne.length, null, bientot ? bientot + (bientot > 1 ? " expirent" : " expire") + " cette semaine" : enLigne.length ? "rien n'expire cette semaine" : "la première est gratuite"]
     ].forEach(function (c) {
@@ -2401,7 +2401,15 @@
       if (c[3]) sous.textContent = c[3];
       else if (c[2] !== null) { sous.appendChild(el("span", c[2] >= 0 ? "tb2-hausse" : "tb2-baisse", (c[2] >= 0 ? "+" : "") + c[2] + " %")); sous.appendChild(document.createTextNode(" sur la période d'avant")); }
       else sous.textContent = pageEnLigne(structure) ? "nouveau" : "dès que votre page est en ligne";
-      d.appendChild(sous); box.appendChild(d);
+      d.appendChild(sous);
+      // la petite courbe jour par jour, sous le chiffre (effets.js la dessine)
+      if (c[4]) {
+        var jour = new Date(d0 + "T12:00:00"), serie = [];
+        for (var k = 0; k < tbJours; k++) { var j1 = jourIso(jour); jour.setDate(jour.getDate() + 1); serie.push(somme(c[4], j1, jourIso(jour))); }
+        d.dataset.serie = serie.join(",");
+        if (window.fraMiniCourbe) d.insertBefore(window.fraMiniCourbe(serie), sous);
+      }
+      box.appendChild(d);
     });
   }
   function activite2() {
@@ -2611,7 +2619,7 @@
     if (h.indexOf("guide-") === 0) ouvrirGuide(h.slice(6)); else ouvrirOutil(h.slice(6));
   });
   function ouvrirOutil(nom) {
-    var smic = 12.31, coef = 4.30, minimum = Math.round(smic * coef * 100) / 100;
+    var smic = 12.51, coef = 4.30, minimum = Math.round(smic * coef * 100) / 100;
     var euros = function (x) { return x.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; };
     var art = el("article", "co-outil");
     art.appendChild(el("p", "co-e-sur", "Outil · réservé aux structures abonnées"));

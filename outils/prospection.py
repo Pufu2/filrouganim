@@ -72,6 +72,8 @@ def liste(mots):
 
 
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+WEBMAILS = {"gmail.com", "orange.fr", "wanadoo.fr", "free.fr", "hotmail.fr", "hotmail.com", "outlook.fr", "outlook.com",
+            "laposte.net", "yahoo.fr", "yahoo.com", "sfr.fr", "neuf.fr", "live.fr", "aol.com", "icloud.com", "club-internet.fr"}
 STOP = "Vous ne souhaitez plus recevoir nos messages ? Répondez « stop »."
 
 
@@ -136,80 +138,60 @@ def message(x, d, demandes, site, relance, familles=None):
                  f"le Pass recrutement (dès {prix_pass} pour un mois, sans engagement) donne accès à toutes leurs demandes et à "
                  "leurs profils, en tête de liste pour votre établissement. Aucune commission.")
         if relance:
-            paras = [f"Nous nous permettons de revenir vers vous au sujet de notre message{date}. Pourriez-vous le transmettre à "
-                     "la personne chargée de l'animation ?", cle, offre, "C'est notre dernier message à ce sujet."]
+            paras = [f"Je me permets de revenir vers vous au sujet de mon message{date}. Pourriez-vous le transmettre à "
+                     "la personne chargée de l'animation ?", cle, offre, "C'est mon dernier message à ce sujet."]
         else:
             paras = ["Pourriez-vous transmettre ce message à la personne chargée de l'animation ?",
                      f"Sur Fil Roug'Anim, des animateurs décrivent le poste qu'ils cherchent. {cle}", offre]
         bouton = "Créer la page de votre établissement (2 minutes)"
-    elif mairie:
-        qui = (f"{n} stagiaire{s} BAFA" if stag == n else
-               f"{n} animateur{s}" + (f", dont {stag} stagiaire{'s' if stag > 1 else ''} BAFA," if stag else ""))
-        lieu = LIEU.get(d, "en Île-de-France")
-        sujet = (("Rappel : " if relance else "") + ("animateurs BAFA disponibles" if n > 1 else "un animateur BAFA disponible")
-                 + " pour vos accueils de loisirs")
-        sujet = sujet[0].upper() + sujet[1:]
-        cle = f"En ce moment, {qui} {verbe}{toujours} un poste {lieu}."
-        if relance:
-            paras = [f"Nous nous permettons de revenir vers vous au sujet de notre message{date}. Pourriez-vous le transmettre au "
-                     "service enfance-jeunesse ?",
-                     f"{cle} Si votre service recrute pour les vacances ou le périscolaire, il peut créer sa page gratuitement : "
-                     "les demandes du secteur arrivent alors directement chez vous. Il peut aussi y publier ses accueils "
-                     "(périscolaire, mercredis, vacances) : les familles demandent une place en ligne.",
-                     "Dès que votre page est vérifiée, vous voyez les animateurs qui cherchent déjà près de chez vous.",
-                     "C'est notre dernier message à ce sujet."]
-        else:
-            paras = ["Pourriez-vous transmettre ce message au service enfance-jeunesse ?",
-                     f"Sur Fil Roug'Anim, des animateurs décrivent le poste qu'ils cherchent. {cle}",
-                     "Votre service peut aussi y publier gratuitement ses accueils (périscolaire, mercredis, vacances) : des "
-                     "familles cherchent déjà une place pour leur enfant sur le site, et elles vous la demandent en ligne.",
-                     "Votre page est gratuite : les demandes du secteur, animateurs comme familles, arrivent directement chez vous."]
-        bouton = "Créer la page de votre service"
     else:
-        # structures (colos, accueils de loisirs, centres sociaux, MJC…) : les familles d'abord, les animateurs ensuite
-        qui = (f"{n} stagiaire{s} BAFA" if stag == n else
-               f"{n} animateur{s}" + (f", dont {stag} stagiaire{'s' if stag > 1 else ''} BAFA," if stag else ""))
-        lieux = liste(sorted({LIEU.get(m["departement"], "en Île-de-France") for m in pour}))
+        # mairies, accueils de loisirs, centres sociaux, colos… : un seul but, que la structure crée sa page (familles
+        # d'abord : périscolaire, accueils, séjours) ; les animateurs qui cherchent viennent en bonus
+        if n == 1:
+            qui = "un stagiaire BAFA" if stag else "un animateur"
+        else:
+            qui = (f"{n} stagiaires BAFA" if stag == n else
+                   f"{n} animateurs" + (f", dont {stag} stagiaire{'s' if stag > 1 else ''} BAFA," if stag else ""))
         nf = sum(1 for f in (familles or []) if f.get("departement") == d)
         lieu = LIEU.get(d, "près de chez vous")
-        fam = (f" En ce moment, {nf} famille{'s' if nf > 1 else ''} {'cherchent' if nf > 1 else 'cherche'}{toujours} une place "
-               f"{lieu}." if nf else "")
-        cle = (f"Côté recrutement, {qui} {verbe}{toujours} un poste {lieux}." if local else
-               f"Côté recrutement, {qui} {verbe}{toujours} un poste sur Fil Roug'Anim : une fois votre structure vérifiée, "
-               "vous verrez les demandes d'animateurs de votre secteur dès qu'elles arrivent.")
+        lieux = lieu if d != "idf" else "en Île-de-France"  # les animateurs comptés cherchent dans ce département
         ab = yaml.safe_load((RACINE / "config.yml").read_text(encoding="utf-8")).get("abonnement") or {}
-        prix_ab, prix_pass = ab.get("prix_fondateur") or ab.get("prix") or "39,50 €", ab.get("pass_mois_prix") or "19 €"
-        sujet = (("Rappel : " if relance else "") +
-                 (f"{nf} famille{'s' if nf > 1 else ''} {'cherchent' if nf > 1 else 'cherche'} un séjour près de chez vous" if nf
-                  else "vos séjours et accueils devant les familles de votre secteur"))
-        sujet = sujet[0].upper() + sujet[1:]
-        payant = (f"Ensuite, l'abonnement (dès {prix_ab} par an) ou le Pass recrutement (dès {prix_pass} pour un mois, sans "
-                  "engagement) vous donne toutes les demandes de place des familles avec leurs coordonnées, tous vos séjours en "
-                  "ligne et l'accès aux profils des animateurs de votre secteur. Aucune commission.")
-        if relance:
-            paras = [f"Nous nous permettons de revenir vers vous au sujet de notre message{date}."
-                     + (fam or " Des familles cherchent déjà une colo, un accueil de loisirs ou une place en périscolaire pour "
-                        "leur enfant sur Fil Roug'Anim."),
-                     "L'inscription sur Fil Roug'Anim est gratuite, avec un premier séjour, accueil de loisirs ou périscolaire en ligne : "
-                     f"les familles le trouvent près de chez elles et vous demandent une place, et la première demande vous arrive en entier. {payant}",
-                     (f"{cle} Dès que votre page est vérifiée, vous voyez les animateurs qui cherchent déjà près de chez vous, et "
-                      f"vous pouvez ouvrir gratuitement {'la demande de l’un d’eux' if n > 1 else 'sa demande'}." if local else cle),
-                     "C'est notre dernier message à ce sujet."]
+        prix_ab = ab.get("prix_fondateur") or ab.get("prix") or "39,50 €"
+        sujet = ("Les accueils de votre commune sur Fil Roug'Anim" if mairie else
+                 "Votre accueil de loisirs sur Fil Roug'Anim" if re.search(r"accueil de loisirs", x.get("ville") or "", re.I)
+                 else "Vos accueils et séjours sur Fil Roug'Anim")
+        if local:
+            cle = (f"En bonus, {qui} {verbe}{toujours if relance else ' en ce moment'} un poste {lieux} : vous verrez "
+                   f"{'sa demande' if n == 1 else 'leurs demandes'} dès que votre page sera validée.")
         else:
-            paras = [(f"Sur Fil Roug'Anim, des familles cherchent déjà une colo, un accueil de loisirs ou une place en "
-                      "périscolaire pour leur enfant : elles trouvent les structures près de chez elles et vous demandent une "
-                      "place en ligne." if not nf else "Sur Fil Roug'Anim, les familles trouvent les séjours, les accueils de "
-                      f"loisirs et le périscolaire près de chez elles et vous demandent une place en ligne.{fam}"),
-                     "L'inscription est gratuite : votre page, un séjour ou accueil en ligne, et la première demande d'une famille "
-                     f"en entier (nom, e-mail, téléphone). {payant}",
-                     (f"{cle} Une fois votre structure vérifiée, vous pouvez ouvrir gratuitement {'la demande de l’un d’eux' if n > 1 else 'sa demande'}."
-                      if local else cle)]
-        bouton = "Publier votre premier séjour ou accueil (inscription gratuite)"
+            cle = "En bonus, vous verrez les demandes des animateurs BAFA de votre secteur dès qu'elles arrivent."
+        fam = (f" En ce moment, {nf} famille{'s' if nf > 1 else ''} {'cherchent' if nf > 1 else 'cherche'} une place {lieu}."
+               if nf else "")
+        if relance:
+            paras = [f"Je me permets de revenir vers vous au sujet de mon message{date} : vous pouvez présenter gratuitement "
+                     "vos accueils (périscolaire, mercredis, vacances, séjours) sur Fil Roug'Anim, et les familles vous "
+                     f"demandent une place directement.{fam}",
+                     cle, "C'est mon dernier message à ce sujet."]
+            if mairie:
+                paras[0] = paras[0].replace("vos accueils", "les accueils de votre commune")
+        else:
+            paras = [("Pourriez-vous transmettre ce message au service enfance-jeunesse ? Je vous écris au sujet des accueils "
+                      "de votre commune (périscolaire, mercredis, vacances)." if mairie else
+                      "Je vous écris au sujet de vos accueils (périscolaire, mercredis, vacances, séjours)."),
+                     "Fil Roug'Anim est un site où les familles cherchent une place pour leur enfant (accueil de loisirs, "
+                     "périscolaire, colo) et où des animateurs BAFA cherchent un poste. Chaque structure peut y avoir sa page."
+                     + fam,
+                     "La créer prend deux minutes et c'est gratuit : vous y présentez vos accueils et un premier séjour, et "
+                     f"les familles vous demandent une place directement. L'abonnement (dès {prix_ab} par an) n'est utile que si "
+                     "vous voulez aller plus loin : toutes les demandes des familles, tous vos séjours en ligne et les profils "
+                     "des animateurs.",
+                     cle]
+        bouton = "Créer votre page"
         lien = f"{site}/recruter/sejours/"
     texte = ("Bonjour,\n\n" + "\n\n".join(paras) + f"\n\n{bouton} : {lien}\n\n"
-             f"Bonne journée,\nL'équipe Fil Roug'Anim\n{site}\n\n{STOP}\n")
-    corps = ("<p>Bonjour,</p>" + "".join(f"<p>{html.escape(t)}</p>" for t in paras) + f'<p><a href="{lien}">{html.escape(bouton)}</a></p>'
-             f"<p>Bonne journée,<br>L'équipe Fil Roug'Anim<br><a href=\"{site}\">filrouganim.fr</a></p>"
+             f"Bonne journée,\nRafaël\nFil Roug'Anim · {site}\n\n{STOP}\n")
+    corps = ("<p>Bonjour,</p>" + "".join(f"<p>{html.escape(t)}</p>" for t in paras) + f'<p>{html.escape(bouton)} : <a href="{lien}">{lien.split("//")[1]}</a></p>'
+             f"<p>Bonne journée,<br>Rafaël<br>Fil Roug'Anim · <a href=\"{site}\">filrouganim.fr</a></p>"
              f'<p style="font-size:12px;color:#6b6f76">{html.escape(STOP)}</p>')
     return sujet, texte, corps, cle
 
@@ -243,8 +225,17 @@ def traiter(lot, essai=False, relance=False, delai=7, prospects=None):
         prefixe = "lot auto-" if lot == "auto" else f"lot {lot} "
         prospects = [x for x in prospects if ((x.get("note") or "").startswith(prefixe) if lot != "1"
                                               else not (x.get("note") or "").startswith("lot "))]
-    envoyes, ignores, trop_tot, deja, copies, vus = 0, 0, 0, 0, 0, set()
+    expediteur = f"Rafaël · {config['nom']}"
+    # « stop » : jamais d'e-mail à une adresse, ni à un domaine (hors webmails), qui a déjà refusé
+    refus = appel(f"{base}/admin_prospects?select=email&statut=eq.pas_interesse&email=not.is.null", cle) or []
+    adresses_refus = {r["email"].strip().lower() for r in refus}
+    domaines_refus = {a.split("@")[1] for a in adresses_refus if "@" in a and a.split("@")[1] not in WEBMAILS}
+    envoyes, ignores, trop_tot, deja, copies, vus, stop = 0, 0, 0, 0, 0, set(), 0
     for x in prospects:
+        adresse = (x.get("email") or "").strip().lower()
+        if adresse in adresses_refus or adresse.split("@")[-1] in domaines_refus:
+            stop += 1
+            continue
         d = dep_de(x.get("ville")) or dep_de(x.get("nom"))
         if not ((auto and d in LIEU) or d in IDF or d == "idf"):
             ignores += 1
@@ -286,7 +277,7 @@ def traiter(lot, essai=False, relance=False, delai=7, prospects=None):
             envoyes += 1
             continue
         try:
-            envoyer(cle_brevo, de, config["nom"], x["email"], sujet, texte, corps)
+            envoyer(cle_brevo, de, expediteur, x["email"], sujet, texte, corps)
         except urllib.error.HTTPError as e:
             print(f"Prospection : envoi refusé pour {x['cle']} ({e.code}) {e.read().decode(errors='ignore')[:200]}", file=sys.stderr)
             continue
@@ -302,7 +293,7 @@ def traiter(lot, essai=False, relance=False, delai=7, prospects=None):
         envoyes += 1
     quoi = "relances" if relance else "e-mails"
     print(f"Prospection lot {lot} : {envoyes} {quoi} {'à envoyer (essai, rien n’est parti aux structures)' if essai else 'envoyés'}, "
-          f"{ignores} structures hors secteur laissées de côté."
+          f"{ignores} structures hors secteur laissées de côté, {stop} écartées (« stop » déjà reçu de cette adresse ou de ce domaine)."
           + (f" {trop_tot} contactées depuis moins de {delai} jours, {deja} déjà relancées." if relance else "")
           + (f" {copies} copie(s) de contrôle envoyée(s)." if copie else " Pas de copie de contrôle (secret COPIE_EMAIL absent)."))
     return envoyes

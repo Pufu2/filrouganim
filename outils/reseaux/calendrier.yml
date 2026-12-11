@@ -1,0 +1,257 @@
+# Calendrier des posts Facebook + Instagram (publiés par outils/reseaux/publier.py).
+# date et heure : heure de Paris. image : un fichier de outils/reseaux/sortie/ (JPEG 1080 × 1350).
+# Sur Instagram, les liens ne sont pas cliquables : « lien en bio ». Sur Facebook, le lien suivi est ajouté à la fin.
+
+- cle: presentation
+  titre_image: "Vos colos et accueils, enfin visibles des familles."
+  date: 2026-12-03
+  heure: "12:15"
+  image: 01-presentation.jpg
+  lien: /recruter/sejours/
+  texte: |-
+    Vous organisez des colos, un accueil de loisirs ou du périscolaire ?
+
+    Fil Roug'Anim réunit l'animation au même endroit. Les familles y cherchent une place pour leur enfant, par âge, par période et par envie, et vous la demandent directement en ligne.
+
+    🏕️ Séjours et colos
+    🪁 Accueils de loisirs, mercredis et vacances
+    🎒 Périscolaire
+
+    Publication gratuite, aucune commission : l'inscription et le paiement restent chez vous.
+  hashtags: "#colo #accueildeloisirs #periscolaire #ACM #animation #enfancejeunesse"
+  texte_bluesky: |-
+    Vous organisez des colos, un accueil de loisirs ou du périscolaire ?
+
+    Fil Roug'Anim : les familles y cherchent une place et vous la demandent en ligne.
+
+    Publication gratuite, sans commission.
+
+- cle: on-publie-pour-vous
+  titre_image: "Pas le temps ? On publie votre premier séjour pour vous."
+  date: 2026-12-04
+  heure: "12:15"
+  image: 02-on-publie-pour-vous.jpg
+  lien: /contact/
+  texte: |-
+    Pas le temps de remplir une fiche de plus ? On s'en occupe.
+
+    Envoyez-nous votre brochure ou le lien de votre site : on met votre premier séjour ou accueil en ligne sur Fil Roug'Anim, gratuitement. Vous n'avez plus qu'à relire.
+
+    📩 contact@filrouganim.fr
+  hashtags: "#colo #sejourenfants #accueildeloisirs #directeurACM"
+
+- cle: ete-des-l-hiver
+  titre_image: "L'été se prépare dès l'hiver."
+  date: 2026-12-08
+  heure: "12:15"
+  image: 03-ete-des-l-hiver.jpg
+  lien: /recruter/sejours/
+  texte: |-
+    Les familles préparent l'été dès l'hiver.
+
+    Pass Colo, VACAF, aides du CE : c'est maintenant qu'elles comparent les séjours et regardent les aides acceptées.
+
+    Mettez vos séjours d'été 2027 en ligne dès aujourd'hui, ils seront là quand elles chercheront.
+  hashtags: "#colo2027 #passcolo #vacaf #sejourete #colonie"
+
+- cle: ce-qui-reste-chez-vous
+  titre_image: "Ce qui reste chez vous."
+  date: 2026-12-09
+  heure: "12:15"
+  image: 04-ce-qui-reste-chez-vous.jpg
+  lien: /recruter/sejours/
+  texte: |-
+    Ce qui reste chez vous quand vous publiez sur Fil Roug'Anim :
+
+    ✅ L'inscription et le paiement
+    ✅ Vos tarifs, sans aucune commission
+    ✅ Vos familles, qui ne sont jamais revendues
+    ✅ Votre liberté : c'est sans engagement
+
+    Et chaque structure est vérifiée à la main avant d'apparaître. Les familles savent à qui elles s'adressent.
+  hashtags: "#accueildeloisirs #colo #enfancejeunesse #animation"
+
+- cle: exemple-fiche
+  titre_image: "Votre séjour, comme les familles le voient."
+  date: 2026-12-10
+  heure: "12:15"
+  image: 05-la-fiche-sejour.jpg
+  lien: /sejours/exemple/
+  texte: |-
+    À quoi ressemble un séjour sur Fil Roug'Anim ?
+
+    📸 Photos, programme et équipe
+    🚌 Villes de départ et transport
+    💶 Prix, places restantes, et le reste à payer avec le Pass Colo
+    📩 Un bouton « Demander une place »
+
+    La famille vous écrit avec l'âge de l'enfant, la date et ses aides. Vous recevez un e-mail, et des réponses toutes prêtes vous attendent dans votre espace.
+  hashtags: "#colo #sejourenfants #organisateurdesejours"
+
+- cle: mairies
+  titre_image: "Votre mercredi aussi."
+  date: 2026-12-11
+  heure: "12:15"
+  image: 06-mairies.jpg
+  lien: /recruter/
+  texte: |-
+    Mairies, services enfance-jeunesse : votre accueil du mercredi et votre périscolaire ont aussi leur place.
+
+    Les parents qui arrivent dans la commune cherchent les horaires, les tarifs et comment inscrire leur enfant. Sur Fil Roug'Anim, ils trouvent tout sur une fiche, et vous demandent une place.
+
+    La même page vous sert à recruter vos animateurs : une offre d'emploi est comprise, gratuitement.
+  hashtags: "#periscolaire #mairie #enfancejeunesse #accueildeloisirs #ALSH"
+  texte_bluesky: |-
+    Mairies : votre accueil du mercredi et votre périscolaire ont leur place sur Fil Roug'Anim.
+
+    Horaires, tarifs, inscription sur une seule fiche, et une offre d'emploi pour vos animateurs, gratuitement.
+
+- cle: salaire-cee
+  date: 2026-12-12
+  heure: "12:15"
+  format: video
+  ia: true   # renard : étiquette « contenu généré par IA » sur TikTok
+  image: salaire-cee.jpg
+  titre_image: "Animateur en colo : le vrai salaire, en chiffres"
+  lien: /trouver-un-poste/contrat-d-engagement-educatif/
+  texte: |-
+    Animateur en colo : combien on gagne vraiment ?
+
+    En contrat d'engagement éducatif, le minimum est de 53,79 € brut par jour depuis le 1er décembre (4,30 fois le Smic horaire). Pour une colo de 14 jours, ça fait 753 € brut au minimum, logé et nourri.
+
+    Et vous, vous étiez payé combien pour votre dernière colo ?
+
+    🦊 Le renard de Fil Roug'Anim est animé par IA (image et voix).
+  hashtags: "#animateur #colo #bafa #cee #salaire #animation"
+  texte_bluesky: |-
+    Animateur en colo : combien on gagne vraiment ?
+
+    En CEE : 53,79 € brut par jour minimum. 14 jours de colo = 753 € brut au minimum.
+
+    🦊 Notre renard est animé par IA (image et voix).
+  texte_threads: |-
+    Animateur en colo : combien on gagne vraiment ?
+
+    En CEE, le minimum est de 53,79 € brut par jour depuis le 1er décembre. Pour une colo de 14 jours : 753 € brut au minimum, logé et nourri.
+
+    Et vous, vous étiez payé combien pour votre dernière colo ?
+
+    🦊 Notre renard est animé par IA (image et voix).
+
+    👉 https://filrouganim.fr/trouver-un-poste/contrat-d-engagement-educatif/?utm_source=threads
+
+- cle: taux-encadrement
+  titre_image: "Combien d'enfants par animateur ?"
+  date: 2026-12-14
+  heure: "12:15"
+  image: 07-taux-encadrement.jpg
+  lien: /outils/taux-d-encadrement/
+  texte: |-
+    Combien d'enfants pour un animateur ? Les taux à avoir en tête avant de bâtir votre équipe :
+
+    🏕️ Colo et accueil de loisirs : 1 animateur pour 8 enfants de moins de 6 ans, 1 pour 12 à partir de 6 ans
+    🎒 Périscolaire : 1 pour 10, puis 1 pour 14 (1 pour 14 et 1 pour 18 avec un PEDT)
+    ✅ Au moins 50 % de diplômés BAFA, au plus 20 % sans qualification
+
+    Pour faire le calcul avec vos effectifs, le calculateur est gratuit.
+  hashtags: "#BAFD #directeur #accueildeloisirs #colo #periscolaire #animation"
+  texte_bluesky: |-
+    Combien d'enfants par animateur ?
+
+    Colo et accueil de loisirs : 1 pour 8 avant 6 ans, 1 pour 12 ensuite.
+    Périscolaire : 1 pour 10, puis 1 pour 14.
+    Et au moins 50 % de diplômés BAFA.
+
+- cle: recrutez-l-ete
+  titre_image: "Vos animateurs d'été, c'est maintenant."
+  date: 2026-12-15
+  heure: "12:15"
+  image: 08-recrutez-l-ete.jpg
+  lien: /recruter/
+  texte: |-
+    Les animateurs les plus motivés signent leur été dès l'hiver. Les équipes qui recrutent en juin prennent ceux qui restent.
+
+    Sur Fil Roug'Anim, votre offre d'emploi est comprise avec la page de votre structure, gratuitement. Elle est vue par les jeunes qui passent leur BAFA près de chez vous, département par département.
+
+    Colo, accueil de loisirs, périscolaire : publiez la vôtre avant les vacances de Noël.
+  hashtags: "#recrutement #animateur #BAFA #colo #accueildeloisirs #jobete"
+  texte_bluesky: |-
+    Les animateurs motivés signent leur été dès l'hiver.
+
+    Sur Fil Roug'Anim, votre offre d'emploi est comprise avec la page de votre structure, gratuitement, et vue par les jeunes en BAFA de votre département.
+
+- cle: bafa-prix
+  date: 2026-12-16
+  heure: "12:15"
+  format: video
+  ia: true   # renard : étiquette « contenu généré par IA » sur TikTok
+  image: bafa-prix.jpg
+  titre_image: "Le BAFA coûte combien ? Les vrais prix"
+  lien: /blog/combien-coute-le-bafa/
+  texte: |-
+    Le BAFA coûte combien, vraiment ?
+
+    On a relevé les prix de 5 886 sessions à venir. Prix médians : 405 € pour la formation générale, 352 € pour l'approfondissement. La CAF verse 200 € après la dernière session : il reste environ 557 € à payer.
+
+    Et vous, vous l'avez payé combien ?
+
+    🦊 Le renard de Fil Roug'Anim est animé par IA (image et voix).
+  hashtags: "#BAFA #animateur #colo #formation #CAF #animation"
+  texte_bluesky: |-
+    Le BAFA coûte combien ?
+
+    Prix médians sur 5 886 sessions : 405 € la formation générale, 352 € l'approfondissement. Moins 200 € d'aide CAF : environ 557 € à payer.
+
+    🦊 Notre renard est animé par IA (image et voix).
+  texte_threads: |-
+    Le BAFA coûte combien, vraiment ?
+
+    Prix médians relevés sur 5 886 sessions : 405 € la formation générale, 352 € l'approfondissement. La CAF verse 200 € après la dernière session : il reste environ 557 €.
+
+    Et vous, vous l'avez payé combien ?
+
+    🦊 Notre renard est animé par IA (image et voix).
+
+    👉 https://filrouganim.fr/blog/combien-coute-le-bafa/?utm_source=threads
+
+- cle: remplir-sejours
+  titre_image: "Ce qui décide les familles."
+  date: 2026-12-17
+  heure: "12:15"
+  image: 09-remplir-sejours.jpg
+  lien: /recruter/remplir-ses-sejours/
+  texte: |-
+    Ce qui fait choisir un séjour, ce n'est pas toujours le programme. Les familles regardent d'abord :
+
+    🕘 une journée type, heure par heure
+    🤝 qui encadre, avec quels diplômes
+    💶 les aides acceptées, et ce qu'il leur restera à payer
+    📩 une réponse dans la journée quand elles écrivent
+
+    Nous avons regroupé les 8 leviers qui aident à remplir une colo ou un accueil de loisirs.
+  hashtags: "#colo #organisateurdesejours #accueildeloisirs #passcolo #vacances"
+  texte_bluesky: |-
+    Ce qui décide les familles avant le programme : une journée type, qui encadre, les aides acceptées, et une réponse dans la journée.
+
+    Les 8 leviers pour remplir vos séjours :
+
+- cle: page-structure
+  titre_image: "Pas de site ? Votre page est prête."
+  date: 2026-12-19
+  heure: "12:15"
+  image: 10-page-structure.jpg
+  lien: /recruter/exemple-de-page-structure/
+  texte: |-
+    Pas de site internet, ou un site que plus personne ne met à jour ? Votre page Fil Roug'Anim peut en faire office.
+
+    📝 Votre projet et votre équipe
+    🏕️ Vos séjours et vos accueils, avec les demandes de place
+    💼 Vos offres d'emploi
+    ✅ Le badge « structure vérifiée »
+
+    Elle est gratuite et vérifiée sous 2 jours. Voici à quoi elle ressemble.
+  hashtags: "#association #accueildeloisirs #colo #enfancejeunesse #mairie"
+  texte_bluesky: |-
+    Pas de site, ou un site jamais à jour ? Votre page Fil Roug'Anim en fait office : projet, séjours, offres d'emploi, badge « vérifiée ».
+
+    Gratuite, vérifiée sous 2 jours. L'exemple :

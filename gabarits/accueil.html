@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% import "morceaux.html" as m with context %}
 {% set restantes = site.fondateurs.places - site.fondateurs.reservees %}
-{% block schema %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":{{ site.nom | tojson }},"url":{{ (site.url ~ "/") | tojson }},"potentialAction":{"@type":"SearchAction","target":{{ (site.url ~ "/se-former/sessions/?q={search_term_string}") | tojson }},"query-input":"required name=search_term_string"}}</script>{% endblock %}
+{% block schema %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":{{ (site.url ~ "/#site") | tojson }},"name":{{ site.nom | tojson }},"url":{{ (site.url ~ "/") | tojson }},"inLanguage":"fr-FR","publisher":{"@id":{{ (site.url ~ "/#organisation") | tojson }}},"potentialAction":{"@type":"SearchAction","target":{{ (site.url ~ "/se-former/sessions/?q={search_term_string}") | tojson }},"query-input":"required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":{{ (site.url ~ "/#organisation") | tojson }},"name":{{ site.nom | tojson }},"url":{{ (site.url ~ "/") | tojson }},"logo":{"@type":"ImageObject","url":{{ (site.url ~ "/icone-512.png") | tojson }},"width":512,"height":512},"description":{{ site.description | tojson }},"email":{{ site.email | tojson }}{% if site.reseaux %},"sameAs":{{ site.reseaux | map(attribute="url") | list | tojson }}{% endif %}}</script>{% endblock %}
 
 {# L'accueil suit le fil : chaque grande partie du site est un nœud sur le fil rouge, avec ses sous-parties #}
 {% block tete %}
@@ -71,6 +72,23 @@
       <a class="ac-st-bouton" href="{{ lien('/enfants/') }}">Tous les séjours <span aria-hidden="true">→</span></a>
     </div>
     <div class="sjc-grille">{% for x in page.sejours_une %}{{ m.carte_sejour(x, True) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% set bons_plans = (site.affilies or {}).items() | selectattr("1.url") | list %}
+{% if bons_plans %}
+<section class="bande bande-papier bp" aria-labelledby="t-bp">
+  <div class="cadre bp-cadre">
+    <div class="bp-intro">
+      <p class="cb-sur">Bons plans</p>
+      <h2 id="t-bp">Les offres <em>de nos partenaires</em></h2>
+      <p>Des services choisis pour ceux qui font l'animation. Chaque lien est signalé : le partenaire verse une commission à Fil Roug'Anim si vous passez par lui, sans surcoût pour vous.</p>
+      <p class="bp-note">Le comparateur, lui, n'en dépend pas : aucun organisme de formation ni aucune structure ne paie pour y apparaître.</p>
+      <a class="ac-st-bouton bp-tous" href="{{ lien('/bons-plans/') }}">Tous les bons plans <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="bp-liste">
+    {% for cle, pa in bons_plans %}{{ m.bp_carte(pa, cle, lien) }}{% endfor %}
+    </ul>
   </div>
 </section>
 {% endif %}

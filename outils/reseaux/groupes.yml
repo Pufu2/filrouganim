@@ -1,0 +1,89 @@
+# Messages dans les groupes Facebook : postés par Pufu2 depuis son profil perso (jamais automatisés).
+# Un groupe par jour ouvré, vers 12 h ou 18 h 30. Jamais deux fois le même texte. Pas les 24-25/12 ni 31/12-1/1.
+# « image » : visuel de outils/reseaux/sortie/ à joindre au message (le tableau de bord le propose au téléchargement).
+# « fait: oui » quand c'est posté ; « reactions » pour noter ce qui a marché.
+plan:
+- date: '2026-12-11'
+  groupe: BAFA/BAFD Animateurs / Directeurs
+  url: https://www.facebook.com/groups/373264892856568
+  image: sortie/08-recrutez-l-ete.jpg
+  conseil: Présentation du site sans lien (règle 3 du groupe). Le lien se donne seulement en réponse à ceux qui le demandent en commentaire (https://filrouganim.fr/recruter/?utm_source=facebook&utm_medium=groupe&utm_campaign=presentation-bafa-bafd). Objectif 10 réactions, 3 commentaires.
+  message: |-
+    Bonjour à tous ! Petite présentation, pour les directeurs et organisateurs qui recrutent en ce moment.
+
+    Fil Roug'Anim, c'est un site gratuit pensé pour les structures d'animation :
+    - vos offres d'animateurs et de stages pratiques BAFA, vues par les jeunes en formation de votre département
+    - vos colos et accueils de loisirs en ligne : les familles vous envoient leurs demandes de place directement
+    - des outils pour le quotidien : calcul du salaire en CEE, taux d'encadrement
+
+    Pas de commission et sans engagement : les inscriptions et le paiement restent chez vous. Chaque structure est vérifiée à la main avant d'apparaître.
+
+    Vous recrutez pour février ou pour l'été ? Dites-le en commentaire, je vous explique comment publier votre offre en quelques minutes.
+- date: '2026-12-12'
+  groupe: Réseau Directeurs-Animateurs Vacances
+  image: sortie/09-remplir-sejours.jpg
+  message: |-
+    Question aux organisateurs de séjours : vous publiez vos dates d'été quand ?
+
+    Je pose la question parce que beaucoup de familles comparent dès janvier-février, surtout celles qui comptent sur le Pass Colo ou l'aide de la CAF. Et ce qui les décide, d'après ce qu'on voit, c'est rarement le programme en premier :
+    1. une journée type, heure par heure
+    2. qui encadre (le directeur, son diplôme, le nombre d'animateurs)
+    3. les aides acceptées, et ce qu'il leur restera à payer
+    4. une réponse dans la journée quand elles écrivent
+
+    J'ai regroupé les 8 leviers qu'on a repérés ici, si ça peut servir :
+    https://filrouganim.fr/recruter/remplir-ses-sejours/?utm_source=facebook&utm_medium=groupe&utm_campaign=remplir-sejours-rdav
+
+    Et vous, qu'est-ce qui marche le mieux pour remplir ?
+- date: '2026-12-15'
+  groupe: Réseau Animateur Directeur France
+  image: sortie/01-presentation.jpg
+  conseil: Option Sondage de Facebook si possible, pas de lien cliquable.
+  message: |-
+    Petit sondage pour les directeurs d'accueils de loisirs et de séjours 👇
+
+    Les familles qui vous inscrivent leurs enfants, elles vous trouvent comment ?
+    1️⃣ Bouche-à-oreille
+    2️⃣ La mairie, l'école
+    3️⃣ Votre site ou Google
+    4️⃣ Les réseaux sociaux
+    5️⃣ Autre (dites-moi !)
+
+    Je travaille sur une plateforme gratuite où les structures publient leurs séjours et accueils pour que les parents les trouvent (filrouganim.fr), et je veux comprendre ce qui marche vraiment sur le terrain avant d'aller plus loin. Merci pour vos réponses !
+a_suivre:
+- Directeur en ACM (B.A.F.D.)  # https://www.facebook.com/groups/1412664465702972 : question ou sondage, voir la fiche plus bas
+- 'Animateurs et Directeurs : Jobs & Réseau'
+- 'Job animation : Recrutement…'
+- 'Séjours adaptés : Recrutement directeurs & animateurs'
+- Réseau d'animation
+- Passion Animation
+- Job 2026 - Animateurs En CDD ou CDI
+- Les animateurs et animatrices de colonies de vacances
+groupes_ajoutes_par_pufu2: à compléter (noms à demander)
+# Fiches des groupes (vues par Pufu2 le 10/12, membre en tant que Page Fil Roug'Anim).
+groupes:
+- nom: BAFA/BAFD Animateurs / Directeurs
+  url: https://www.facebook.com/groups/373264892856568
+  membres: 130100
+  type: public, géré par Allan Lcq
+  objet: trouver vite un directeur ou un animateur, annonces, échanges sur le métier
+  qui: organisateurs qui recrutent (séjours ski, kids clubs, classes de neige), animateurs qui se présentent avec CV, questions
+  activite: plusieurs posts par jour, 5 à 15 réactions, jusqu'à 30 commentaires sur les questions
+  regles: 7 règles ; n°3 pas de promotion, de lien, de spam ni de vidéo ; n°7 attendre 3 jours après l'arrivée avant de publier (sinon le bot supprime) ; supprimer ses annonces pourvues ; rester dans les objectifs (recrutement, annonces, discussion métier)
+  rythme: 1 post toutes les 2 semaines, sans lien, un conseil ou une question de métier ; le lien seulement en réponse à une demande en commentaire
+  objectifs: 10 réactions, 3 commentaires par post ; répondre 1 à 2 fois par semaine à une question où une page du site aide
+- nom: Directeur en ACM (B.A.F.D.)
+  url: https://www.facebook.com/groups/1412664465702972
+  membres: 3800
+  type: public, créé en 2015 par une session BAFD
+  objet: échange de pratiques et d'expériences entre directeurs, questions, conseils
+  qui: directeurs et stagiaires BAFD, collectivités qui recrutent, pages d'outils (Ludi-Anim, Structura Concept, Ligue de l'enseignement)
+  activite: 33 posts le mois dernier, 0 à 3 réactions, quelques commentaires sur les questions
+  regles: aucune règle écrite ; 3 admins (David et 2 autres) ; les promos de pages passent ; liens possibles ; sondage disponible
+  rythme: 1 post toutes les 3 semaines, plutôt une question ou un sondage
+  objectifs: 5 réponses au sondage ou commentaires, 10 clics par post
+groupe_a_creer:
+  nom: Missions d'animation
+  public: animateurs et directeurs qui cherchent une mission
+  condition: 10 offres actives dans donnees/offres.yml (vérifié chaque jeudi)
+  propose: non

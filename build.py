@@ -783,7 +783,7 @@ class Site:
         familles = collections.defaultdict(list)   # (public, sujet) -> [(nom, url)]
         a_faire = []                                # (url, titre, h1, description, intro, local, faq, fil, indexer)
         TP, REC, ENF = ("Animateurs & directeurs", "/trouver-un-poste/offres/"), ("Structures", "/recruter/"), ("Inscrire mon enfant", "/enfants/")
-        cee = "Un animateur en colo ou en accueil de loisirs pendant les vacances est le plus souvent embauché en contrat d'engagement éducatif (CEE) : au moins 2,20 fois le SMIC horaire par jour travaillé, 80 jours au plus sur 12 mois, et un repos quotidien et hebdomadaire encadré par la loi. À l'année (périscolaire, mercredis), c'est un CDD ou un CDI à temps partiel, souvent dans une mairie ou une association."
+        cee = "Un animateur en colo ou en accueil de loisirs pendant les vacances est le plus souvent embauché en contrat d'engagement éducatif (CEE) : au moins 4,30 fois le SMIC horaire par jour travaillé (53,79 € brut), 80 jours au plus sur 12 mois, et un repos quotidien et hebdomadaire encadré par la loi. À l'année (périscolaire, mercredis), c'est un CDD ou un CDI à temps partiel, souvent dans une mairie ou une association."
         stage = "Le stage pratique du BAFA dure au moins 14 jours effectifs, dans un accueil collectif de mineurs déclaré (colo, accueil de loisirs, périscolaire, en une ou deux parties). Il doit commencer dans les 18 mois qui suivent la formation générale, et tout le BAFA se termine en 30 mois au plus. Le stage peut être rémunéré : en pratique, la plupart des stagiaires en colo sont payés en CEE."
         direction = "Un séjour de vacances ou un accueil de loisirs est dirigé par un titulaire du BAFD (ou stagiaire BAFD), ou d'un diplôme professionnel de l'animation. Pour un accueil de loisirs de plus de 80 mineurs ouvert plus de 80 jours par an, un diplôme professionnel est demandé (BPJEPS, DEJEPS…)."
         taux = ["En accueil de loisirs et en séjour de vacances : un animateur pour 8 enfants de moins de 6 ans, un pour 12 enfants de 6 ans et plus.",
@@ -826,7 +826,7 @@ class Site:
                           "lien": (f"Toutes les sessions BAFA {a_}", f"/se-former/sessions/{d['slug']}/")})
             if vac:
                 blocs.append({"titre": f"Quand on recrute {a_}", "paras": [f"Le département est en zone {d['zone']} des vacances scolaires. Les structures cherchent leurs équipes 2 à 4 mois avant chaque période : pour l'été, dès janvier."], "vacances": vac})
-            faq = [{"q": f"Combien gagne un animateur {a_} ?", "r": "En contrat d'engagement éducatif, au moins 2,20 fois le SMIC horaire par jour travaillé, souvent davantage en colo (nourri, logé). En périscolaire, la paie est horaire, selon la grille de la mairie ou de l'association."},
+            faq = [{"q": f"Combien gagne un animateur {a_} ?", "r": "En contrat d'engagement éducatif, au moins 4,30 fois le SMIC horaire par jour travaillé (53,79 € brut), souvent davantage en colo (nourri, logé). En périscolaire, la paie est horaire, selon la grille de la mairie ou de l'association."},
                    {"q": "Faut-il le BAFA pour être animateur ?", "r": "Non, pas toujours : une équipe peut compter jusqu'à 20 % d'animateurs sans qualification. Mais le BAFA (ou un équivalent) est demandé pour la plupart des postes, et au moins la moitié de l'équipe doit l'avoir."},
                    {"q": f"Où trouver un stage pratique BAFA {a_} ?", "r": "Dans les centres de loisirs de votre ville, les colos et le périscolaire. Créez votre profil sur Fil Roug'Anim et décrivez ce que vous cherchez : les structures de votre secteur reçoivent votre demande."}]
             a_faire.append((url, f"Emploi animateur {nom} ({code}) : offres, structures et BAFA", f"Emploi d'animateur {a_}",
@@ -873,7 +873,7 @@ class Site:
                      {"titre": f"Les structures {de}", "structures": [carte_st(x) for x in st_dep[:10]],
                       "vide": None if st_dep else f"Les structures {de} arrivent sur le site : décrivez le poste de direction que vous cherchez, votre demande leur parvient.",
                       "lien": ("Décrire le poste que je cherche", "/trouver-un-poste/demande/")}]
-            faq = [{"q": "Combien gagne un directeur de colo ?", "r": "En contrat d'engagement éducatif, la paie est fixée par jour et dépasse le minimum légal (2,20 SMIC horaire) ; elle dépend de l'organisateur, de la taille du séjour et de l'expérience. À l'année, un directeur d'accueil de loisirs est souvent salarié d'une mairie ou d'une association."},
+            faq = [{"q": "Combien gagne un directeur de colo ?", "r": "En contrat d'engagement éducatif, la paie est fixée par jour et dépasse le minimum légal (4,30 fois le SMIC horaire) ; elle dépend de l'organisateur, de la taille du séjour et de l'expérience. À l'année, un directeur d'accueil de loisirs est souvent salarié d'une mairie ou d'une association."},
                    {"q": "Peut-on diriger en étant stagiaire BAFD ?", "r": "Oui : le stage pratique du BAFD se fait justement en situation de direction (ou d'adjoint), dans un accueil déclaré."}]
             a_faire.append((url, f"Directeur ACM {nom} ({code}) : postes de direction, BAFD", f"Diriger un séjour ou un accueil {a_}",
                             f"Directeur de colo ou d'accueil de loisirs {a_} ({code}) : les postes de direction, les règles (BAFD, diplômes professionnels), les sessions BAFD et les structures du département.",
@@ -898,7 +898,7 @@ class Site:
             if vac:
                 blocs.append({"titre": "Le calendrier de recrutement", "paras": [f"Zone {d['zone']} : publiez 2 à 4 mois avant chaque période, dès janvier pour l'été."], "vacances": vac})
             faq = [{"q": f"Comment recruter un animateur BAFA {a_} ?", "r": "Publiez une offre gratuite sur Fil Roug'Anim et consultez les profils des animateurs de votre secteur. Pensez aux organismes de formation BAFA du département : leurs stagiaires cherchent un stage pratique."},
-                   {"q": "Quel contrat pour un animateur de vacances ?", "r": "Le contrat d'engagement éducatif (CEE) est fait pour les accueils collectifs de mineurs occasionnels : au moins 2,20 SMIC horaire par jour, 80 jours au plus sur 12 mois."},
+                   {"q": "Quel contrat pour un animateur de vacances ?", "r": "Le contrat d'engagement éducatif (CEE) est fait pour les accueils collectifs de mineurs occasionnels : au moins 4,30 fois le SMIC horaire par jour, 80 jours au plus sur 12 mois."},
                    {"q": "Combien coûte Fil Roug'Anim ?", "r": "La page de la structure et une offre sont gratuites. L'abonnement donne accès aux profils complets et aux demandes des animateurs de votre secteur."}]
             a_faire.append((url, f"Recruter des animateurs BAFA {nom} ({code})", f"Recruter des animateurs {a_}",
                             f"Recruter des animateurs BAFA {a_} ({code}) : le vivier (sessions BAFA, stagiaires), l'offre gratuite, les taux d'encadrement et le calendrier de la zone {d['zone']}.",
@@ -1349,6 +1349,9 @@ class Site:
                      fil=[("Structures", "/recruter/"), ("Vos séjours", "/recruter/sejours/")])
         self.ajouter("/enfants/carnet/", "enfants-carnet.html", titre="Carnet de séjour : la nouvelle du jour", indexer=False,
                      description="Pour l'équipe d'un séjour : écrire la nouvelle du jour aux familles.", fil=[("Inscrire mon enfant", "/enfants/"), ("Carnet de séjour", "/enfants/carnet/")])
+        self.ajouter("/lettre/", "lettre.html", titre="La lettre de Fil Roug'Anim",
+                     description="La lettre de Fil Roug'Anim, gratuite et sans publicité : pour les animateurs et directeurs (missions, salaire, BAFA) et pour les structures (recrutement, séjours). Inscription en deux clics, désinscription en un.",
+                     fil=[("La lettre", "/lettre/")])
         self.ajouter("/enfants/alerte/", "sejours-alerte.html", titre="Votre alerte séjours", indexer=False,
                      description="Confirmer ou arrêter une alerte de nouveaux séjours.", fil=[("Inscrire mon enfant", "/enfants/"), ("Alerte", "/enfants/alerte/")])
 
@@ -1965,12 +1968,24 @@ class Site:
              "Calculateur gratuit du taux d'encadrement en accueil collectif de mineurs : séjour, accueil de loisirs, périscolaire, PEDT. Avec la répartition diplômés, stagiaires et non-diplômés, d'après le code de l'action sociale et des familles.", "encadrement"),
             ("/outils/salaire-cee/", "outil.html", "Contrat d'engagement éducatif : vérifier sa rémunération et ses jours",
              "Vérifier un contrat d'engagement éducatif", "La rémunération proposée respecte-t-elle le minimum légal ? Combien de jours de CEE vous reste-t-il sur 12 mois ?",
-             "Calculateur gratuit du contrat d'engagement éducatif (CEE) : rémunération minimale de 52,93 € brut par jour, plafond de 80 jours sur 12 mois, repos. D'après le code de l'action sociale et des familles.", "cee"),
+             "Calculateur gratuit du contrat d'engagement éducatif (CEE) : rémunération minimale de 53,79 € brut par jour, plafond de 80 jours sur 12 mois, repos. D'après le code de l'action sociale et des familles.", "cee"),
             ("/outils/mon-parcours-bafa/", "outil.html", "Mon parcours BAFA : les dates limites de chaque étape",
              "Mon parcours BAFA : mes dates limites", "Entrez la date de votre formation générale : vous voyez jusqu'à quand faire votre stage pratique et votre approfondissement.",
              "Calculez les dates limites de votre BAFA : stage pratique dans les 18 mois, parcours complet en 30 mois, et les sessions d'approfondissement à temps.", "parcours"),
         ]:
             self.ajouter(url, gab, titre=titre, h1=h1, intro=intro, description=description, outil=outil, fil=[OT, (h1, url)])
+        # ---- bons plans : les partenaires affiliés (config.yml, affilies), une page chacun.
+        # Jamais de formation, d'organisme ni de structure (docs/CHARTE.md) ; chaque lien est signalé « Lien affilié ».
+        affilies = {k: v for k, v in (self.config.get("affilies") or {}).items() if v.get("url")}
+        if affilies:
+            BP = ("Bons plans", "/bons-plans/")
+            self.ajouter("/bons-plans/", "bons-plans.html", titre="Bons plans pour l'animation : les services de nos partenaires",
+                         description="Créer son association, facturer ses interventions, équiper ses activités : les services que Fil Roug'Anim recommande aux structures, aux animateurs et aux parents. Chaque lien affilié est signalé.",
+                         h1="Les bons plans", fil=[BP])
+            for cle, pa in affilies.items():
+                self.ajouter(f"/bons-plans/{cle}/", "bon-plan.html", titre=pa.get("titre_page") or f"{pa['sujet']} avec {pa['nom']}",
+                             description=pa.get("description") or pa.get("texte"), pa=dict(pa, cle=cle),
+                             fil=[BP, (pa["nom"], f"/bons-plans/{cle}/")])
         if (self.config.get("supabase") or {}).get("url"):
             self.ajouter("/alertes/desabonnement/", "desabonnement.html", titre="Arrêter les alertes", indexer=False,
                          h1="Arrêter les alertes du lundi")
@@ -2389,35 +2404,44 @@ class Site:
         if getattr(self, "_cp", None) is not None:
             return self._cp
         a = self.audience()
-        # la courbe : par mois s'il y a au moins trois mois avec des affichages, sinon par semaine
-        mois = [x for x in a.get("impressions_par_mois") or [] if x.get("n")]
+        # la courbe : des périodes complètes qui finissent le dernier jour connu de Google (jamais de période en cours, qui
+        # ferait plonger la courbe) : 7 jours glissants tant qu'il y a moins de 12 semaines mesurées, 28 jours ensuite.
         jours = a.get("impressions_par_jour") or []
-        serie, unite = [], "mois"
-        if len(mois) >= 3 or not jours:
-            for x in mois[-6:]:
-                serie.append({"l": MOIS_COURTS[int(x["mois"][5:7]) - 1].rstrip("."), "n": x["n"], "en_cours": bool(x.get("en_cours"))})
+        serie, unite = [], "semaine"
+        debut = next((dt.date.fromisoformat(j[0]) for j in jours if j[1]), None)
+        if debut:
+            fin = dt.date.fromisoformat(jours[-1][0])
+            parj = {j[0]: j[1] for j in jours}
+            pas = 7 if (fin - debut).days + 1 < 7 * 12 else 28
+            unite = "semaine" if pas == 7 else "28j"
+            f = fin
+            while f - dt.timedelta(days=pas - 1) >= debut and len(serie) < 10:
+                n = sum(parj.get((f - dt.timedelta(days=k)).isoformat(), 0) for k in range(pas))
+                serie.insert(0, {"l": f"{f.day} {MOIS_COURTS[f.month - 1].rstrip('.')}", "n": n, "en_cours": False})
+                f -= dt.timedelta(days=pas)
         else:
-            unite = "semaine"
-            debut = next((dt.date.fromisoformat(j[0]) for j in jours if j[1]), None)
-            if debut:
-                fin = dt.date.fromisoformat(jours[-1][0])
-                parj = {j[0]: j[1] for j in jours}
-                d = debut
-                while d <= fin:
-                    n = sum(parj.get((d + dt.timedelta(days=k)).isoformat(), 0) for k in range(7))
-                    serie.append({"l": f"{d.day} {MOIS_COURTS[d.month - 1].rstrip('.')}", "n": n, "en_cours": d + dt.timedelta(days=6) > fin})
-                    d += dt.timedelta(days=7)
-                serie = serie[-8:]
-        complets = [x for x in serie if not x["en_cours"]]
+            unite = "mois"
+            for x in [x for x in a.get("impressions_par_mois") or [] if x.get("n") and not x.get("en_cours")][-6:]:
+                serie.append({"l": MOIS_COURTS[int(x["mois"][5:7]) - 1].rstrip("."), "n": x["n"], "en_cours": False})
         multi = None
-        if len(complets) >= 2 and complets[0]["n"] and complets[-1]["n"] / complets[0]["n"] >= 1.2:
-            multi = {"x": f"{complets[-1]['n'] / complets[0]['n']:.1f}".replace(".", ","),
-                     "fin": complets[-1]["l"], "debut": complets[0]["l"], "unite": unite}
-        # les points du graphe (coordonnées en pour cent, pour un SVG qui s'étire)
+        if len(serie) >= 2 and serie[0]["n"] and serie[-1]["n"] / serie[0]["n"] >= 1.2:
+            multi = {"x": f"{serie[-1]['n'] / serie[0]['n']:.1f}".replace(".", ","),
+                     "fin": serie[-1]["l"], "debut": serie[0]["l"], "unite": unite}
+        # les points du graphe (coordonnées en pour cent, pour un SVG qui s'étire) et une courbe lissée qui passe par eux
         maxi = max((x["n"] for x in serie), default=0) or 1
         for i, x in enumerate(serie):
             x["x"] = round(3 + 94 * (i / (len(serie) - 1) if len(serie) > 1 else 0.5), 2)
-            x["y"] = round(88 - 76 * x["n"] / maxi, 2)
+            x["y"] = round(86 - 70 * x["n"] / maxi, 2)
+        chemin = ""
+        if serie:
+            chemin = f"M{serie[0]['x']} {serie[0]['y']}"
+            for i in range(len(serie) - 1):
+                p0, p1, p2 = serie[max(i - 1, 0)], serie[i], serie[i + 1]
+                p3 = serie[min(i + 2, len(serie) - 1)]
+                c1 = (p1["x"] + (p2["x"] - p0["x"]) / 6, p1["y"] + (p2["y"] - p0["y"]) / 6)
+                c2 = (p2["x"] - (p3["x"] - p1["x"]) / 6, p2["y"] - (p3["y"] - p1["y"]) / 6)
+                c1 = (c1[0], min(max(c1[1], 4), 98)); c2 = (c2[0], min(max(c2[1], 4), 98))
+                chemin += f" C{c1[0]:.2f} {c1[1]:.2f} {c2[0]:.2f} {c2[1]:.2f} {p2['x']} {p2['y']}"
         # les demandes et candidatures reçues (la base ne donne ni nom ni message)
         brut = self.lire_supabase("rpc/chiffres_publics", "chiffres publics des demandes")
         dem = (brut or {}).get("demandes") if isinstance(brut, dict) else []
@@ -2443,7 +2467,7 @@ class Site:
         onglets = [(cle, nom, par_famille[cle]) for cle, nom in self.FAMILLES_GOOGLE if cle != "conseils"]
         cm = self.aujourdhui
         en_cours = next((x for x in a.get("impressions_par_mois") or [] if x.get("en_cours")), None)
-        self._cp = {"serie": serie, "unite": unite, "multi": multi, "demandes": dem or [], "postes": self.POSTES_DEMANDE,
+        self._cp = {"serie": serie, "unite": unite, "multi": multi, "chemin": chemin, "demandes": dem or [], "postes": self.POSTES_DEMANDE,
                     "deps": {d["code"]: d["nom"] for d in self.departements.values()},
                     "structures_dep": (brut or {}).get("structures_par_dep") if isinstance(brut, dict) else {},
                     "familles": (brut or {}).get("familles") or [] if isinstance(brut, dict) else [],

@@ -4,6 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="p:domain_verify" content="16eb62ab5632686f272c57dbb7d4a810">
 {# Google coupe les titres vers 60 caractères : le nom du site n'est ajouté que s'il tient #}
 <title>{{ page.titre }}{% if page.titre | length <= 46 %} | {{ site.nom }}{% endif %}</title>
 <meta name="description" content="{{ page.description | resume }}">
@@ -16,7 +17,7 @@
 <meta property="og:url" content="{{ url_complete }}">
 <meta property="og:locale" content="fr_FR">
 <meta name="theme-color" content="#f3e4e1" media="(max-width: 700px)">
-<meta name="theme-color" content="#17191d">
+<meta name="theme-color" content="#f6f4ef">
 {% if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
 <link rel="icon" href="{{ statique('favicon.png') }}" type="image/png">
 <link rel="apple-touch-icon" href="{{ statique('apple-touch-icon.png') }}">
@@ -32,11 +33,17 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
 <link rel="stylesheet" href="{{ statique('css/site.css') }}">
 <link rel="stylesheet" href="{{ statique('css/da.css') }}">
 <link rel="stylesheet" href="{{ statique('css/telephone.css') }}" media="(max-width: 700px)">
+<link rel="stylesheet" href="{{ statique('css/lumiere.css') }}" media="(min-width: 701px)">
+<link rel="stylesheet" href="{{ statique('css/renard.css') }}">
+<link rel="stylesheet" href="{{ statique('css/lettre.css') }}">
+<link rel="stylesheet" href="{{ statique('css/pied.css') }}">
+<link rel="stylesheet" href="{{ statique('css/effets.css') }}">
 {% if fil_jsonld %}<script type="application/ld+json">{{ fil_jsonld | safe }}</script>{% endif %}
 {% block schema %}{% endblock %}
 <link rel="alternate" type="application/rss+xml" title="Fil Roug'Anim : le blog" href="{{ lien('/blog/rss.xml') }}">
 </head>
 <body>
+<div class="lum-fond" aria-hidden="true"><span class="lum-a"></span><span class="lum-b"></span><span class="lum-c"></span></div>
 <a class="evitement" href="#contenu">Aller au contenu</a>
 <header class="entete jm-entete">
   <div class="cadre entete-cadre jm-barre">
@@ -88,12 +95,18 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
 {% if page.url != '/compte/' %}
 <footer class="pied ft">
   <div class="cadre ft-in">
+    <div class="ft-lum" aria-hidden="true"><span class="ft-lum-a"></span><span class="ft-lum-b"></span><span class="ft-lum-c"></span></div>
     <div class="ft-hero">
+      <div class="ft-haut">
       <div class="ft-brand">
         <a class="ft-brand-logo" href="{{ lien('/') }}" aria-label="Fil Roug'Anim, accueil">{% include "svg/logo-titre.svg" %}</a>
-        <p class="ft-brand-desc">{{ site.accroche }}. Se former, trouver un stage ou un job, recruter : l'animation, sur un seul fil. Gratuit pour les jeunes, sans publicité.</p>
-        <p class="ft-brand-note">Les sessions viennent des pages publiques des organismes, du calendrier national des formations (FOROMES), du catalogue de l'apprentissage et du catalogue Mon Compte Formation : vérifiez-les toujours auprès de l'organisme. Aucun organisme ne paie pour apparaître.</p>
+        {% set mots = site.accroche.split(' ') %}
+        <p class="ft-brand-desc"><span class="ft-accroche">{{ mots[:-3] | join(' ') }} <em>{{ mots[-3:] | join(' ') }}</em>.</span> Se former, trouver un stage ou un job, recruter : l'animation, sur un seul fil. Gratuit pour les jeunes, sans publicité.</p>
+        {% if site.reseaux %}<p class="ft-social">{% for r in site.reseaux %}<a href="{{ r.url }}" target="_blank" rel="noopener me" aria-label="Fil Roug'Anim sur {{ r.nom }}" title="{{ r.nom }}">{% include "svg/reseau-" ~ r.icone ~ ".svg" %}</a>{% endfor %}</p>{% endif %}
       </div>
+      {% if site.supabase and site.supabase.url and page.url not in ("/lettre/", "/compte/") %}<div class="ft-lettre"><img class="ft-renard" src="{{ statique('illus/renard/conseil.webp') }}" alt="" width="317" height="440" loading="lazy">{% import "morceaux.html" as mx with context %}{{ mx.lettre("pied", ("animateurs",), "lettre-pied") }}</div>{% endif %}
+      </div>
+      <svg class="ft-fil" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 14 C 100 2, 200 26, 300 14 S 500 2, 600 14 S 800 26, 900 14 S 1100 2, 1200 14"/></svg>
       <div class="ft-cols">
         <nav class="ft-cat" aria-label="Se former">
           <h2 class="ft-cat-t">Se former</h2>
@@ -136,6 +149,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
           <a href="{{ lien('/lexique/') }}">Le lexique de l'animation</a>
           <a href="{{ lien('/se-former/questions-frequentes/') }}">Questions fréquentes</a>
           <a href="{{ lien('/outils/') }}">Outils gratuits</a>
+          {% if site.affilies %}<a href="{{ lien('/bons-plans/') }}">Bons plans partenaires</a>{% endif %}
           <a href="{{ lien('/chiffres/') }}">Les chiffres du site</a>
           <a href="{{ lien('/se-former/sessions/organismes/') }}">Les organismes</a>
         </nav>
@@ -180,6 +194,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
       </div>
     </div>
     {% endif %}
+    <p class="ft-brand-note">Les sessions viennent des pages publiques des organismes, du calendrier national des formations (FOROMES), du catalogue de l'apprentissage et du catalogue Mon Compte Formation : vérifiez-les toujours auprès de l'organisme. Aucun organisme ne paie pour apparaître.</p>
     <div class="ft-baseline">
       <span class="ft-cp">© {{ annee }} Fil Roug'Anim · {{ site.accroche }}</span>
       <nav class="ft-legal" aria-label="Informations légales">
@@ -219,11 +234,13 @@ try { if (!localStorage.getItem("fra-provenance")) {
 <script type="application/json" id="villes-populaires">{{ stats.villes | tojson }}</script>
 <script src="{{ statique('js/villes.js') }}" defer></script>
 <script src="{{ statique('js/menu.js') }}" defer></script>
+<script src="{{ statique('js/effets.js') }}" defer></script>
 <script src="{{ statique('js/telephone.js') }}" defer></script>
 <script src="{{ statique('js/telephone-sessions.js') }}" defer></script>
 <script src="{{ statique('js/telephone-annuaires.js') }}" defer></script>
 <script src="{{ statique('js/telephone-diplomes.js') }}" defer></script>
 {% if page.url == '/compte/' %}<script src="{{ statique('js/telephone-espace.js') }}" defer></script><script src="{{ statique('js/telephone-connexion.js') }}" defer></script>{% endif %}
+{% if site.supabase and site.supabase.url %}<script src="{{ statique('js/lettre.js') }}" defer></script>{% endif %}
 {% if site.supabase and site.supabase.url %}<script src="{{ statique('js/clics.js') }}" defer data-url="{{ site.supabase.url }}" data-cle="{{ site.supabase.cle }}"></script>{% endif %}
 <script>(function(){var e=document.querySelector(".entete"),r=document.documentElement;if(!e)return;var f=function(){e.classList.toggle("defile",window.scrollY>=e.offsetHeight);r.style.setProperty("--haut-entete",e.offsetHeight+"px")};f();window.addEventListener("scroll",f,{passive:true});window.addEventListener("resize",f)})();</script>
 </body>

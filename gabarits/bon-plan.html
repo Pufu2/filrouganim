@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% import "morceaux.html" as m with context %}
+{# La page d'un partenaire affilié (config.yml, affilies.<clé>) : ce qu'il fait, pourquoi, comment, pour qui, quand s'en passer. #}
+{% set pa = page.pa %}
+{% set autres = (site.affilies or {}).items() | selectattr("1.url") | rejectattr("0", "equalto", pa.cle) | list %}
+{% block tete_note %}<p class="tp-sur">Partenaire · {{ pa.categorie }}</p>{% endblock %}
+{% block h1 %}{{ pa.sujet }} <em>avec {{ pa.nom }}</em>{% endblock %}
+{% block tete_chapo %}<p class="chapo">{{ pa.chapo or pa.texte }}</p>{% endblock %}
+{% block tete_plus %}<p class="bp-tete-actions"><a class="partenaire-bouton bp-bouton-fort" href="{{ pa.url }}" target="_blank" rel="sponsored noopener">{{ pa.bouton }} <span aria-hidden="true">→</span></a>{{ m.bp_etiquette() }}</p>{% endblock %}
+{% block contenu %}
+<section class="bande bande-papier bp-page">
+  <div class="cadre bp-fiche">
+    <aside class="partenaire-carte bp-offre" aria-label="L'offre {{ pa.nom }}">
+      <p class="partenaire-tete">{{ m.bp_logo(pa) }}<span class="partenaire-titre">{% if pa.surtitre %}<span class="partenaire-sur">{{ pa.surtitre }}</span>{% endif %}{{ pa.nom }}</span></p>
+      {% if pa.points %}<ul class="partenaire-points bp-points">{% for x in pa.points %}<li><span class="partenaire-pic" aria-hidden="true">{{ m.bp_icone(x.icone) }}</span>{{ x.texte }}</li>{% endfor %}</ul>{% endif %}
+      <a class="partenaire-bouton bp-bouton-fort" href="{{ pa.url }}" target="_blank" rel="sponsored noopener">{{ pa.bouton }} <span aria-hidden="true">→</span></a>
+      <p class="partenaire-note">{{ m.bp_etiquette() }} {{ pa.nom }} verse une commission à Fil Roug'Anim si vous passez par ce lien, sans surcoût pour vous.</p>
+    </aside>
+
+    <div class="bp-corps">
+      {% if pa.pourquoi %}
+      <section aria-labelledby="t-pourquoi">
+        <p class="cb-sur">Pourquoi</p>
+        <h2 id="t-pourquoi">Pourquoi nous <em>le recommandons</em></h2>
+        <ul class="bp-raisons">
+        {% for r in pa.pourquoi %}<li><span class="partenaire-pic" aria-hidden="true">{{ m.bp_icone(r.icone) }}</span><b>{{ r.titre }}</b><span>{{ r.texte }}</span></li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if pa.etapes %}
+      <section aria-labelledby="t-etapes">
+        <p class="cb-sur">Mode d'emploi</p>
+        <h2 id="t-etapes">En {{ pa.etapes | length }} <em>étapes</em></h2>
+        <ol class="bp-etapes">
+        {% for e in pa.etapes %}<li><b>{{ e.titre }}</b><span>{{ e.texte }}</span></li>{% endfor %}
+        </ol>
+      </section>
+      {% endif %}
+
+      {% if pa.pour_qui %}
+      <section aria-labelledby="t-qui">
+        <p class="cb-sur">Pour qui</p>
+        <h2 id="t-qui">C'est fait <em>pour vous si…</em></h2>
+        <ul class="bp-qui">{% for q in pa.pour_qui %}<li>{{ q }}</li>{% endfor %}</ul>
+      </section>
+      {% endif %}
+
+      {% if pa.soimeme %}
+      <aside class="renard-conseil" aria-label="Le conseil du renard">
+        <img src="{{ statique('illus/renard/conseil.webp') }}" alt="" width="317" height="440" loading="lazy">
+        <div><p class="renard-conseil-t">Le conseil du renard</p><p>{{ pa.soimeme }}</p></div>
+      </aside>
+      {% endif %}
+
+      {% if pa.suite %}<p class="bp-suite">Et ensuite : <a href="{{ lien(pa.suite[1]) }}">{{ pa.suite[0] }} <span aria-hidden="true">→</span></a></p>{% endif %}
+    </div>
+  </div>
+</section>
+
+{% if autres %}
+<section class="bande bp-autres" aria-labelledby="t-autres">
+  <div class="cadre">
+    <div class="ac-st-tete">
+      <div><p class="cb-sur">Bons plans</p><h2 id="t-autres">Les autres <em>bons plans</em></h2></div>
+      <a class="ac-st-bouton" href="{{ lien('/bons-plans/') }}">Tous les bons plans <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="bp-liste bp-liste-page">{% for cle, x in autres %}{{ m.bp_carte(x, cle, lien) }}{% endfor %}</ul>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

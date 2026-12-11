@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% import "morceaux.html" as m with context %}
+{# Les bons plans : les partenaires affiliés (config.yml, affilies), rangés par public. Chaque lien est signalé « Lien affilié ». #}
+{% set tous = (site.affilies or {}).items() | selectattr("1.url") | list %}
+{% set publics = [("structures", "Pour les structures", "Monter et faire tourner votre accueil"),
+                  ("animateurs", "Pour les animateurs", "Vos interventions et votre quotidien"),
+                  ("parents", "Pour les parents", "Préparer le départ de votre enfant")] %}
+{% block tete_note %}<p class="tp-sur">Partenaires · liens signalés</p>{% endblock %}
+{% block h1 %}Les bons plans <em>de l'animation</em>{% endblock %}
+{% block tete_chapo %}<p class="chapo">Les services que nous recommandons aux structures, aux animateurs et aux parents, choisis parce qu'ils servent vraiment dans l'animation. Pour chacun : ce qu'il fait, pour qui, et nos conseils pour bien démarrer.</p>{% endblock %}
+{% block contenu %}
+<section class="bande bande-papier bp-page">
+  <div class="cadre">
+    <aside class="renard-conseil bp-regle" aria-label="Notre règle">
+      <img src="{{ statique('illus/renard/conseil.webp') }}" alt="" width="317" height="440" loading="lazy">
+      <div><p class="renard-conseil-t">Notre règle</p><p>Chaque lien marqué « Lien affilié » rapporte une commission à Fil Roug'Anim si vous passez par lui, <b>sans surcoût pour vous</b>. Jamais d'organisme de formation ni de structure d'accueil parmi nos partenaires : le comparateur des sessions BAFA et les offres restent neutres. <a href="{{ lien('/mentions-legales/') }}#liens-affilies">En savoir plus</a></p></div>
+    </aside>
+
+    {% for cle_pub, titre_pub, sous in publics %}
+    {% set liste = tous | selectattr("1.public", "equalto", cle_pub) | list %}
+    {% if liste %}
+    <section class="bp-groupe" aria-labelledby="t-bp-{{ cle_pub }}">
+      <div class="bp-groupe-tete">
+        <h2 id="t-bp-{{ cle_pub }}">{{ titre_pub }}</h2>
+        <p>{{ sous }}</p>
+      </div>
+      <ul class="bp-liste bp-liste-page">
+      {% for cle, pa in liste %}{{ m.bp_carte(pa, cle, lien) }}{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

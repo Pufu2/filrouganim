@@ -1,0 +1,226 @@
+/* Fil Roug'Anim : les effets (mouvements, survols, apparitions).
+   Chaque effet est une classe « fx-… » posée sur <html> par effets.js (liste FX dans ce fichier) : on garde ceux qu'on veut.
+   Rien ne bouge pour les personnes qui ont demandé moins d'animations (prefers-reduced-motion) : voir la fin du fichier. */
+
+:root { --fx-rouge: #d61f35; --fx-orange: #ee8a2f; --fx-nuit: #17191d; --fx-doux: cubic-bezier(.2, .7, .2, 1); --fx-ressort: cubic-bezier(.34, 1.56, .64, 1); }
+
+/* ========== 1. Transitions entre les pages (fondu, l'en-tête reste en place) ========== */
+@view-transition { navigation: auto; }
+html.fx-transitions header.jm-entete { view-transition-name: entete; }
+::view-transition-old(root) { animation: fx-vt-sort .22s ease-in both; }
+::view-transition-new(root) { animation: fx-vt-entre .38s var(--fx-doux) both; }
+@keyframes fx-vt-sort { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes fx-vt-entre { from { opacity: 0; transform: translateY(10px); } }
+
+/* ========== 2. Barre de lecture en haut de la page ========== */
+.fx-barre-lecture { position: fixed; z-index: 1000; left: 0; top: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--fx-lu, 0)); background: linear-gradient(90deg, var(--fx-rouge), var(--fx-orange)); pointer-events: none; }
+html:not(.fx-progression) .fx-barre-lecture { display: none; }
+
+/* ========== 3. En-tête qui se resserre au défilement ========== */
+html.fx-entete header.jm-entete .jm-barre { transition: transform .35s var(--fx-doux), box-shadow .35s, background-color .35s; transform-origin: 50% 0; }
+html.fx-entete body:not(.en-app) header.jm-entete.defile .jm-barre { transform: scale(.975); box-shadow: 0 18px 40px -22px rgba(23, 25, 29, .45) !important; background: rgba(255, 255, 255, .9) !important; }
+
+/* ========== 4. Lumières du fond qui suivent la souris ========== */
+html.fx-lumieres .lum-fond span { translate: calc(var(--fx-mx, 0) * 46px) calc(var(--fx-my, 0) * 30px); transition: translate 1.2s var(--fx-doux); }
+html.fx-lumieres .lum-fond .lum-b { translate: calc(var(--fx-mx, 0) * -38px) calc(var(--fx-my, 0) * 24px); }
+html.fx-lumieres .lum-fond .lum-c { translate: calc(var(--fx-mx, 0) * 26px) calc(var(--fx-my, 0) * -34px); }
+
+/* ========== 5. Bouton « haut de page » avec anneau de lecture ========== */
+.fx-haut { position: fixed; z-index: 900; right: 22px; bottom: calc(22px + var(--tel-barre-h, 0px)); width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(255, 255, 255, .92); box-shadow: 0 14px 30px -14px rgba(23, 25, 29, .45); color: var(--fx-nuit); display: grid; place-items: center;
+  opacity: 0; transform: translateY(14px) scale(.9); pointer-events: none; transition: opacity .3s, transform .35s var(--fx-ressort); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.fx-haut.fx-montre { opacity: 1; transform: none; pointer-events: auto; }
+.fx-haut:hover { transform: translateY(-2px); }
+.fx-haut svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.fx-haut circle { fill: none; stroke-width: 3; }
+.fx-haut .fx-haut-fond { stroke: rgba(23, 25, 29, .08); }
+.fx-haut .fx-haut-anneau { stroke: var(--fx-rouge); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--fx-lu, 0) * 100); }
+.fx-haut b { position: relative; font: 700 18px/1 system-ui, sans-serif; }
+html:not(.fx-hautdepage) .fx-haut { display: none; }
+
+/* ========== 6. Défilement doux vers les ancres ========== */
+html.fx-ancres { scroll-behavior: smooth; scroll-padding-top: 110px; }
+
+/* ========== 7. Apparition au défilement, en cascade ========== */
+html.fx-apparition .fx-r { opacity: 0; transform: translateY(22px); }
+html.fx-apparition .fx-r.fx-vu { opacity: 1; transform: none; transition: opacity .7s var(--fx-doux), transform .8s var(--fx-doux); transition-delay: calc(var(--fx-i, 0) * 70ms); }
+
+/* ========== 8. Le mot en rouge des titres, souligné d'un trait de feutre qui se dessine ========== */
+html.fx-soulignement main :is(h1, h2) em { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8.5C40 3.5 90 2.5 198 6.5' fill='none' stroke='%23ee8a2f' stroke-opacity='.55' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: 0 92%; background-size: 0% .34em; transition: background-size 1s var(--fx-doux) .25s; padding-bottom: .04em; }
+html.fx-soulignement main :is(h1, h2) em.fx-trait { background-size: 100% .34em; }
+
+/* ========== 9. Le grand titre qui arrive mot à mot ========== */
+html.fx-motamot .fx-mot { display: inline-block; opacity: 0; transform: translateY(.45em); filter: blur(4px); animation: fx-mot .7s var(--fx-doux) forwards; animation-delay: calc(var(--fx-i) * 55ms + 80ms); }
+@keyframes fx-mot { to { opacity: 1; transform: none; filter: none; } }
+html.fx-motamot main h1 em .fx-mot.fx-mot.fx-mot { color: inherit !important; }
+
+/* ========== 10. Les chiffres qui comptent ========== */
+.fx-compte { font-variant-numeric: tabular-nums; }
+
+/* ========== 11. La courbe des chiffres qui se dessine ========== */
+html.fx-courbe .cj-courbe svg { clip-path: inset(0 100% 0 0); }
+html.fx-courbe .cj-courbe.fx-vu svg { clip-path: inset(0 0 0 0); transition: clip-path 1.6s cubic-bezier(.6, 0, .2, 1); }
+html.fx-courbe .cj-courbe :is(.cj-pt, .cj-mois) { opacity: 0; scale: .4; }
+html.fx-courbe .cj-courbe .cj-mois { scale: 1; }
+html.fx-courbe .cj-courbe.fx-vu :is(.cj-pt, .cj-mois) { opacity: 1; scale: 1; transition: opacity .4s, scale .5s var(--fx-ressort); transition-delay: calc(var(--fx-i, 0) * 1.4s + .15s); }
+
+/* ========== 12. Les illustrations du haut qui flottent ========== */
+html.fx-flottement .fx-flotte { animation: fx-flotte 6s ease-in-out infinite; }
+html.fx-flottement .fx-flotte:nth-of-type(2n) { animation-duration: 7.5s; animation-delay: -2s; }
+@keyframes fx-flotte { 50% { transform: translateY(-9px) rotate(-.6deg); } }
+
+/* ========== 13. Le renard qui salue ========== */
+html.fx-renard .fx-renard { transform-origin: 50% 90%; transition: transform .5s var(--fx-ressort); }
+html.fx-renard .fx-renard.fx-vu { animation: fx-coucou 1.4s ease-in-out .4s 1; }
+html.fx-renard .fx-renard:hover, html.fx-renard :hover > .fx-renard { animation: fx-coucou 1s ease-in-out 1; }
+@keyframes fx-coucou { 15% { transform: rotate(-9deg); } 30% { transform: rotate(7deg); } 45% { transform: rotate(-6deg); } 60% { transform: rotate(4deg); } 75% { transform: rotate(-2deg); } }
+
+/* ========== 14. Les images qui arrivent en fondu ========== */
+html.fx-images img.fx-img { opacity: 0; transition: opacity .6s ease, filter .6s ease; filter: blur(6px); }
+html.fx-images img.fx-img.fx-charge { opacity: 1; filter: none; }
+
+/* ========== 15. Les cartes qui se soulèvent au survol ========== */
+html.fx-survol :is(a.fs-carte, .tp-carte, .article-carte, article.session, a.ac-b, .bp-carte, a.sjc-carte, a.ccm-pastille, .ccm-parcours, a.en3-type, .tb-tuile, .tb2-chiffre, .cj-cartes > li, a.mm-une, .tb-liste-offres > li > *, .tb-liens > li > *) {
+  transition: transform .35s var(--fx-doux), box-shadow .35s var(--fx-doux), border-color .35s; }
+@media (hover: hover) {
+  html.fx-survol :is(a.fs-carte, .tp-carte, .article-carte, article.session, a.ac-b, .bp-carte, a.sjc-carte, a.ccm-pastille, .ccm-parcours, a.en3-type, .tb-tuile, .tb2-chiffre, .cj-cartes > li, a.mm-une, .tb-liste-offres > li > *, .tb-liens > li > *):hover {
+    transform: translateY(-4px); box-shadow: 0 26px 48px -26px rgba(214, 31, 53, .38), 0 10px 24px -18px rgba(23, 25, 29, .25) !important; }
+}
+
+/* ========== 16. Un halo de lumière qui suit la souris sur les cartes ========== */
+html.fx-halo .fx-halo { position: relative; isolation: isolate; }
+html.fx-halo .fx-halo::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(420px circle at var(--fx-hx, 50%) var(--fx-hy, 50%), rgba(238, 138, 47, .16), rgba(214, 31, 53, .07) 35%, transparent 65%); }
+html.fx-halo .fx-halo:hover::before { opacity: 1; }
+
+/* ========== 17. Inclinaison 3D des grandes cartes ========== */
+html.fx-inclinaison .fx-incline { transform: perspective(900px) rotateX(var(--fx-rx, 0deg)) rotateY(var(--fx-ry, 0deg)) translateY(var(--fx-ty, 0px)) !important; transition: transform .5s var(--fx-doux), box-shadow .35s; will-change: transform; }
+html.fx-inclinaison .fx-incline.fx-sur { transition: transform .12s linear, box-shadow .35s; }
+
+/* ========== 18. Les flèches qui avancent ========== */
+.fx-fl { display: inline-block; transition: transform .3s var(--fx-ressort); }
+html.fx-fleches :is(a, button):hover .fx-fl, html.fx-fleches :is(a, button):focus-visible .fx-fl, html.fx-fleches :is(.tp-carte, .article-carte, article.session, .bp-carte):hover .fx-fl { transform: translateX(5px); }
+
+/* ========== 19. Les images des cartes qui zooment ========== */
+html.fx-zoom :is(.en3-vignette, .sjc-carte, .ac-b-ill, .article-carte, .bp-logo, .ccm-pastille, .fs-carte) img { transition: transform .7s var(--fx-doux); }
+html.fx-zoom :is(a, .bp-carte, .article-carte, .tp-carte):hover :is(.en3-vignette, .sjc-carte, .ac-b-ill, .bp-logo, .fs-carte, .ccm-pastille) img,
+html.fx-zoom a:is(.sjc-carte, .ac-b, .fs-carte, .ccm-pastille):hover img { transform: scale(1.07) rotate(-1deg); }
+
+/* ========== 20. Un reflet qui traverse les boutons rouges ========== */
+html.fx-reflet :is(.bouton-r, .fs-btn-r, .bouton-commencer, .bp-bouton-fort, .ac-st-bouton, .bouton-rouge) {
+  background-image: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .38) 50%, transparent 62%); background-repeat: no-repeat; background-size: 250% 100%; background-position: 160% 0; transition: background-position 0s, transform .2s; }
+html.fx-reflet :is(.bouton-r, .fs-btn-r, .bouton-commencer, .bp-bouton-fort, .ac-st-bouton, .bouton-rouge):hover { background-position: -60% 0; transition: background-position .8s var(--fx-doux), transform .2s; }
+
+/* ========== 21. Les boutons principaux, aimantés par la souris ========== */
+html.fx-magnetique .fx-aimant { transition: translate .45s var(--fx-ressort); translate: var(--fx-ax, 0) var(--fx-ay, 0); }
+
+/* ========== 22. L'appui : le bouton s'enfonce et une onde part du doigt ========== */
+html.fx-appui :is(button, .bouton-r, .fs-btn, .bouton-blanc, .bouton-commencer, .bouton-espace, .ac-st-bouton):active { scale: .96; }
+html.fx-appui :is(button, .bouton-r, .fs-btn, .bouton-blanc, .bouton-commencer, .bouton-espace, .ac-st-bouton) { transition: scale .15s ease; }
+.fx-onde-hote { position: relative; overflow: hidden; }
+.fx-onde { position: absolute; border-radius: 50%; pointer-events: none; background: currentColor; opacity: .28; transform: translate(-50%, -50%) scale(0); animation: fx-onde .6s ease-out forwards; }
+@keyframes fx-onde { to { transform: translate(-50%, -50%) scale(1); opacity: 0; } }
+
+/* ========== 23. Les liens du texte surlignés au survol ========== */
+html.fx-liens main :is(p, li, td) > a:not([class]) { background-image: linear-gradient(rgba(238, 138, 47, .22), rgba(238, 138, 47, .22)); background-repeat: no-repeat; background-position: 0 88%; background-size: 0% .45em; transition: background-size .35s var(--fx-doux); }
+html.fx-liens main :is(p, li, td) > a:not([class]):hover { background-size: 100% .45em; }
+
+/* ========== 24. Le bouton « Commencer » qui appelle doucement ========== */
+html.fx-pulsation header.jm-entete .bouton-commencer { animation: fx-appel 2.6s ease-out 1.2s 3; }
+@keyframes fx-appel { 0% { box-shadow: 0 0 0 0 rgba(214, 31, 53, .45); } 70%, 100% { box-shadow: 0 0 0 14px rgba(214, 31, 53, 0); } }
+
+/* ========== 25. Les champs qui s'illuminent quand on écrit ========== */
+html.fx-champs :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) { transition: box-shadow .25s, border-color .25s, background-color .25s; }
+html.fx-champs :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea):focus { outline: none; border-color: var(--fx-rouge) !important; box-shadow: 0 0 0 4px rgba(214, 31, 53, .13), 0 8px 22px -14px rgba(214, 31, 53, .5) !important; background-color: #fff; }
+html.fx-champs :is(label, .champ):focus-within > :is(span, b, strong):first-child { color: var(--fx-rouge); transition: color .25s; }
+
+/* ========== 26. Les questions (FAQ) qui s'ouvrent en douceur ========== */
+html.fx-faq { interpolate-size: allow-keywords; }
+html.fx-faq details::details-content { height: 0; overflow: clip; opacity: 0; transition: height .4s var(--fx-doux), opacity .35s, content-visibility .4s allow-discrete; }
+html.fx-faq details[open]::details-content { height: auto; opacity: 1; }
+html.fx-faq details > summary { transition: color .2s; }
+html.fx-faq details > summary:hover { color: var(--fx-rouge); }
+
+/* ========== 27. Les menus de l'en-tête qui glissent ========== */
+html.fx-menus .mm-panneau { transition: opacity .25s ease, translate .3s var(--fx-doux), scale .3s var(--fx-doux), display .3s allow-discrete; transform-origin: 50% 0; }
+@starting-style { html.fx-menus .mm-panneau:not([hidden]) { opacity: 0; translate: 0 -8px; scale: .985; } }
+html.fx-menus .mm-panneau:not([hidden]) a { animation: fx-monte .45s var(--fx-doux) both; }
+html.fx-menus .mm-panneau:not([hidden]) a:nth-child(2) { animation-delay: 40ms; } html.fx-menus .mm-panneau:not([hidden]) a:nth-child(3) { animation-delay: 80ms; }
+html.fx-menus .mm-panneau:not([hidden]) a:nth-child(4) { animation-delay: 120ms; } html.fx-menus .mm-panneau:not([hidden]) a:nth-child(n+5) { animation-delay: 160ms; }
+@keyframes fx-monte { from { opacity: 0; transform: translateY(10px); } }
+
+/* ========== 28. La recherche qui s'écrit toute seule ========== (tout dans effets.js) */
+
+/* ========== 29. Finitions : sélection du texte, contour au clavier ========== */
+html.fx-finitions ::selection { background: rgba(214, 31, 53, .16); color: inherit; }
+html.fx-finitions :focus-visible { outline: 2.5px solid var(--fx-rouge); outline-offset: 3px; border-radius: 6px; }
+
+/* ================= Mon espace (le tableau de bord) ================= */
+
+/* 30. Les blocs d'un onglet qui arrivent en cascade, à chaque changement d'onglet */
+html.fx-espace-cascade .compte-vue [data-onglet]:not([hidden]),
+html.fx-espace-cascade .compte-vue [data-onglet]:not([hidden]) :is(.tb2-chiffre, .tb-tuile, .tb2-rang:not(.tb2-entete), .tb-carte, .tb2-ligne) { animation: fx-monte .55s var(--fx-doux) both; }
+html.fx-espace-cascade .compte-vue [data-onglet]:not([hidden]) :is(.tb2-chiffre, .tb-tuile, .tb2-rang, .tb-carte, .tb2-ligne):nth-child(2) { animation-delay: 70ms; }
+html.fx-espace-cascade .compte-vue [data-onglet]:not([hidden]) :is(.tb2-chiffre, .tb-tuile, .tb2-rang, .tb-carte, .tb2-ligne):nth-child(3) { animation-delay: 140ms; }
+html.fx-espace-cascade .compte-vue [data-onglet]:not([hidden]) :is(.tb2-chiffre, .tb-tuile, .tb2-rang, .tb-carte, .tb2-ligne):nth-child(4) { animation-delay: 210ms; }
+html.fx-espace-cascade .compte-vue [data-onglet]:not([hidden]) :is(.tb2-chiffre, .tb-tuile, .tb2-rang, .tb-carte, .tb2-ligne):nth-child(n+5) { animation-delay: 280ms; }
+
+/* 31. Le repère du menu qui glisse vers l'onglet choisi */
+html.fx-espace-indicateur .co-nav { position: relative; }
+html.fx-espace-indicateur .fx-pilule { position: absolute; z-index: 0; left: var(--fx-px, 8px); width: var(--fx-pw, 0); top: 0; height: var(--fx-ph, 0); transform: translateY(var(--fx-py, 0)); border-radius: 14px;
+  background: #fff; box-shadow: 0 10px 24px -16px rgba(23, 25, 29, .4); transition: transform .45s var(--fx-ressort), height .3s, width .3s; pointer-events: none; }
+html.fx-espace-indicateur .co-nav.fx-a-pilule [data-onglet-vers] { position: relative; z-index: 1; }
+html.fx-espace-indicateur body:not(.en-app) .co-nav.fx-a-pilule [data-onglet-vers][aria-current] { background: transparent !important; box-shadow: none !important; }
+body.en-app .fx-pilule { background: rgba(255, 255, 255, .09); box-shadow: inset 3px 0 0 var(--fx-rouge); }
+
+/* 32. Les jauges qui se remplissent */
+html.fx-espace-progres .tb-progres span, html.fx-espace-progres .ap-jauge i, html.fx-espace-progres .tb-progres i { animation: fx-remplit 1.4s var(--fx-doux) .3s both; }
+@keyframes fx-remplit { from { width: 0; } }
+
+/* 33. Confettis aux grands moments (dessinés par effets.js) */
+.fx-confettis { position: fixed; inset: 0; z-index: 3000; pointer-events: none; }
+
+/* 34. La cloche qui sonne quand il y a du nouveau */
+html.fx-espace-cloche .app-cloche.fx-sonne svg { transform-origin: 50% 4px; animation: fx-cloche 1.2s ease-in-out .8s 2; }
+html.fx-espace-cloche .app-cloche.fx-sonne > :not(svg) { animation: fx-appel 1.8s ease-out 1s 3; }
+@keyframes fx-cloche { 10% { transform: rotate(16deg); } 25% { transform: rotate(-14deg); } 40% { transform: rotate(10deg); } 55% { transform: rotate(-7deg); } 70% { transform: rotate(3deg); } 85%, 100% { transform: none; } }
+
+/* 35. Les lignes des tableaux qui s'éclairent au survol */
+html.fx-espace-lignes .tb2-rang:not(.tb2-entete) { transition: background-color .2s, box-shadow .2s; }
+html.fx-espace-lignes .tb2-rang:not(.tb2-entete):hover { background: rgba(214, 31, 53, .035); box-shadow: inset 3px 0 0 var(--fx-rouge); }
+
+/* 36. Les petites courbes dans les chiffres du tableau de bord */
+.fx-mini { display: block; width: 100%; height: 34px; margin: 6px 0 2px; overflow: visible; }
+.fx-mini path { fill: none; stroke: var(--fx-rouge); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.fx-mini .fx-mini-aire { fill: url(#fx-mini-degrade); stroke: none; }
+html.fx-espace-sparkline .fx-mini { clip-path: inset(0 100% 0 0); animation: fx-devoile 1.3s cubic-bezier(.6, 0, .2, 1) .35s forwards; }
+html:not(.fx-espace-sparkline) .fx-mini { display: none; }
+@keyframes fx-devoile { to { clip-path: inset(0 0 0 0); } }
+
+/* 37. Les messages qui glissent depuis le bas */
+html.fx-espace-messages #message:not([hidden]) { animation: fx-toast .5s var(--fx-ressort) both; }
+@keyframes fx-toast { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+
+/* ================= Téléphone ================= */
+/* 38. La barre du bas : l'icône touchée rebondit */
+html.fx-tel-barre .tel-barre a:active :is(img, svg), html.fx-tel-barre .tel-barre button:active :is(img, svg) { scale: .82; }
+html.fx-tel-barre .tel-barre :is(img, svg) { transition: scale .35s var(--fx-ressort); }
+html.fx-tel-barre .tel-barre [aria-current] :is(img, svg) { animation: fx-rebond .6s var(--fx-ressort) .2s 1; }
+@keyframes fx-rebond { 40% { transform: translateY(-5px) scale(1.12); } }
+
+/* 39. Les cartes qui répondent au doigt */
+@media (hover: none) {
+  html.fx-tel-appui :is(a.fs-carte, .tp-carte, .article-carte, article.session, a.ac-b, .bp-carte, a.sjc-carte, .tb-tuile, .tb2-chiffre, .cj-cartes > li) { transition: transform .2s ease, box-shadow .2s; }
+  html.fx-tel-appui :is(a.fs-carte, .tp-carte, .article-carte, article.session, a.ac-b, .bp-carte, a.sjc-carte, .tb-tuile, .tb2-chiffre, .cj-cartes > li):active { transform: scale(.975); }
+}
+
+/* ================= Moins d'animations demandé : tout reste immobile ================= */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  html[class*="fx-"] *, html[class*="fx-"] *::before, html[class*="fx-"] *::after { animation: none !important; transition-duration: .01ms !important; }
+  html.fx-apparition .fx-r, html.fx-motamot .fx-mot, html.fx-images img.fx-img { opacity: 1 !important; transform: none !important; filter: none !important; }
+  html.fx-courbe .cj-courbe svg, .fx-mini { clip-path: none !important; }
+  html.fx-courbe .cj-courbe :is(.cj-pt, .cj-mois) { opacity: 1 !important; scale: 1 !important; }
+  html.fx-ancres { scroll-behavior: auto; }
+}
