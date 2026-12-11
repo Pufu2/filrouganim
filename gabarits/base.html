@@ -37,6 +37,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();win
 <link rel="stylesheet" href="{{ statique('css/renard.css') }}">
 <link rel="stylesheet" href="{{ statique('css/lettre.css') }}">
 <link rel="stylesheet" href="{{ statique('css/pied.css') }}">
+<link rel="stylesheet" href="{{ statique('css/effets.css') }}">
 {% if fil_jsonld %}<script type="application/ld+json">{{ fil_jsonld | safe }}</script>{% endif %}
 {% block schema %}{% endblock %}
 <link rel="alternate" type="application/rss+xml" title="Fil Roug'Anim : le blog" href="{{ lien('/blog/rss.xml') }}">
@@ -233,6 +234,7 @@ try { if (!localStorage.getItem("fra-provenance")) {
 <script type="application/json" id="villes-populaires">{{ stats.villes | tojson }}</script>
 <script src="{{ statique('js/villes.js') }}" defer></script>
 <script src="{{ statique('js/menu.js') }}" defer></script>
+<script src="{{ statique('js/effets.js') }}" defer></script>
 <script src="{{ statique('js/telephone.js') }}" defer></script>
 <script src="{{ statique('js/telephone-sessions.js') }}" defer></script>
 <script src="{{ statique('js/telephone-annuaires.js') }}" defer></script>
