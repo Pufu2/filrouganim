@@ -53,13 +53,6 @@
     {% endif %}
 
     {% if ns.g | length >= 3 %}
-    <nav class="fs-sections" aria-label="Sections de la page">
-      <div class="fs-sections-liens">
-        {% set vus = [] %}
-        {% for kind, bs in ns.g %}{% set lab = bs[0].titre.split(" · ")[0] %}{% if lab not in vus %}{% set _ = vus.append(lab) %}<a href="#lc-g{{ loop.index }}">{{ lab | resume(30) }}</a>{% endif %}{% endfor %}
-        {% if page.faq_page %}<a href="#lc-faq">Questions</a>{% endif %}
-      </div>
-    </nav>
     {% endif %}
 
     {% if L.hub %}{% set H = L.hub %}

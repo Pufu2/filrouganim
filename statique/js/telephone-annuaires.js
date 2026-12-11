@@ -240,10 +240,16 @@
         var sec = el("section", "tel-anim-groupe"), ht = el("div", "tel-anim-gt");
         var h3 = el("h3", null, g); h3.appendChild(el("small", null, String(groupes[g].length))); ht.appendChild(h3);
         var rail = el("div", "tel-rail");
-        if (groupes[g].length > 2) { var tv = el("button", "tel-tout", "Tout voir"); tv.type = "button"; tv.addEventListener("click", function () { var o = sec.classList.toggle("tel-grille"); tv.textContent = o ? "Moins" : "Tout voir"; }); ht.appendChild(tv); }
+        if (groupes[g].length > 2) { var tv = el("button", "tel-tout", "Tout voir"); tv.type = "button"; tv.addEventListener("click", function () {
+          var o = sec.classList.toggle("tel-grille"); tv.textContent = o ? "Moins" : "Tout voir";
+          tv.classList.remove("tel-tout-pop"); void tv.offsetWidth; tv.classList.add("tel-tout-pop");  // le bouton rebondit
+          var r = sec.getBoundingClientRect();
+          if (!o && r.top < 70) window.scrollBy({ top: r.top - 90, behavior: "smooth" });  // en repliant, on revient au titre de la rangée
+        }); ht.appendChild(tv); }
         sec.appendChild(ht);
-        groupes[g].forEach(function (x) {
+        groupes[g].forEach(function (x, i) {
           var c = el("article", "tel-pc tel-t-" + TEINTES[k++ % TEINTES.length]);
+          c.style.setProperty("--i", i);
           var hd = el("div", "tel-pc-h"); hd.appendChild(el("span", "tel-pc-tag", x.exemple ? "Exemple" : (x.tag || "Inscrit sur le site"))); c.appendChild(hd);
           c.appendChild(el("span", "tel-pc-av", (x.nom || "?").charAt(0).toUpperCase()));
           var co = el("div", "tel-pc-c"); co.appendChild(el("b", null, x.nom)); co.appendChild(el("span", "tel-pc-l", x.lieu));
@@ -310,7 +316,12 @@
       if (!g.items.length) return;
       var sec = el("section", "tel-anim-groupe"), ht = el("div", "tel-anim-gt");
       var h3 = el("h3", null, g.titre); h3.appendChild(el("small", null, String(g.items.length))); ht.appendChild(h3);
-      if (g.items.length > 2) { var tv = el("button", "tel-tout", "Tout voir"); tv.type = "button"; tv.addEventListener("click", function () { var o = sec.classList.toggle("tel-grille"); tv.textContent = o ? "Moins" : "Tout voir"; }); ht.appendChild(tv); }
+      if (g.items.length > 2) { var tv = el("button", "tel-tout", "Tout voir"); tv.type = "button"; tv.addEventListener("click", function () {
+          var o = sec.classList.toggle("tel-grille"); tv.textContent = o ? "Moins" : "Tout voir";
+          tv.classList.remove("tel-tout-pop"); void tv.offsetWidth; tv.classList.add("tel-tout-pop");  // le bouton rebondit
+          var r = sec.getBoundingClientRect();
+          if (!o && r.top < 70) window.scrollBy({ top: r.top - 90, behavior: "smooth" });  // en repliant, on revient au titre de la rangée
+        }); ht.appendChild(tv); }
       sec.appendChild(ht);
       var rail = el("div", "tel-rail");
       g.items.forEach(function (x) {

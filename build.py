@@ -2153,6 +2153,13 @@ class Site:
                               "author": {"@type": "Organization", "name": self.config["nom"]},
                               "publisher": {"@type": "Organization", "name": self.config["nom"]},
                               "mainEntityOfPage": self.config["url"].rstrip("/") + a["url"]})
+            if a.get("faq"):  # des questions en fin d'article (en-tête « faq: »), aussi lues par Google
+                for q in a["faq"]:
+                    q["r_rendu"] = " ".join(self.env.from_string(q["r"]).render(c=self.chiffres_blog()).split()).replace("'", "’")
+                faq = json.loads(self.schema_faq(a["faq"]))
+                posting = json.loads(schema)
+                del posting["@context"], faq["@context"]
+                schema = json_ld({"@context": "https://schema.org", "@graph": [posting, faq]})
             extra = {"corps_md": a["corps"]} if a["corps"] else {}
             self.ajouter(a["url"], "article.html", titre=a["titre"], description=a["description"], h1=a["titre"],
                          article=a, schema=schema, fil=[BL, (a.get("court") or a["titre"], a["url"])], **extra)

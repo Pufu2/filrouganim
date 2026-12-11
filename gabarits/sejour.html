@@ -51,21 +51,6 @@
     </ul>
 
     {# ---------- la barre des sections, qui suit ---------- #}
-    <nav class="fs-sections" aria-label="Sections de la page">
-      <div class="fs-sections-liens">
-        {% if sj.description %}<a href="#le-sejour">{{ "Le séjour" if not jour else "L'accueil" }}</a>{% endif %}
-        {% if sj.programme %}<a href="#programme">Programme</a>{% endif %}
-        {% if sj.vie_sur_place %}<a href="#vie">{{ "Vie sur place" if not jour else "Une journée" }}</a>{% endif %}
-        {% if sj.encadrement_texte %}<a href="#equipe">L'équipe</a>{% endif %}
-        {% if sj.transport or sj.infos_pratiques %}<a href="#infos">Infos pratiques</a>{% endif %}
-        <a href="#prix">Prix et aides</a>
-        <a href="#organisateur">L'organisateur</a>
-      </div>
-      <div class="fs-sections-boutons">
-        {% if sj.prix_min is not none %}<small class="fs-maj">dès <b>{{ '%g' | format(sj.prix_min) }} €</b></small>{% endif %}
-        <button type="button" class="fs-btn fs-btn-r" data-ouvrir-demande>Demander une place</button>
-      </div>
-    </nav>
 
     <div class="sjf-grille">
       <div class="sjf-principal">

@@ -2103,3 +2103,10 @@ html.tel-cj main .cj-courbe .cj-mois { left: calc(var(--cj-g) + (100% - 2 * var(
 html.tel-cj main .cj-courbe .cj-mois-der { transform: translateX(-80%) !important; color: #17191d !important; font-weight: 600; }
 /* pas de bouton « revenir en haut de la page » sur le téléphone (on remonte du doigt, ou en touchant le haut de l'écran) */
 .fx-haut { display: none !important; }
+
+/* « Tout voir » (Animateurs) : la rangée se déplie en grille, les cartes arrivent en cascade, le bouton rebondit */
+.tel-grille .tel-pc { animation: telArrive .45s cubic-bezier(.2, .9, .3, 1.15) both; animation-delay: calc(min(var(--i, 0), 12) * 40ms); }
+@keyframes telArrive { from { opacity: 0; transform: translateY(18px) scale(.95); } to { opacity: 1; transform: none; } }
+.tel-tout-pop { animation: telPop .35s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes telPop { 0% { transform: scale(1); } 40% { transform: scale(.88); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .tel-grille .tel-pc, .tel-tout-pop { animation: none; } }

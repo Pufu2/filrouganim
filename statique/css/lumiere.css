@@ -170,6 +170,12 @@ body:not(.en-app) main :is(.cartes-liens b, .fs-carte h3, .fs-porte-t h3, .ac-ca
 body:not(.en-app) main .cartes-liens a::before { width: 52px; height: 52px; border-radius: 16px; background-size: 32px; }
 body:not(.en-app) main #usages .fs-porte-t::before { width: 48px; height: 48px; border-radius: 14px; background-size: 30px; }
 body:not(.en-app) main .rc2-ruban > li::before { width: 40px; height: 40px; background-size: 26px; }
+/* le ruban des repères : le texte à droite de l'icône (ordinateur et tablette) */
+@media (min-width: 701px) {
+  body:not(.en-app) main .rc2-ruban > li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-content: center; }
+  body:not(.en-app) main .rc2-ruban > li::before { grid-column: 1; grid-row: 1 / span 3; align-self: center; margin: 0; }
+  body:not(.en-app) main .rc2-ruban > li > * { grid-column: 2; }
+}
 /* les chiffres du haut ne touchent plus la recherche */
 body:not(.en-app) main section.tete .chiffres { margin-bottom: 24px !important; }
 

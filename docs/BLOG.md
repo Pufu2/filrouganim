@@ -16,6 +16,17 @@ date: 2026-12-18       # un article daté dans le futur attend son jour : il sor
 ---
 ```
 
+   Facultatif : `mis_a_jour: 2026-12-11` (affiché à la place de la date de publication) et des questions en fin
+   d'article, aussi lues par Google (FAQPage) :
+
+```
+faq:
+  - q: "La question ?"
+    r: "La réponse, en une ou deux phrases (les chiffres {{ c.fg.med | euros }} marchent aussi)."
+```
+
+   Une partie `## Sources` en fin d'article reste après les questions et n'entre pas dans le sommaire.
+
 3. Écrire en Markdown. Les chiffres du site peuvent s'écrire entre accolades et se recalculent chaque nuit :
    `{{ c.fg.med | euros }}` (prix médian de la formation générale), `c.appro`, `c.qualif`, `c.bafd`, `c.psc`
    (chacun avec `n`, `med`, `min`, `max`), `c.total`, `c.themes`, `c.periodes`, `c.deps_moins_chers`, `c.deps_plus_fournis`.
