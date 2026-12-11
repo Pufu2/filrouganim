@@ -39,6 +39,47 @@ instagram:
 - {nom: "Synergie Family", compte: synergiefamily}
 - {nom: "Momes.net", compte: momes_net}
 - {nom: "Educatout", compte: educatout}
+# 2e recherche du 11/12 (vérifiés par l'API Instagram)
+- {nom: "Vie Vacances", compte: vievacances}
+- {nom: "Le Zèbre, séjours", compte: lesvacancesduzebre}
+- {nom: "Animation Vacances Loisirs", compte: animation.vacances.loisirs}
+- {nom: "VIVAvacances", compte: vivavacances}
+- {nom: "Supernova Juniors", compte: supernovajuniors}
+- {nom: "Séjours de la Ligue", compte: sejoursllb}
+- {nom: "Globe & Colos", compte: globeetcolos}
+- {nom: "Il était une fois, colos", compte: iletaitunefoiscolo}
+- {nom: "Le Tremplin Mulhouse", compte: le_tremplin}
+- {nom: "Destineo", compte: destineo_}
+- {nom: "Izeedor", compte: izeedor_sejours}
+- {nom: "BAFA-BAFD Léo Lagrange", compte: bafa_leo}
+- {nom: "Centre Lapparent (BAFA)", compte: centrelapparent}
+- {nom: "Animyjob", compte: animyjob}
+- {nom: "La Facel", compte: facel_paris}
+- {nom: "Ubapar", compte: u.b.a.p.a.r}
+- {nom: "Ligue de l'enseignement 34 (BAFA)", compte: bafaligue34}
+- {nom: "Francas Guadeloupe", compte: les_francas}
+- {nom: "Francas des Landes", compte: francas.40}
+- {nom: "Francas Pays de la Loire", compte: francaspaysdelaloire}
+- {nom: "Francas d'Occitanie", compte: francas_occitanie}
+- {nom: "Francas du Rhône", compte: francas69}
+- {nom: "Francas Hauts-de-France", compte: francas_hautsdefrance}
+- {nom: "Francas Normandie", compte: francasnormandie}
+- {nom: "Francas de Bretagne", compte: francasbretagne}
+- {nom: "Ceméa PACA", compte: cemea_paca}
+- {nom: "Ceméa Rhône-Alpes", compte: cemearhonealpes}
+- {nom: "Ceméa Mayotte", compte: cemeamayotte}
+- {nom: "Ligue de l'enseignement 95", compte: laligue95}
+- {nom: "La Ligue 69", compte: laligue69}
+- {nom: "Ligue de l'enseignement 35", compte: laligue35}
+- {nom: "FOL 74", compte: fol74_officiel}
+- {nom: "PEP 66", compte: lespep66}
+- {nom: "Aroéven Bordeaux", compte: aroeven_bordeaux}
+- {nom: "Atelier imaginaire (activités)", compte: atelier_imaginaire}
+- {nom: "Mimilasouris (activités)", compte: mimilasouris_et_cie}
+- {nom: "Lilou Ici (activités)", compte: nounounath84}
+- {nom: "Curiosités d'Emma", compte: curiositesdemma}
+- {nom: "Anima Jeux", compte: anima_jeux}
+- {nom: "Jouons Ensemble", compte: jouonsensemble}
 threads:
 # vérifiés le 11/12 : la plupart des comptes Instagram du secteur n'ont pas de profil Threads
 - {nom: Scouts et Guides de France, compte: scoutsetguidesdefrance}
@@ -49,6 +90,11 @@ threads:
 - {nom: "Colonie Croq' Vacances", compte: croq_vacances}
 - {nom: "Boideux, idées d'animation", compte: boideux}
 - {nom: "Découvertes, activités enfants", compte: decouvertesm}
+- {nom: "Globe & Colos", compte: globeetcolos}
+- {nom: "Animyjob", compte: animyjob}
+- {nom: "Atelier imaginaire", compte: atelier_imaginaire}
+- {nom: "Mimilasouris", compte: mimilasouris_et_cie}
+- {nom: "Animatrice BAFA (manoli295)", compte: manoli295}
 tiktok:
 - {nom: Scouts et Guides de France, compte: scoutsetguidesdefrance}
 - {nom: Vacances pour tous, compte: vacancespourtous}
@@ -68,6 +114,18 @@ tiktok:
 - {nom: "Moufi (animateur)", compte: moufiiii_}
 - {nom: "Service Civique", compte: servicecivique}
 - {nom: "Animafac", compte: animafac}
+# 2e recherche du 11/12
+- {nom: "Le Zèbre, séjours", compte: lesvacancesduzebre}
+- {nom: "Supernova colonies", compte: supernovajuniors}
+- {nom: "Mimilasouris (activités)", compte: mimilasouris_et_cie}
+- {nom: "Animatrice périscolaire", compte: animatrice.periscolaire}
+- {nom: "Colo vibes", compte: colo.vibes}
+- {nom: "Bipbip (salaires d'animateur)", compte: bipbip_dz}
+- {nom: "Le directeur (jeux BAFA)", compte: ledirecteur2tiktok}
+- {nom: "Maman animatrice (activités)", compte: maman_animatrice}
+- {nom: "Animyjob", compte: animyjob}
+- {nom: "Centre Lapparent (BAFA)", compte: centrelapparent}
+- {nom: "Globe & Colos", compte: globeetcolos}
 linkedin:
 # adresses relevées sur les sites officiels le 10/12/2026
 - {nom: UFCV, url: "https://www.linkedin.com/company/ufcv"}
@@ -98,6 +156,32 @@ linkedin:
 - {nom: "éthic étapes", cherche: "https://www.linkedin.com/search/results/companies/?keywords=%C3%A9thic%20%C3%A9tapes"}
 - {nom: "Ufolep", cherche: "https://www.linkedin.com/search/results/companies/?keywords=Ufolep"}
 - {nom: "USEP", cherche: "https://www.linkedin.com/search/results/companies/?keywords=USEP"}
+- {nom: "Le Zèbre séjours", cherche: "https://www.linkedin.com/search/results/companies/?keywords=Le%20Z%C3%A8bre%20s%C3%A9jours"}
+- {nom: "Supernova Juniors", cherche: "https://www.linkedin.com/search/results/companies/?keywords=Supernova%20Juniors"}
+- {nom: "Globe et Colos", cherche: "https://www.linkedin.com/search/results/companies/?keywords=Globe%20et%20Colos"}
+- {nom: "VIVAvacances", cherche: "https://www.linkedin.com/search/results/companies/?keywords=VIVAvacances"}
+- {nom: "Animation Vacances Loisirs", cherche: "https://www.linkedin.com/search/results/companies/?keywords=Animation%20Vacances%20Loisirs"}
+- {nom: "Club Aladin", cherche: "https://www.linkedin.com/search/results/companies/?keywords=Club%20Aladin"}
+- {nom: "YOLO colonies", cherche: "https://www.linkedin.com/search/results/companies/?keywords=YOLO%20colonies"}
+- {nom: "Le Temps des Vacances", cherche: "https://www.linkedin.com/search/results/companies/?keywords=Le%20Temps%20des%20Vacances"}
+- {nom: "Animyjob", cherche: "https://www.linkedin.com/search/results/companies/?keywords=Animyjob"}
+- {nom: "Centre Lapparent", cherche: "https://www.linkedin.com/search/results/companies/?keywords=Centre%20Lapparent"}
+- {nom: "Aroéven", cherche: "https://www.linkedin.com/search/results/companies/?keywords=Aro%C3%A9ven"}
+- {nom: "ODCVL", cherche: "https://www.linkedin.com/search/results/companies/?keywords=ODCVL"}
+- {nom: "PEP", cherche: "https://www.linkedin.com/search/results/companies/?keywords=PEP"}
+- {nom: "Ceméa", cherche: "https://www.linkedin.com/search/results/companies/?keywords=Cem%C3%A9a"}
+- {nom: "Centres sociaux", cherche: "https://www.linkedin.com/search/results/companies/?keywords=Centres%20sociaux"}
+- {nom: "Info Jeunes", cherche: "https://www.linkedin.com/search/results/companies/?keywords=Info%20Jeunes"}
+- {nom: "CNAF", cherche: "https://www.linkedin.com/search/results/companies/?keywords=CNAF"}
+- {nom: "Jeunesse et Sports", cherche: "https://www.linkedin.com/search/results/companies/?keywords=Jeunesse%20et%20Sports"}
+- {nom: "INJEP", cherche: "https://www.linkedin.com/search/results/companies/?keywords=INJEP"}
+- {nom: "AFEV", cherche: "https://www.linkedin.com/search/results/companies/?keywords=AFEV"}
+- {nom: "Unis-Cité", cherche: "https://www.linkedin.com/search/results/companies/?keywords=Unis-Cit%C3%A9"}
+- {nom: "Fédération des centres sociaux", cherche: "https://www.linkedin.com/search/results/companies/?keywords=F%C3%A9d%C3%A9ration%20des%20centres%20sociaux"}
+- {nom: "Familles de France", cherche: "https://www.linkedin.com/search/results/companies/?keywords=Familles%20de%20France"}
+- {nom: "UNAF", cherche: "https://www.linkedin.com/search/results/companies/?keywords=UNAF"}
+- {nom: "Scouts et Guides de France", cherche: "https://www.linkedin.com/search/results/companies/?keywords=Scouts%20et%20Guides%20de%20France"}
+- {nom: "UNICEF France", cherche: "https://www.linkedin.com/search/results/companies/?keywords=UNICEF%20France"}
 x:
 - {nom: Les Francas, compte: FrancasFede}
 - {nom: JPA (Jeunesse au plein air), compte: jpa_nationale}
@@ -114,6 +198,21 @@ x:
 - {nom: "Planète Sciences", cherche: "https://x.com/search?q=Plan%C3%A8te%20Sciences&f=user"}
 - {nom: "Ufolep", cherche: "https://x.com/search?q=Ufolep&f=user"}
 - {nom: "USEP", cherche: "https://x.com/search?q=USEP&f=user"}
+- {nom: "Francas", cherche: "https://x.com/search?q=Francas&f=user"}
+- {nom: "Ligue enseignement", cherche: "https://x.com/search?q=Ligue%20enseignement&f=user"}
+- {nom: "Léo Lagrange", cherche: "https://x.com/search?q=L%C3%A9o%20Lagrange&f=user"}
+- {nom: "Scouts Guides France", cherche: "https://x.com/search?q=Scouts%20Guides%20France&f=user"}
+- {nom: "EEDF", cherche: "https://x.com/search?q=EEDF&f=user"}
+- {nom: "Familles Rurales", cherche: "https://x.com/search?q=Familles%20Rurales&f=user"}
+- {nom: "PEP", cherche: "https://x.com/search?q=PEP&f=user"}
+- {nom: "Info Jeunes", cherche: "https://x.com/search?q=Info%20Jeunes&f=user"}
+- {nom: "Unis-Cité", cherche: "https://x.com/search?q=Unis-Cit%C3%A9&f=user"}
+- {nom: "AFEV", cherche: "https://x.com/search?q=AFEV&f=user"}
+- {nom: "UNICEF France", cherche: "https://x.com/search?q=UNICEF%20France&f=user"}
+- {nom: "Education nationale", cherche: "https://x.com/search?q=Education%20nationale&f=user"}
+- {nom: "CNAF", cherche: "https://x.com/search?q=CNAF&f=user"}
+- {nom: "UNAT", cherche: "https://x.com/search?q=UNAT&f=user"}
+- {nom: "Vacances pour tous", cherche: "https://x.com/search?q=Vacances%20pour%20tous&f=user"}
 facebook:
 # Pages à suivre en tant que Page Fil Roug'Anim (adresses relevées sur les sites officiels le 10/12/2026)
 - {nom: UFCV, url: "https://www.facebook.com/AssoUfcv/"}
@@ -152,6 +251,40 @@ facebook:
 - {nom: "BAFA BAFD Ifac (échanges entre animateurs)", url: "https://www.facebook.com/bafa.bafd.ifac"}
 - {nom: "Les Francas de Normandie", url: "https://www.facebook.com/francasnormandie"}
 - {nom: AnimNet.com (portail de l'animation), url: "https://www.facebook.com/profile.php?id=100064798296879"}
+# 2e recherche du 11/12 (existence vérifiée par l'API Facebook)
+- {nom: "Le Zèbre, séjours", url: "https://www.facebook.com/lesvacancesduzebre"}
+- {nom: "Supernova Juniors", url: "https://www.facebook.com/supernovajuniors"}
+- {nom: "Séjours de la Ligue", url: "https://www.facebook.com/SejoursLigue"}
+- {nom: "Globe & Colos", url: "https://www.facebook.com/globeetcolos"}
+- {nom: "Centre Lapparent (BAFA)", url: "https://www.facebook.com/centrelapparent"}
+- {nom: "Animyjob", url: "https://www.facebook.com/animyjob"}
+- {nom: "FOL 74", url: "https://www.facebook.com/fol74"}
+- {nom: "Ligue de l'enseignement 35", url: "https://www.facebook.com/laligue35"}
+- {nom: "Ceméa PACA", url: "https://www.facebook.com/cemeapaca"}
+- {nom: "Ceméa Rhône-Alpes", url: "https://www.facebook.com/cemearhonealpes"}
+- {nom: "Francas Pays de la Loire", url: "https://www.facebook.com/francaspaysdelaloire"}
+- {nom: "Francas d'Occitanie", url: "https://www.facebook.com/francasoccitanie"}
+- {nom: "VIVAvacances", url: "https://www.facebook.com/vivavacances"}
+- {nom: "Izeedor", url: "https://www.facebook.com/izeedor"}
+- {nom: "Animation Vacances Loisirs", url: "https://www.facebook.com/animationvacancesloisirs"}
+- {nom: "Ubapar", url: "https://www.facebook.com/ubapar"}
+- {nom: "Francas 13", url: "https://www.facebook.com/francas13"}
+- {nom: "Francas de l'Isère", url: "https://www.facebook.com/francas38"}
+- {nom: "Francas Grand Est", url: "https://www.facebook.com/francasgrandest"}
+- {nom: "Ceméa Normandie", url: "https://www.facebook.com/cemeanormandie"}
+- {nom: "Ceméa Occitanie", url: "https://www.facebook.com/cemeaoccitanie"}
+- {nom: "Ceméa Pays de la Loire", url: "https://www.facebook.com/cemeapaysdelaloire"}
+- {nom: "Ceméa Bourgogne-Franche-Comté", url: "https://www.facebook.com/cemeabfc"}
+- {nom: "Ligue de l'enseignement 13", url: "https://www.facebook.com/laligue13"}
+- {nom: "Ligue de l'enseignement 67", url: "https://www.facebook.com/laligue67"}
+- {nom: "PEP 69", url: "https://www.facebook.com/lespep69"}
+- {nom: "PEP 59", url: "https://www.facebook.com/lespep59"}
+- {nom: "UFCV Occitanie", url: "https://www.facebook.com/ufcvoccitanie"}
+- {nom: "UFCV Normandie", url: "https://www.facebook.com/ufcvnormandie"}
+- {nom: "Aroéven Bordeaux", url: "https://www.facebook.com/aroevenbordeaux"}
+- {nom: "Aroéven Lyon", url: "https://www.facebook.com/aroevenlyon"}
+- {nom: "Aroéven Paris", url: "https://www.facebook.com/aroevenparis"}
+- {nom: "ODCVL", url: "https://www.facebook.com/odcvl"}
 facebook_groupes:
 - {nom: "Animateurs et Directeurs : Jobs & Réseau", cherche: "https://www.facebook.com/search/groups/?q=Animateurs%20et%20Directeurs%20Jobs%20R%C3%A9seau"}
 - {nom: "Job animation : Recrutement", cherche: "https://www.facebook.com/search/groups/?q=Job%20animation%20Recrutement"}
@@ -165,6 +298,21 @@ facebook_groupes:
 - {nom: "BAFA ANNONCES Emploi", cherche: "https://www.facebook.com/search/groups/?q=BAFA%20ANNONCES%20Emploi"}
 - {nom: "Zone Animation - Emplois", cherche: "https://www.facebook.com/search/groups/?q=Zone%20Animation%20-%20Emplois"}
 - {nom: "Bafa : animation et jeux en tout genre", cherche: "https://www.facebook.com/search/groups/?q=Bafa%20%3A%20animation%20et%20jeux%20en%20tout%20genre"}
+# recherches par mot-clé : choisir un groupe actif de plus de 1 000 membres
+- {nom: "Groupes « BAFA »", cherche: "https://www.facebook.com/search/groups/?q=BAFA"}
+- {nom: "Groupes « directeur colo »", cherche: "https://www.facebook.com/search/groups/?q=directeur%20colo"}
+- {nom: "Groupes « animateur périscolaire »", cherche: "https://www.facebook.com/search/groups/?q=animateur%20p%C3%A9riscolaire"}
+- {nom: "Groupes « centre de loisirs animateurs »", cherche: "https://www.facebook.com/search/groups/?q=centre%20de%20loisirs%20animateurs"}
+- {nom: "Groupes « colonie de vacances animateurs »", cherche: "https://www.facebook.com/search/groups/?q=colonie%20de%20vacances%20animateurs"}
+- {nom: "Groupes « BPJEPS animation »", cherche: "https://www.facebook.com/search/groups/?q=BPJEPS%20animation"}
+- {nom: "Groupes « animation jeunesse »", cherche: "https://www.facebook.com/search/groups/?q=animation%20jeunesse"}
+- {nom: "Groupes « job animation »", cherche: "https://www.facebook.com/search/groups/?q=job%20animation"}
+- {nom: "Groupes « animateurs Île-de-France »", cherche: "https://www.facebook.com/search/groups/?q=animateurs%20%C3%8Ele-de-France"}
+- {nom: "Groupes « animateurs Lyon »", cherche: "https://www.facebook.com/search/groups/?q=animateurs%20Lyon"}
+- {nom: "Groupes « animateurs Bretagne »", cherche: "https://www.facebook.com/search/groups/?q=animateurs%20Bretagne"}
+- {nom: "Groupes « animateurs Marseille »", cherche: "https://www.facebook.com/search/groups/?q=animateurs%20Marseille"}
+- {nom: "Groupes « animateurs Toulouse »", cherche: "https://www.facebook.com/search/groups/?q=animateurs%20Toulouse"}
+- {nom: "Groupes « animateurs Nord »", cherche: "https://www.facebook.com/search/groups/?q=animateurs%20Nord"}
 bluesky:
 - {compte: francasfede.bsky.social, did: "did:plc:2qmfck7i7hd6bi6k2tv7geo6", fait: "2026-12-10"}
 - {compte: ufcv.bsky.social, did: "did:plc:f5yeoq3zwf3dw4p5n3vruksu", fait: "2026-12-10"}
@@ -195,3 +343,16 @@ bluesky:
 - {compte: usepcotedor.bsky.social, did: "did:plc:dg2zyd6xjatz2fdamecqgcty"}
 - {compte: usep58.bsky.social, did: "did:plc:5zrh6bkj62vvoyxy77h2cjgg"}
 - {compte: usep07.bsky.social, did: "did:plc:wib354bbu2u6zqockdfnpq56"}
+- {compte: flipandlaw.bsky.social, did: "did:plc:imsdoumq6arcfao6xtn6hqo2"}
+- {compte: cf31.bsky.social, did: "did:plc:ht7myl62c7mqv7fxxsex66gq"}
+- {compte: alfnational.bsky.social, did: "did:plc:vbzwhumokug4yqrw73t3ejj2"}
+- {compte: hugobreant.bsky.social, did: "did:plc:4rsui6yrcb755onzbfnsoyba"}
+- {compte: crij.bzh, did: "did:plc:uca27uo4ubzrwfz54jtpeidz"}
+- {compte: romainbijorne.bsky.social, did: "did:plc:ojn3bevlc3rtpefaeqovspff"}
+- {compte: federationcs5962.bsky.social, did: "did:plc:44p2h55iofi47n4ez6a6hmp2"}
+- {compte: acsevs50.bsky.social, did: "did:plc:xdmpyr4fun6tpoxab7d6okki"}
+- {compte: tripop.eurosky.social, did: "did:plc:pfyvub4gtiwo3pmirgrfa5wt"}
+- {compte: eeudf.bsky.social, did: "did:plc:f6335mr4cbozwrqangv372ig"}
+- {compte: latoilescoute.bsky.social, did: "did:plc:m2ue7e6l7zarcl73ia2sitxf"}
+- {compte: laurent-bellenguez.bsky.social, did: "did:plc:5aui4vlm543sc776hzz4iapk"}
+- {compte: centreludiquebb.bsky.social, did: "did:plc:si2tmbm6n7ffgbaokfwt7et6"}
