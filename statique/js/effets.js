@@ -7,6 +7,11 @@
     "courbe", "flottement", "renard", "images", "survol", "halo", "inclinaison", "fleches", "zoom", "reflet", "magnetique", "appui", "liens",
     "pulsation", "champs", "faq", "menus", "ecriture", "finitions", "espace-cascade", "espace-indicateur", "espace-progres", "espace-confettis",
     "espace-cloche", "espace-lignes", "espace-sparkline", "espace-messages", "tel-barre", "tel-appui"];
+  // les effets retenus pour le site (35 sur 39 ; flottement, inclinaison, magnetique et pulsation restent de côté, à essayer avec ?fx=)
+  var FX = ["transitions", "progression", "entete", "lumieres", "hautdepage", "ancres", "apparition", "soulignement", "motamot", "compteurs",
+    "courbe", "renard", "images", "survol", "halo", "fleches", "zoom", "reflet", "appui", "liens", "champs", "faq", "menus", "ecriture",
+    "finitions", "espace-cascade", "espace-indicateur", "espace-progres", "espace-confettis", "espace-cloche", "espace-lignes",
+    "espace-sparkline", "espace-messages", "tel-barre", "tel-appui"];
   // les effets retenus pour le site (les 30 recommandés ; les autres restent prêts, à essayer avec ?fx=)
   var FX = ["transitions", "progression", "entete", "hautdepage", "ancres", "apparition", "soulignement", "compteurs", "courbe", "renard",
     "images", "survol", "fleches", "zoom", "reflet", "appui", "champs", "faq", "menus", "finitions", "espace-cascade", "espace-indicateur",
