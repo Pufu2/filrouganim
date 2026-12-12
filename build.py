@@ -888,6 +888,7 @@ class Site:
                       "paras": [(f"{un(len(f_dep), 'session')} de formation générale BAFA à venir {a_}" + (f" (dont à {ville_txt})" if ville_txt else "") + f", par {un(org_n, 'organisme')} : autant de stagiaires qui chercheront leur stage pratique dans les 18 mois." if f_dep else f"Peu de sessions BAFA {a_} : les stagiaires viennent aussi des départements voisins.") ,
                                 "Sur Fil Roug'Anim, les animateurs et directeurs créent un profil gratuit : diplômes, disponibilités, départements où ils peuvent travailler. Les structures vérifiées les consultent et leur écrivent directement."],
                       "sessions": f_dep[:3]},
+                     {"titre": f"Le secteur · Les demandes {a_}", "large": True, "veille": {"dep": code, "a": a_}},
                      {"titre": "Publier une offre, gratuitement", "points": [("Votre page :", "votre projet, vos publics, vos photos, visibles dans l'annuaire et sur Google."),
                                                                              ("Une offre gratuite :", "stage pratique, job d'été ou poste à l'année, avec candidature directe."),
                                                                              ("Les demandes des animateurs :", f"ceux qui décrivent le poste qu'ils cherchent {a_} arrivent chez les structures les plus proches.")],
@@ -929,6 +930,7 @@ class Site:
             url = f"/recruter/stagiaire-bafa/{d['slug']}/"
             blocs = [{"titre": f"Les stagiaires BAFA {de}", "sessions": f_dep[:4],
                       "paras": [f"{un(len(f_dep), 'session')} de formation générale à venir {a_}" + (f" (à {ville_txt})" if ville_txt else "") + " : chaque stagiaire doit faire 14 jours de stage pratique dans un accueil déclaré." if f_dep else "Les stagiaires viennent aussi des départements voisins : un stage en colo se fait souvent loin de chez soi."]},
+                     {"titre": f"Le secteur · Les demandes {a_}", "large": True, "veille": {"dep": code, "a": a_}},
                      {"titre": "Ce que dit la règle", "paras": [stage]},
                      {"titre": "Bien accueillir un stagiaire", "points": [("Un tuteur :", "un animateur expérimenté ou le directeur suit le stagiaire et l'évalue à la fin."),
                                                                          ("Des missions claires :", "préparer et mener des activités, participer à la vie quotidienne et aux réunions d'équipe."),
@@ -952,7 +954,7 @@ class Site:
                       "vide": None if sj_acc else f"Pas encore d'accueil de loisirs publié {a_}. Décrivez ce que vous cherchez (âge, mercredis ou vacances, ville) : votre demande part chez les structures les plus proches, qui vous répondent.",
                       "lien": ("Décrire mon besoin", "/enfants/demande/")},
                      {"titre": f"Les structures {de}", "structures": [carte_st(x) for x in (st_acc or st_dep)[:10]],
-                      "vide": None if (st_acc or st_dep) else "Les structures du département arrivent sur le site."},
+                      "vide": None if (st_acc or st_dep) else "Les structures du département arrivent sur le site.", "lien": None if (st_acc or st_dep) else ("Vous êtes une structure d'ici ? Recevez les demandes des familles", "/recruter/veille/")},
                      {"titre": "Comment ça marche", "points": [("Pour qui :", "les enfants de 3 à 17 ans, le plus souvent 3-11 ans, les mercredis et pendant les vacances."),
                                                                 ("L'inscription :", "auprès de la mairie ou de l'association, souvent par période ; les places partent vite avant l'été."),
                                                                 ("Le prix :", "selon le quotient familial dans la plupart des communes."), ("Les aides :", caf)]},
@@ -1005,7 +1007,7 @@ class Site:
                                                               ("Le prix :", "selon le quotient familial dans la plupart des communes.")]},
                      {"titre": "Qui encadre vos enfants", "points": [taux[1], taux[2]]},
                      {"titre": f"Les structures {de}", "structures": [carte_st(x) for x in (st_acc or st_dep)[:8]],
-                      "vide": None if (st_acc or st_dep) else "Les structures du département arrivent sur le site."}]
+                      "vide": None if (st_acc or st_dep) else "Les structures du département arrivent sur le site.", "lien": None if (st_acc or st_dep) else ("Vous êtes une structure d'ici ? Recevez les demandes des familles", "/recruter/veille/")}]
             faq = [{"q": "Qui organise le périscolaire ?", "r": "La commune, directement ou par une association ; l'accueil est déclaré au service départemental de la jeunesse quand il est un accueil collectif de mineurs."},
                    {"q": "Le périscolaire est-il obligatoire ?", "r": "Non : c'est un service proposé aux familles, en plus du temps de classe."}]
             a_faire.append((url, f"Périscolaire {nom} ({code}) : matin, midi, soir et mercredi", f"Le périscolaire {a_}",
@@ -1349,6 +1351,9 @@ class Site:
                      fil=[("Structures", "/recruter/"), ("Vos séjours", "/recruter/sejours/")])
         self.ajouter("/enfants/carnet/", "enfants-carnet.html", titre="Carnet de séjour : la nouvelle du jour", indexer=False,
                      description="Pour l'équipe d'un séjour : écrire la nouvelle du jour aux familles.", fil=[("Inscrire mon enfant", "/enfants/"), ("Carnet de séjour", "/enfants/carnet/")])
+        self.ajouter("/recruter/veille/", "recruter-veille.html", titre="Les demandes de votre secteur, chaque semaine",
+                     description="Structures : recevez chaque semaine le nombre de stagiaires BAFA, d'animateurs et de familles qui cherchent dans votre département. Sans compte, désinscription en un clic.",
+                     fil=[("Structures", "/recruter/"), ("Les demandes de votre secteur", "/recruter/veille/")])
         self.ajouter("/lettre/", "lettre.html", titre="La lettre de Fil Roug'Anim",
                      description="La lettre de Fil Roug'Anim, gratuite et sans publicité : pour les animateurs et directeurs (missions, salaire, BAFA) et pour les structures (recrutement, séjours). Inscription en deux clics, désinscription en un.",
                      fil=[("La lettre", "/lettre/")])

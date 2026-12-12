@@ -81,7 +81,7 @@
     var liste = (r.data || []);
     if (r.error || !liste.length) {
       var v = el("div", "dm-attente");
-      v.appendChild(el("b", null, "Pas encore de structure abonnée dans votre secteur."));
+      v.appendChild(el("b", null, "Pas encore de structure vérifiée dans votre secteur."));
       v.appendChild(el("span", null, "Votre demande attend, jusqu'à 30 jours : elle part dès qu'une structure de votre zone s'inscrit, et vous êtes prévenu par e-mail quand elle vous répond. En attendant, regardez les offres et les sessions près de chez vous."));
       boite.appendChild(v);
       return;

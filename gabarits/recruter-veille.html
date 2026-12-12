@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{# La veille des structures : s'inscrire (sans compte) pour recevoir chaque semaine les chiffres des demandes du département.
+   C'est aussi la page des liens de l'e-mail de confirmation (?confirmer=<jeton>) et de désinscription (?arreter=<jeton>). #}
+{% import "morceaux.html" as m with context %}
+{% block tete_note %}<p class="tp-sur">Structures · sans compte</p>{% endblock %}
+{% block h1 %}Les demandes de <em>votre secteur</em>{% endblock %}
+{% block tete_chapo %}<p class="chapo">Stagiaires BAFA, animateurs, familles : chaque semaine, combien cherchent près de chez vous. Une adresse e-mail suffit, et vous vous désinscrivez en un clic.</p>{% endblock %}
+{% block contenu %}
+<div class="cadre veille-page" id="veille-page" data-url="{{ site.supabase.url }}" data-cle="{{ site.supabase.cle }}">
+  <div class="fs-carte veille-etat" id="veille-etat" hidden>
+    <h2 id="veille-etat-t">Un instant…</h2>
+    <p id="veille-etat-p"></p>
+    <p class="boutons" id="veille-suite" hidden><a class="bouton-r" href="{{ lien('/compte/') }}?inscription=1&amp;role=structure">Créer la page de ma structure <span aria-hidden="true">→</span></a> <a class="bouton-texte" href="{{ lien('/recruter/') }}">Ce que la page apporte</a></p>
+  </div>
+  <div class="veille-grille">
+    <ol class="veille-etapes">
+      <li><b>Vous vous inscrivez</b><span>Une adresse e-mail et votre département. Pas de compte, pas de SIRET.</span></li>
+      <li><b>Chaque semaine, les chiffres</b><span>Combien de stagiaires BAFA, d'animateurs et de familles cherchent dans votre département. Jamais leurs coordonnées : elles sont réservées aux structures vérifiées.</span></li>
+      <li><b>Quand vous voulez, votre page</b><span>Créez la page de votre structure (gratuite, vérifiée sous 2 jours) : la première demande de votre secteur vous est offerte en entier, et les demandes en attente vous arrivent.</span></li>
+    </ol>
+    <div class="fs-carte veille-carte">{{ m.veille("page-veille") }}</div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ statique('js/veille.js') }}" defer></script>{% endblock %}

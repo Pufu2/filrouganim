@@ -2671,3 +2671,48 @@ main .tete .proche-404, .tete .proche-404 { margin: 18px 0 6px; padding: 14px 18
 .dm-piste-n { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #fde8eb; color: #d7263d; font-weight: 700; }
 .dm-piste-f { color: #d7263d; font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { .dm-piste { transition: none; } .dm-piste:hover { transform: none; } }
+
+/* la veille des structures : les chiffres du secteur et l'inscription sans compte (gabarits/morceaux.html, macro veille) */
+.veille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 28px; align-items: start; text-align: left; }
+.veille-sur { margin: 0 0 12px; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: #d7263d; font-weight: 700; }
+.veille-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.veille-liste li { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; background: #fff7f2; border: 1px solid rgba(215,38,61,.10); }
+.veille-liste b { flex: none; min-width: 44px; font-family: "Fraunces", Georgia, serif; font-size: 1.9rem; line-height: 1; color: #d7263d; text-align: center; font-variant-numeric: tabular-nums; }
+.veille-liste span { color: #33353b; font-size: .96rem; line-height: 1.35; }
+.veille-liste li.veille-zero { background: #f6f5f3; border-color: transparent; }
+.veille-liste li.veille-zero b { color: #a9abb0; }
+.veille-note { margin: 12px 0 0; font-size: .92rem; color: #5b5e66; line-height: 1.5; }
+.veille-f { display: grid; gap: 12px; padding: 20px; border-radius: 18px; background: #fff; border: 1px solid rgba(30,20,40,.08); box-shadow: 0 8px 28px rgba(30,20,40,.06); }
+.veille-t { margin: 0; font-family: "Fraunces", Georgia, serif; font-size: 1.3rem; font-weight: 600; color: #17191d; }
+.veille-sous { margin: -4px 0 2px; color: #5b5e66; font-size: .95rem; }
+.veille-champ { display: grid; gap: 5px; font-size: .88rem; font-weight: 600; color: #33353b; }
+.veille-champ small { font-weight: 400; color: #8a8d93; }
+.veille-champ input, .veille-champ select { width: 100%; box-sizing: border-box; padding: 11px 13px; border: 1px solid #d9d6d1; border-radius: 12px; font: inherit; font-weight: 400; font-size: 1rem; background: #fff; color: #17191d; }
+.veille-champ input:focus, .veille-champ select:focus { outline: 2px solid rgba(215,38,61,.35); outline-offset: 1px; border-color: #d7263d; }
+.veille-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.veille-f .bouton-r { justify-self: start; }
+.veille-mini { margin: 0; font-size: .82rem; color: #8a8d93; }
+.veille-retour { margin: 0; padding: 10px 12px; border-radius: 10px; font-size: .92rem; }
+.veille-ok { background: #ecf7ef; color: #1d6b37; }
+.veille-ko { background: #fdecee; color: #a3172a; }
+.veille-carte { padding: 24px; }
+.veille-page .veille-grille { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: 28px; align-items: start; margin: 8px 0 40px; }
+.veille-etapes { margin: 0; padding: 0; list-style: none; counter-reset: ve; display: grid; gap: 14px; }
+.veille-etapes li { counter-increment: ve; display: grid; gap: 4px; padding: 16px 18px 16px 58px; position: relative; border-radius: 16px; background: #fff; border: 1px solid rgba(30,20,40,.07); }
+.veille-etapes li::before { content: counter(ve); position: absolute; left: 16px; top: 16px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #fde8eb; color: #d7263d; font-weight: 700; }
+.veille-etapes span { color: #5b5e66; font-size: .94rem; line-height: 1.45; }
+.veille-etat { margin: 8px 0 24px; padding: 22px 24px; }
+.veille-etat h2 { margin-top: 0; }
+@media (max-width: 860px) {
+  .veille, .veille-page .veille-grille { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .veille-duo { grid-template-columns: 1fr; }
+  .veille-f { padding: 16px; }
+  .veille-f .bouton-r { justify-self: stretch; text-align: center; }
+}
+.lc2-duo-1 .lc2-txt > .veille { max-width: none; }
+.lc2-txt .veille-f p, .veille-f p { margin: 0; }
+.veille-chiffres[hidden] { display: none; }
+.veille:has(> .veille-chiffres[hidden]) { grid-template-columns: minmax(0, 1fr); }
+.veille:has(> .veille-chiffres[hidden]) .veille-f { max-width: 620px; }

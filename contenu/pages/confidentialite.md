@@ -65,6 +65,16 @@ S'inscrire à la lettre est **facultatif** et se fait en deux temps : vous donne
 - **Combien de temps** : jusqu'à votre désinscription. Une adresse jamais confirmée est effacée au bout de 7 jours.
 - **Vous désinscrire** : un lien en bas de chaque lettre efface votre adresse tout de suite.
 
+<h2 id="veille">Les demandes de votre secteur (structures)</h2>
+
+Une structure peut recevoir chaque semaine, sans créer de compte, **le nombre** de demandes d'animateurs et de familles de son département. Ces e-mails ne contiennent **que des chiffres** : jamais le prénom, les coordonnées ni le détail d'une demande, réservés aux structures vérifiées.
+
+- **Ce que nous gardons** : l'adresse e-mail, le nom et le type de la structure s'ils sont donnés, le département, la façon dont vous êtes arrivé sur le site, et les dates d'inscription, de confirmation et du dernier envoi.
+- **Pourquoi** : vous envoyer ces chiffres, une fois par semaine. Le traitement repose sur votre **consentement**, donné en deux temps (inscription puis clic de confirmation).
+- **Où** : chez **Supabase**, à Paris ; les e-mails partent par **Brevo** (Sendinblue SAS, France).
+- **Combien de temps** : jusqu'à votre désinscription. Une adresse jamais confirmée est effacée au bout de 7 jours.
+- **Vous désinscrire** : un lien dans chaque e-mail efface votre adresse tout de suite.
+
 {% if offres %}## Les offres de stages et de jobs
 
 Les offres sont publiées par les structures qui recrutent, sous leur responsabilité. L'adresse de candidature affichée est celle que la structure a choisie (de préférence une adresse générique). Le site ne reçoit aucune candidature.

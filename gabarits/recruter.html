@@ -18,7 +18,7 @@
 ] %}
 {% block schema %}{% set ents = [] %}{% for q, r in FAQ %}{% set _ = ents.append({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}}) %}{% endfor %}<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": ents} | tojson }}</script>{% endblock %}
 {% block tete %}{% endblock %}
-{% block scripts %}<script src="{{ statique('js/lecture.js') }}" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ statique('js/lecture.js') }}" defer></script><script src="{{ statique('js/veille.js') }}" defer></script>{% endblock %}
 {% block contenu %}
 {% set ic_ok %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{% endset %}
 <div class="fs le rc2 theme-rouge">
@@ -61,6 +61,11 @@
           <a class="fs-btn fs-btn-b fs-btn-large" href="{{ lien('/recruter/sejours/') }}">Publier mes séjours <span aria-hidden="true">→</span></a>
         </div>
       </div>
+    </section>
+
+    <section class="fs-s" id="secteur">
+      <div class="fs-tt"><p class="fs-sur">Sans compte</p><h2>Pas encore prêt ? Commencez par les chiffres</h2><p>Combien de stagiaires BAFA, d'animateurs et de familles cherchent dans votre département, chaque semaine dans votre boîte mail.</p></div>
+      <div class="fs-carte veille-carte">{{ m.veille("recruter") }}</div>
     </section>
 
     <section class="fs-s" id="tarifs">

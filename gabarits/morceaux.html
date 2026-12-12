@@ -618,6 +618,41 @@
 </form>
 {% endmacro %}
 
+{# ---- la veille des structures : les chiffres du secteur (compteurs_secteur) et l'inscription sans compte (inscrire_veille).
+   Rien de personnel : seulement des nombres. statique/js/veille.js remplit les chiffres et envoie le formulaire. ---- #}
+{% macro veille(provenance, dep=None, nom_dep=None, a_dep=None, de_dep=None) %}
+<div class="veille" data-veille data-url="{{ site.supabase.url }}" data-cle="{{ site.supabase.cle }}"{% if dep %} data-dep="{{ dep }}"{% endif %}>
+  <div class="veille-chiffres" data-compteurs{% if a_dep %} data-a="{{ a_dep }}"{% endif %} aria-live="polite">
+    <p class="veille-sur">En ce moment {{ a_dep or "dans votre département" }}</p>
+    <ul class="veille-liste">
+      <li data-k="stagiaires"><b>–</b><span>demandes de stage pratique BAFA</span></li>
+      <li data-k="animateurs"><b>–</b><span>demandes d'animateurs et de directeurs</span></li>
+      <li data-k="profils"><b>–</b><span>profils d'animateurs vérifiés</span></li>
+      <li data-k="familles"><b>–</b><span>familles qui cherchent une place</span></li>
+    </ul>
+    <p class="veille-note" data-france hidden></p>
+  </div>
+  <form class="veille-f" data-veille-form data-provenance="{{ provenance }}" novalidate>
+    <p class="veille-t">Recevoir les demandes de mon secteur</p>
+    <p class="veille-sous">Un e-mail par semaine avec ces chiffres. Sans compte, sans SIRET, sans engagement.</p>
+    <label class="veille-champ"><span>Votre adresse e-mail</span><input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="direction@ma-structure.fr"></label>
+    <label class="veille-champ"><span>Votre structure <small>(facultatif)</small></span><input name="nom" autocomplete="organization" maxlength="120" placeholder="Accueil de loisirs Les Hirondelles"></label>
+    <div class="veille-duo">
+      <label class="veille-champ"><span>Vous êtes</span><select name="type">
+        <option value="accueil-de-loisirs">Un accueil de loisirs</option><option value="collectivite">Une mairie, une collectivité</option>
+        <option value="sejours">Un organisateur de séjours</option><option value="association">Une association</option>
+        <option value="periscolaire">Un accueil périscolaire</option><option value="autre">Autre</option></select></label>
+      {% if dep %}<input type="hidden" name="departement" value="{{ dep }}">
+      {% else %}<label class="veille-champ"><span>Votre département</span><select name="departement" required><option value="">Choisir…</option>{% for d in departements %}<option value="{{ d.code }}">{{ d.code }} · {{ d.nom }}</option>{% endfor %}</select></label>{% endif %}
+    </div>
+    <label class="lettre-piege" aria-hidden="true">Ne pas remplir<input name="site_web" tabindex="-1" autocomplete="off"></label>
+    <button type="submit" class="bouton-r">Recevoir les demandes <span aria-hidden="true">→</span></button>
+    <p class="veille-mini">Vous confirmez par e-mail ; un lien dans chaque e-mail vous désinscrit. <a href="{{ lien('/confidentialite/') }}#veille">Confidentialité</a></p>
+    <p class="veille-retour" role="status" hidden></p>
+  </form>
+</div>
+{% endmacro %}
+
 {# ---- bons plans : partenaires affiliés (config.yml, affilies) ---- #}
 {% macro bp_icone(nom) %}{% if nom == "statuts" %}<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>{% elif nom == "signature" %}<svg viewBox="0 0 24 24"><path d="M4 20h16M15.5 4.5l4 4L9 19l-4.5.5L5 15z"/></svg>{% elif nom == "temps" %}<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{% elif nom == "suivi" %}<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>{% elif nom == "lien" %}<svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>{% else %}<svg viewBox="0 0 24 24"><path d="M3 21h18M4 10h16M12 3l8 5H4zM6 10v8M10 10v8M14 10v8M18 10v8"/></svg>{% endif %}{% endmacro %}
 
