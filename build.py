@@ -930,7 +930,6 @@ class Site:
             url = f"/recruter/stagiaire-bafa/{d['slug']}/"
             blocs = [{"titre": f"Les stagiaires BAFA {de}", "sessions": f_dep[:4],
                       "paras": [f"{un(len(f_dep), 'session')} de formation générale à venir {a_}" + (f" (à {ville_txt})" if ville_txt else "") + " : chaque stagiaire doit faire 14 jours de stage pratique dans un accueil déclaré." if f_dep else "Les stagiaires viennent aussi des départements voisins : un stage en colo se fait souvent loin de chez soi."]},
-                     {"titre": f"Le secteur · Les demandes {a_}", "large": True, "veille": {"dep": code, "a": a_}},
                      {"titre": "Ce que dit la règle", "paras": [stage]},
                      {"titre": "Bien accueillir un stagiaire", "points": [("Un tuteur :", "un animateur expérimenté ou le directeur suit le stagiaire et l'évalue à la fin."),
                                                                          ("Des missions claires :", "préparer et mener des activités, participer à la vie quotidienne et aux réunions d'équipe."),
