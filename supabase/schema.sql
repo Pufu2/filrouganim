@@ -631,6 +631,9 @@ grant execute on function public.relayer_demandes() to service_role;
 revoke all on public.demandes from anon, authenticated;
 grant select, delete on public.demandes to authenticated;
 grant select, update (notifiees) on public.demandes to service_role;
+-- v60 : la date de l'e-mail de pistes envoyé aux demandes restées sans structure
+alter table public.demandes add column if not exists pistes_le timestamptz;
+grant select, update (notifiees, pistes_le) on public.demandes to service_role;
 grant select (id, nom, email_contact) on public.structures to service_role;
 
 drop policy if exists "mes demandes : lire"            on public.demandes;
@@ -1279,3 +1282,7 @@ grant insert (journee_jour, journee, accueil_prenom, accueil_role, accueil_phras
 -- v58 (appliquée par migration) : admin_supprimer_compte(uid), réservée à l'admin (pas un compte admin) : supprime le compte, ses fichiers et, en cascade, ses fiches et données.
 -- v58b : admin_supprimer_compte n'efface plus storage.objects (Supabase l'interdit) : le site efface les fichiers par l'API de stockage avant.
 -- v59 (supabase/migrations/v59_lettre.sql) : la lettre d'information. lettre_inscrits (adresse, publics animateurs/structures, jeton, confirmée le), inscrire_lettre() avec double confirmation par e-mail, confirmer_lettre(), desinscrire_lettre(), purger_lettre() chaque nuit (adresses non confirmées depuis 7 jours).
+-- v61 (supabase/migrations/v61_reseau_structures.sql) : le réseau des structures. structures_offertes() ; envoyer_demande(),
+-- destinataires_possibles() et relayer_demandes() offrent la première demande du secteur à une structure vérifiée gratuite ;
+-- demandes_apercues + prevenir_apercus() (les suivantes signalées sans contact) ; veille_structures + inscrire_veille(),
+-- confirmer_veille(), desinscrire_veille(), purger_veille() (pg_cron « purger-veille ») ; compteurs_secteur(dep). Voir docs/RESEAU.md.

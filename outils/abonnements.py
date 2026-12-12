@@ -385,6 +385,159 @@ def demandes(cle_sb):
         supabase("PATCH", f"demandes?id=eq.{d['id']}", cle_sb, {"notifiees": d["destinataires"]})
 
 
+def demandes_pistes(cle_sb, essai=False):
+    """Les demandes restées sans structure (personne d'inscrit dans la zone) : 2 jours après, un seul e-mail honnête
+    au candidat, avec des pistes concrètes dans son département, pour qu'il n'attende pas une réponse qui tarde."""
+    limite = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=2)).isoformat()
+    debut = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=30)).isoformat()
+    lignes = supabase("GET", "demandes?select=id,prenom,poste,departement,email_contact,cree_le&destinataires=eq.%7B%7D&pistes_le=is.null"
+                             f"&cree_le=lt.{urllib.parse.quote(limite)}&cree_le=gt.{urllib.parse.quote(debut)}&order=cree_le", cle_sb) or []
+    lignes = [d for d in lignes if d.get("email_contact")]
+    if not lignes:
+        return
+    cle_brevo = os.environ.get("BREVO_API_KEY", "").strip()
+    if not cle_brevo and not essai:
+        print(f"{len(lignes)} demande(s) sans structure : BREVO_API_KEY absente, pistes non envoyées.")
+        return
+    sys.path.insert(0, str(RACINE / "outils"))
+    from alertes import envoyer
+    deps = {d["code"]: d for d in yaml.safe_load((RACINE / "donnees" / "territoire.yml").read_text(encoding="utf-8"))["departements"]}
+    for d in lignes:
+        sujet, texte, html_c = mail_pistes(d, deps.get(d["departement"]))
+        if essai:
+            print(f"[essai] {d['id']} : {sujet}")
+            continue
+        try:
+            envoyer(cle_brevo, CONFIG.get("email_alertes") or CONFIG["email"], CONFIG["nom"], d["email_contact"], sujet, texte, html_c)
+        except Exception as e:
+            print(f"Demande {d['id']} : pistes non parties ({e}).")
+            continue
+        supabase("PATCH", f"demandes?id=eq.{d['id']}", cle_sb, {"pistes_le": dt.datetime.now(dt.timezone.utc).isoformat()})
+        print(f"Demande {d['id']} : pistes envoyées.")
+
+
+def mail_pistes(d, dep):
+    """L'e-mail de pistes : 3 liens utiles selon le poste et le département (aussi utilisé pour l'aperçu)."""
+    site = CONFIG["url"].rstrip("/")
+    poste = d.get("poste") or "animateur"
+    a = dep["a"] if dep else "dans votre département"
+    slug = dep["slug"] if dep else ""
+    fin = (dt.date.fromisoformat(d["cree_le"][:10]) + dt.timedelta(days=30))
+    mois = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+    fin_fr = f"{fin.day}{'er' if fin.day == 1 else ''} {mois[fin.month - 1]}"
+    if poste == "animateur-stagiaire":
+        p1 = ("Les lieux où faire son stage " + a, f"{site}/trouver-un-poste/stage-pratique-bafa/{slug}/" if slug else f"{site}/trouver-un-poste/stage-pratique-bafa/",
+              "les accueils de loisirs et les organisateurs de séjours du secteur, avec les règles du stage.")
+        p2 = ("Comment trouver son stage pratique", f"{site}/trouver-un-poste/trouver-son-stage-pratique/",
+              "le plus efficace reste d'écrire au service enfance-jeunesse de votre mairie et aux organismes de colo : beaucoup prennent des stagiaires.")
+    elif poste in ("directeur", "directeur-adjoint"):
+        p1 = ("Les postes de direction " + a, f"{site}/trouver-un-poste/emploi-directeur/", "les offres et les structures qui recrutent des directeurs.")
+        p2 = ("Les offres publiées", f"{site}/trouver-un-poste/offres/", "les annonces des structures vérifiées, mises à jour chaque jour.")
+    else:
+        p1 = ("Les emplois d'animateur " + a, f"{site}/trouver-un-poste/emploi-animateur/{slug}/" if slug else f"{site}/trouver-un-poste/emploi-animateur/",
+              "les structures du secteur et les périodes où elles recrutent.")
+        p2 = ("Les offres publiées", f"{site}/trouver-un-poste/offres/", "les annonces des structures vérifiées, mises à jour chaque jour.")
+    p3 = ("Votre lettre de motivation", f"{site}/blog/lettre-de-motivation-animateur/", "un modèle court pour écrire directement aux structures, sans attendre.")
+    p4 = ("Votre profil", f"{site}/compte/", "un profil complet (dates, diplômes, CV) est visible par les structures qui arrivent sur le site.")
+    pistes = [p1, p2, p3, p4]
+    prenom = d.get("prenom") or ""
+    sujet = f"{prenom}, votre demande attend : 4 pistes pour avancer" if prenom else "Votre demande attend : 4 pistes pour avancer"
+    intro = (f"Pour être honnête avec vous : aucune structure de votre secteur n'est encore inscrite sur Fil Roug'Anim, "
+             f"donc votre demande n'a pas encore été lue. Elle reste active jusqu'au {fin_fr} et part dès qu'une structure de votre zone s'inscrit.")
+    texte = (f"Bonjour {prenom},\n\n{intro}\n\nEn attendant, ne restez pas sans rien faire :\n\n"
+             + "\n\n".join(f"{i + 1}. {t} : {u}\n   {x}" for i, (t, u, x) in enumerate(pistes))
+             + "\n\nBon courage pour la suite,\nL'équipe Fil Roug'Anim")
+    html_c = (f"<p>Bonjour {html.escape(prenom)},</p><p>{html.escape(intro)}</p><p><b>En attendant, ne restez pas sans rien faire :</b></p>"
+              + "".join(f"<p style=\"padding:12px 16px;border-left:3px solid #d61f35;background:#fbf8f2;margin:10px 0\"><b>{i + 1}. <a href=\"{u}\" style=\"color:#d61f35\">{html.escape(t)}</a></b><br>{html.escape(x)}</p>"
+                        for i, (t, u, x) in enumerate(pistes))
+              + "<p>Bon courage pour la suite,<br>L'équipe Fil Roug'Anim</p>"
+              "<p style=\"color:#6b6264;font-size:13px\">Vous recevez cet e-mail une seule fois, parce que vous avez déposé une demande sur filrouganim.fr.</p>")
+    return sujet, texte, html_c
+
+
+def veille_structures(cle_sb, essai=False):
+    """Le réseau des structures : 1. les demandes signalées (aperçu, sans contact) aux structures gratuites dont la demande
+    offerte est déjà utilisée (prevenir_apercus, dans la base) ; 2. la veille sans compte : chaque semaine, les CHIFFRES des
+    demandes du département (compteurs_secteur), jamais le détail d'une demande. Le premier e-mail part juste après la
+    confirmation ; ensuite un par semaine, et seulement s'il y a quelque chose à dire."""
+    if not essai:
+        try:
+            n = supabase("POST", "rpc/prevenir_apercus", cle_sb, {})
+            if n:
+                print(f"{n} demande(s) signalée(s) aux structures gratuites.")
+        except urllib.error.HTTPError as e:
+            print(f"Aperçus : non envoyés ({e.code})")
+    inscrits = supabase("GET", "veille_structures?select=id,email,nom,departement,jeton,dernier_envoi&confirme_le=not.is.null", cle_sb) or []
+    if not inscrits:
+        return
+    maintenant = dt.datetime.now(dt.timezone.utc)
+    a_faire = [v for v in inscrits if not v.get("dernier_envoi")
+               or dt.datetime.fromisoformat(v["dernier_envoi"].replace("Z", "+00:00")) < maintenant - dt.timedelta(days=6, hours=20)]
+    if not a_faire:
+        return
+    cle_brevo = os.environ.get("BREVO_API_KEY", "").strip()
+    if not cle_brevo and not essai:
+        print(f"Veille : {len(a_faire)} e-mail(s) en attente, BREVO_API_KEY absente.")
+        return
+    sys.path.insert(0, str(RACINE / "outils"))
+    from alertes import envoyer
+    deps = {d["code"]: d for d in yaml.safe_load((RACINE / "donnees" / "territoire.yml").read_text(encoding="utf-8"))["departements"]}
+    for v in a_faire:
+        c = supabase("POST", "rpc/compteurs_secteur", cle_sb, {"dep": v["departement"]}) or {}
+        premier = not v.get("dernier_envoi")
+        if not premier and not any(c.get(k) for k in ("stagiaires", "animateurs", "familles")):
+            continue  # rien de neuf à dire cette semaine
+        sujet, texte, html_c = mail_veille(v, c, deps.get(v["departement"]), premier)
+        if essai:
+            print(f"[essai] veille {v['departement']} : {sujet}")
+            continue
+        try:
+            envoyer(cle_brevo, CONFIG.get("email_alertes") or CONFIG["email"], CONFIG["nom"], v["email"], sujet, texte, html_c)
+        except Exception as e:
+            print(f"Veille {v['id']} : non partie ({e}).")
+            continue
+        supabase("PATCH", f"veille_structures?id=eq.{v['id']}", cle_sb, {"dernier_envoi": maintenant.isoformat()})
+        print(f"Veille {v['departement']} : envoyée.")
+
+
+def mail_veille(v, c, dep, premier):
+    """L'e-mail de la veille : des chiffres seulement (aussi utilisé pour l'aperçu)."""
+    site = CONFIG["url"].rstrip("/")
+    a = dep["a"] if dep else "dans votre département"
+    code = v["departement"]
+    lignes = [(c.get("stagiaires", 0), "demande de stage pratique BAFA", "demandes de stage pratique BAFA"),
+              (c.get("animateurs", 0), "demande d'animateur ou de directeur", "demandes d'animateurs et de directeurs"),
+              (c.get("profils", 0), "profil d'animateur vérifié", "profils d'animateurs vérifiés"),
+              (c.get("familles", 0), "famille qui cherche une place", "familles qui cherchent une place")]
+    utiles = [(n, un if n == 1 else plus) for n, un, plus in lignes if n]
+    total = sum(n for n, _, _ in lignes[:2]) + lignes[3][0]
+    if utiles:
+        n0, l0 = utiles[0]
+        sujet = f"{a[0].upper() + a[1:]} ({code}) : {n0} {l0}"
+    else:
+        sujet = f"Les demandes de votre secteur ({code}) sur Fil Roug'Anim"
+    inscription = f"{site}/compte/?inscription=1&role=structure&utm_source=veille&utm_campaign={code}"
+    arret = f"{site}/recruter/veille/?arreter={v['jeton']}"
+    intro = ("Bienvenue ! Voici ce qui attend " + a + " en ce moment sur Fil Roug'Anim :") if premier else ("Cette semaine " + a + " sur Fil Roug'Anim :")
+    if not utiles:
+        corps_t = "Pas encore de demande dans votre département ce mois-ci" + (f" (en France, {c.get('france')} attendent une structure)." if c.get("france") else ".")
+        corps_h = "<p>" + html.escape(corps_t) + "</p>"
+    else:
+        corps_t = "\n".join(f"- {n} {l}" for n, l in utiles)
+        corps_h = "".join(f"<p style=\"margin:8px 0;padding:10px 14px;border-radius:10px;background:#fff7f2\"><b style=\"color:#d61f35;font-size:20px\">{n}</b> {html.escape(l)}</p>" for n, l in utiles)
+    suite = ("Ces personnes ont déposé leur demande sur Fil Roug'Anim. Leurs coordonnées sont réservées aux structures vérifiées : "
+             "créez la page de votre structure (gratuite, vérifiée sous 2 jours) et la première demande de votre secteur vous est offerte en entier."
+             if total else "Créez la page de votre structure (gratuite, vérifiée sous 2 jours) : vous serez la première à recevoir les demandes de votre secteur.")
+    texte = (f"Bonjour,\n\n{intro}\n\n{corps_t}\n\n{suite}\n{inscription}\n\nL'équipe Fil Roug'Anim\n\n"
+             f"Vous recevez cet e-mail une fois par semaine parce que vous l'avez demandé. Vous désinscrire : {arret}")
+    html_c = ("<div style=\"font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#17191d;max-width:560px\">"
+              f"<p>Bonjour,</p><p>{html.escape(intro)}</p>{corps_h}<p>{html.escape(suite)}</p>"
+              f"<p style=\"margin:22px 0\"><a href=\"{inscription}\" style=\"{BOUTON}\">Créer la page de ma structure</a></p>"
+              f"<p style=\"color:#8a8d93;font-size:13px\">Vous recevez cet e-mail une fois par semaine parce que vous l'avez demandé. "
+              f"<a href=\"{arret}\" style=\"color:#8a8d93\">Me désinscrire</a> · Fil Roug'Anim · filrouganim.fr</p></div>")
+    return sujet, texte, html_c
+
+
 AIDES_NOMS = {"pass_colo": "Pass Colo", "vacaf": "VACAF", "cheques_vacances": "Chèques-Vacances", "ce": "CSE", "mairie": "aide de la mairie"}
 BOUTON = "display:inline-block;background:#d61f35;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:bold"
 
@@ -759,6 +912,8 @@ if __name__ == "__main__":
             except urllib.error.HTTPError as e:
                 print(f"Clé Stripe non rangée ({e.code}) : les paiements attendent ce relevé.")
     for etape in (ranger_cle, main, lambda: None if "--essai" in sys.argv or not cle else demandes(cle),
+                  lambda: None if "--essai" in sys.argv or not cle else demandes_pistes(cle),
+                  lambda: None if "--essai" in sys.argv or not cle else veille_structures(cle),
                   lambda: None if "--essai" in sys.argv or not cle else demandes_sejours(cle),
                   lambda: None if "--essai" in sys.argv or not cle else alertes_sejours(cle),
                   lambda: None if "--essai" in sys.argv or not cle else sejours_relances(cle),

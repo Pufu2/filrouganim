@@ -81,7 +81,7 @@
     var liste = (r.data || []);
     if (r.error || !liste.length) {
       var v = el("div", "dm-attente");
-      v.appendChild(el("b", null, "Pas encore de structure abonnée dans votre secteur."));
+      v.appendChild(el("b", null, "Pas encore de structure vérifiée dans votre secteur."));
       v.appendChild(el("span", null, "Votre demande attend, jusqu'à 30 jours : elle part dès qu'une structure de votre zone s'inscrit, et vous êtes prévenu par e-mail quand elle vous répond. En attendant, regardez les offres et les sessions près de chez vous."));
       boite.appendChild(v);
       return;
@@ -96,6 +96,33 @@
     });
     boite.appendChild(ul);
     boite.appendChild(el("p", "petit", liste.length > 1 ? "Ces " + liste.length + " structures recevront votre demande, et elles seules." : "Cette structure recevra votre demande, et elle seule."));
+  }
+
+  /* -- aucune structure dans la zone : des pistes concrètes tout de suite, au lieu d'attendre -- */
+  function pistes(d) {
+    var boite = $("dm-pistes"); if (!boite) return;
+    var i = L.deps.indexOf(d.departement), slug = i < 0 ? "" : (L.slugs_deps || [])[i] || "", nom = nomDep(d.departement);
+    var liste = d.poste === "animateur-stagiaire" ? [
+      ["Où faire son stage", nom ? "Les accueils de loisirs et organisateurs de séjours " + "(" + nom + ")." : "Les lieux de stage près de chez vous.", "/trouver-un-poste/stage-pratique-bafa/" + (slug ? slug + "/" : "")],
+      ["Trouver son stage pratique", "Écrire à la mairie et aux organismes de colo : la méthode qui marche.", "/trouver-un-poste/trouver-son-stage-pratique/"]
+    ] : (d.poste === "directeur" || d.poste === "directeur-adjoint") ? [
+      ["Les postes de direction", "Les structures qui recrutent des directeurs.", "/trouver-un-poste/emploi-directeur/"],
+      ["Les offres publiées", "Les annonces des structures vérifiées.", "/trouver-un-poste/offres/"]
+    ] : [
+      ["Les emplois d'animateur", nom ? "Les structures et les périodes de recrutement (" + nom + ")." : "Les structures qui recrutent près de chez vous.", "/trouver-un-poste/emploi-animateur/" + (slug ? slug + "/" : "")],
+      ["Les offres publiées", "Les annonces des structures vérifiées.", "/trouver-un-poste/offres/"]
+    ];
+    liste.push(["Votre lettre de motivation", "Un modèle court pour écrire directement aux structures.", "/blog/lettre-de-motivation-animateur/"]);
+    boite.textContent = "";
+    boite.appendChild(el("p", "dm-pistes-titre", "Sans attendre : 3 pistes pour avancer"));
+    liste.forEach(function (x, k) {
+      var a = el("a", "dm-piste"); a.href = x[2];
+      a.appendChild(el("span", "dm-piste-n", String(k + 1)));
+      var t = el("span"); t.appendChild(el("b", null, x[0])); t.appendChild(el("small", null, x[1])); a.appendChild(t);
+      a.appendChild(el("span", "dm-piste-f", "→"));
+      boite.appendChild(a);
+    });
+    boite.hidden = false;
   }
 
   /* -- les étapes -- */
@@ -147,6 +174,7 @@
     $("dm-fini-titre").textContent = r.data > 0 ? "C'est parti : votre demande est chez " + r.data + (r.data > 1 ? " structures." : " structure.") : "C'est noté : votre demande attend une structure de votre secteur.";
     $("dm-fini-texte").textContent = r.data > 0 ? "Elles vous répondent directement à " + d.email_contact + ". Pensez à regarder vos indésirables." :
       "Elle part dès qu'une structure de votre zone s'inscrit (30 jours au plus). Elle vous répondra directement à " + d.email_contact + ".";
+    if (!(r.data > 0)) pistes(d);
     message("");
     racine.scrollIntoView({ block: "start", behavior: "smooth" });
     document.dispatchEvent(new CustomEvent("fra-demande-envoyee"));
