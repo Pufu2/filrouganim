@@ -71,7 +71,7 @@ ecoles:
   - {organisme_nom: "IRSS Bordeaux", diplome: BPJEPS, specialite: "asec", ville: "Bordeaux", departement: "33", derniere_rentree: 2026-09-07}
   - {organisme_nom: "Theatre en Miettes", diplome: BPJEPS, specialite: "asec", ville: "Bordeaux", departement: "33", derniere_rentree: 2026-09-14}
   - {organisme_nom: "Union Régionale des FRANCAS Nouvelle Aquitaine", diplome: BPJEPS, specialite: "asec", ville: "Bordeaux", departement: "33", derniere_rentree: 2026-09-15}
-  - {organisme_nom: "C.E.M.E.A_NA", diplome: BPJEPS, specialite: "asec", ville: "Bègles", departement: "33", derniere_rentree: 2026-09-14}
+  - {organisme_nom: "C.E.M.E.A_NA", diplome: BPJEPS, specialite: "asec", ville: "Bègles", departement: "33", derniere_rentree: 2026-12-14}
   - {organisme_nom: "Lycée professionnel privé AGIR", diplome: BPJEPS, specialite: "asec", ville: "Langon", departement: "33", derniere_rentree: 2026-10-01}
   - {organisme_nom: "Apafase GARD IFME", diplome: BPJEPS, specialite: "asec", ville: "Ganges", departement: "34", derniere_rentree: 2026-09-28}
   - {organisme_nom: "CEMEA Occitanie", diplome: BPJEPS, specialite: "asec", ville: "Montpellier", departement: "34", derniere_rentree: 2026-09-28}
@@ -168,7 +168,7 @@ ecoles:
   - {organisme_nom: "BLUE UP Formation", diplome: BPJEPS, specialite: "asec", ville: "Paris", departement: "75", derniere_rentree: 2026-12-02}
   - {organisme_nom: "GRETA Metehor-Paris", diplome: BPJEPS, specialite: "asec", ville: "Paris", departement: "75", derniere_rentree: 2026-11-09}
   - {organisme_nom: "Ligue de l'enseignement de la région Ile-de-France", diplome: BPJEPS, specialite: "asec", ville: "Paris", departement: "75", derniere_rentree: 2026-10-07}
-  - {organisme_nom: "TRANS-FAIRE Formation", diplome: BPJEPS, specialite: "asec", ville: "Paris", departement: "75", derniere_rentree: 2026-11-23}
+  - {organisme_nom: "TRANS-FAIRE Formation", diplome: BPJEPS, specialite: "asec", ville: "Paris", departement: "75", derniere_rentree: 2026-12-14}
   - {organisme_nom: "UNION REGIONALE DES FRANCAS D'ILE DE France", diplome: BPJEPS, specialite: "asec", ville: "Paris", departement: "75", derniere_rentree: 2026-05-04}
   - {organisme_nom: "Union Francaise Centre Vacances Loisirs", diplome: BPJEPS, specialite: "asec", ville: "Paris", departement: "75", derniere_rentree: 2026-10-08}
   - {organisme_nom: "IRTS-IDS Normandie (ADSCI)", diplome: BPJEPS, specialite: "asec", ville: "Canteleu", departement: "76", derniere_rentree: 2026-11-02}
@@ -221,11 +221,11 @@ ecoles:
   - {organisme_nom: "CEMEA PACA", diplome: CC-ACM, specialite: null, ville: "Marseille", departement: "13", derniere_rentree: 2026-10-05}
   - {organisme_nom: "I.F.A.C. 92", diplome: CC-ACM, specialite: null, ville: "Marseille", departement: "13", derniere_rentree: 2026-11-26}
   - {organisme_nom: "LES FRANCAS Union Régionale PACA", diplome: CC-ACM, specialite: null, ville: "Marseille", departement: "13", derniere_rentree: 2026-01-26}
+  - {organisme_nom: "U.F.C.V.", diplome: CC-ACM, specialite: null, ville: "Caen", departement: "14", derniere_rentree: 2026-12-14}
   - {organisme_nom: "FRANCAS DES HAUTS DE France", diplome: CC-ACM, specialite: null, ville: "Hérouville-Saint-Clair", departement: "14", derniere_rentree: 2026-05-11}
   - {organisme_nom: "Union Régionale des FRANCAS Nouvelle Aquitaine", diplome: CC-ACM, specialite: null, ville: "La Rochelle", departement: "17", derniere_rentree: 2026-05-04}
   - {organisme_nom: "CEMEA de Bourgogne Franche-Comté", diplome: CC-ACM, specialite: null, ville: "Besançon", departement: "25", derniere_rentree: 2026-11-30}
   - {organisme_nom: "Union française des centres de vacances", diplome: CC-ACM, specialite: null, ville: "Besançon", departement: "25", derniere_rentree: 2026-11-12}
-  - {organisme_nom: "Drome Profession Sport Animation", diplome: CC-ACM, specialite: null, ville: "Valence", departement: "26", derniere_rentree: 2026-02-26}
   - {organisme_nom: "FOL 28 Ligue de l'Enseignement", diplome: CC-ACM, specialite: null, ville: "Lucé", departement: "28", derniere_rentree: 2026-11-26}
   - {organisme_nom: "UFOLEP 30", diplome: CC-ACM, specialite: null, ville: "Nîmes", departement: "30", derniere_rentree: 2026-11-23}
   - {organisme_nom: "Le Merlet", diplome: CC-ACM, specialite: null, ville: "Saint-Jean-du-Gard", departement: "30", derniere_rentree: 2026-04-18}
@@ -250,17 +250,18 @@ ecoles:
   - {organisme_nom: "OGEC du lycée Ozanam", diplome: CC-ACM, specialite: null, ville: "Châlons-en-Champagne", departement: "51", derniere_rentree: 2026-10-19}
   - {organisme_nom: "CREPS de Reims", diplome: CC-ACM, specialite: null, ville: "Reims", departement: "51", derniere_rentree: 2026-11-16}
   - {organisme_nom: "Union Francaise des Centres de Vacances Champagne Ardenne", diplome: CC-ACM, specialite: null, ville: "Reims", departement: "51", derniere_rentree: 2026-12-07}
-  - {organisme_nom: "Union régionale des Francas du Grand Est", diplome: CC-ACM, specialite: null, ville: "Reims", departement: "51", derniere_rentree: 2026-03-23}
+  - {organisme_nom: "Union régionale des Francas du Grand Est", diplome: CC-ACM, specialite: null, ville: "Reims", departement: "51", derniere_rentree: 2026-12-14}
+  - {organisme_nom: "UFCV", diplome: CC-ACM, specialite: null, ville: "Laval", departement: "53", derniere_rentree: 2026-12-14}
   - {organisme_nom: "Union régionale des Francas du Grand Est", diplome: CC-ACM, specialite: null, ville: "Auboué", departement: "54", derniere_rentree: 2026-03-23}
   - {organisme_nom: "Familles Rurales Grand Est", diplome: CC-ACM, specialite: null, ville: "Jarville-la-Malgrange", departement: "54", derniere_rentree: 2026-03-06}
   - {organisme_nom: "Centres d'Entraînement aux Méthodes Educatives Actives Grand Est", diplome: CC-ACM, specialite: null, ville: "Nancy", departement: "54", derniere_rentree: 2026-04-09}
+  - {organisme_nom: "Institut Breton du Sport et de l'Animation (IBSA)", diplome: CC-ACM, specialite: null, ville: "Elven", departement: "56", derniere_rentree: 2026-12-14}
   - {organisme_nom: "Union Francaise des Centres de Vacances Lorraine", diplome: CC-ACM, specialite: null, ville: "Metz", departement: "57", derniere_rentree: 2026-12-07}
   - {organisme_nom: "Centres d'Entraînement aux Méthodes Educatives Actives Grand Est", diplome: CC-ACM, specialite: null, ville: "Montigny-lès-Metz", departement: "57", derniere_rentree: 2026-04-09}
   - {organisme_nom: "FORMAPI : Association de gestion et de développement du club Camus", diplome: CC-ACM, specialite: null, ville: "Nevers", departement: "58", derniere_rentree: 2026-02-11}
   - {organisme_nom: "CEMEA", diplome: CC-ACM, specialite: null, ville: "Lille", departement: "59", derniere_rentree: 2026-03-23}
   - {organisme_nom: "UFCV Hauts-de-France", diplome: CC-ACM, specialite: null, ville: "Loon-Plage", departement: "59", derniere_rentree: 2026-01-12}
   - {organisme_nom: "CREPS de Wattignies - CFA MSA", diplome: CC-ACM, specialite: null, ville: "Wattignies", departement: "59", derniere_rentree: 2026-02-13}
-  - {organisme_nom: "EPLEFPA Alençon-Sées", diplome: CC-ACM, specialite: null, ville: "Sées", departement: "61", derniere_rentree: 2026-04-09}
   - {organisme_nom: "CEMEA 63", diplome: CC-ACM, specialite: null, ville: "Clermont-Ferrand", departement: "63", derniere_rentree: 2026-12-04}
   - {organisme_nom: "INFA", diplome: CC-ACM, specialite: null, ville: "Pau", departement: "64", derniere_rentree: 2026-05-11}
   - {organisme_nom: "Union Régionale des FRANCAS Nouvelle Aquitaine", diplome: CC-ACM, specialite: null, ville: "Pau", departement: "64", derniere_rentree: 2026-04-01}
@@ -319,7 +320,6 @@ ecoles:
   - {organisme_nom: "Leo Lagrange Formation", diplome: CPJEPS, specialite: "aavq", ville: "Toulouse", departement: "31", derniere_rentree: 2026-11-18}
   - {organisme_nom: "Loisirs Education et Citoyenneté - LEC", diplome: CPJEPS, specialite: "aavq", ville: "Toulouse", departement: "31", derniere_rentree: 2026-09-14}
   - {organisme_nom: "UFCV Occitanie", diplome: CPJEPS, specialite: "aavq", ville: "Toulouse", departement: "31", derniere_rentree: 2026-09-21}
-  - {organisme_nom: "EPNAK", diplome: CPJEPS, specialite: "aavq", ville: "Bordeaux", departement: "33", derniere_rentree: 2026-01-12}
   - {organisme_nom: "CEMEA Occitanie", diplome: CPJEPS, specialite: "aavq", ville: "Béziers", departement: "34", derniere_rentree: 2026-09-07}
   - {organisme_nom: "Leo Lagrange Formation", diplome: CPJEPS, specialite: "aavq", ville: "Montpellier", departement: "34", derniere_rentree: 2026-10-19}
   - {organisme_nom: "ARDAM", diplome: CPJEPS, specialite: "aavq", ville: "Mèze", departement: "34", derniere_rentree: 2026-08-31}
@@ -431,11 +431,13 @@ ecoles:
   - {organisme_nom: "Ligue de l'enseignement LA FOL DU VAR", diplome: DEJEPS, specialite: "coordination-de-projets", ville: "Toulon", departement: "83", derniere_rentree: 2026-08-31}
   - {organisme_nom: "CPA Lathus", diplome: DEJEPS, specialite: "coordination-de-projets", ville: "Lathus-Saint-Rémy", departement: "86", derniere_rentree: 2026-10-01}
   - {organisme_nom: "Ligue de l'Enseignement Grand Est", diplome: DEJEPS, specialite: "coordination-de-projets", ville: "Epinal", departement: "88", derniere_rentree: 2026-09-21}
+  - {organisme_nom: "TRANS-FAIRE Formation", diplome: DEJEPS, specialite: "coordination-de-projets", ville: "Massy", departement: "91", derniere_rentree: 2026-12-14}
   - {organisme_nom: "IFAC Institut de Formation d'Animation et de Conseil", diplome: DEJEPS, specialite: "coordination-de-projets", ville: "Asnières-sur-Seine", departement: "92", derniere_rentree: 2026-10-05}
   - {organisme_nom: "SPOR", diplome: DEJEPS, specialite: "coordination-de-projets", ville: "Courbevoie", departement: "92", derniere_rentree: 2026-10-19}
   - {organisme_nom: "Association Regionale des CEMEA IDF", diplome: DEJEPS, specialite: "coordination-de-projets", ville: "Aubervilliers", departement: "93", derniere_rentree: 2026-11-30}
   - {organisme_nom: "TRANS-FAIRE Formation", diplome: DEJEPS, specialite: "coordination-de-projets", ville: "Noisy-le-Grand", departement: "93", derniere_rentree: 2026-09-22}
   - {organisme_nom: "Institut Formation Animation", diplome: DEJEPS, specialite: "coordination-de-projets", ville: "Pantin", departement: "93", derniere_rentree: 2026-10-30}
+  - {organisme_nom: "Leo Lagrange Formation", diplome: DEJEPS, specialite: "coordination-de-projets", ville: "Saint-Denis", departement: "93", derniere_rentree: 2026-12-14}
   - {organisme_nom: "INST NAT Format Applic CTRE Culture OUVR -INFA", diplome: DEJEPS, specialite: "coordination-de-projets", ville: "Fontenay-sous-Bois", departement: "94", derniere_rentree: 2026-11-30}
   - {organisme_nom: "Centre Pedagogique pour Construire UNE Vie Active(cpvc)", diplome: DEJEPS, specialite: "coordination-de-projets", ville: "Villiers-le-Bel", departement: "95", derniere_rentree: 2026-09-21}
   - {organisme_nom: "Union Francaise Centre Vacances Loisirs", diplome: DESJEPS, specialite: "direction", ville: "Nice", departement: "06", derniere_rentree: 2026-10-19}
@@ -454,5 +456,4 @@ ecoles:
   - {organisme_nom: "Union Francaise Centre Vacances Loisirs", diplome: DESJEPS, specialite: "direction", ville: "Paris", departement: "75", derniere_rentree: 2026-10-05}
   - {organisme_nom: "CEMEA de Normandie", diplome: DESJEPS, specialite: "direction", ville: "Rouen", departement: "76", derniere_rentree: 2026-10-01}
   - {organisme_nom: "IFAC 92", diplome: DESJEPS, specialite: "direction", ville: "Asnières-sur-Seine", departement: "92", derniere_rentree: 2026-03-02}
-  - {organisme_nom: "CREPS d'Ile-de-France", diplome: DESJEPS, specialite: "direction", ville: "Châtenay-Malabry", departement: "92", derniere_rentree: 2026-01-05}
   - {organisme_nom: "INST NAT Format Applic CTRE Culture OUVR -INFA", diplome: DESJEPS, specialite: "direction", ville: "Fontenay-sous-Bois", departement: "94", derniere_rentree: 2026-03-09}
