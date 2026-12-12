@@ -2110,3 +2110,6 @@ html.tel-cj main .cj-courbe .cj-mois-der { transform: translateX(-80%) !importan
 .tel-tout-pop { animation: telPop .35s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes telPop { 0% { transform: scale(1); } 40% { transform: scale(.88); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .tel-grille .tel-pc, .tel-tout-pop { animation: none; } }
+/* « Découvrir Fil Roug'Anim » : les liens du pied de page, dans le menu ☰ de l'espace (même allure que les sous-liens) */
+html.tel-espace body.en-app .co-nav .tel-nav-lien { display: flex; align-items: center; gap: 14px; min-height: 38px; margin: 0 6px; padding: 0 14px 0 22px; border-radius: 14px; font: 500 13.5px/1.2 "Satoshi", sans-serif; color: #2a2d33; text-decoration: none; }
+html.tel-espace body.en-app .co-nav .tel-nav-lien svg { flex: none; width: 17px; height: 17px; fill: none; stroke: #6c7077; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

@@ -1,5 +1,16 @@
 // Téléphone (≤ 700px) : la barre du haut façon application (recherche en pilule, catégories, compte), la feuille de recherche
 // plein écran, la barre d'onglets du bas qui s'efface quand on lit. Sur ordinateur, rien de visible (tout est caché par da.css).
+/* les liens du pied de page (masqué sur téléphone), repris dans l'onglet Profil et dans le menu de l'espace */
+window.FRA_DECOUVRIR = [
+  ["Bons plans partenaires", "/bons-plans/", "gift"],
+  ["Le blog", "/blog/", "newspaper"],
+  ["Outils gratuits", "/outils/", "wrench"],
+  ["Questions fréquentes", "/se-former/questions-frequentes/", "circle-question-mark"],
+  ["Le lexique de l'animation", "/lexique/", "book-open"],
+  ["Les chiffres du site", "/chiffres/", "chart"],
+  ["Qui fait Fil Roug'Anim ?", "/a-propos/", "info"],
+  ["Contact", "/contact/", "mail"]
+];
 (function () {
   "use strict";
   /* -- la recherche qui sort de la barre et y retourne (comme l'application Airbnb) : une carte blanche « fantôme » passe

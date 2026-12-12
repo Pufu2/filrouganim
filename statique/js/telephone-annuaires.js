@@ -177,7 +177,9 @@
   });
   var filtresBtn = barre.querySelector(".tel-filtres");
   // (plus de bouton des filtres : la recherche plein écran les contient tous)
-  function majPilule() { var t = cfg.pilule(cfg.lire()); pilule.querySelector("b").textContent = t[0]; pilule.querySelector("small").textContent = t[1]; }
+  // la pilule : en titre, la rubrique (la barre du bas n'a plus de noms) ; dessous, le lieu et le reste de la recherche
+  var titrePilule = pilule.querySelector("b").textContent;
+  function majPilule() { var t = cfg.pilule(cfg.lire()); pilule.querySelector("b").textContent = titrePilule; pilule.querySelector("small").textContent = t[0] + " · " + t[1]; }
   majPilule();
 
   /* ---------- la feuille : poignée et titre ---------- */

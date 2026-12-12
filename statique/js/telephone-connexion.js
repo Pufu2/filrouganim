@@ -19,6 +19,12 @@
   IC.x = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>';
   IC.building = '<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>';
   IC.check = '<path d="M20 6 9 17l-5-5"/>';
+  IC.gift = '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>';
+  IC.newspaper = '<path d="M15 18h-5"/><path d="M18 14h-8"/><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="10" y="6" rx="1"/>';
+  IC.wrench = '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>';
+  IC.chart = '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>';
+  IC.info = '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>';
+  IC.mail = '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>';
   function svg(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[n] || "") + "</svg>"; }
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
   function ligne(ic, texte, href, action) {
@@ -43,6 +49,10 @@
   p.appendChild(bloc);
   var l1 = liste([ligne("settings", "Paramètres", null, function () { aller("parametres"); }), ligne("circle-question-mark", "Obtenir de l'aide", null, function () { aller("aide"); }), ligne("hand", "Confidentialité", null, function () { aller("confidentialite"); })]);
   l1.classList.add("tc-liste-1"); p.appendChild(l1);
+  // le reste du site (les liens du pied de page, masqué sur téléphone) : comme l'onglet Profil d'Airbnb ou d'Instagram
+  p.appendChild(el("h2", "tc-h2", "Découvrir Fil Roug'Anim"));
+  var ld = liste((window.FRA_DECOUVRIR || []).map(function (x) { return ligne(x[2], x[0], x[1]); }));
+  ld.classList.add("tc-liste-sep", "tc-decouvrir"); p.appendChild(ld);
   p.appendChild(liste([ligne("notebook-text", "Juridique", null, function () { aller("juridique"); })]));
   var pied = el("div", "tc-pied"), bi = el("button", "tc-bouton-c", svg("download") + " Télécharger l'application"); bi.type = "button"; bi.addEventListener("click", ouvrirInstaller);
   pied.appendChild(bi); p.appendChild(pied);

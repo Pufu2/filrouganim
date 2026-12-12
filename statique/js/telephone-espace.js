@@ -443,6 +443,32 @@
       corps.hidden = true; g.hidden = true;
       g.parentNode.insertBefore(b, g.nextSibling); b.parentNode.insertBefore(corps, b.nextSibling);
     });
+    decouvrirMenu(nav);
+  }
+  /* le reste du site (liens du pied de page, masqué sur téléphone) : un groupe repliable en bas du menu */
+  var ICD = { gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
+    newspaper: '<path d="M15 18h-5"/><path d="M18 14h-8"/><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="10" y="6" rx="1"/>',
+    wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+    "circle-question-mark": '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+    "book-open": '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+    chart: '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+    info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+    mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>' };
+  function decouvrirMenu(nav) {
+    var liens = window.FRA_DECOUVRIR; if (!liens || nav.querySelector(".tel-decouvrir")) return;
+    var corps = el("div", "tel-gr-corps tel-decouvrir");
+    liens.forEach(function (x) {
+      var a = el("a", "tel-nav-lien"); a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICD[x[2]] || "") + "</svg>"; a.appendChild(el("span", null, x[0]));
+      a.href = x[1]; a.setAttribute("data-sortie", ""); corps.appendChild(a);
+    });
+    var b = el("button", "tel-gr-t"); b.type = "button"; b.setAttribute("aria-expanded", "false");
+    b.insertAdjacentHTML("beforeend", '<svg class="tel-gr-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.8 5.4a2 2 0 0 1-1.28 1.28l-5.4 1.8 1.8-5.4a2 2 0 0 1 1.28-1.28z"/></svg>');
+    b.appendChild(el("span", null, "Découvrir Fil Roug'Anim"));
+    b.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
+    b.addEventListener("click", function () { var o = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", o ? "true" : "false"); corps.hidden = !o; });
+    corps.hidden = true;
+    var moi = nav.querySelector(":scope > .co-moi");
+    nav.insertBefore(b, moi); nav.insertBefore(corps, moi);
   }
   function tableauEnTete(v) {
     var nav = v.querySelector(".co-nav"), t = nav && nav.querySelector('.tel-gr-corps [data-onglet-vers="' + accueilDe(v) + '"]'), g = nav && nav.querySelector(".tel-gr-t");

@@ -32,9 +32,12 @@
   });
   var filtresBtn = barre.querySelector(".tel-filtres"), ouvrirFiltres = form.querySelector("[data-ouvrir]");
   // (plus de bouton des filtres : la recherche plein écran les contient tous)
+  // la pilule : en titre, la rubrique (la barre du bas n'a plus de noms) ; dessous, le lieu, la formation, et la date si on en a choisi une
+  var titrePilule = pilule.querySelector("b").textContent;
   function majPilule() {
-    pilule.querySelector("b").textContent = form.elements.ou.value.trim() || "Partout en France";
-    pilule.querySelector("small").textContent = texteChoix(form.elements.mois, "Toutes les dates") + " · " + texteChoix(form.elements.diplome, "Toutes les formations");
+    var mois = texteChoix(form.elements.mois, "");
+    pilule.querySelector("b").textContent = titrePilule;
+    pilule.querySelector("small").textContent = (form.elements.ou.value.trim() || "Partout en France") + " · " + texteChoix(form.elements.diplome, "Toutes les formations") + (mois ? " · " + mois : "");
   }
   setTimeout(majPilule, 0);
   form.addEventListener("change", function () { setTimeout(majPilule, 0); });
