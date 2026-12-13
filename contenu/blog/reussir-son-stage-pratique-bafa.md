@@ -28,7 +28,7 @@ Le stage pratique est la **deuxième étape du BAFA** : au moins 14 jours comme 
 4. **Apprenez les prénoms le premier jour.** Rien ne rassure plus un enfant.
 5. **Soyez là dans les temps « creux »** : accueil du matin, repas, toilette, coucher. C'est là qu'on voit un bon animateur.
 6. **Demandez un retour chaque semaine** à votre directeur ou à un animateur expérimenté, sans attendre la fin.
-7. **Notez ce qui marche** (et ce qui rate) dans un carnet : il vous servira pour l'approfondissement et pour vos prochains entretiens.
+7. **Notez ce qui marche** (et ce qui rate) dans un carnet : il vous servira pour l'approfondissement et pour vos prochains entretiens. [Notre carnet de stage gratuit](/outils/carnet-de-stage-bafa/) le fait en deux minutes par soir et prépare votre bilan.
 8. **Ne restez jamais seul avec un problème** : un enfant qui pleure tous les soirs, un conflit dans l'équipe, une règle de sécurité que vous ne comprenez pas. On en parle.
 
 ## À la fin
@@ -67,7 +67,7 @@ Beaucoup d'organismes demandent un **bilan écrit** du stage. Prenez dix minutes
 - un moment difficile et ce que vous avez fait ;
 - une idée piquée à un autre animateur.
 
-Au bout de 14 jours, vous aurez de quoi écrire un bilan solide, et une banque d'idées pour vos prochaines colos.
+Au bout de 14 jours, vous aurez de quoi écrire un bilan solide, et une banque d'idées pour vos prochaines colos. Pour le tenir sur votre téléphone : [le carnet de stage BAFA](/outils/carnet-de-stage-bafa/), gratuit et sans compte, qui compte vos jours et met votre bilan en page.
 
 [Trouver son stage pratique](/trouver-un-poste/trouver-son-stage-pratique/) · [Créer mon profil gratuit](/trouver-un-poste/)
 

@@ -216,7 +216,8 @@ def themes_de(theme):
 
 OUTILS = [("/outils/taux-d-encadrement/", "Taux d'encadrement", "Combien d'animateurs, de diplômés et de stagiaires pour votre accueil."),
           ("/outils/salaire-cee/", "Contrat d'engagement éducatif", "La rémunération minimale et les 80 jours sur 12 mois."),
-          ("/outils/mon-parcours-bafa/", "Mon parcours BAFA", "Les dates limites du stage pratique et de l'approfondissement.")]
+          ("/outils/mon-parcours-bafa/", "Mon parcours BAFA", "Les dates limites du stage pratique et de l'approfondissement."),
+          ("/outils/carnet-de-stage-bafa/", "Carnet de stage BAFA", "Vos 14 jours au jour le jour, vos objectifs et votre bilan de stage prêt à imprimer.")]
 
 
 def date_fr(d, annee=True):
@@ -2002,6 +2003,9 @@ class Site:
             ("/outils/mon-parcours-bafa/", "outil.html", "Mon parcours BAFA : les dates limites de chaque étape",
              "Mon parcours BAFA : mes dates limites", "Entrez la date de votre formation générale : vous voyez jusqu'à quand faire votre stage pratique et votre approfondissement.",
              "Calculez les dates limites de votre BAFA : stage pratique dans les 18 mois, parcours complet en 30 mois, et les sessions d'approfondissement à temps.", "parcours"),
+            ("/outils/carnet-de-stage-bafa/", "carnet-stage.html", "Carnet de stage pratique BAFA : journal, objectifs et bilan",
+             "Mon carnet de stage BAFA", "Deux minutes chaque soir : ce que vous avez animé, ce qui a marché, ce qui a coincé. Au bout des 14 jours, votre bilan de stage s'écrit presque tout seul.",
+             "Carnet de stage pratique BAFA gratuit : notez chaque journée en deux minutes, suivez vos 14 jours et vos objectifs, et obtenez un bilan de stage prêt à imprimer pour votre directeur et l'approfondissement.", "carnet"),
         ]:
             self.ajouter(url, gab, titre=titre, h1=h1, intro=intro, description=description, outil=outil, fil=[OT, (h1, url)])
         # ---- bons plans : les partenaires affiliés (config.yml, affilies), une page chacun.

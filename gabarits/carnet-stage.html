@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% import "morceaux.html" as m with context %}
+{# Le carnet de stage pratique BAFA : tout reste dans le navigateur (localStorage « fra-carnet-stage »), rien n'est envoyé.
+   statique/js/carnet-stage.js : le stage, les objectifs, une fiche par journée, le compteur des 14 jours et le bilan imprimable.
+   Les six repères sont ceux de « Ce que le directeur observe vraiment » (contenu/blog/reussir-son-stage-pratique-bafa.md). #}
+{% set AXES = [("securite", "La sécurité"), ("enfants", "La relation aux enfants"), ("equipe", "Le travail en équipe"),
+               ("activites", "Les activités"), ("quotidien", "La vie quotidienne"), ("reflexion", "La réflexion")] %}
+{% block tete_note %}<p class="note-main">outil gratuit · sans compte</p>{% endblock %}
+{% block tete_ill %}{{ m.ill_haut("se-former") }}{% endblock %}
+{% block contenu %}
+<div class="cadre cs" id="cs" data-sessions="{{ lien('/se-former/sessions/approfondissement/') }}">
+
+  <nav class="cs-onglets" role="tablist" aria-label="Mon carnet">
+    <button type="button" role="tab" aria-selected="true" aria-controls="cs-p-jours" id="cs-o-jours">Mes journées</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="cs-p-stage" id="cs-o-stage" tabindex="-1">Mon stage et mes objectifs</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="cs-p-bilan" id="cs-o-bilan" tabindex="-1">Mon bilan</button>
+  </nav>
+
+  {# --- les journées --- #}
+  <section class="cs-panneau" role="tabpanel" id="cs-p-jours" aria-labelledby="cs-o-jours">
+    <div class="cs-haut">
+      <div class="fs-carte cs-compteur">
+        <svg class="cs-anneau" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="cs-anneau-fond"/><circle cx="60" cy="60" r="50" class="cs-anneau-plein" id="cs-arc"/></svg>
+        <div><p class="cs-n"><b id="cs-nb">0</b> / 14 jours</p><p class="cs-n-aide" id="cs-nb-aide">Ajoutez votre première journée ce soir.</p></div>
+      </div>
+      <button type="button" class="bouton-r cs-ajouter" id="cs-ajouter">＋ Ma journée d'aujourd'hui</button>
+    </div>
+
+    <form class="fs-carte cs-jour-f" id="cs-jour-f" hidden>
+      <div class="cs-f-tete"><h2 id="cs-f-titre">Ma journée</h2><button type="button" class="cs-fermer" id="cs-fermer" aria-label="Fermer">×</button></div>
+      <div class="cs-ch-2">
+        <label class="cs-ch">Date<input type="date" name="date" required></label>
+        <label class="cs-ch">Mon groupe <small>(facultatif)</small><input name="groupe" maxlength="80" placeholder="Ex. : les 6-8 ans, 12 enfants"></label>
+      </div>
+      <label class="cs-ch">Ce que j'ai animé<textarea name="activite" rows="2" maxlength="600" placeholder="Ex. : un grand jeu « la chasse aux couleurs » dans le parc"></textarea></label>
+      <label class="cs-ch">Ce qui a marché, ce que les enfants en ont dit<textarea name="marche" rows="2" maxlength="600"></textarea></label>
+      <label class="cs-ch">Un moment difficile, et ce que j'ai fait<textarea name="difficile" rows="2" maxlength="600"></textarea></label>
+      <div class="cs-ch-2">
+        <label class="cs-ch">Une idée piquée à l'équipe<textarea name="idee" rows="2" maxlength="400"></textarea></label>
+        <label class="cs-ch">Un retour reçu (directeur, animateur)<textarea name="retour" rows="2" maxlength="400"></textarea></label>
+      </div>
+      <fieldset class="cs-axes"><legend>Ce que cette journée montre de moi <small>(les repères du directeur)</small></legend>
+        {% for k, t in AXES %}<label><input type="checkbox" name="axes" value="{{ k }}"> {{ t }}</label>{% endfor %}
+      </fieldset>
+      <fieldset class="cs-humeur"><legend>Ma journée en un mot</legend>
+        {% for v, t in [(1, "Dure"), (2, "Moyenne"), (3, "Bonne"), (4, "Super")] %}<label><input type="radio" name="humeur" value="{{ v }}"> {{ t }}</label>{% endfor %}
+      </fieldset>
+      <p class="cs-f-boutons"><button type="submit" class="bouton-r">Enregistrer ma journée</button> <button type="button" class="bouton-texte cs-suppr" id="cs-suppr" hidden>Supprimer cette journée</button></p>
+    </form>
+
+    <ol class="cs-jours" id="cs-jours" reversed></ol>
+    <div class="cs-vide" id="cs-vide">
+      <p><b>Deux minutes chaque soir.</b> Une activité, ce qui a marché, ce qui a coincé. Au bout des 14 jours, vous avez de quoi écrire un bilan solide pour votre directeur et pour l'approfondissement, et une banque d'idées pour vos prochains séjours.</p>
+    </div>
+  </section>
+
+  {# --- le stage et les objectifs --- #}
+  <section class="cs-panneau" role="tabpanel" id="cs-p-stage" aria-labelledby="cs-o-stage" hidden>
+    <form class="fs-carte cs-stage-f" id="cs-stage-f">
+      <h2>Mon stage</h2>
+      <div class="cs-ch-2">
+        <label class="cs-ch">La structure<input name="structure" maxlength="120" placeholder="Ex. : Accueil de loisirs Jean-Macé"></label>
+        <label class="cs-ch">La ville<input name="ville" maxlength="80"></label>
+        <label class="cs-ch">Le type d'accueil<select name="type"><option value="">Choisir…</option><option>Accueil de loisirs</option><option>Séjour de vacances (colo)</option><option>Accueil de scoutisme</option><option>Accueil périscolaire</option></select></label>
+        <label class="cs-ch">Mon directeur ou ma directrice <small>(facultatif)</small><input name="directeur" maxlength="80"></label>
+        <label class="cs-ch">Début du stage<input type="date" name="debut"></label>
+        <label class="cs-ch">Fin prévue<input type="date" name="fin"></label>
+      </div>
+      <h2 class="cs-h-obj">Mes objectifs</h2>
+      <p class="cs-aide">Fixez-les le premier jour avec votre directeur : trois suffisent. Exemples : « mener un grand jeu seul », « gérer un conflit sans élever la voix », « tenir un temps calme avec les petits ».</p>
+      <ol class="cs-objectifs">
+        {% for i in range(3) %}<li><input name="obj{{ i }}" maxlength="160" aria-label="Objectif {{ i + 1 }}" placeholder="Objectif {{ i + 1 }}">
+          <select name="etat{{ i }}" aria-label="Où j'en suis"><option value="">Pas encore travaillé</option><option value="cours">En cours</option><option value="atteint">Atteint</option></select></li>{% endfor %}
+      </ol>
+      <p class="cs-ok" id="cs-stage-ok" role="status">Enregistré sur cet appareil.</p>
+    </form>
+    <div class="fs-carte cs-sauve">
+      <h2>Mon carnet reste sur cet appareil</h2>
+      <p>Rien n'est envoyé : votre carnet est gardé dans ce navigateur. Pour le garder en lieu sûr ou le continuer sur un autre appareil, téléchargez-le, puis rouvrez-le ici.</p>
+      <p class="cs-f-boutons"><button type="button" class="bouton-r" id="cs-export">Télécharger mon carnet</button>
+        <label class="bouton-texte cs-import">Rouvrir un carnet<input type="file" accept="application/json,.json" id="cs-import" hidden></label></p>
+    </div>
+  </section>
+
+  {# --- le bilan --- #}
+  <section class="cs-panneau" role="tabpanel" id="cs-p-bilan" aria-labelledby="cs-o-bilan" hidden>
+    <div class="cs-bilan-outils">
+      <p>Votre bilan se construit à partir de vos journées. Complétez « Ce que je retiens », puis imprimez-le ou enregistrez-le en PDF pour votre directeur et votre approfondissement.</p>
+      <p class="cs-f-boutons"><button type="button" class="bouton-r" id="cs-imprimer">Imprimer ou enregistrer en PDF</button> <button type="button" class="bouton-texte" id="cs-copier">Copier le texte</button></p>
+    </div>
+    <article class="fs-carte cs-bilan" id="cs-bilan"></article>
+    <label class="fs-carte cs-retenir">Ce que je retiens de mon stage, et ce que je veux travailler à l'approfondissement
+      <textarea id="cs-retenir" rows="5" maxlength="2000"></textarea></label>
+    <div class="cs-suite">
+      <a class="fs-carte" href="{{ lien('/se-former/sessions/approfondissement/') }}"><b>L'approfondissement</b><span>Les sessions près de chez vous, pour finir votre BAFA.</span></a>
+      <a class="fs-carte" href="{{ lien('/compte/') }}?inscription=1&amp;role=candidat"><b>Mon profil d'animateur</b><span>Ajoutez ce stage : les structures du secteur vous trouvent pour l'été.</span></a>
+      <a class="fs-carte" href="{{ lien('/outils/mon-parcours-bafa/') }}"><b>Mes dates limites</b><span>18 mois, 30 mois : où en est votre BAFA.</span></a>
+    </div>
+  </section>
+
+  <nav class="autres-outils" aria-label="Les autres outils">
+    <h2>Les autres outils gratuits</h2>
+    <ul class="liste-outils">
+    {% for u, t, d in OUTILS if u != page.url %}
+      <li><a href="{{ lien(u) }}"><b>{{ t }}</b><span>{{ d }}</span></a></li>
+    {% endfor %}
+    </ul>
+  </nav>
+</div>
+<script type="application/json" id="cs-axes">{{ dict(AXES) | tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="{{ statique('js/carnet-stage.js') }}" defer></script>{% endblock %}
