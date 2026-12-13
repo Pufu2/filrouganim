@@ -1,0 +1,90 @@
+<!doctype html>
+{# Une affiche A4 du kit des relais : ?a=<stage|bafa|job|colo>&c=<code de suivi>&n=<nom du relais>.
+   Le QR code mène à la page visée avec utm_source=kit&utm_campaign=<code>. Imprimer ou « Enregistrer en PDF » depuis le navigateur. #}
+{% set U = site.url.rstrip('/') %}
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affiche à imprimer | {{ site.nom }}</title>
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="{{ statique('favicon.png') }}" type="image/png">
+<style>
+@font-face { font-family: "Satoshi"; src: url("{{ statique('polices/satoshi-900.woff2') }}") format("woff2"); font-weight: 900; }
+@font-face { font-family: "Satoshi"; src: url("{{ statique('polices/satoshi-500.woff2') }}") format("woff2"); font-weight: 500; }
+@font-face { font-family: "Satoshi"; src: url("{{ statique('polices/satoshi-700.woff2') }}") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Caveat"; src: url("{{ statique('polices/caveat-latin-600-normal.woff2') }}") format("woff2"); font-weight: 600; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html { background: #e9e4dc; }
+body { margin: 0; font-family: "Satoshi", system-ui, sans-serif; color: #1f1a17; }
+.barre { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; padding: 12px 16px; background: #fff; border-bottom: 1px solid #e6dfd6; font-size: .95rem; }
+.barre select, .barre button, .barre a { font: inherit; height: 40px; border-radius: 999px; padding: 0 16px; border: 1px solid #d8cfc4; background: #fff; color: inherit; text-decoration: none; display: inline-flex; align-items: center; cursor: pointer; }
+.barre button.imprimer { background: #d7263d; border-color: #d7263d; color: #fff; font-weight: 700; }
+.feuille { width: 210mm; height: 297mm; margin: 24px auto; background: #fffaf5; position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 18mm 18mm 14mm; box-shadow: 0 10px 40px rgba(0,0,0,.12); }
+.feuille::before { content: ""; position: absolute; right: -60mm; top: -60mm; width: 170mm; height: 170mm; border-radius: 50%; background: #fde3dc; }
+.feuille::after { content: ""; position: absolute; left: -40mm; bottom: -50mm; width: 120mm; height: 120mm; border-radius: 50%; background: #fdf0c9; }
+.feuille > * { position: relative; z-index: 1; }
+.logo { margin: 0; display: flex; align-items: center; gap: 3mm; font-weight: 900; font-size: 8mm; letter-spacing: -.02em; }
+.logo img { height: 11mm; width: auto; }
+.logo em { font-style: normal; color: #d7263d; }
+.sur { margin: 22mm 0 0; font-family: "Caveat", cursive; font-weight: 600; font-size: 15mm; color: #d7263d; line-height: 1; }
+h1 { margin: 4mm 0 0; font-weight: 900; font-size: 21mm; line-height: .98; letter-spacing: -.02em; }
+h1 em { font-style: normal; color: #d7263d; }
+.texte { margin: 9mm 0 0; font-size: 7.4mm; line-height: 1.35; font-weight: 500; max-width: 160mm; }
+.qr-bloc { margin: auto 0 0; display: flex; align-items: center; gap: 10mm; background: #fff; border-radius: 8mm; padding: 8mm; border: .6mm solid #1f1a17; }
+.qr { width: 62mm; height: 62mm; flex: none; }
+.qr svg { width: 100%; height: 100%; display: block; }
+.qr-txt b { display: block; font-size: 8mm; font-weight: 900; line-height: 1.1; }
+.qr-txt span { display: block; margin-top: 3mm; font-size: 5.2mm; color: #5b524b; }
+.qr-txt small { display: inline-block; margin-top: 5mm; font-size: 4.6mm; font-weight: 700; background: #1f1a17; color: #fff; border-radius: 99px; padding: 1.6mm 4mm; }
+.pied { margin: 7mm 0 0; display: flex; justify-content: space-between; gap: 6mm; font-size: 4.2mm; color: #5b524b; }
+.pied b { color: #1f1a17; }
+@media screen and (max-width: 860px) { .feuille { zoom: .45; margin: 12px auto; } }
+@media print { html { background: none; } .barre { display: none; } .feuille { margin: 0; box-shadow: none; } }
+</style>
+</head>
+<body>
+<div class="barre">
+  <label>Affiche <select id="choix">
+    <option value="stage">Stage pratique BAFA</option><option value="bafa">Passer son BAFA</option>
+    <option value="job">Trouver un poste d'animateur</option><option value="colo">Aides pour partir en colo</option>
+  </select></label>
+  <button type="button" class="imprimer" onclick="window.print()">Imprimer ou enregistrer en PDF</button>
+  <a href="/relayer/">← Le kit</a>
+</div>
+<main class="feuille" id="feuille">
+  <p class="logo"><img src="{{ statique('marque-claire.png') }}" alt="" width="57" height="48"><span>Fil Roug’<em>Anim</em></span></p>
+  <p class="sur" id="a-sur"></p>
+  <h1 id="a-titre"></h1>
+  <p class="texte" id="a-texte"></p>
+  <div class="qr-bloc">
+    <div class="qr" id="a-qr" role="img" aria-label="QR code"></div>
+    <div class="qr-txt"><b>Scannez avec votre téléphone</b><span id="a-url"></span><small id="a-gratuit"></small></div>
+  </div>
+  <p class="pied"><span id="a-relais"></span><span><b>filrouganim.fr</b> · le site de l'animation</span></p>
+</main>
+<script type="application/json" id="donnees">{{ {"site": U, "affiches": page.affiches} | tojson }}</script>
+<script src="{{ statique('js/qrcode-1.4.4.js') }}"></script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById("donnees").textContent), q = new URLSearchParams(location.search);
+  var code = (q.get("c") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40), nom = (q.get("n") || "").slice(0, 60);
+  function $(i) { return document.getElementById(i); }
+  function montrer(k) {
+    var a = D.affiches[k] || D.affiches.stage; k = D.affiches[k] ? k : "stage";
+    $("choix").value = k;
+    var chemin = a.chemin, url = D.site + chemin + (chemin.indexOf("?") < 0 ? "?" : "&") + "utm_source=kit&utm_campaign=" + (code || "affiche") + "-" + k;
+    $("a-sur").textContent = a.sur; $("a-titre").innerHTML = a.titre; $("a-texte").textContent = a.texte; $("a-gratuit").textContent = a.gratuit;
+    $("a-url").innerHTML = ("filrouganim.fr" + chemin).replace(/\?.*$/, "").replace(/\/$/, "").split("/").join("/<wbr>");
+    $("a-relais").textContent = nom ? "Une information de " + nom : "";
+    var qr = qrcode(0, "M"); qr.addData(url); qr.make();
+    $("a-qr").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    var p = new URLSearchParams(location.search); p.set("a", k); history.replaceState(null, "", "?" + p.toString());
+  }
+  $("choix").addEventListener("change", function () { montrer(this.value); });
+  montrer(q.get("a") || "stage");
+})();
+</script>
+</body>
+</html>

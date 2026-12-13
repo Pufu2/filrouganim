@@ -1353,6 +1353,32 @@ class Site:
         self.ajouter("/recruter/veille/", "recruter-veille.html", titre="Les demandes de votre secteur, chaque semaine",
                      description="Structures : recevez chaque semaine le nombre de stagiaires BAFA, d'animateurs et de familles qui cherchent dans votre département. Sans compte, désinscription en un clic.",
                      fil=[("Structures", "/recruter/"), ("Les demandes de votre secteur", "/recruter/veille/")])
+        # le kit des relais : les pages que les relais (organismes, Info Jeunes, mairies, structures) font connaître, et les affiches
+        cibles = {
+            "demande": ("/trouver-un-poste/demande/", "Déposer une demande de stage pratique", "Le stagiaire dit où et quand il cherche : sa demande part aux structures de son secteur. Gratuit."),
+            "stage": ("/trouver-un-poste/trouver-son-stage-pratique/", "Trouver son stage pratique BAFA", "Le guide pas à pas : où chercher, quand postuler, que dire."),
+            "sessions": ("/se-former/sessions/", "Comparer les sessions BAFA", "Les dates et les prix des sessions près de chez soi, tous organismes confondus."),
+            "aides": ("/se-former/financer-son-bafa/", "Les aides pour payer son BAFA", "CAF, mairie, département, France Travail : ce qui existe et comment le demander."),
+            "profil": ("/compte/?inscription=1&role=candidat", "Créer son profil d'animateur", "Un profil gratuit que les structures du secteur peuvent consulter."),
+            "offres": ("/trouver-un-poste/offres/", "Les offres d'animateur", "Colos, accueils de loisirs, périscolaire : les postes à pourvoir."),
+            "sejours": ("/enfants/", "Trouver un séjour ou un accueil de loisirs", "Pour les familles : colos, centres de loisirs et périscolaire près de chez soi."),
+            "colo_aides": ("/enfants/aides/", "Les aides pour partir en colo", "Pass Colo, CAF, VACAF : ce à quoi la famille a droit."),
+            "veille": ("/recruter/veille/", "Les demandes du secteur, chaque semaine", "Pour les structures : combien de stagiaires, d'animateurs et de familles cherchent dans le département."),
+        }
+        cibles = {k: {"chemin": c, "titre": t, "texte": x} for k, (c, t, x) in cibles.items()}
+        affiches = {
+            "stage": ("demande", "Stage pratique BAFA", "Stagiaire BAFA ?", "Trouvez votre <em>stage pratique</em>", "Déposez votre demande en 2 minutes : elle part aux accueils de loisirs et aux séjours de votre secteur.", "Gratuit · sans engagement"),
+            "bafa": ("sessions", "Passer son BAFA", "Envie d'animer ?", "Passez votre <em>BAFA</em>", "Les dates et les prix des sessions près de chez vous, et les aides pour la payer.", "Gratuit · toutes les sessions comparées"),
+            "job": ("offres", "Trouver un poste d'animateur", "Animateur, animatrice ?", "Trouvez <em>votre poste</em>", "Colos, accueils de loisirs, périscolaire : les offres près de chez vous, et un profil que les structures consultent.", "Gratuit · diplômés et stagiaires"),
+            "colo": ("colo_aides", "Aides pour partir en colo", "Parents", "Des aides pour <em>partir en colo</em>", "Pass Colo, CAF, VACAF : voyez à quoi votre enfant a droit, puis trouvez son séjour.", "Gratuit · sans inscription"),
+        }
+        affiches = {k: {"cible": c, "chemin": cibles[c]["chemin"], "nom": n, "sur": s, "titre": t, "texte": x, "gratuit": g}
+                    for k, (c, n, s, t, x, g) in affiches.items()}
+        self.ajouter("/relayer/", "relayer.html", titre="Le kit des relais : orientez vos jeunes vers Fil Roug'Anim",
+                     description="Organismes de formation, Info Jeunes, mairies, accueils de loisirs : des liens suivis à votre nom, des textes prêts à envoyer, des affiches A4 avec QR code et un bouton pour votre site. Gratuit, sans compte.",
+                     cibles=cibles, affiches=affiches, fil=[("Le kit des relais", "/relayer/")])
+        self.ajouter("/relayer/affiche/", "relayer-affiche.html", titre="Affiche à imprimer", indexer=False,
+                     description="Une affiche A4 du kit des relais, avec un QR code.", affiches=affiches)
         self.ajouter("/lettre/", "lettre.html", titre="La lettre de Fil Roug'Anim",
                      description="La lettre de Fil Roug'Anim, gratuite et sans publicité : pour les animateurs et directeurs (missions, salaire, BAFA) et pour les structures (recrutement, séjours). Inscription en deux clics, désinscription en un.",
                      fil=[("La lettre", "/lettre/")])

@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{# Le kit des relais (organismes de formation, Info Jeunes, mairies, accueils de loisirs) : des liens suivis à leur nom,
+   des textes prêts à copier, des affiches à imprimer avec un QR code et un bouton pour leur site. Tout est gratuit, sans compte.
+   Les liens portent utm_source=kit&utm_campaign=<leur nom> : base.html garde la provenance, qui suit la personne si elle s'inscrit. #}
+{% import "morceaux.html" as m with context %}
+{% set U = site.url.rstrip('/') %}
+{% set CIBLES = page.cibles %}
+{% set PUBLICS = [
+  {"id": "organisme", "nom": "Organisme de formation", "court": "Organisme BAFA",
+   "pour": "Vos stagiaires sortent de la formation générale et doivent trouver leur stage pratique : c'est l'étape où beaucoup abandonnent.",
+   "cibles": ["demande", "stage", "profil"],
+   "mail_sujet": "Votre stage pratique BAFA : un outil gratuit pour le trouver",
+   "mail": "Bonjour,\n\nVous venez de terminer votre formation générale BAFA : bravo ! Prochaine étape, le stage pratique de 14 jours.\n\nPour vous aider à le trouver, le site Fil Roug'Anim propose un service gratuit : vous déposez une demande (où, quand, quel type de structure) et elle est transmise aux accueils de loisirs et aux séjours de votre secteur.\n\n→ Déposer ma demande de stage : [demande]\n→ Le guide pour trouver son stage : [stage]\n\nBon stage !",
+   "post": "Formation générale BAFA terminée ? Trouvez votre stage pratique : déposez gratuitement votre demande, elle part aux structures de votre secteur 👉 [demande]",
+   "affiches": ["stage", "bafa"]},
+  {"id": "info-jeunes", "nom": "Info Jeunes, mission locale", "court": "Info Jeunes",
+   "pour": "Les jeunes vous demandent comment passer le BAFA, comment le payer, où trouver un premier job d'animateur.",
+   "cibles": ["sessions", "aides", "offres"],
+   "mail_sujet": "Passer le BAFA et trouver un job d'animateur : les bons outils",
+   "mail": "Bonjour,\n\nVous voulez travailler dans l'animation (colos, centres de loisirs, périscolaire) ? Voici trois outils gratuits du site Fil Roug'Anim :\n\n→ Comparer les sessions BAFA près de chez vous : [sessions]\n→ Les aides pour payer votre BAFA : [aides]\n→ Les offres d'animateur : [offres]\n\nVous êtes déjà en formation ? Vous pouvez aussi y déposer une demande de stage pratique : [demande]",
+   "post": "Envie de passer le BAFA ? Dates, prix et aides pour le financer, au même endroit 👉 [sessions]",
+   "affiches": ["bafa", "stage", "job"]},
+  {"id": "mairie", "nom": "Mairie, service jeunesse", "court": "Mairie",
+   "pour": "Vous informez les jeunes de la commune sur le BAFA et les familles sur les séjours et les aides aux vacances.",
+   "cibles": ["sessions", "aides", "colo_aides"],
+   "mail_sujet": "BAFA, colos, aides aux vacances : les ressources utiles",
+   "mail": "Bonjour,\n\nPour les jeunes qui veulent devenir animateurs :\n→ Comparer les sessions BAFA : [sessions]\n→ Les aides pour payer le BAFA : [aides]\n\nPour les familles qui cherchent un séjour pour leur enfant :\n→ Séjours et accueils de loisirs près de chez vous : [sejours]\n→ Les aides pour partir en colo (Pass Colo, CAF, VACAF) : [colo_aides]\n\nCes services sont gratuits.",
+   "post": "Pass Colo, CAF, VACAF : découvrez les aides pour envoyer votre enfant en colo cet été 👉 [colo_aides]",
+   "affiches": ["bafa", "colo", "stage"]},
+  {"id": "structure", "nom": "Accueil de loisirs, association", "court": "Structure",
+   "pour": "Vous accueillez des stagiaires BAFA et recrutez des animateurs : orientez les candidats vers un endroit où ils se rendent visibles.",
+   "cibles": ["profil", "demande", "veille"],
+   "mail_sujet": "Candidater chez nous et ailleurs : créez votre profil d'animateur",
+   "mail": "Bonjour,\n\nMerci pour votre intérêt pour notre structure. Pour que nous et les autres structures du secteur puissions vous proposer un poste ou un stage, créez votre profil gratuit sur Fil Roug'Anim :\n\n→ Créer mon profil d'animateur : [profil]\n→ Stagiaire BAFA ? Déposer une demande de stage pratique : [demande]\n\nÀ bientôt !",
+   "post": "Animateurs, stagiaires BAFA : créez votre profil gratuit, les structures du secteur peuvent vous proposer un poste 👉 [profil]",
+   "affiches": ["stage", "job"]},
+] %}
+{% set AFFICHES = page.affiches %}
+{% block tete_note %}<p class="tp-sur">Pour les relais · gratuit, sans compte</p>{% endblock %}
+{% block h1 %}Le kit pour <em>orienter vos jeunes</em>{% endblock %}
+{% block tete_chapo %}<p class="chapo">Organismes de formation, Info Jeunes, mairies, accueils de loisirs : des liens à votre nom, des textes prêts à envoyer, des affiches à imprimer et un bouton pour votre site. Tout est gratuit, et rien ne vous engage.</p>{% endblock %}
+{% block tete_ill %}{{ m.ill_haut("demande") }}{% endblock %}
+{% block contenu %}
+<div class="cadre kit" id="kit" data-site="{{ U }}">
+
+  <section class="kit-s fs-carte kit-nom" aria-labelledby="kit-t-nom">
+    <div>
+      <p class="kit-num">1</p>
+      <h2 id="kit-t-nom">Votre nom, <em>dans les liens</em></h2>
+      <p>Facultatif. Les liens, les textes et les affiches de cette page portent alors votre nom : nous savons combien de personnes vous avez orientées, et nous vous envoyons le chiffre quand vous le demandez.</p>
+    </div>
+    <label class="kit-champ">Votre structure
+      <input id="kit-nom" maxlength="60" placeholder="Ex. : PIJ de Montreuil" autocomplete="organization">
+      <small id="kit-code">Code de suivi : <b>kit</b></small>
+    </label>
+  </section>
+
+  <section class="kit-s" aria-labelledby="kit-t-public">
+    <p class="kit-num">2</p>
+    <h2 id="kit-t-public">Vous êtes…</h2>
+    <div class="kit-onglets" role="tablist" aria-label="Votre type de structure">
+      {% for p in PUBLICS %}<button type="button" role="tab" id="kit-o-{{ p.id }}" aria-controls="kit-p-{{ p.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %} data-public="{{ p.id }}">{{ p.nom }}</button>{% endfor %}
+    </div>
+    {% for p in PUBLICS %}
+    <div class="kit-panneau" role="tabpanel" id="kit-p-{{ p.id }}" aria-labelledby="kit-o-{{ p.id }}"{% if not loop.first %} hidden{% endif %}>
+      <p class="kit-pour">{{ p.pour }}</p>
+      <h3>Ce que vos jeunes y trouvent</h3>
+      <ul class="kit-cibles">
+        {% for c in p.cibles %}{% set t = CIBLES[c] %}
+        <li><a href="{{ t.chemin }}" data-kit-lien="{{ c }}"><b>{{ t.titre }}</b><span>{{ t.texte }}</span></a>
+          <button type="button" class="kit-copier" data-copier-lien="{{ c }}">Copier le lien</button></li>
+        {% endfor %}
+      </ul>
+      <div class="kit-textes">
+        <div class="kit-texte">
+          <h3>L'e-mail ou la lettre d'information</h3>
+          <p class="kit-objet">Objet : <b>{{ p.mail_sujet }}</b></p>
+          <textarea readonly rows="15" data-modele="{{ p.mail }}">{{ p.mail }}</textarea>
+          <button type="button" class="bouton-r kit-copier" data-copier-texte>Copier le texte</button>
+        </div>
+        <div class="kit-texte">
+          <h3>Le post pour vos réseaux</h3>
+          <textarea readonly rows="4" data-modele="{{ p.post }}">{{ p.post }}</textarea>
+          <button type="button" class="bouton-r kit-copier" data-copier-texte>Copier le post</button>
+          <h3 class="kit-h-aff">Les affiches qui vont avec</h3>
+          <ul class="kit-mini">
+            {% for a in p.affiches %}<li><a href="/relayer/affiche/?a={{ a }}" data-kit-affiche="{{ a }}" target="_blank" rel="noopener">{{ AFFICHES[a].nom }} <span aria-hidden="true">↗</span></a></li>{% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section class="kit-s" aria-labelledby="kit-t-aff">
+    <p class="kit-num">3</p>
+    <h2 id="kit-t-aff">Les affiches <em>à imprimer</em></h2>
+    <p class="kit-intro">Format A4, avec un QR code à votre nom. Ouvrez l'affiche, puis « Imprimer » ou « Enregistrer en PDF » pour l'envoyer par e-mail ou l'afficher dans vos locaux.</p>
+    <ul class="kit-affiches">
+      {% for k, a in AFFICHES.items() %}
+      <li class="kit-affiche kit-affiche-{{ k }}">
+        <div class="kit-affiche-ap" aria-hidden="true"><small>{{ a.sur }}</small><b>{{ a.titre | safe }}</b><i data-qr-mini="{{ k }}"></i></div>
+        <p class="kit-affiche-nom">{{ a.nom }}</p>
+        <a class="bouton-r" href="/relayer/affiche/?a={{ k }}" data-kit-affiche="{{ k }}" target="_blank" rel="noopener">Ouvrir l'affiche <span aria-hidden="true">↗</span></a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="kit-s" aria-labelledby="kit-t-bouton">
+    <p class="kit-num">4</p>
+    <h2 id="kit-t-bouton">Un bouton <em>pour votre site</em></h2>
+    <p class="kit-intro">Copiez ce code dans votre page « BAFA », « Jeunesse » ou « Emploi » : il affiche le bouton ci-dessous, sans cookie ni script.</p>
+    <div class="kit-bouton">
+      <div class="kit-bouton-ap">
+        <div class="kit-choix" role="radiogroup" aria-label="Où mène le bouton">
+          {% for c in ["demande", "sessions", "offres", "sejours"] %}<label><input type="radio" name="kit-b" value="{{ c }}"{% if loop.first %} checked{% endif %}> {{ CIBLES[c].titre }}</label>{% endfor %}
+        </div>
+        <div class="kit-rendu" id="kit-rendu"></div>
+      </div>
+      <div class="kit-texte">
+        <textarea readonly rows="7" id="kit-code-html"></textarea>
+        <button type="button" class="bouton-r kit-copier" data-copier-texte>Copier le code</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="kit-s kit-fin fs-carte" aria-labelledby="kit-t-fin">
+    <h2 id="kit-t-fin">Une question, <em>un chiffre</em> ?</h2>
+    <p>Écrivez-nous à <a href="mailto:{{ site.email }}">{{ site.email }}</a> avec votre code de suivi : nous vous disons combien de personnes sont venues par vos liens. Vous êtes un organisme de formation et voulez aller plus loin ? Voir <a href="{{ lien('/organismes-partenaires/') }}">la formule partenaire</a>.</p>
+  </section>
+</div>
+<script type="application/json" id="kit-donnees">{{ {"cibles": CIBLES, "affiches": AFFICHES} | tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="{{ statique('js/qrcode-1.4.4.js') }}" defer></script><script src="{{ statique('js/kit.js') }}" defer></script>{% endblock %}
