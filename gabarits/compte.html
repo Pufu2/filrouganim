@@ -236,6 +236,13 @@
         <form id="f-profil" class="formulaire" novalidate>
           <fieldset class="etape" data-titre="Vous">
             <legend class="etape-q">Pour commencer, vous…</legend>
+            <div class="cv-auto" id="cv-auto">
+              <span class="cv-auto-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+              <div class="cv-auto-t"><b>Gagnez du temps : partez de votre CV</b>
+                <span>Choisissez votre CV en PDF : nous remplissons ce que nous y trouvons (diplômes, expériences, activités…), puis vous vérifiez chaque étape. Il est lu sur votre appareil, et joint à votre profil.</span></div>
+              <label class="cv-auto-b"><input type="file" accept="application/pdf" id="cv-auto-f">Choisir mon CV</label>
+              <div class="cv-auto-res" id="cv-auto-res" role="status" hidden></div>
+            </div>
             <p class="etape-aide">Un prénom ou un pseudo suffit. Jamais de nom de famille, d'adresse ni de téléphone.</p>
             <div class="champs-2">
               <label class="champ"><span>Prénom (ou pseudo)</span><input name="prenom" required maxlength="40" autocomplete="given-name"></label>
@@ -882,14 +889,14 @@
 </div>
 </section>
 <script type="application/json" id="libelles">{{ {"diplomes": DIPLOMES | list, "recherche": RECHERCHE | list, "types": TYPES | list, "postes": POSTES | list,
-  "contrats": CONTRATS | list, "experiences": EXPERIENCES | list, "accueils": ACCUEILS | list, "qualifs": QUALIFS, "marque": statique("marque-sombre.png"), "qrcode": statique("js/qrcode-1.4.4.js"), "lien_offre": lien('/trouver-un-poste/offres/'), "lien_demande": lien('/trouver-un-poste/demande/'), "lien_structures": lien('/trouver-un-poste/structures/'), "deps": departements | map(attribute="code") | list, "noms_deps": departements | map(attribute="nom") | list,
+  "contrats": CONTRATS | list, "experiences": EXPERIENCES | list, "accueils": ACCUEILS | list, "qualifs": QUALIFS, "marque": statique("marque-sombre.png"), "qrcode": statique("js/qrcode-1.4.4.js"), "pdfjs": statique("js/pdfjs-4.10.38"), "lien_offre": lien('/trouver-un-poste/offres/'), "lien_demande": lien('/trouver-un-poste/demande/'), "lien_structures": lien('/trouver-un-poste/structures/'), "deps": departements | map(attribute="code") | list, "noms_deps": departements | map(attribute="nom") | list,
   "regions_deps": departements | map(attribute="region") | list, "centres": CENTRES_DEP, "publics": PUBLICS | dictsort | list, "accueils_st": ACCUEILS_ST, "statuts": STATUTS | dictsort | list,
   "photos": site.supabase.url ~ "/storage/v1/object/public/structures/", "photos_sejours": site.supabase.url ~ "/storage/v1/object/public/sejours/", "badge_sejours": statique('badge-sejours.svg'), "abonnement": site.abonnement, "carte": statique('carte-departements.json'), "partenaires": site.partenaires, "lien_organismes": lien('/se-former/sessions/organismes/'), "lien_exemple_organisme": lien('/organismes-partenaires/exemple/'), "email_site": site.email, "lien_exemple_structure": lien('/recruter/exemple-de-page-structure/'),
   "tuiles": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/png"} | tojson }}</script>
 {% endblock %}
 {% block scripts %}
 <link rel="stylesheet" href="{{ statique('js/leaflet-1.9.4/leaflet.css') }}"><script src="{{ statique('js/leaflet-1.9.4/leaflet.js') }}" defer></script><script src="{{ statique('js/fiche.js') }}" defer></script>
-<script src="{{ statique('js/supabase-2.117.3.js') }}"></script>
+<script src="{{ statique('js/supabase-2.117.3.js') }}"></script><script src="{{ statique('js/cv-lecture.js') }}" defer></script>
 <script src="{{ statique('js/organisme.js') }}"></script>
 <script src="{{ statique('js/parent.js') }}"></script>
 <script src="{{ statique('js/sejours-espace.js') }}"></script>

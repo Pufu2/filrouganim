@@ -1183,6 +1183,40 @@
     cvAEnvoyer = f;
     montrerCv(); apercuProfil();
   });
+  // « Partir de mon CV » : le PDF est lu ici (cv-lecture.js, pdf.js), et seuls les champs encore vides sont remplis
+  $("cv-auto-f").addEventListener("change", async function () {
+    var f = this.files[0], res = $("cv-auto-res"), F = $("f-profil"); this.value = "";
+    if (!f) return;
+    function dire(html, classe) { res.hidden = false; res.className = "cv-auto-res " + (classe || ""); res.textContent = ""; html.forEach(function (x) { res.appendChild(x); }); }
+    if (f.type !== "application/pdf") return dire([el("p", null, "Le CV doit être un fichier PDF. Depuis Word ou Google Docs : « Enregistrer sous » ou « Télécharger », format PDF.")], "cv-auto-ko");
+    if (f.size > 10 * 1024 * 1024) return dire([el("p", null, "Ce PDF est trop lourd (plus de 10 Mo).")], "cv-auto-ko");
+    dire([el("p", null, "Lecture de votre CV…")]);
+    var texte = "";
+    try { texte = await window.FRA_CV.lire(f, L.pdfjs); } catch (e) { texte = ""; }
+    if (texte.replace(/\s/g, "").length < 60) return dire([el("p", null, "Nous n'arrivons pas à lire le texte de ce PDF (un CV scanné ou en image, sans doute). Remplissez le profil à la main : c'est rapide, et vous pourrez joindre ce CV à l'étape « Présentation et CV ».")], "cv-auto-ko");
+    var r = window.FRA_CV.analyser(texte), c = r.champs, faits = [];
+    function vide(n) { var x = F.elements[n]; return x && !String(x.value || "").trim(); }
+    ["prenom", "email_contact", "poste_recherche", "activites", "presentation"].forEach(function (n) {
+      if (c[n] && vide(n)) { F.elements[n].value = c[n]; faits.push(n); }
+    });
+    if (c.annee_naissance && vide("annee_naissance") && F.annee_naissance.querySelector('option[value="' + c.annee_naissance + '"]')) { F.annee_naissance.value = String(c.annee_naissance); faits.push("annee_naissance"); }
+    ["diplomes", "experiences", "recherche"].forEach(function (n) {
+      (c[n] || []).forEach(function (v) { var x = F.querySelector('input[name="' + n + '"][value="' + v + '"]'); if (x && !x.checked) { x.checked = true; faits.push(n); } });
+    });
+    ["permis_b", "personnes_agees"].forEach(function (n) { if (c[n] && !F.elements[n].checked) { F.elements[n].checked = true; faits.push(n); } });
+    (c.qualifications || []).forEach(function (q) { var x = document.querySelector('[data-qualif="' + q.q + '"]'); if (x && !x.checked) { x.checked = true; x.closest(".qualif").classList.add("on"); faits.push("qualifications"); } });
+    var joint = false;
+    if (!cvAEnvoyer && !(profil && profil.cv_nom) && f.size <= 2 * 1024 * 1024) { cvAEnvoyer = f; joint = true; montrerCv(); }
+    F.dispatchEvent(new Event("input", { bubbles: true })); apercuProfil();
+    var NOMS = { prenom: "Prénom", email_contact: "E-mail", poste_recherche: "Poste cherché", activites: "Activités", presentation: "Présentation (à relire)",
+                 annee_naissance: "Année de naissance", diplomes: "Diplômes", experiences: "Expériences", recherche: "Ce que vous cherchez", permis_b: "Permis B",
+                 personnes_agees: "Personnes âgées", qualifications: "Qualifications" };
+    var vus = faits.filter(function (x, i) { return faits.indexOf(x) === i; });
+    if (!vus.length) return dire([el("p", null, "Votre CV est lu, mais nous n'y avons rien trouvé de plus que ce qui est déjà rempli." + (joint ? " Il est joint à votre profil." : ""))]);
+    var ul = el("ul", "cv-auto-l"); vus.forEach(function (x) { ul.appendChild(el("li", null, NOMS[x] || x)); });
+    dire([el("p", null, "C'est rempli ! Vérifiez chaque étape avant d'enregistrer :"), ul,
+          el("p", "cv-auto-petit", (joint ? "Votre CV est joint à votre profil (envoyé à l'enregistrement). " : "") + "Votre ville et vos dates restent à indiquer.")], "cv-auto-ok");
+  });
   $("cv-voir").addEventListener("click", function () { ouvrirCv(idEspace()); });
   $("cv-retirer").addEventListener("click", async function () {
     if (cvAEnvoyer) { cvAEnvoyer = null; montrerCv(); apercuProfil(); return; }
