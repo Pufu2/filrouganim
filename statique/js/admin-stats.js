@@ -332,7 +332,7 @@
     var envoyees = compte(d, function (x) { return (x.destinataires || []).length; });
     chiffre(g, { titre: "Demandes", valeur: dP.length, avant: compte(d, function (x) { return dans(x.cree_le, p.avDebut, p.avFin); }), serie: serie(d, "cree_le"), couleur: COUL[4] });
     chiffre(g, { titre: "Envoyées à une structure", valeur: pct(envoyees, d.length), format: function (v) { return v + " %"; }, aide: envoyees + " demandes sur " + d.length });
-    chiffre(g, { titre: "En attente", valeur: d.length - envoyees, aide: "aucune structure abonnée dans leur zone" });
+    chiffre(g, { titre: "En attente", valeur: d.length - envoyees, aide: "aucune structure vérifiée dans leur zone" });
     chiffre(g, { titre: "Structures prévenues", valeur: d.reduce(function (a, x) { return a + (x.notifiees || []).length; }, 0), aide: "e-mails envoyés aux structures" });
     chiffre(g, { titre: "Avec un message", valeur: pct(compte(d, function (x) { return x.message; }), d.length), format: function (v) { return v + " %"; }, aide: "écrivent quelques lignes" });
     chiffre(g, { titre: "Toute la région", valeur: pct(compte(d, function (x) { return (x.zone || []).length > 1; }), d.length), format: function (v) { return v + " %"; }, aide: "acceptent de bouger dans leur région" });
@@ -360,7 +360,88 @@
       [{ nom: "Vues des pages", valeurs: serieVues(["page"]), couleur: COUL[0] }, { nom: "Vues des offres", valeurs: serieVues(["offre"]), couleur: COUL[3] }, { nom: "Clics", valeurs: serieVues(["clic_candidater", "clic_email", "clic_site"]), couleur: COUL[2] }], 320);
   }
 
-  var THEMES = [["ensemble", "Vue d'ensemble", ensemble], ["animateurs", "Animateurs", animateurs], ["structures", "Structures", structures], ["offres", "Offres et candidatures", offres], ["demandes", "Demandes", demandes], ["trafic", "Vues et clics", trafic]];
+  /* -- le réseau : veille des structures, demandes relayées et offertes, aperçus, et d'où viennent les inscrits (provenance) -- */
+  var R = null, R_charge = false;
+  // « lien:kit/pij-montreuil-mail · /relayer/ » → { canal: "Kit des relais", campagne: "pij-montreuil-mail" }
+  function canal(p) {
+    var t = String(p || "").split(" · ")[0].trim();
+    if (!t) return { canal: "Inconnue", campagne: "" };
+    if (t.indexOf("lien:") === 0) {
+      var x = t.slice(5).split("/"), src = x[0], cp = x.slice(1).join("/");
+      var noms = { kit: "Kit des relais", prospection: "Prospection", veille: "E-mail veille", lettre: "La lettre", demande: "E-mail demande" };
+      return { canal: noms[src] || "Lien suivi : " + src, campagne: cp, source: src };
+    }
+    if (t === "direct") return { canal: "Direct", campagne: "" };
+    if (/(^|\.)google\./.test(t)) return { canal: "Google", campagne: "" };
+    if (/chatgpt|openai/.test(t)) return { canal: "ChatGPT", campagne: "" };
+    if (/perplexity|claude\.ai|gemini|copilot|mistral/.test(t)) return { canal: "Autres IA", campagne: "" };
+    if (/bing|duckduckgo|qwant|ecosia|yahoo/.test(t)) return { canal: "Autres moteurs", campagne: "" };
+    if (/facebook|instagram|tiktok|linkedin|youtube|bsky|t\.co$|twitter|x\.com|pinterest|snapchat|threads/.test(t)) return { canal: "Réseaux sociaux", campagne: "" };
+    return { canal: t, campagne: "" };
+  }
+  function reseau(g) {
+    if (!R) {
+      var c = carte(g, "c12", "Le réseau", "Chargement des inscrits à la veille et des aperçus…");
+      if (!R_charge) {
+        R_charge = true;
+        E.sb.rpc("admin_reseau").then(function (r) {
+          if (r.error) { R_charge = false; c.appendChild(el("p", "st-vide", "Chargement impossible : " + r.error.message)); return; }
+          R = r.data; if (theme === "reseau") rendre();
+        });
+      }
+      return;
+    }
+    var p = periode(), v = R.veille, vc = v.filter(function (x) { return x.confirme_le; }), d = D.demandes, st = D.structures;
+    var relayees = d.filter(function (x) { return (x.destinataires || []).length; });
+    var gratuites = st.filter(function (x) { return x.verifiee && !paye(x); });
+    var offertes = st.filter(function (x) { return x.demande_offerte; });
+    var prevenues = {}; R.apercues.forEach(function (a) { prevenues[a.structure_id] = (prevenues[a.structure_id] || 0) + 1; });
+    var nPrev = Object.keys(prevenues).length;
+    var payeesApres = st.filter(function (x) { return prevenues[x.id] && paye(x); }).length;
+    chiffre(g, { titre: "Veille : inscrits confirmés", valeur: vc.length, avant: undefined, serie: serie(vc, "confirme_le"), couleur: COUL[0],
+                 aide: compte(v, function (x) { return !x.confirme_le; }) + " en attente de confirmation" });
+    chiffre(g, { titre: "Demandes relayées", valeur: relayees.length, aide: "sur " + d.length + " demandes (" + pct(relayees.length, d.length) + " %)", serie: serie(relayees, "cree_le"), couleur: COUL[4] });
+    chiffre(g, { titre: "Demandes offertes", valeur: offertes.length, aide: "sur " + gratuites.length + " structures vérifiées gratuites" });
+    chiffre(g, { titre: "Structures prévenues", valeur: nPrev, aide: R.apercues.length + " aperçus de demandes envoyés" });
+    chiffre(g, { titre: "Abonnées après un aperçu", valeur: payeesApres, aide: nPrev ? pct(payeesApres, nPrev) + " % des structures prévenues" : "aucune structure prévenue" });
+    var tous = [].concat(D.profils.map(function (x) { return { t: "profils", p: x.provenance, le: x.cree_le }; }),
+                         st.map(function (x) { return { t: "structures", p: x.provenance, le: x.cree_le }; }),
+                         v.map(function (x) { return { t: "veille", p: x.provenance, le: x.cree_le }; }),
+                         R.lettre.map(function (x) { return { t: "lettre", p: x.provenance, le: x.cree_le }; }));
+    var kit = tous.filter(function (x) { return canal(x.p).source === "kit"; });
+    chiffre(g, { titre: "Venus par le kit des relais", valeur: compte(kit, function (x) { return dans(x.le, p.debut, p.fin); }), avant: compte(kit, function (x) { return dans(x.le, p.avDebut, p.avFin); }),
+                 serie: serie(kit, "le"), couleur: COUL[2] });
+
+    graphe(carte(g, "c8", "Le réseau en mouvement", "Inscriptions à la veille, demandes et demandes relayées sur la période"),
+      [{ nom: "Inscrits à la veille", valeurs: serie(v, "cree_le"), couleur: COUL[0] }, { nom: "Demandes", valeurs: serie(d, "cree_le"), couleur: COUL[4] },
+       { nom: "Demandes relayées", valeurs: serie(relayees, "cree_le"), couleur: COUL[1] }]);
+
+    // d'où viennent les inscrits, sur la période
+    var tP = tous.filter(function (x) { return dans(x.le, p.debut, p.fin); }), par = {};
+    tP.forEach(function (x) { var c = canal(x.p).canal; par[c] = par[c] || { profils: 0, structures: 0, veille: 0, lettre: 0 }; par[c][x.t]++; });
+    var lignes = Object.keys(par).map(function (k) { var o = par[k]; return [k, o.profils, o.structures, o.veille, o.lettre, o.profils + o.structures + o.veille + o.lettre]; })
+      .sort(function (a, b) { return b[5] - a[5]; });
+    tableau(carte(g, "c8", "D'où viennent les inscrits", "Le premier passage de chaque personne, sur la période"), [["Provenance"], ["Profils", 1], ["Structures", 1], ["Veille", 1], ["Lettre", 1], ["Total", 1]],
+      lignes, "Pas encore d'inscrit sur cette période.");
+    anneau(carte(g, "c4", "Qui s'inscrit à la veille", "Par type de structure"), repartir(v, "type", function (k) { return lib("types", k); }, 7));
+    liste(carte(g, "c4", "La veille par département"), repartir(vc, "departement", nomDep, 10), vc.length, COUL[0], "Département");
+
+    // les liens suivis (kit, prospection…) campagne par campagne, depuis le début
+    var camp = {};
+    tous.forEach(function (x) { var c = canal(x.p); if (!c.source) return; var k = c.canal + (c.campagne ? " · " + c.campagne : ""); camp[k] = camp[k] || { n: 0, d: "" }; camp[k].n++; if (iso(x.le) > camp[k].d) camp[k].d = iso(x.le); });
+    tableau(carte(g, "c6", "Les liens suivis", "Kit des relais, prospection, e-mails : inscrits par campagne, depuis le début"), [["Campagne"], ["Inscrits", 1], ["Dernier", 1]],
+      Object.keys(camp).sort(function (a, b) { return camp[b].n - camp[a].n; }).slice(0, 15).map(function (k) { return [k, camp[k].n, E.dateFr(camp[k].d)]; }),
+      "Aucun inscrit venu d'un lien suivi pour l'instant.");
+    tableau(carte(g, "c6", "Les structures gratuites", "Vérifiées et sans abonnement : leur demande offerte et les aperçus reçus"), [["Structure"], ["Département"], ["Demande offerte"], ["Aperçus", 1]],
+      gratuites.map(function (x) { return [x.nom || "?", nomDep(x.departement), x.demande_offerte ? "utilisée" : "pas encore", prevenues[x.id] || 0]; }),
+      "Aucune structure vérifiée gratuite.");
+    tableau(carte(g, "c12", "Les inscrits à la veille", "Les plus récents d'abord"), [["Structure"], ["E-mail"], ["Département"], ["Provenance"], ["Inscrit le", 1], ["Confirmé"], ["Dernier envoi", 1]],
+      v.slice(0, 30).map(function (x) { return [x.nom || "–", x.email, nomDep(x.departement), canal(x.provenance).canal + (canal(x.provenance).campagne ? " · " + canal(x.provenance).campagne : ""),
+        E.dateFr(iso(x.cree_le)), x.confirme_le ? "oui" : "en attente", x.dernier_envoi ? E.dateFr(iso(x.dernier_envoi)) : "–"]; }),
+      "Personne n'est encore inscrit à la veille.");
+  }
+
+  var THEMES = [["ensemble", "Vue d'ensemble", ensemble], ["animateurs", "Animateurs", animateurs], ["structures", "Structures", structures], ["offres", "Offres et candidatures", offres], ["demandes", "Demandes", demandes], ["reseau", "Réseau", reseau], ["trafic", "Vues et clics", trafic]];
   function rendre(c, donnees, espace) {
     if (donnees) D = donnees; if (espace) E = espace; if (c) racine = c;
     redessins = [];
