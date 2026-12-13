@@ -1722,7 +1722,9 @@
     if (!progLu) { progLu = true; lireProgramme().then(reseaux); }
     var l1 = lundi(), faites = (PROG && PROG.faites) || [], p = postDuJour();
     var fait = {}; taches.forEach(function (x) { fait[x.cle] = x; });
-    var cleTache = function (k, t) { return "tache:" + k + ":" + t.id + ":" + (t.f === "jour" ? AUJ : l1); };
+    var G = (PROG && PROG.groupe) || null;
+    // le message de groupe est rattaché à sa date prévue : « C'est fait » compte même s'il est posté en avance
+    var cleTache = function (k, t) { return "tache:" + k + ":" + t.id + ":" + (t.groupe && G ? G.date : t.f === "jour" ? AUJ : l1); };
     // abonnements : la liste du réseau (programme.json), ceux déjà suivis (admin_posts « suivi:… »), l'objectif du jour ou de la semaine
     var AB = (PROG && PROG.abonnements) || {}, suivis = (PUB || []).filter(function (x) { return /^suivi:/.test(x.cle); });
     var aboEtat = function (r, t) {
@@ -1732,8 +1734,9 @@
       var restants = liste.filter(function (x) { return !x.fait && !deja["suivi:" + k + ":" + x.id]; });
       return { k: k, n: n, faits: faitsP, restants: restants, fini: faitsP >= n || !restants.length };
     };
-    var groupePlusTard = function (t) { return t.groupe && (!PROG || !PROG.groupe || PROG.groupe.date > AUJ); };
-    var estFait = function (r, t) { return t.abo ? aboEtat(r, t).fini : groupePlusTard(t) || !!fait[cleTache(r.k, t)]; };
+    var groupePlusTard = function (t) { return t.groupe && (!G || G.date > AUJ); };
+    var faitVraiment = function (r, t) { return !!fait[cleTache(r.k, t)]; };
+    var estFait = function (r, t) { return t.abo ? aboEtat(r, t).fini : groupePlusTard(t) || faitVraiment(r, t); };
     var JN = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"], jAuj = new Date(AUJ + "T12:00:00").getDay();
     var duJour = function (t) { return !t.jours || t.jours.indexOf(jAuj) >= 0; };
     var quand = function (t) { return !t.jours ? "Chaque jour" : t.jours.length === 5 && t.jours.indexOf(0) < 0 && t.jours.indexOf(6) < 0 ? "Du lundi au vendredi" : "Le " + t.jours.map(function (x) { return JN[x]; }).join(", le ").replace(/, le ([a-z]+)$/, " et le $1"); };
@@ -1786,7 +1789,7 @@
     else if (r.taches.length && !tAuj.length) s.appendChild(el("p", "ap-compte-rien", "Rien à faire aujourd'hui sur " + r.nom + "."));
     else if (!r.taches.length) s.appendChild(el("p", "ap-compte-rien", "Rien à faire : tout part seul. Passez voir de temps en temps."));
     tAuj.forEach(function (t, j) {
-      var cle = cleTache(r.k, t), ab = t.abo ? aboEtat(r, t) : null, ok = estFait(r, t) && !groupePlusTard(t);
+      var cle = cleTache(r.k, t), ab = t.abo ? aboEtat(r, t) : null, ok = t.abo ? estFait(r, t) : faitVraiment(r, t);
       var g = el("div", "ap-guide" + (ok ? " ap-guide-ok" : ""));
       var gh = el("div", "ap-guide-h"); gh.appendChild(el("span", "ap-guide-num", ok ? "✓" : String(j + 1)));
       var gt = el("div"); gt.appendChild(el("h4", null, t.t)); gt.appendChild(el("small", null, quand(t) + (ok ? " · fait" : ""))); gh.appendChild(gt); g.appendChild(gh);
