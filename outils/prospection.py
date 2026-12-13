@@ -168,12 +168,26 @@ def message(x, d, demandes, site, relance, familles=None):
         fam = (f" En ce moment, {nf} famille{'s' if nf > 1 else ''} {'cherchent' if nf > 1 else 'cherche'} une place {lieu}."
                if nf else "")
         if relance:
-            paras = [f"Je me permets de revenir vers vous au sujet de mon message{date} : vous pouvez présenter gratuitement "
-                     "vos accueils (périscolaire, mercredis, vacances, séjours) sur Fil Roug'Anim, et les familles vous "
-                     f"demandent une place directement.{fam}",
-                     cle, "C'est mon dernier message à ce sujet."]
-            if mairie:
-                paras[0] = paras[0].replace("vos accueils", "les accueils de votre commune")
+            # relance (validée le 13/12) : proposer d'abord la veille hebdomadaire, plus simple que la page
+            sujet = (f"Chaque semaine, les stagiaires BAFA qui cherchent un stage {lieux}" if local else
+                     "Chaque semaine, les stagiaires BAFA qui cherchent un stage près de chez vous")
+            veille = f"{site}/recruter/veille/?utm_source=prospection&utm_campaign=relance-veille"
+            chiffres = (f"En ce moment, {qui} {verbe} un poste {lieux}." if local else
+                        "Vous saurez ainsi dès qu'un stagiaire BAFA cherche un stage dans votre secteur.")
+            paras = ([f"Pourriez-vous transmettre ce message au service enfance-jeunesse ? Je reviens vers vous au sujet de "
+                      f"mon message{date}."] if mairie else [f"Je reviens vers vous au sujet de mon message{date}."])
+            paras[0] += (" Si créer une page vous semble trop pour l'instant, il y a plus simple : laissez seulement votre "
+                         "adresse e-mail et votre département. Vous recevrez gratuitement, chaque semaine, le nombre de "
+                         "stagiaires BAFA qui cherchent un stage près de chez vous, d'animateurs disponibles et de familles "
+                         "qui cherchent une place.")
+            paras += [chiffres, "Pas de compte à créer, et vous vous désinscrivez en un clic.",
+                      f"Recevoir les chiffres de votre secteur : {veille}",
+                      ("Et si vous voulez présenter les accueils de votre commune aux familles" if mairie else
+                       "Et si vous voulez présenter vos accueils aux familles")
+                      + ", votre page reste gratuite. Dès qu'elle est validée, la première demande d'un stagiaire de votre "
+                        f"secteur vous est envoyée en entier : {site}/recruter/sejours/",
+                      "C'est mon dernier message à ce sujet."]
+            cle = chiffres
         else:
             paras = [("Pourriez-vous transmettre ce message au service enfance-jeunesse ? Je vous écris au sujet des accueils "
                       "de votre commune (périscolaire, mercredis, vacances)." if mairie else
@@ -186,13 +200,19 @@ def message(x, d, demandes, site, relance, familles=None):
                      "vous voulez aller plus loin : toutes les demandes des familles, tous vos séjours en ligne et les profils "
                      "des animateurs.",
                      cle]
-        bouton = "Créer votre page"
+        bouton = None if relance else "Créer votre page"  # la relance porte ses liens dans le texte
         lien = f"{site}/recruter/sejours/"
-    texte = ("Bonjour,\n\n" + "\n\n".join(paras) + f"\n\n{bouton} : {lien}\n\n"
+
+    def para_html(t):
+        # les liens écrits dans un paragraphe deviennent cliquables (sans le suivi utm dans le texte affiché)
+        return re.sub(r"(https?://\S+)", lambda m: f'<a href="{m.group(1)}">{m.group(1).split("//")[1].split("?")[0]}</a>',
+                      html.escape(t, quote=False))
+    texte = ("Bonjour,\n\n" + "\n\n".join(paras) + (f"\n\n{bouton} : {lien}" if bouton else "") + "\n\n"
              f"Bonne journée,\nRafaël\nFil Roug'Anim · {site}\n\n{STOP}\n")
-    corps = ("<p>Bonjour,</p>" + "".join(f"<p>{html.escape(t)}</p>" for t in paras) + f'<p>{html.escape(bouton)} : <a href="{lien}">{lien.split("//")[1]}</a></p>'
-             f"<p>Bonne journée,<br>Rafaël<br>Fil Roug'Anim · <a href=\"{site}\">filrouganim.fr</a></p>"
-             f'<p style="font-size:12px;color:#6b6f76">{html.escape(STOP)}</p>')
+    corps = ("<p>Bonjour,</p>" + "".join(f"<p>{para_html(t)}</p>" for t in paras)
+             + (f'<p>{html.escape(bouton)} : <a href="{lien}">{lien.split("//")[1]}</a></p>' if bouton else "")
+             + f"<p>Bonne journée,<br>Rafaël<br>Fil Roug'Anim · <a href=\"{site}\">filrouganim.fr</a></p>"
+             + f'<p style="font-size:12px;color:#6b6f76">{html.escape(STOP)}</p>')
     return sujet, texte, corps, cle
 
 
