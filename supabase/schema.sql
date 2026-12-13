@@ -1286,3 +1286,5 @@ grant insert (journee_jour, journee, accueil_prenom, accueil_role, accueil_phras
 -- destinataires_possibles() et relayer_demandes() offrent la première demande du secteur à une structure vérifiée gratuite ;
 -- demandes_apercues + prevenir_apercus() (les suivantes signalées sans contact) ; veille_structures + inscrire_veille(),
 -- confirmer_veille(), desinscrire_veille(), purger_veille() (pg_cron « purger-veille ») ; compteurs_secteur(dep). Voir docs/RESEAU.md.
+-- v62 (supabase/migrations/v62_admin_reseau.sql) : admin_reseau(), les données du thème Réseau des statistiques d'admin
+-- (veille, aperçus, provenance des inscrits à la lettre), réservées à l'administration.
