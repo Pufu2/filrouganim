@@ -2881,3 +2881,72 @@ main .tete .proche-404, .tete .proche-404 { margin: 18px 0 6px; padding: 14px 18
 }
 #cs-print { display: none; }
 
+
+/* la page à partager d'un profil (/profil/…, gabarits/profil-public.html) */
+.pp { padding-top: 26px; padding-bottom: 70px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 22px; align-items: start; }
+.pp-fil { grid-column: 1 / -1; font-size: .88rem; color: #6b625b; }
+.pp-fil a { color: inherit; }
+.pp-carte { background: #fff; border: 1px solid #ebe3d9; border-radius: 24px; padding: 34px; position: relative; overflow: hidden; display: grid; gap: 20px; box-shadow: 0 18px 50px rgba(31,26,23,.07); }
+.pp-carte::before { content: ""; position: absolute; right: -120px; top: -140px; width: 340px; height: 340px; border-radius: 50%; background: #fde3dc; z-index: 0; }
+.pp-carte > * { position: relative; z-index: 1; }
+.pp-tete { display: flex; gap: 20px; align-items: center; }
+.pp-avatar { flex: none; width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; background: #d7263d; color: #fff; font-weight: 800; font-size: 2.4rem; box-shadow: 0 0 0 6px #fff, 0 0 0 7px #f0d6cf; }
+.pp-sur { margin: 0; font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; color: #1f7a4d; font-weight: 700; }
+.pp-carte h1 { margin: 4px 0 2px; font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -.03em; line-height: 1.02; }
+.pp-poste { margin: 0; font-size: 1.2rem; font-weight: 600; color: #d7263d; }
+.pp-puces { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pp-puces:empty { display: none; }
+.pp-puces li { padding: 7px 14px; border-radius: 999px; background: #1f1a17; color: #fff; font-weight: 600; font-size: .92rem; }
+.pp-infos { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.pp-infos > div { padding: 14px 16px; border-radius: 14px; background: #fffaf5; border: 1px solid #f0e6dc; }
+.pp-infos > div[hidden] { display: none; }
+.pp-infos dt { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: #8a8079; font-weight: 700; }
+.pp-infos dd { margin: 4px 0 0; font-weight: 600; }
+.pp-badges { margin: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.pp-badges:empty { display: none; }
+.pp-badges span { font-size: .85rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: #e5f3ea; color: #1f6a43; }
+.pp-appel { margin-top: 6px; padding: 22px; border-radius: 18px; background: #1f1a17; color: #fff; display: grid; gap: 14px; }
+.pp-appel h2 { margin: 0; font-size: 1.35rem; color: #fff; }
+.pp-appel h2 em { font-style: normal; color: #ff8a98; }
+.pp-appel p { margin: 0; color: rgba(255,255,255,.78); }
+.pp-boutons { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0; }
+.pp-appel .bouton-texte { color: #fff; }
+.pp-absent { padding: 30px; display: grid; gap: 10px; }
+.pp-absent[hidden], .pp-carte[hidden] { display: none; }
+.pp-absent h1 { margin: 0; font-size: 1.6rem; }
+.pp-absent p { margin: 0; color: #4a423c; }
+.pp-cote { display: grid; gap: 14px; }
+.pp-cote .fs-carte { padding: 20px; display: grid; gap: 8px; }
+.pp-cote h2 { margin: 0; font-size: 1.1rem; }
+.pp-cote p { margin: 0; color: #4a423c; font-size: .95rem; }
+.pp-partager { font: inherit; font-weight: 600; padding: 12px 18px; border-radius: 999px; border: 1px solid #d8cfc4; background: #fff; cursor: pointer; }
+@media (max-width: 860px) {
+  .pp { grid-template-columns: minmax(0, 1fr); }
+  .pp-infos { grid-template-columns: minmax(0, 1fr); }
+  .pp-carte { padding: 22px; border-radius: 20px; }
+  .pp-tete { gap: 14px; }
+  .pp-avatar { width: 64px; height: 64px; font-size: 1.8rem; }
+}
+
+/* l'espace animateur : « Partager mon profil » (compte.js, carteDePartage) */
+.tb-partage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.tb-partage > * { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.tb-partage-etat, .tb-partage-note { margin: 0; color: #4a423c; font-size: .92rem; }
+.tb-partage-note { font-size: .85rem; color: #6b625b; }
+.tb-partage-activer { justify-self: start; border: 0; }
+.tb-partage-lien { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border-radius: 12px; background: #fff7f2; border: 1px solid rgba(215,38,61,.18); }
+.tb-partage-lien a { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: #d7263d; font-size: .92rem; }
+.tb-partage-copier { flex: none; font: inherit; font-size: .88rem; font-weight: 600; padding: 8px 14px; border-radius: 10px; border: 0; background: #d7263d; color: #fff; cursor: pointer; }
+.tb-partage-choix { display: flex; flex-wrap: wrap; gap: 6px; }
+.tb-partage-choix button { font: inherit; font-size: .88rem; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1px solid #d8cfc4; background: #fff; cursor: pointer; }
+.tb-partage-choix button[aria-pressed="true"] { background: #1f1a17; border-color: #1f1a17; color: #fff; }
+.tb-partage-texte { width: 100%; font: inherit; font-size: .9rem; line-height: 1.45; padding: 12px; border-radius: 12px; border: 1px solid #d8cfc4; resize: vertical; background: #fff; }
+.tb-partage-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tb-partage-actions .bouton-r { border: 0; min-height: 40px; padding: 0 16px; }
+.tb-partage-canal { font: inherit; font-size: .88rem; font-weight: 600; padding: 8px 13px; border-radius: 999px; border: 1px solid #d8cfc4; background: #fff; color: #1f1a17; text-decoration: none; cursor: pointer; }
+.tb-partage-canal:hover { border-color: #d7263d; }
+.tb-partage-qr-b { justify-self: start; font: inherit; font-size: .88rem; font-weight: 600; padding: 0; border: 0; background: none; color: #d7263d; text-decoration: underline; cursor: pointer; }
+.tb-partage-qr { display: grid; gap: 8px; justify-items: start; }
+.tb-partage-qr[hidden] { display: none; }
+.tb-partage-qr svg { width: 160px; height: 160px; background: #fff; border-radius: 10px; border: 1px solid #ebe3d9; }
+.tb-partage-qr p { margin: 0; font-size: .85rem; color: #6b625b; }

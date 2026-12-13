@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{# La page à partager d'un profil d'animateur (/profil/<prénom>-<clé>/, fabriquée chaque heure par ajouter_profils_partages).
+   Seulement le résumé public : prénom, poste cherché, diplômes, département, ce qu'il cherche, disponibilités. Jamais la ville,
+   l'âge, la présentation, le CV ni le contact : la fiche complète reste réservée aux structures vérifiées et abonnées.
+   Sans profil (page /profil/?c=<clé>), statique/js/profil-public.js lit le profil dans la base et remplit la même carte. #}
+{% set p = page.profil %}
+{% block tete %}{% endblock %}
+{% block contenu %}
+<div class="cadre pp" id="pp" data-url="{{ site.supabase.url }}" data-cle="{{ site.supabase.cle }}"
+    {% if p %} data-id="{{ p.id }}"{% endif %}>
+  <nav class="pp-fil" aria-label="Fil d'Ariane"><a href="{{ lien('/') }}">Accueil</a> › <a href="{{ lien('/trouver-un-poste/') }}">Animateurs</a> › <span data-pp="prenom">{{ p.prenom if p else "Profil" }}</span></nav>
+
+  <article class="pp-carte" id="pp-carte"{% if not p %} hidden{% endif %}>
+    <div class="pp-tete">
+      <span class="pp-avatar" aria-hidden="true" data-pp="initiale">{{ (p.prenom or "A")[:1] | upper if p else "" }}</span>
+      <div>
+        <p class="pp-sur">Profil d'animateur · vérifié par Fil Roug'Anim</p>
+        <h1 data-pp="prenom">{{ p.prenom if p else "" }}</h1>
+        <p class="pp-poste" data-pp="poste">{{ (p.poste_recherche or "Animation") if p else "" }}</p>
+      </div>
+    </div>
+    <ul class="pp-puces" data-pp="diplomes">{% if p %}{% for d in p.diplomes_l %}<li>{{ d }}</li>{% endfor %}{% endif %}</ul>
+    <dl class="pp-infos">
+      <div><dt>Secteur</dt><dd data-pp="secteur">{% if p %}{{ p.nom_dep }}{% if p.departement %} ({{ p.departement }}){% endif %}{% endif %}</dd></div>
+      <div data-pp-bloc="dispo"{% if p and not dispo_texte(p) %} hidden{% endif %}><dt>Disponibilités</dt><dd data-pp="dispo">{{ dispo_texte(p) if p else "" }}</dd></div>
+      <div data-pp-bloc="recherche"{% if p and not p.recherche_l %} hidden{% endif %}><dt>Cherche</dt><dd data-pp="recherche">{{ p.recherche_l | join(" · ") if p else "" }}</dd></div>
+    </dl>
+    <p class="pp-badges" data-pp="badges">{% if p %}{% if p.cv %}<span>CV disponible</span>{% endif %}{% if p.qualifs %}<span>{{ p.qualifs }} qualification{{ 's' if p.qualifs > 1 }}</span>{% endif %}{% endif %}</p>
+
+    <div class="pp-appel">
+      <div>
+        <h2>Vous recrutez ? <em>Écrivez à <span data-pp="prenom">{{ p.prenom if p else "" }}</span></em></h2>
+        <p>Présentation, expériences, CV et contact : la fiche complète est réservée aux structures vérifiées. Créer la page de votre structure est gratuit.</p>
+      </div>
+      <p class="pp-boutons">
+        <a class="bouton-r" data-pp-lien="fiche" href="{{ lien('/compte/') }}?role=structure{% if p %}&amp;profil={{ p.id }}{% endif %}">Voir la fiche complète <span aria-hidden="true">→</span></a>
+        <a class="bouton-texte" href="{{ lien('/compte/') }}?inscription=1&amp;role=structure&amp;utm_source=profil">Créer la page de ma structure</a>
+      </p>
+    </div>
+  </article>
+
+  <div class="pp-absent fs-carte" id="pp-absent"{% if p %} hidden{% endif %}>
+    <h1>Ce profil n'est pas (ou plus) en ligne</h1>
+    <p>Son auteur l'a peut-être caché, ou il attend encore notre vérification. Les animateurs disponibles près de chez vous sont dans l'annuaire.</p>
+    <p class="pp-boutons"><a class="bouton-r" href="{{ lien('/trouver-un-poste/') }}">Voir les animateurs</a></p>
+  </div>
+
+  <aside class="pp-cote">
+    <div class="fs-carte">
+      <h2>Vous aussi, vous cherchez un poste ?</h2>
+      <p>Colo, accueil de loisirs, stage pratique BAFA : créez votre profil gratuit, les structures de votre secteur vous écrivent.</p>
+      <a class="bouton-texte" href="{{ lien('/compte/') }}?inscription=1&amp;role=candidat&amp;utm_source=profil">Créer mon profil <span aria-hidden="true">→</span></a>
+    </div>
+    <button type="button" class="pp-partager" id="pp-partager" hidden>Partager ce profil</button>
+  </aside>
+</div>
+{% if not p %}<script type="application/json" id="pp-libelles">{{ page.libelles | tojson }}</script>{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{{ statique('js/profil-public.js') }}" defer></script>{% endblock %}

@@ -220,6 +220,20 @@ OUTILS = [("/outils/taux-d-encadrement/", "Taux d'encadrement", "Combien d'anima
           ("/outils/carnet-de-stage-bafa/", "Carnet de stage BAFA", "Vos 14 jours au jour le jour, vos objectifs et votre bilan de stage prêt à imprimer.")]
 
 
+def dispo_texte(p):
+    """Les disponibilités d'un profil, en mots : « Disponible du 6 juillet au 28 août 2027 »."""
+    a, b = p.get("dispo_debut"), p.get("dispo_fin")
+    if not a:
+        return ""
+    a = en_date(a)
+    if b and en_date(b) < dt.date.today():
+        return ""
+    if b:
+        b = en_date(b)
+        return f"Disponible du {date_fr(a, annee=a.year != b.year)} au {date_fr(b)}"
+    return "Disponible dès maintenant" if a <= dt.date.today() else f"Disponible dès le {date_fr(a)}"
+
+
 def date_fr(d, annee=True):
     d = en_date(d)
     jour = "1er" if d.day == 1 else str(d.day)
@@ -384,7 +398,7 @@ class Site:
                                 mois_court=lambda d: MOIS_COURTS[en_date(d).month - 1],
                                 markdown=convertir_markdown, paragraphes=paragraphes, sommaire=sommaire, temps_lecture=temps_lecture, habiller=habiller,
                                 milliers=lambda n: f"{int(n or 0):,}".replace(",", "\u202f"))
-        self.env.globals.update(AIDES={k: v for k, v in (self.donnees.get('aides') or {}).items() if k != 'regles'}, AIDES_REGLES=(self.donnees.get('aides') or {}).get('regles') or {}, SEJ_TYPES=SEJ_TYPES, SEJ_ENVIES=SEJ_ENVIES, SEJ_HEBERG=SEJ_HEBERG, SEJ_UNITES=SEJ_UNITES, SEJ_TRANSPORT=SEJ_TRANSPORT, EXEMPLES=self.donnees.get("exemples") or {}, CENTRES_DEP=self.centres_dep, DIPLOMES_PROFIL_NOMS=DIPLOMES_PROFIL, dates_fr=dates_fr, FORMULES=FORMULES, OUTILS=OUTILS, TYPES_STRUCTURE=TYPES_STRUCTURE, FAMILLES_STRUCTURE=FAMILLES_STRUCTURE, FAMILLE_DE=FAMILLE_DE,
+        self.env.globals.update(AIDES={k: v for k, v in (self.donnees.get('aides') or {}).items() if k != 'regles'}, AIDES_REGLES=(self.donnees.get('aides') or {}).get('regles') or {}, SEJ_TYPES=SEJ_TYPES, SEJ_ENVIES=SEJ_ENVIES, SEJ_HEBERG=SEJ_HEBERG, SEJ_UNITES=SEJ_UNITES, SEJ_TRANSPORT=SEJ_TRANSPORT, EXEMPLES=self.donnees.get("exemples") or {}, CENTRES_DEP=self.centres_dep, DIPLOMES_PROFIL_NOMS=DIPLOMES_PROFIL, dates_fr=dates_fr, FORMULES=FORMULES, OUTILS=OUTILS, dispo_texte=dispo_texte, TYPES_STRUCTURE=TYPES_STRUCTURE, FAMILLES_STRUCTURE=FAMILLES_STRUCTURE, FAMILLE_DE=FAMILLE_DE,
                                 PUBLICS=PUBLICS, ACCUEILS_ST=list(ACCUEILS.items()), STATUTS=STATUTS, familles_structure=familles_structure, nature_structure=nature_structure, ages_structure=ages_structure, DIPLOMES_PROFIL=DIPLOMES_PROFIL, RECHERCHE=RECHERCHE, EXPERIENCES=EXPERIENCES, CONTRATS=CONTRATS,
                                 mois_nom=lambda m: f"{MOIS[int(m[5:7]) - 1]} {m[:4]}", carte_deps=carte_deps)
         self.pages = []
@@ -1380,6 +1394,7 @@ class Site:
                      cibles=cibles, affiches=affiches, fil=[("Le kit des relais", "/relayer/")])
         self.ajouter("/relayer/affiche/", "relayer-affiche.html", titre="Affiche à imprimer", indexer=False,
                      description="Une affiche A4 du kit des relais, avec un QR code.", affiches=affiches)
+        self.ajouter_profils_partages()
         self.ajouter("/lettre/", "lettre.html", titre="La lettre de Fil Roug'Anim",
                      description="La lettre de Fil Roug'Anim, gratuite et sans publicité : pour les animateurs et directeurs (missions, salaire, BAFA) et pour les structures (recrutement, séjours). Inscription en deux clics, désinscription en un.",
                      fil=[("La lettre", "/lettre/")])
@@ -2202,6 +2217,69 @@ class Site:
                          description="Conseils, chiffres et bilans du mois sur le BAFA, le BAFD, les colos et les métiers de l'animation, tirés des sessions comparées sur Fil Roug'Anim.",
                          h1="Le blog", intro="Des conseils concrets et des chiffres tirés des sessions relevées chaque nuit, pour bien choisir sa formation et réussir ses premières colos.",
                          articles=articles, fil=[BL])
+
+    def ajouter_profils_partages(self):
+        """La page à partager de chaque profil public (/profil/<prénom>-<8 premiers caractères de l'id>/), non indexée :
+        le même résumé que la liste publique des animateurs, et une image d'aperçu pour WhatsApp, LinkedIn, etc.
+        /profil/ seule lit un profil arrivé depuis la dernière fabrication (?c=<clé>, la page 404 y renvoie)."""
+        self.apercus_profils = []
+        for p in self.lire_supabase("rpc/profils_a_partager", "profils à partager") or []:
+            cle = str(p["id"])[:8]
+            url = f"/profil/{slug(p.get('prenom') or '') or 'animateur'}-{cle}/"
+            p = dict(p, cle=cle, url=url, nom_dep=(self.departements.get(p.get("departement")) or {}).get("nom", p.get("departement") or ""),
+                     diplomes_l=[DIPLOMES_PROFIL.get(d, d) for d in (p.get("diplomes") or []) if d != "autre"],
+                     recherche_l=[RECHERCHE.get(r, r) for r in (p.get("recherche") or [])])
+            titre = f"{p.get('prenom') or 'Un animateur'} · {p.get('poste_recherche') or 'Animation'}"
+            desc = " · ".join(x for x in [", ".join(p["diplomes_l"][:3]), p["nom_dep"], dispo_texte(p)] if x)
+            self.ajouter(url, "profil-public.html", titre=titre, indexer=False, description=desc or "Un profil d'animateur sur Fil Roug'Anim.",
+                         profil=p, image_apercu=url + "apercu.png", fil=[("Animateurs", "/trouver-un-poste/"), (p.get("prenom") or "Profil", url)])
+            self.apercus_profils.append(p)
+        self.ajouter("/profil/", "profil-public.html", titre="Un profil d'animateur", indexer=False,
+                     description="Le profil d'un animateur ou d'une animatrice sur Fil Roug'Anim.", profil=None,
+                     libelles={"deps": {k: v["nom"] for k, v in self.departements.items()}, "diplomes": DIPLOMES_PROFIL, "recherche": RECHERCHE},
+                     fil=[("Animateurs", "/trouver-un-poste/"), ("Profil", "/profil/")])
+
+    def ecrire_apercus_profils(self):
+        """L'image d'aperçu (1200 × 630) de chaque page de profil : prénom, poste, diplômes, département, disponibilités."""
+        try:
+            from PIL import Image, ImageDraw, ImageFont
+        except ImportError:
+            print("Attention : Pillow absent, pas d'image d'aperçu pour les profils", file=sys.stderr)
+            return
+        pol = RACINE / "statique" / "polices"
+        f = lambda n, t: ImageFont.truetype(str(pol / n), t)
+        noir, rouge, gris = (31, 26, 23), (215, 38, 61), (91, 82, 75)
+        for p in getattr(self, "apercus_profils", []):
+            im = Image.new("RGB", (1200, 630), (255, 250, 245))
+            d = ImageDraw.Draw(im)
+            d.ellipse((760, -260, 1460, 440), fill=(253, 227, 220))
+            d.ellipse((-200, 430, 300, 930), fill=(253, 240, 201))
+            marque = Image.open(RACINE / "statique" / "marque-claire.png").convert("RGBA")
+            marque.thumbnail((70, 60))
+            im.paste(marque, (72, 60), marque)
+            d.text((156, 66), "Fil Roug’", font=f("satoshi-900.woff2", 40), fill=noir)
+            d.text((156 + d.textlength("Fil Roug’", font=f("satoshi-900.woff2", 40)), 66), "Anim", font=f("satoshi-900.woff2", 40), fill=rouge)
+            d.text((72, 168), "Profil d'animateur", font=f("caveat-latin-600-normal.woff2", 52), fill=rouge)
+            nom = (p.get("prenom") or "Animateur")[:24]
+            t = 104
+            while d.textlength(nom, font=f("satoshi-900.woff2", t)) > 1000 and t > 60:
+                t -= 4
+            d.text((72, 228), nom, font=f("satoshi-900.woff2", t), fill=noir)
+            poste = (p.get("poste_recherche") or "Animation")[:60]
+            d.text((72, 228 + t + 14), poste, font=f("satoshi-700.woff2", 44), fill=rouge)
+            x, y = 72, 228 + t + 92
+            for txt in (p["diplomes_l"][:4] or ["Animation"]):
+                w = d.textlength(txt, font=f("satoshi-700.woff2", 30))
+                if x + w + 40 > 1130:
+                    break
+                d.rounded_rectangle((x, y, x + w + 40, y + 54), radius=27, fill=noir)
+                d.text((x + 20, y + 9), txt, font=f("satoshi-700.woff2", 30), fill=(255, 255, 255))
+                x += w + 56
+            bas = " · ".join(v for v in [f"{p['nom_dep']} ({p['departement']})" if p.get("departement") else "", dispo_texte(p)] if v)
+            d.text((72, 548), bas, font=f("satoshi-500.woff2", 32), fill=gris)
+            cible = SORTIE / p["url"].strip("/") / "apercu.png"
+            cible.parent.mkdir(parents=True, exist_ok=True)
+            im.save(cible, optimize=True)
 
     def ecrire_bilan(self):
         """Le bilan du mois (donnees/bilans/AAAA-MM.yml) : une photo des sessions, écrite une fois par mois par le relevé
@@ -3151,6 +3229,7 @@ class Site:
             if page.get("gabarit") != "redirection.html" and not self.apercu:
                 rendu = re.sub(r'href="(/[^"#?]*)', suivre, rendu)
             cible.write_text(rendu, encoding="utf-8")
+        self.ecrire_apercus_profils()
         self.ecrire_donnees_recherche()
         self.ecrire_pied_liens()
         self.ecrire_lieux_google()

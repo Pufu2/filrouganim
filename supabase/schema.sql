@@ -1288,3 +1288,5 @@ grant insert (journee_jour, journee, accueil_prenom, accueil_role, accueil_phras
 -- confirmer_veille(), desinscrire_veille(), purger_veille() (pg_cron « purger-veille ») ; compteurs_secteur(dep). Voir docs/RESEAU.md.
 -- v62 (supabase/migrations/v62_admin_reseau.sql) : admin_reseau(), les données du thème Réseau des statistiques d'admin
 -- (veille, aperçus, provenance des inscrits à la lettre), réservées à l'administration.
+-- v63 (supabase/migrations/v63_profil_public.sql) : profil_public(cle) et profils_a_partager(), le résumé public des profils
+-- pour leur page à partager (/profil/<prénom>-<clé>/), aux mêmes conditions que profils_resume().

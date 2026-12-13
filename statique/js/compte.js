@@ -2819,6 +2819,104 @@
     });
     c.appendChild(ul); colonne.appendChild(c);
   }
+  /* -- « Partager mon profil » : le lien de la page publique (/profil/<prénom>-<clé>/, le résumé seulement), des messages
+        prêts selon le destinataire, WhatsApp, LinkedIn, e-mail, le partage du téléphone et un QR code. Chaque canal a son
+        utm_source=partage&utm_campaign=<canal> : on sait ce qui fait venir les structures. -- */
+  function lienProfil(canal) {
+    var s = (profil.prenom || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "animateur";
+    return location.origin + "/profil/" + s + "-" + String(profil.id).slice(0, 8) + "/" + (canal ? "?utm_source=partage&utm_campaign=" + canal : "");
+  }
+  function messagesPartage(lien) {
+    var dip = (profil.diplomes || []).filter(function (x) { return x !== "autre"; }).map(function (x) { var t = libelle("diplomes", x); return /^.[a-zà-ÿ]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t; });
+    var qui = (profil.poste_recherche || "animateur").replace(/^./, function (c) { return c.toLowerCase(); });
+    var dispo = profil.dispo_debut ? (profil.dispo_fin ? " du " + dateFr(profil.dispo_debut) + " au " + dateFr(profil.dispo_fin) : " à partir du " + dateFr(profil.dispo_debut)) : "";
+    var dep = nomDep(profil.departement);
+    return {
+      structure: { t: "À une structure", sujet: "Candidature : " + (profil.poste_recherche || "animation") + (dispo ? "," + dispo : ""),
+        m: "Bonjour,\n\nJe m'appelle " + (profil.prenom || "") + (dip.length ? ", je suis " + dip.join(", ") : "") + " et je cherche : " + qui + (dispo ? ", disponible" + dispo : "") + " (" + dep + ").\n\nVoici mon profil, avec mes diplômes et mes disponibilités : " + lien + "\n\nJe serais ravi(e) d'échanger avec vous.\nBien cordialement,\n" + (profil.prenom || "") },
+      reseau: { t: "À mes contacts", m: "Je cherche : " + qui + (dispo ? "," + dispo : "") + " (" + dep + "). Si vous connaissez une colo, un centre de loisirs ou une asso qui recrute, voici mon profil 👉 " + lien },
+      cv: { t: "Sur mon CV", m: "Mon profil d'animateur : " + lien.replace(/^https?:\/\//, "").replace(/\?.*$/, "") }
+    };
+  }
+  function carteDePartage() {
+    var c = carteApp("Partager mon profil"); c.classList.add("tb-partage");
+    var pret = profil.publie && profil.resume_public && profil.verifie !== false;
+    if (!pret) {
+      var p = el("p", "tb-partage-etat");
+      p.textContent = !profil.publie ? "Votre profil est caché : rendez-le visible dans « Mon profil » pour avoir votre lien à partager."
+        : !profil.resume_public ? "Votre lien montre seulement un résumé (prénom, poste, diplômes, département, dates) : jamais votre ville, votre âge ni votre contact."
+        : "Votre lien sera actif dès que nous aurons vérifié votre profil (en général sous 2 jours ouvrés).";
+      c.appendChild(p);
+      if (profil.publie && !profil.resume_public) {
+        var b = el("button", "bouton-r tb-partage-activer", "Activer mon lien public"); b.type = "button";
+        b.addEventListener("click", async function () {
+          b.disabled = true;
+          var r = await sb.from("profils").update({ resume_public: true }).eq("id", idEspace()).select(CHAMPS_VUS + ",publie,resume_public,seize_ans,alertes").single();
+          if (r.error) { message(erreurLisible(r.error), true); b.disabled = false; return; }
+          profil = r.data; c.replaceWith(carteDePartage());
+        });
+        c.appendChild(b);
+      }
+      return c;
+    }
+    var lien = lienProfil();
+    var boite = el("div", "tb-partage-lien"), a = el("a", null, lien.replace(/^https?:\/\//, "")); a.href = lien; a.target = "_blank"; a.rel = "noopener";
+    var cp = el("button", "tb-partage-copier", "Copier"); cp.type = "button";
+    cp.addEventListener("click", function () { copierTexte(lienProfil("lien"), cp); });
+    boite.appendChild(a); boite.appendChild(cp); c.appendChild(boite);
+    c.appendChild(el("p", "tb-partage-note", "Une page à votre nom avec votre résumé (jamais votre ville, votre âge ni votre contact), et un bel aperçu dans WhatsApp ou LinkedIn. Les structures vérifiées y lisent votre fiche complète."));
+    // les messages prêts, selon à qui on écrit
+    var choix = el("div", "tb-partage-choix"), zone = el("textarea", "tb-partage-texte"); zone.rows = 6; zone.setAttribute("aria-label", "Le message à envoyer");
+    var actions = el("div", "tb-partage-actions"), mode = "structure";
+    function maj() {
+      var M = messagesPartage(lienProfil(mode === "cv" ? null : "message"))[mode];
+      zone.value = M.m; zone.rows = mode === "cv" ? 2 : 6;
+      actions.textContent = "";
+      var cop = el("button", "bouton-r", "Copier le message"); cop.type = "button"; cop.addEventListener("click", function () { copierTexte(zone.value, cop); }); actions.appendChild(cop);
+      if (mode === "structure") {
+        var m = el("a", "tb-partage-canal", "Envoyer par e-mail"); m.href = "mailto:?subject=" + encodeURIComponent(M.sujet) + "&body=" + encodeURIComponent(zone.value.replace(/utm_campaign=message/, "utm_campaign=email")); actions.appendChild(m);
+      }
+      if (mode === "reseau") {
+        var w = el("a", "tb-partage-canal", "WhatsApp"); w.href = "https://wa.me/?text=" + encodeURIComponent(zone.value.replace(/utm_campaign=message/, "utm_campaign=whatsapp")); w.target = "_blank"; w.rel = "noopener"; actions.appendChild(w);
+        var li = el("a", "tb-partage-canal", "LinkedIn"); li.href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(lienProfil("linkedin")); li.target = "_blank"; li.rel = "noopener"; actions.appendChild(li);
+        var f = el("a", "tb-partage-canal", "Facebook"); f.href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(lienProfil("facebook")); f.target = "_blank"; f.rel = "noopener"; actions.appendChild(f);
+      }
+      if (navigator.share && mode !== "cv") {
+        var sh = el("button", "tb-partage-canal", "Autres applis…"); sh.type = "button";
+        sh.addEventListener("click", function () { navigator.share({ title: (profil.prenom || "") + " · " + (profil.poste_recherche || "Animation"), text: zone.value, url: lienProfil("appli") }).catch(function () {}); });
+        actions.appendChild(sh);
+      }
+    }
+    var M0 = messagesPartage(lien);
+    Object.keys(M0).forEach(function (k) {
+      var b = el("button", null, M0[k].t); b.type = "button"; b.setAttribute("aria-pressed", k === mode ? "true" : "false");
+      b.addEventListener("click", function () { mode = k; choix.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); maj(); });
+      choix.appendChild(b);
+    });
+    c.appendChild(choix); c.appendChild(zone); c.appendChild(actions); maj();
+    // le QR code : à montrer sur un forum de l'emploi, à mettre sur son CV
+    var qrB = el("button", "tb-partage-qr-b", "Mon QR code"); qrB.type = "button";
+    var qr = el("div", "tb-partage-qr"); qr.hidden = true;
+    qrB.addEventListener("click", function () {
+      if (!qr.hidden) { qr.hidden = true; return; }
+      function dessiner() {
+        var q = qrcode(0, "M"); q.addData(lienProfil("qr")); q.make();
+        qr.innerHTML = q.createSvgTag({ cellSize: 5, margin: 2, scalable: true });
+        var dl = el("a", "tb-partage-canal", "Télécharger l'image"); dl.download = "mon-qr-code-fil-rouganim.svg";
+        dl.href = URL.createObjectURL(new Blob([q.createSvgTag({ cellSize: 10, margin: 4 })], { type: "image/svg+xml" }));
+        qr.appendChild(el("p", null, "À mettre sur votre CV, ou à montrer sur un forum de l'emploi.")); qr.appendChild(dl); qr.hidden = false;
+      }
+      if (window.qrcode) return dessiner();
+      var sc = document.createElement("script"); sc.src = L.qrcode; sc.onload = dessiner; document.head.appendChild(sc);
+    });
+    c.appendChild(qrB); c.appendChild(qr);
+    return c;
+  }
+  function copierTexte(t, b) {
+    var fini = function () { var a = b.textContent; b.textContent = "Copié ✓"; setTimeout(function () { b.textContent = a; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(fini, fini);
+    else { var x = document.createElement("textarea"); x.value = t; document.body.appendChild(x); x.select(); try { document.execCommand("copy"); } catch (e) {} x.remove(); fini(); }
+  }
   function tableauAnimateur(offres) {
     var t = $("tuiles-candidat"); t.textContent = ""; t.classList.remove("tuiles"); t.classList.add("tb-app");  // sans écraser « hors-onglet », qui cache le tableau sur les autres pages
     var g = el("div", "tb-col"), d = el("div", "tb-col tb-cote"); t.appendChild(g); t.appendChild(d);
@@ -2850,6 +2948,7 @@
     points.filter(function (x) { return !x[0]; }).forEach(function (x) { var li = el("li", "tb-a-faire"); li.appendChild(el("span", null, x[1])); var b = el("a", null, "Ajouter"); b.href = "#bloc-profil"; li.appendChild(b); ul3.appendChild(li); });
     if (ok === points.length) ul3.appendChild(el("li", "tb-fait", "Profil complet : bravo !"));
     c3.appendChild(ul3); d.appendChild(c3);
+    d.appendChild(carteDePartage());
     var c4 = carteApp("Pour bien démarrer"), ul4 = el("ul", "tb-liens");
     [["/trouver-un-poste/trouver-son-stage-pratique/", "Trouver son stage pratique", "Où chercher, quand, comment écrire"],
      ["/trouver-un-poste/preparer-son-entretien/", "Préparer son entretien", "Les questions qu'on vous posera"],
