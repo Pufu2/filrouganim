@@ -120,3 +120,9 @@ plutôt que le volume, et changer le sujet.
   demandes. Le recrutement et la veille viennent ensuite.
 - **Chiffres à faire bouger** : le taux de réponses utiles (1,2 % aujourd'hui), puis les séjours ou accueils publiés
   et les pages créées. Bilan le 4 janvier 2027.
+- **Mise en œuvre (session prospection, 14/12, après validation du texte et du lot par Pufu2)** : fin des envois
+  automatiques aux adresses générales des mairies ; adresses enfance-jeunesse ou périscolaire, directions d'accueil,
+  associations gestionnaires et « associations des ACM » signalées ; Ville de Paris exclue. Nouveau premier message
+  sur la publication gratuite des accueils (périscolaire, mercredis, vacances) et des séjours, avec `/recruter/sejours/`
+  et `/enfants/`, les animateurs en une ligne. Lots : 93, 75 hors Ville, 78, puis le reste de l'Île-de-France,
+  environ 25 par jour, plus les fédérations.
