@@ -1,0 +1,40 @@
+name: Annonce aux animateurs
+
+# à la main seulement, une fois : Actions > Annonce aux animateurs > Run workflow
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "essai = compter sans envoyer ; relecture = un seul envoi à l'adresse ci-dessous ; envoi = à tous les animateurs"
+        required: true
+        default: essai
+        type: choice
+        options: [essai, relecture, envoi]
+      adresse:
+        description: "Pour la relecture : l'adresse qui reçoit l'exemplaire"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Envoyer
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          MODE: ${{ inputs.mode }}
+          ADRESSE: ${{ inputs.adresse }}
+        run: |
+          case "$MODE" in
+            essai) python3 outils/annonce_profils.py --essai ;;
+            relecture) python3 outils/annonce_profils.py --a "$ADRESSE" ;;
+            envoi) python3 outils/annonce_profils.py ;;
+          esac

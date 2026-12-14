@@ -4,7 +4,14 @@ on:
   # chaque lundi à 8 h 07 (heure de Paris en hiver) : les nouvelles offres de la semaine aux candidats inscrits
   schedule:
     - cron: "7 7 * * 1"
+    # chaque matin à 7 h 43 (heure de Paris en hiver) : l'alerte « dès qu'ils arrivent » des structures abonnées
+    - cron: "43 6 * * *"
   workflow_dispatch:
+    inputs:
+      quotidien:
+        description: "Seulement l'alerte du matin des structures abonnées"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -23,4 +30,6 @@ jobs:
         env:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
-        run: python3 outils/alertes.py
+          QUOTIDIEN: ${{ github.event.schedule == '43 6 * * *' || inputs.quotidien }}
+        run: |
+          if [ "$QUOTIDIEN" = "true" ]; then python3 outils/alertes.py --quotidien; else python3 outils/alertes.py; fi

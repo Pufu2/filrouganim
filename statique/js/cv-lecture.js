@@ -6,7 +6,7 @@
 (function (racine) {
   "use strict";
 
-  function sansAccents(t) { return t.normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function sansAccents(t) { return t.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
   function capitale(m) { return m.charAt(0).toUpperCase() + m.slice(1).toLowerCase(); }
 
   // les activités et talents qu'on sait reconnaître (le mot cherché, sans accents -> ce qu'on écrit sur le profil)
@@ -25,9 +25,9 @@
   var EXPERIENCES = [
     ["petite-enfance", /maternelle|creche|petite enfance|tout.petits|3.6 ans|\b[2-5]\s?(-|a)\s?[5-6] ans|micro.creche|halte.garderie/],
     ["enfants", /accueil de loisirs|centre de loisirs|centre aere|\balsh\b|\bclsh\b|primaire|elementaire|6.1[12] ans|\b[6-8]\s?(-|a)\s?1[0-2] ans/],
-    ["ados", /\bados?\b|adolescent|college|lycee|preado|1[1-4]\s?(-|a)\s?1[5-8] ans|espace jeunes|accueil (de )?jeunes|point jeunes/],
+    ["ados", /\bados?\b|adolescent|preado|1[1-4]\s?(-|a)\s?1[5-8] ans|espace jeunes|accueil (de )?jeunes|point jeunes/],
     ["handicap", /handicap|\bime\b|\bitep\b|\bulis\b|autis|\btsa\b|\bvao\b|sejours? adaptes?|\baesh\b|\bavs\b/],
-    ["sejours", /colonie|\bcolos?\b|sejours? de vacances|sejours?\b.{0,30}(enfants|jeunes|ados)|centre de vacances|\bcamp\b|mini.camps?/],
+    ["sejours", /colonie|\bcolos?\b|sejours? de vacances|sejours?\b.{0,30}(enfants|jeunes|ados)|sejours? adaptes|centre de vacances|\bcamp\b|mini.camps?/],
     ["itinerance", /itineran|camping|bivouac|sous tente/],
     ["etranger", /sejours? (a|à) l.etranger|sejour linguistique|au pair/],
     ["periscolaire", /periscolaire|garderie|cantine|pause meridienne|\btap\b|\bnap\b|temps du midi|accueil du soir|aide aux devoirs/],
@@ -42,25 +42,39 @@
     var texte = String(brut || "").replace(/ /g, " ").replace(/[ \t]+/g, " ");
     var t = sansAccents(texte).toLowerCase();
     var lignes = texte.split(/\n/).map(function (l) { return l.trim(); }).filter(Boolean);
-    var champs = {}, trouves = [];
+    var champs = {}, trouves = [], m0;
     function autour(re, n) { var m = re.exec(t); return m ? t.slice(Math.max(0, m.index - (n || 70)), m.index + m[0].length + (n || 70)) : ""; }
 
-    // le prénom : dans les premières lignes, « Prénom NOM » ou « NOM Prénom »
+    // le prénom : « Prénom : Inès », ou dans les premières lignes « Prénom NOM », « NOM Prénom », « PRÉNOM NOM », ou sur deux lignes (CV en colonnes)
+    var PAS_PRENOM = /^(animat|direct|curriculum|vitae|profil|contact|experience|formation|competence|diplome|stagiaire|educat|moniteur|surveillant|coordinat|responsable|etudiant)/i;
+    var CAP = /^[A-ZÀ-Ý][a-zà-ÿ']+(-[A-ZÀ-Ý]?[a-zà-ÿ']+)*$/, MAJ = /^[A-ZÀ-Ý][A-ZÀ-Ý'-]+$/;
+    var courriel = (/([a-z0-9._%+-]+)@[a-z0-9.-]+\.[a-z]{2,}/i.exec(texte) || [, ""])[1].toLowerCase();
+    function bon(m) { return m && !PAS_PRENOM.test(sansAccents(m)); }
+    if ((m0 = /(?:^|\n)\s*pr[ée]nom\s*:\s*([A-ZÀ-Ý][A-Za-zÀ-ÿ'-]+)/i.exec(texte)) && bon(m0[1])) champs.prenom = capitale(m0[1]).replace(/-([a-zà-ÿ])/g, function (x, c) { return "-" + c.toUpperCase(); });
     for (var i = 0; i < Math.min(lignes.length, 6) && !champs.prenom; i++) {
       var mots = lignes[i].split(/\s+/);
-      if (mots.length < 2 || mots.length > 4 || /\d|@|:|curriculum|\bcv\b/i.test(lignes[i])) continue;
-      var maj = mots.filter(function (m) { return m.length > 1 && m === m.toUpperCase() && /[A-ZÀ-Ý]/.test(m); });
-      var cap = mots.filter(function (m) { return /^[A-ZÀ-Ý][a-zà-ÿ'-]+$/.test(m); });
-      if (maj.length && cap.length) champs.prenom = cap[0];
-      else if (cap.length === mots.length && mots.length <= 3 && i < 3) champs.prenom = cap[0];
+      if (/\d|@|:|curriculum|\bcv\b/i.test(lignes[i])) continue;
+      if (mots.length === 1 && CAP.test(mots[0]) && bon(mots[0]) && lignes[i + 1] && MAJ.test(lignes[i + 1]) && lignes[i + 1].split(/\s+/).length <= 2) { champs.prenom = mots[0]; break; }
+      if (mots.length < 2 || mots.length > 5) continue;
+      var maj = mots.filter(function (m) { return m.length > 1 && MAJ.test(m); });
+      var cap = mots.filter(function (m) { return CAP.test(m); });
+      if (maj.length && cap.length && bon(cap[0])) champs.prenom = cap[0];
+      else if (cap.length === mots.length && mots.length <= 3 && i < 3 && bon(cap[0])) champs.prenom = cap[0];
+      else if (maj.length === mots.length && mots.length <= 3 && i < 3 && bon(mots[0])) {
+        // tout en capitales : le mot qui ouvre l'adresse e-mail, sinon le premier
+        var choix = mots.filter(function (m) { var s0 = sansAccents(m).toLowerCase(); return s0.length > 1 && courriel.indexOf(s0) === 0; })[0] || mots[0];
+        champs.prenom = capitale(choix).replace(/-([a-zà-ÿ])/g, function (x, c) { return "-" + c.toUpperCase(); });
+      }
     }
     if (champs.prenom) trouves.push("Prénom");
 
     // l'âge ou la date de naissance -> l'année de naissance
     var an = new Date().getFullYear(), m;
-    if ((m = /\bnee? le \d{1,2}[\/. -]\d{1,2}[\/. -]((?:19|20)\d\d)/.exec(t)) || (m = /naissance\s*:?\s*\d{1,2}[\/. -]\d{1,2}[\/. -]((?:19|20)\d\d)/.exec(t))) {
+    var MOIS = "(?:janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre|janv|fevr?|avr|juil|sept|oct|nov|dec)\\.?";
+    if ((m = /\bnee? le \d{1,2}[\/. -]\d{1,2}[\/. -]((?:19|20)\d\d)/.exec(t)) || (m = /naissance\s*:?\s*\d{1,2}[\/. -]\d{1,2}[\/. -]((?:19|20)\d\d)/.exec(t))
+        || (m = new RegExp("(?:\\bnee? le|naissance\\s*:?)\\s*(?:1er|\\d{1,2})\\s+" + MOIS + "\\s+((?:19|20)\\d\\d)").exec(t)) || (m = /\bnee? en ((?:19|20)\d\d)\b/.exec(t))) {
       champs.annee_naissance = +m[1];
-    } else if ((m = /(?:^|\n)\s*(1[6-9]|[2-6]\d) ans\b(?=\s*(?:\n|$|[·•,|–-]))/.exec(t)) || (m = /\b(?:age|j.ai)\s*:?\s*(1[6-9]|[2-6]\d) ans\b/.exec(t))) {
+    } else if ((m = /(?:^|\n)\s*(1[6-9]|[2-6]\d) ans\b(?=\s*(?:\n|$|[·•,|–-]))/.exec(t)) || (m = /\b(?:age|j.ai)\s*:?\s*(1[6-9]|[2-6]\d) ans\b/.exec(t)) || (m = /\s[–·|,-]\s+(1[6-9]|[2-6]\d) ans\b(?=\s*(?:\n|$|[·•,|–-]))/.exec(t))) {
       champs.annee_naissance = an - +m[1];
     }
     if (champs.annee_naissance && (champs.annee_naissance < an - 75 || champs.annee_naissance > an - 15)) delete champs.annee_naissance;
@@ -72,7 +86,9 @@
     // les diplômes de l'animation : en cours (stagiaire) ou obtenus
     var dip = [];
     function encours(re) { return /en cours|stagiaire|formation generale|stage pratique|a venir|approfondissement prevu|en formation|prevu|inscrit/.test(autour(re, 60)); }
-    if (/\bbafa\b/.test(t)) dip.push(encours(/\bbafa\b/) && !/(bafa|diplome).{0,40}(obtenu|valide)|titulaire du bafa|bafa complet/.test(t) ? "stagiaire-bafa" : "bafa");
+    t = t.replace(/brevet d.aptitude aux fonctions d.animat(eur|rice)/g, "bafa").replace(/brevet d.aptitude aux fonctions de direct(eur|rice)/g, "bafd");
+    var stagiaire = /stage pratique (a effectuer|a faire|a venir|a realiser|en cours|recherche)|(en cours de|stagiaire) bafa|bafa (en cours|stagiaire)|bafa.{0,20}formation generale|formation generale.{0,20}bafa|je recherche mon stage pratique/.test(t);
+    if (/\bbafa\b/.test(t)) dip.push((stagiaire || encours(/\bbafa\b/)) && !/titulaire du bafa|bafa complet|bafa.{0,12}(obtenu|valide\b)|diplome du bafa|bafa \(?(obtenu|valide)/.test(t) ? "stagiaire-bafa" : "bafa");
     if (/\bbafd\b/.test(t)) dip.push(encours(/\bbafd\b/) && !/titulaire du bafd|bafd.{0,30}(obtenu|valide)/.test(t) ? "stagiaire-bafd" : "bafd");
     [["psc1", /\bpsc\s?1\b|prevention et secours civiques/], ["surveillant-baignade", /surveillant de baignade|\bbsb\b|\bsb\b.{0,20}baignade/],
      ["cqp-ap", /cqp\s?(ap|animateur periscolaire)/], ["cpjeps", /\bcpjeps\b/], ["bpjeps", /\bbpjeps\b/], ["dejeps", /\bdejeps\b/], ["desjeps", /\bdesjeps\b/]]

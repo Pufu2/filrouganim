@@ -52,7 +52,7 @@ Il n'y a **pas d'examen final** ni de note. Les formateurs observent tout au lon
 - votre **réflexion** : savoir dire ce qui a marché ou non, et pourquoi ;
 - votre **attitude** : écoute, respect, sens des responsabilités.
 
-Des entretiens individuels ont lieu pendant la session. Ils servent à vous dire où vous en êtes, sans attendre le dernier jour. À la fin, l'équipe donne un **avis** sur la formation générale. S'il est favorable, vous devenez **animateur stagiaire** et vous pouvez faire votre stage pratique.
+Des entretiens individuels ont lieu pendant la session. Ils servent à vous dire où vous en êtes, sans attendre le dernier jour. À la fin, l'équipe donne un **avis** sur la formation générale. S'il est favorable, vous devenez **animateur stagiaire** et vous pouvez faire votre stage pratique (et le suivre jour après jour avec [le carnet de stage BAFA](/outils/carnet-de-stage-bafa/)).
 
 ## La présence est obligatoire
 
