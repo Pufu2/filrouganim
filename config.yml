@@ -153,6 +153,18 @@ affilies:
       - "Un club sportif ou culturel qui veut ouvrir un accueil de mineurs à côté"
     suite: ["Déclarer son accueil de mineurs", "/recruter/declarer-son-accueil/"]
     url: "https://creation.legalplace.fr/product/creation-association?utm_source=affilae&utm_medium=partner&utm_campaign=Fil%20Roug%27Anim&ae=1937"
+    # bannières officielles LegalPlace (espace affiliés, reçues le 14/12/2026), à ne pas modifier, toujours avec le lien affilié
+    bannieres:
+      - titre: "Vous vous lancez seul, comme animateur ou intervenant ?"
+        texte: "Ateliers, animations d'anniversaire, sport, musique : pour facturer en votre nom, beaucoup commencent en micro-entreprise."
+        image: illus/partenaires/legalplace-micro-entreprise.png
+        alt: "LegalPlace : créez votre micro-entreprise 100 % en ligne"
+        url: "https://www.legalplace.fr/creation/product/creation-micro-entreprise/?utm_source=affilae&utm_medium=partner&utm_campaign=Fil%20Roug%27Anim&ae=1937"
+      - titre: "Vous montez une société plutôt qu'une association ?"
+        texte: "Pour un organisme de séjours en société, LegalPlace propose aussi la création d'entreprise, la domiciliation et la comptabilité."
+        image: illus/partenaires/legalplace-offre-globale.png
+        alt: "LegalPlace : créez et gérez votre entreprise au même endroit"
+        url: "https://www.legalplace.fr/?utm_source=affilae&utm_medium=partner&utm_campaign=Fil%20Roug%27Anim&ae=1937"
   tiime:
     nom: Tiime
     initiale: T
