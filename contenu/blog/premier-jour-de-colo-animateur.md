@@ -65,7 +65,7 @@ Le premier soir est le plus délicat :
 
 La réunion du soir sert à partager ce que chacun a vu : un enfant triste, un conflit, un problème de santé, une activité qui a marché. Venez-y avec vos notes. C'est aussi le moment de **demander de l'aide** si quelque chose vous a mis en difficulté.
 
-Bientôt en stage pratique ? [Réussir son stage pratique BAFA](/blog/reussir-son-stage-pratique-bafa/)
+Bientôt en stage pratique ? [Réussir son stage pratique BAFA](/blog/reussir-son-stage-pratique-bafa/), et [le carnet de stage](/outils/carnet-de-stage-bafa/) pour noter vos journées dès le premier soir.
 
 ## Sources
 

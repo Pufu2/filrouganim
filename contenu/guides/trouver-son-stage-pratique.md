@@ -38,6 +38,7 @@ Source : ministère chargé de la jeunesse, [le BAFA](https://www.jeunes.gouv.fr
 - **Un CV court** : votre formation générale (dates, organisme), le PSC1 si vous l'avez, et tout ce qui touche aux enfants ou au groupe : baby-sitting, sport, musique, aide aux devoirs, vie associative.
 - **Un message simple** : vos disponibilités (mercredis, vacances, été), votre motivation, ce que vous aimez animer.
 - **Arrivez avec des idées de jeux.** Un ou deux grands jeux prêts à proposer, ça rassure une équipe.
+- **Gardez une trace de chaque journée.** [Le carnet de stage BAFA](/outils/carnet-de-stage-bafa/), gratuit et sans compte, compte vos 14 jours et met votre bilan en page pour le directeur.
 
 ## Payé ou pas ?
 

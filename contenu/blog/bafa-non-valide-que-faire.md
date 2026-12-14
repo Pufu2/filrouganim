@@ -39,7 +39,8 @@ Le directeur donne un avis sur votre stage. Un avis défavorable ne vous oblige 
 
 - relisez l'**appréciation** du directeur et demandez-lui des précisions si elles manquent ;
 - notez **ce qui ne dépendait pas de vous** (un stage écourté, une équipe absente) : vous pouvez le faire valoir ;
-- choisissez un nouveau stage **avec un vrai accompagnement**, dans une structure habituée aux stagiaires.
+- choisissez un nouveau stage **avec un vrai accompagnement**, dans une structure habituée aux stagiaires ;
+- notez chaque soir ce que vous avez mené et ce que vous changeriez : au bilan, vous montrerez vos progrès. [Le carnet de stage BAFA](/outils/carnet-de-stage-bafa/), gratuit, le fait en deux minutes.
 
 [Réussir son stage pratique BAFA](/blog/reussir-son-stage-pratique-bafa/)
 
