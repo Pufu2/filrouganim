@@ -153,18 +153,73 @@ affilies:
       - "Un club sportif ou culturel qui veut ouvrir un accueil de mineurs à côté"
     suite: ["Déclarer son accueil de mineurs", "/recruter/declarer-son-accueil/"]
     url: "https://creation.legalplace.fr/product/creation-association?utm_source=affilae&utm_medium=partner&utm_campaign=Fil%20Roug%27Anim&ae=1937"
-    # bannières officielles LegalPlace (espace affiliés, reçues le 14/12/2026), à ne pas modifier, toujours avec le lien affilié
-    bannieres:
-      - titre: "Vous vous lancez seul, comme animateur ou intervenant ?"
-        texte: "Ateliers, animations d'anniversaire, sport, musique : pour facturer en votre nom, beaucoup commencent en micro-entreprise."
-        image: illus/partenaires/legalplace-micro-entreprise.png
-        alt: "LegalPlace : créez votre micro-entreprise 100 % en ligne"
-        url: "https://www.legalplace.fr/creation/product/creation-micro-entreprise/?utm_source=affilae&utm_medium=partner&utm_campaign=Fil%20Roug%27Anim&ae=1937"
-      - titre: "Vous montez une société plutôt qu'une association ?"
-        texte: "Pour un organisme de séjours en société, LegalPlace propose aussi la création d'entreprise, la domiciliation et la comptabilité."
-        image: illus/partenaires/legalplace-offre-globale.png
-        alt: "LegalPlace : créez et gérez votre entreprise au même endroit"
-        url: "https://www.legalplace.fr/?utm_source=affilae&utm_medium=partner&utm_campaign=Fil%20Roug%27Anim&ae=1937"
+  legalplace-micro-entreprise:
+    nom: LegalPlace
+    initiale: L
+    surtitre: Le bon plan des indépendants
+    sujet: Se lancer en micro-entreprise
+    texte: "Animateur ou intervenant à votre compte ? LegalPlace crée votre micro-entreprise en ligne : un questionnaire, et la démarche est traitée pour vous."
+    bouton: Créer ma micro-entreprise
+    logo: illus/partenaires/legalplace.svg
+    # d'après sa page « Créer une micro-entreprise » (vérifiée le 14/12/2026)
+    points:
+      - { icone: temps, texte: "Dossier prêt en 10 minutes, traité sous 24 heures" }
+      - { icone: prefecture, texte: "Déclaration faite pour vous, 100 % en ligne" }
+      - { icone: suivi, texte: "Assistance téléphonique gratuite" }
+    public: animateurs
+    categorie: Création & juridique
+    titre_page: "Se lancer en micro-entreprise avec LegalPlace : pour les animateurs et intervenants"
+    description: "Animateur à votre compte, intervenant sportif ou artistique : créer votre micro-entreprise en ligne avec LegalPlace, les étapes, et quand le faire vous-même."
+    chapo: "Ateliers, animations d'anniversaire, interventions sportives ou artistiques dans les accueils : pour être payé sur facture, beaucoup commencent en micro-entreprise. LegalPlace prépare et dépose la déclaration à partir d'un questionnaire en ligne."
+    pourquoi:
+      - { icone: temps, titre: "Vite fait", texte: "LegalPlace annonce un dossier prêt en 10 minutes de votre côté, puis un traitement de la démarche sous 24 heures." }
+      - { icone: statuts, titre: "Sans erreur de déclaration", texte: "Le questionnaire vous guide pour l'activité et les options à déclarer : c'est là que l'on se trompe le plus souvent en le faisant seul." }
+      - { icone: suivi, titre: "Quelqu'un à appeler", texte: "Une assistance téléphonique gratuite pour les questions pendant la démarche, d'après LegalPlace." }
+    etapes:
+      - { titre: "Vous remplissez le questionnaire", texte: "Votre activité, votre adresse, votre situation." }
+      - { titre: "LegalPlace traite la démarche", texte: "Il vérifie le dossier et fait la déclaration de votre micro-entreprise." }
+      - { titre: "Vous recevez votre numéro SIRET", texte: "Le délai dépend ensuite de l'administration. Vous pouvez alors facturer vos interventions." }
+    soimeme: "Si vous êtes animateur en contrat d'engagement éducatif ou salarié, vous n'avez pas besoin de micro-entreprise : c'est la structure qui vous paie. Elle sert quand vous facturez vous-même vos interventions. La déclaration peut aussi se faire gratuitement, seul, sur le guichet unique de l'administration (formalites.entreprises.gouv.fr) : LegalPlace vous fait gagner du temps et évite les erreurs."
+    pour_qui:
+      - "Un animateur qui propose ses ateliers à plusieurs accueils"
+      - "Un intervenant sportif, musical ou artistique payé sur facture"
+      - "Un animateur qui veut proposer des animations d'anniversaire"
+    suite: ["Facturer gratuitement avec Tiime", "/bons-plans/tiime/"]
+    url: "https://www.legalplace.fr/creation/product/creation-micro-entreprise/?utm_source=affilae&utm_medium=partner&utm_campaign=Fil%20Roug%27Anim&ae=1937"
+  legalplace-societe:
+    nom: LegalPlace
+    initiale: L
+    surtitre: Le bon plan des organisateurs
+    sujet: Créer sa société
+    texte: "Vous montez un organisme de séjours en société plutôt qu'en association ? LegalPlace crée votre SAS, SASU, SARL ou EURL en ligne, jusqu'au Kbis."
+    bouton: Créer ma société
+    logo: illus/partenaires/legalplace.svg
+    # d'après sa page « Création d'entreprise » (vérifiée le 14/12/2026)
+    points:
+      - { icone: statuts, texte: "Statuts rédigés à partir d'un questionnaire" }
+      - { icone: prefecture, texte: "Dossier déposé et suivi avec le greffe" }
+      - { icone: suivi, texte: "Un formaliste dédié jusqu'au Kbis" }
+    public: structures
+    categorie: Création & juridique
+    titre_page: "Créer sa société avec LegalPlace : organismes de séjours et structures d'animation"
+    description: "Monter un organisme de séjours ou une structure d'animation en société (SAS, SASU, SARL, EURL) : ce que LegalPlace fait, les étapes, et quand préférer une association."
+    chapo: "Vous lancez un organisme de séjours, une structure d'animation ou une activité de loisirs pour enfants sous forme de société ? LegalPlace rédige les statuts, dépose le dossier et gère les échanges avec le greffe jusqu'à l'obtention du Kbis."
+    pourquoi:
+      - { icone: statuts, titre: "La bonne forme juridique", texte: "SAS, SASU, SARL ou EURL : LegalPlace aide à choisir selon que vous êtes seul ou à plusieurs, puis rédige les statuts." }
+      - { icone: prefecture, titre: "Le greffe, ce n'est plus vous", texte: "Le dossier est déposé sur le guichet unique, et LegalPlace gère les échanges avec le greffe en cas de question." }
+      - { icone: temps, titre: "Un Kbis en quelques jours", texte: "En moyenne 8 jours après le dépôt d'après LegalPlace, selon les départements." }
+    etapes:
+      - { titre: "Vous remplissez le questionnaire", texte: "La forme de la société, les associés, le capital, le siège." }
+      - { titre: "LegalPlace prépare le dossier", texte: "Les statuts et les pièces, vérifiés pour être conformes." }
+      - { titre: "Le dossier est déposé", texte: "Sur le guichet unique, puis suivi avec le greffe." }
+      - { titre: "Votre société est créée", texte: "Vous recevez le Kbis et pouvez démarrer." }
+    soimeme: "Pour organiser des accueils de loisirs ou des séjours, une association loi 1901 suffit souvent, et coûte moins cher. La société se justifie pour un projet commercial avec des associés ou des investisseurs. L'offre d'accompagnement de LegalPlace démarre à 0 € HT, mais les frais légaux restent à payer (environ 300 € selon la forme, d'après LegalPlace). Et si vous vendez des séjours avec transport et hébergement, renseignez-vous sur l'immatriculation au registre des opérateurs de voyages (Atout France)."
+    pour_qui:
+      - "Un organisme de séjours qui se lance avec des associés"
+      - "Une structure d'animation ou de loisirs pour enfants à but commercial"
+      - "Un animateur qui transforme son activité en entreprise"
+    suite: ["Créer plutôt une association", "/bons-plans/legalplace/"]
+    url: "https://www.legalplace.fr/creation-entreprise/?utm_source=affilae&utm_medium=partner&utm_campaign=Fil%20Roug%27Anim&ae=1937"
   tiime:
     nom: Tiime
     initiale: T

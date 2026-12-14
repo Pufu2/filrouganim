@@ -53,21 +53,6 @@
       </aside>
       {% endif %}
 
-      {% if pa.bannieres %}
-      <section class="bp-bannieres" aria-labelledby="t-aussi">
-        <p class="cb-sur">Aussi chez {{ pa.nom }}</p>
-        <h2 id="t-aussi">Et si votre projet <em>est différent</em></h2>
-        {% for b in pa.bannieres %}
-        <div class="bp-banniere">
-          <h3>{{ b.titre }}</h3>
-          <p>{{ b.texte }}</p>
-          <a href="{{ b.url }}" target="_blank" rel="sponsored noopener"><img src="{{ statique(b.image) }}" alt="{{ b.alt }}" width="600" height="300" loading="lazy"></a>
-        </div>
-        {% endfor %}
-        <p class="partenaire-note">{{ m.bp_etiquette() }} Liens affiliés : {{ pa.nom }} verse une commission à Fil Roug'Anim, sans surcoût pour vous.</p>
-      </section>
-      {% endif %}
-
       {% if pa.suite %}<p class="bp-suite">Et ensuite : <a href="{{ lien(pa.suite[1]) }}">{{ pa.suite[0] }} <span aria-hidden="true">→</span></a></p>{% endif %}
     </div>
   </div>
