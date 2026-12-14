@@ -96,8 +96,19 @@ direction d'accueil de loisirs) ; une réponse (Lagord, 14/12) dit que la mairie
 à **l'association qui organise les accueils de loisirs**. Beaucoup d'accueils sont gérés par des associations ou des
 fédérations, pas par la mairie.
 
-**À compléter** : le contenu des 15 réponses (qui a répondu, pour dire quoi, quel message a marché), demandé à la
-session prospection le 14/12.
+**Ce que disent les réponses** (résumé de la session prospection, 14/12) :
+- qui répond : surtout l'accueil ou le secrétariat de la mairie, qui transfère ou dit stop ; un responsable
+  enfance-jeunesse 3 ou 4 fois, une direction d'accueil de loisirs une fois ; aucune fédération ni centre social ;
+- ce qu'ils disent : 5 « transmis au service concerné » sans suite ; 4 renvois vers un prestataire ou l'association
+  qui gère les accueils (IFAC, association locale, communes voisines) ; Paris recrute seulement par son portail ;
+  1 accueil : « les animateurs doivent nous écrire directement » ; refus surtout sans motif, sinon « équipe au
+  complet » ou « pas de budget » ;
+- ce qui marche : l'angle « un animateur précis de votre département » fait réagir (surtout à la relance J+7), mais
+  au secrétariat il produit un renvoi ou un « pas de besoin ».
+
+Conclusion : le diagnostic se confirme, **l'adresse générale de la mairie mène au secrétariat**. Les bons
+interlocuteurs sont les **services enfance-jeunesse** et les **associations ou prestataires qui gèrent les accueils**.
+Paris (Ville) est à retirer de la cible.
 
 **Action proposée (une seule, à valider par Pufu2)** : sur l'étape 2, changer la cible plutôt que le volume :
 écrire à la personne qui recrute (service enfance-jeunesse, direction d'accueil, associations gestionnaires), en
