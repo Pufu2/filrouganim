@@ -1629,6 +1629,9 @@
       taches: [{ id: "groupe", f: "jour", groupe: true, t: "Poster dans le groupe du jour", pourquoi: "Un message écrit pour ce groupe-là, pas un copier-coller du post : c'est ce qui fait réagir dans les groupes.",
                  etapes: ["Copiez le message ci-dessous : il est écrit pour ce groupe.", "Ouvrez le groupe en tant que Page Fil Roug'Anim.", "Créez une publication, collez le message, ajoutez l'image (bouton « Télécharger l'image ») et publiez. Revenez répondre aux commentaires dans la journée."],
                  bouton: "Ouvrir le groupe" },
+               { id: "notre-groupe", f: "semaine", notre: true, quandTxt: "Chaque lundi, pour la semaine", t: "Programmer les posts de notre groupe", pourquoi: "Facebook ne laisse aucun outil publier dans un groupe : vous programmez les posts de la semaine en une fois, et le groupe vit seul jusqu'au lundi suivant.",
+                 etapes: ["Ouvrez notre groupe (bouton en bas) en tant que Page Fil Roug'Anim.", "Pour chaque post : cliquez sur « Écrire quelque chose », collez le texte (bouton « Copier ») et ajoutez l'image (bouton « Télécharger l'image »).", "Cliquez sur l'icône calendrier (« Programmer ») à côté de « Publier », choisissez le jour et l'heure indiqués, puis validez. Recommencez pour les autres posts."],
+                 bouton: "Ouvrir notre groupe" },
                { id: "abonnements", f: "jour", abo: true, t: "Suivre des pages du secteur", pourquoi: "Une Page qui ne suit personne fait vide. En suivant les fédérations et les organismes, la Page a un fil d'actualité à partager, et ces pages voient passer Fil Roug'Anim.",
                  etapes: ["En haut à droite de Facebook, passez sur la Page Fil Roug'Anim (cliquez sur votre photo, puis sur la Page).", "Cliquez sur « Ouvrir » à côté d'une page : c'est son adresse officielle.", "Cliquez sur « Suivre » (ou « J'aime »), puis revenez ici et cliquez sur « Abonné » : la page suivante apparaît."] },
                { id: "rejoindre", f: "jour", jours: [1], n: 1, abo: true, liste: "facebook_groupes", t: "Rejoindre un groupe de plus", pourquoi: "Chaque nouveau groupe, c'est un public de plus pour le message du jour.",
@@ -1716,6 +1719,13 @@
     b.addEventListener("click", function () { if (navigator.clipboard) navigator.clipboard.writeText(texte).then(function () { var a = b.textContent; b.textContent = "Copié ✓"; setTimeout(function () { b.textContent = a; }, 2000); }); });
     return b;
   }
+  function boutonImage(url) {
+    var bi = el("button", "ap-lien-b", "Télécharger l'image"); bi.type = "button";
+    bi.addEventListener("click", function () { fetch(url).then(function (r) { return r.blob(); }).then(function (b) {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = url.split("/").pop(); document.body.appendChild(a); a.click(); a.remove();
+    }).catch(function () { window.open(url, "_blank", "noopener"); }); });
+    return bi;
+  }
   var rsSel = null;
   try { rsSel = localStorage.getItem("ad-reseau"); } catch (e) { rsSel = null; }
   function comptesReseaux(c, taches) {
@@ -1739,7 +1749,7 @@
     var estFait = function (r, t) { return t.abo ? aboEtat(r, t).fini : groupePlusTard(t) || faitVraiment(r, t); };
     var JN = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"], jAuj = new Date(AUJ + "T12:00:00").getDay();
     var duJour = function (t) { return !t.jours || t.jours.indexOf(jAuj) >= 0; };
-    var quand = function (t) { return !t.jours ? "Chaque jour" : t.jours.length === 5 && t.jours.indexOf(0) < 0 && t.jours.indexOf(6) < 0 ? "Du lundi au vendredi" : "Le " + t.jours.map(function (x) { return JN[x]; }).join(", le ").replace(/, le ([a-z]+)$/, " et le $1"); };
+    var quand = function (t) { return t.quandTxt ? t.quandTxt : !t.jours ? "Chaque jour" : t.jours.length === 5 && t.jours.indexOf(0) < 0 && t.jours.indexOf(6) < 0 ? "Du lundi au vendredi" : "Le " + t.jours.map(function (x) { return JN[x]; }).join(", le ").replace(/, le ([a-z]+)$/, " et le $1"); };
     var reste = function (r) { return r.taches.filter(function (t) { return duJour(t) && !estFait(r, t); }).length; };
     var nReste = 0; COMPTES.forEach(function (r) { nReste += reste(r); });
     if (!COMPTES.some(function (r) { return r.k === rsSel; })) rsSel = (COMPTES.filter(function (r) { return reste(r); })[0] || COMPTES[0]).k;
@@ -1829,12 +1839,23 @@
           im.appendChild(bi); g.appendChild(im);
         }
       }
+      var NG = t.notre ? (PROG && PROG.notre_groupe) : null;
+      if (t.notre) {
+        if (!NG || !NG.posts || !NG.posts.length) { g.appendChild(el("p", "ap-petit", "Les posts de la semaine arrivent lundi matin.")); s.appendChild(g); return; }
+        gt.firstChild.textContent = "Programmer les " + NG.posts.length + " posts de « " + NG.nom + " »";
+        NG.posts.forEach(function (x) {
+          var bloc = el("div", "ap-copie"); bloc.appendChild(el("p", "ap-mini-t", x.quand)); bloc.appendChild(el("p", null, x.message));
+          if (x.image) { var vi = el("img"); vi.src = x.image; vi.alt = "Image à joindre"; vi.loading = "lazy"; vi.style.cssText = "display:block;max-width:180px;width:100%;border-radius:10px;margin:8px 0"; bloc.appendChild(vi); }
+          var bb = el("div", "ap-boutons"); bb.appendChild(boutonCopier(x.message, "Copier")); if (x.image) bb.appendChild(boutonImage(x.image));
+          bloc.appendChild(bb); g.appendChild(bloc);
+        });
+      }
       var txt = G0 ? G0.message : texteACopier(t, p);
       if (txt) { var cp = el("div", "ap-copie"); cp.appendChild(el("p", null, txt)); cp.appendChild(boutonCopier(txt, "Copier")); g.appendChild(cp); }
       else if (t.copie) g.appendChild(el("p", "ap-petit", "Le texte du jour arrive avec le prochain post."));
       var bt = el("div", "ap-boutons");
       if (t.image && p) { var im = el("a", "ap-lien-b", "Image du post"); im.href = p.image; im.target = "_blank"; im.rel = "noopener"; im.setAttribute("download", ""); bt.appendChild(im); }
-      var ouLien = G0 ? (G0.url || "https://www.facebook.com/search/groups/?q=" + encodeURIComponent(G0.groupe)) : t.lien;
+      var ouLien = G0 ? (G0.url || "https://www.facebook.com/search/groups/?q=" + encodeURIComponent(G0.groupe)) : NG ? (NG.url || "https://www.facebook.com/groups/joins/") : t.lien;
       if (ouLien) { var a = el("a", "ap-lien-b", t.bouton || "Y aller"); a.href = ouLien; a.target = "_blank"; a.rel = "noopener"; bt.appendChild(a); }
       var fin = el("button", "ap-bouton", "C'est fait"); fin.type = "button"; bt.appendChild(fin);
       fin.addEventListener("click", async function () {

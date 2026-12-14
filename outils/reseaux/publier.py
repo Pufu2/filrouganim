@@ -381,10 +381,19 @@ def exporter_programme(calendrier, journal):
         groupe = {"date": str(groupe["date"]), "groupe": groupe["groupe"], "url": groupe.get("url"),
                   "message": groupe["message"], "conseil": groupe.get("conseil"),
                   "image": ("https://raw.githubusercontent.com/Pufu2/filrouganim/annuaire-inverse/outils/reseaux/" + groupe["image"]) if groupe.get("image") else None}
+    # notre groupe Facebook : les posts de la semaine à programmer (groupes.yml, notre_groupe), écrits chaque lundi
+    ng = (gr or {}).get("notre_groupe")
+    if ng and ng.get("posts"):
+        ng = {"nom": ng.get("nom"), "url": ng.get("url"), "semaine": str(ng.get("semaine")),
+              "posts": [{"quand": x["quand"], "message": x["message"],
+                         "image": ("https://raw.githubusercontent.com/Pufu2/filrouganim/annuaire-inverse/outils/reseaux/" + x["image"]) if x.get("image") else None}
+                        for x in ng["posts"]]}
+    else:
+        ng = None
     (ICI / "programme.json").write_text(json.dumps({"maj": datetime.datetime.now(PARIS).isoformat(timespec="minutes"),
                                                    "posts": posts, "faites": faites, "commentaires_pour_toi": pour_toi,
                                                    "commentaires_repondus": repondus, "abonnements": abonnements,
-                                                   "groupe": groupe}, ensure_ascii=False, indent=1) + "\n")
+                                                   "groupe": groupe, "notre_groupe": ng}, ensure_ascii=False, indent=1) + "\n")
 
 
 def main(args):
