@@ -2220,6 +2220,7 @@
                    "dispo_debut,dispo_fin,disponibilites,presentation,email_contact,maj_le,cv_nom,annee_naissance,qualifications";
   async function chargerCandidats() {
     var f = $("f-candidats");
+    try { majAlerteProfils(false); } catch (e) {}
     var fav = await sb.from("favoris").select("profil_id").eq("structure_id", idEspace());
     favoris = (fav.data || []).map(function (x) { return x.profil_id; });
     var q = sb.from("profils").select(CHAMPS_VUS).eq("publie", true).eq("verifie", true);
@@ -3101,6 +3102,42 @@
     tableauCandidat();
   });
 
+  /* -- l'alerte « nouveaux profils » : la recherche affichée devient celle de l'e-mail (chaque matin, chaque lundi ou jamais) -- */
+  var alerteChargee = false;
+  function alerteActuelle() { return (structure && structure.alerte_profils) || { dep: structure ? structure.departement : "", rythme: "hebdo" }; }
+  function texteChoix(sel) { return sel.value ? sel.options[sel.selectedIndex].textContent.trim() : ""; }
+  function majAlerteProfils(depuisFiltres) {
+    if (!structure || !$("alerte-p")) return;
+    var f = $("f-candidats"), a = alerteActuelle();
+    if (!alerteChargee) {   // à l'ouverture, les filtres reprennent la recherche enregistrée
+      alerteChargee = true;
+      if (a.dep !== undefined && !f.dep.value) f.dep.value = a.dep || "";
+      if (a.diplome) f.diplome.value = a.diplome;
+      if (a.cherche) f.cherche.value = a.cherche;
+      var r0 = document.querySelector('input[name="alerte-rythme"][value="' + (a.rythme || "hebdo") + '"]'); if (r0) r0.checked = true;
+    }
+    var morceaux = [f.dep.value ? texteChoix(f.dep) : "toute la France", texteChoix(f.diplome), texteChoix(f.cherche)].filter(Boolean);
+    $("alerte-p-resume").textContent = "Les nouveaux profils vérifiés : " + morceaux.join(" · ") + ".";
+    var rythme = (document.querySelector('input[name="alerte-rythme"]:checked') || {}).value || "hebdo";
+    var pareil = (a.dep || "") === f.dep.value && (a.diplome || "") === f.diplome.value && (a.cherche || "") === f.cherche.value && (a.rythme || "hebdo") === rythme;
+    $("alerte-p-b").hidden = pareil; $("alerte-p").classList.toggle("modifiee", !pareil);
+    if (!pareil) $("alerte-p-etat").textContent = "Pas encore enregistrée : les filtres et le rythme choisis deviendront votre alerte.";
+    else $("alerte-p-etat").textContent = rythme === "jamais" ? "Aucune alerte : vous ne recevez pas les nouveaux profils par e-mail."
+      : "Enregistrée : " + (rythme === "quotidien" ? "un e-mail chaque matin où un nouveau profil correspond." : "un e-mail le lundi s'il y a de nouveaux profils.");
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="alerte-rythme"]'), function (x) { x.addEventListener("change", function () { majAlerteProfils(true); }); });
+  $("alerte-p-b").addEventListener("click", async function () {
+    var f = $("f-candidats"), b = this;
+    var v = { dep: f.dep.value, rythme: (document.querySelector('input[name="alerte-rythme"]:checked') || {}).value || "hebdo" };
+    if (f.diplome.value) v.diplome = f.diplome.value;
+    if (f.cherche.value) v.cherche = f.cherche.value;
+    b.disabled = true;
+    var r = await sb.from("structures").update({ alerte_profils: v }).eq("id", idEspace()).select("alerte_profils").single();
+    b.disabled = false;
+    if (r.error) { $("alerte-p-etat").textContent = erreurLisible(r.error); return; }
+    structure.alerte_profils = r.data.alerte_profils; majAlerteProfils(false);
+  });
+  Array.prototype.forEach.call($("f-candidats").elements, function (c) { c.addEventListener("change", function () { majAlerteProfils(true); }); });
   Array.prototype.forEach.call($("f-candidats").elements, function (c) { c.addEventListener("change", chargerCandidats); });
   $("f-candidats").addEventListener("submit", function (e) { e.preventDefault(); });
 
