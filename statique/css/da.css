@@ -2986,7 +2986,6 @@ main .tete .proche-404, .tete .proche-404 { margin: 18px 0 6px; padding: 14px 18
   .cv-auto.lu .cv-auto-b { grid-column: 1; grid-row: 2; justify-self: start; }
   .cv-auto-l > div { grid-template-columns: minmax(0, 1fr); }
 }
-}
 
 /* ---- L'alerte « nouveaux profils » des structures (onglet Candidats) ---- */
 .alerte-p { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px 14px; align-items: center; margin: 6px 0 18px; padding: 14px 16px; border-radius: 12px; background: #fff; border: 1px solid rgba(23, 25, 29, .12); box-shadow: 0 1px 2px rgba(23, 25, 29, .03); }
