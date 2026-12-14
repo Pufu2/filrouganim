@@ -106,7 +106,9 @@ groupes:
   rythme: aucun post pour l'instant ; plus tard, relayer une vraie offre d'une structure inscrite sur le site, avec son accord, salaire indiqué, sans lien vers le site
   objectifs: rester membre ; repérer les structures qui recrutent (prospects)
 groupe_a_creer:
-  nom: Missions d'animation
-  public: animateurs et directeurs qui cherchent une mission
-  condition: 10 offres actives dans donnees/offres.yml (vérifié chaque jeudi)
-  propose: non
+  nom: "Animateurs & directeurs : jeux, entraide et missions"
+  decision: créé à l'initiative de Pufu2 (14/12/2026) sans attendre 10 offres actives ; d'abord entraide et idées, les missions viendront avec les offres du site
+  public: animateurs, stagiaires BAFA, directeurs (BAFD), structures qui recrutent
+  confidentialite: public, visible ; questions d'adhésion ; publications des membres approuvées au début
+  url: à demander à Pufu2 une fois créé
+  rythme: 3 posts par semaine de la Page (lundi jeu, mercredi question, vendredi conseil ou ressource) ; inviter 10 contacts par semaine
