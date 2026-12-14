@@ -126,3 +126,5 @@ plutôt que le volume, et changer le sujet.
   sur la publication gratuite des accueils (périscolaire, mercredis, vacances) et des séjours, avec `/recruter/sejours/`
   et `/enfants/`, les animateurs en une ligne. Lots : 93, 75 hors Ville, 78, puis le reste de l'Île-de-France,
   environ 25 par jour, plus les fédérations.
+  **En place le 14/12** (validé par Pufu2 dans la session prospection, commit c3a727c) : objet « Vos accueils et
+  séjours, visibles par les familles <du département> » ; mairies automatiques arrêtées ; premier lot le 15/12.
