@@ -110,8 +110,13 @@ Conclusion : le diagnostic se confirme, **l'adresse générale de la mairie mèn
 interlocuteurs sont les **services enfance-jeunesse** et les **associations ou prestataires qui gèrent les accueils**.
 Paris (Ville) est à retirer de la cible.
 
-**Action proposée (une seule, à valider par Pufu2)** : sur l'étape 2, changer la cible plutôt que le volume :
-écrire à la personne qui recrute (service enfance-jeunesse, direction d'accueil, associations gestionnaires), en
-commençant là où il y a déjà des demandes et des profils (Île-de-France : 93, 75, 78), avec un fait concret du
-secteur (« 3 animateurs cherchent un poste en Seine-Saint-Denis ») et la veille comme premier oui. Chiffre à faire
-bouger : le taux de réponses utiles (1,2 % aujourd'hui) et les inscrits à la veille. Bilan le 4 janvier 2027.
+**Action décidée (validée par Pufu2 le 14/12, transmise à la session prospection)** : sur l'étape 2, changer la cible
+plutôt que le volume, et changer le sujet.
+- **Cible** : la personne qui gère les accueils (service enfance-jeunesse ou périscolaire, direction d'accueil de
+  loisirs) et les associations ou prestataires gestionnaires, plutôt que l'adresse générale de la mairie ; sans la
+  Ville de Paris ; en commençant par l'Île-de-France (93, 75, 78), où sont déjà les demandes et les profils.
+- **Sujet (décision de Pufu2)** : **la publication des séjours et du périscolaire / des accueils de loisirs**
+  (`/recruter/sejours/`, `/enfants/`) : publier gratuitement, être trouvé par les familles du secteur, recevoir leurs
+  demandes. Le recrutement et la veille viennent ensuite.
+- **Chiffres à faire bouger** : le taux de réponses utiles (1,2 % aujourd'hui), puis les séjours ou accueils publiés
+  et les pages créées. Bilan le 4 janvier 2027.
