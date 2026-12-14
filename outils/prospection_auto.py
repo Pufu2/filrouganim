@@ -33,6 +33,9 @@ import prospection as P  # noqa: E402
 
 SOURCE = "https://lecomarquage.service-public.gouv.fr/donnees_locales_v4/all_latest.tar.bz2"
 DEBUT = dt.datetime(2026, 11, 21, tzinfo=dt.timezone.utc)  # les animateurs inscrits avant sont traités à la main
+# mairies écrites à leur adresse générale : arrêté le 14/12 (le secrétariat transfère ou répond « stop ») ; on vise
+# désormais les services enfance-jeunesse, les directions d'ALSH et les associations gestionnaires, ajoutés à la main
+MAIRIES_AUTO = False
 FENETRE = dt.timedelta(days=3)  # rattrape un matin manqué ; les mairies déjà écrites ne le sont jamais deux fois
 RAYON_KM, PAR_ANIMATEUR, PAR_JOUR = 15, 30, 100
 # intercommunalités (communautés de communes, d'agglomération…) : elles gèrent souvent les accueils de loisirs et le
@@ -157,7 +160,9 @@ def main():
           f"{len(a_traiter)} dans un département sans structure vérifiée.")
 
     recap, choisies = [], []
-    if a_traiter:
+    if a_traiter and not MAIRIES_AUTO:
+        print("  Mairies automatiques arrêtées (14/12) : les structures autour des nouveaux animateurs sont ajoutées à la main.")
+    if a_traiter and MAIRIES_AUTO:
         connues = P.appel(f"{base}/admin_prospects?select=cle,email,note", cle) or []
         # 100 mairies au plus par jour, tous lancements confondus (le workflow passe toutes les 3 heures)
         deja = sum(1 for c in connues if (c.get("note") or "").startswith(f"lot {lot} · annuaire officiel"))

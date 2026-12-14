@@ -74,6 +74,8 @@ def liste(mots):
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 WEBMAILS = {"gmail.com", "orange.fr", "wanadoo.fr", "free.fr", "hotmail.fr", "hotmail.com", "outlook.fr", "outlook.com",
             "laposte.net", "yahoo.fr", "yahoo.com", "sfr.fr", "neuf.fr", "live.fr", "aol.com", "icloud.com", "club-internet.fr"}
+# domaines jamais écrits : la Ville de Paris recrute uniquement par son portail (paris.fr/paris-recrute)
+EXCLUS = {"paris.fr"}
 STOP = "Vous ne souhaitez plus recevoir nos messages ? Répondez « stop »."
 
 
@@ -157,9 +159,9 @@ def message(x, d, demandes, site, relance, familles=None):
         lieux = lieu if d != "idf" else "en Île-de-France"  # les animateurs comptés cherchent dans ce département
         ab = yaml.safe_load((RACINE / "config.yml").read_text(encoding="utf-8")).get("abonnement") or {}
         prix_ab = ab.get("prix_fondateur") or ab.get("prix") or "39,50 €"
-        sujet = ("Les accueils de votre commune sur Fil Roug'Anim" if mairie else
-                 "Votre accueil de loisirs sur Fil Roug'Anim" if re.search(r"accueil de loisirs", x.get("ville") or "", re.I)
-                 else "Vos accueils et séjours sur Fil Roug'Anim")
+        # premier message (validé le 14/12) : la publication gratuite des accueils et des séjours, pour les familles
+        sujet = (f"Vos accueils et séjours, visibles par les familles {lieux}" if d in LIEU or d == "idf"
+                 else "Vos accueils et séjours, visibles par les familles de votre secteur")
         if local:
             cle = (f"En bonus, {qui} {verbe}{toujours if relance else ' en ce moment'} un poste {lieux} : vous verrez "
                    f"{'sa demande' if n == 1 else 'leurs demandes'} dès que votre page sera validée.")
@@ -189,28 +191,31 @@ def message(x, d, demandes, site, relance, familles=None):
                       "C'est mon dernier message à ce sujet."]
             cle = chiffres
         else:
+            fam1 = (f" En ce moment, {nf} famille{'s' if nf > 1 else ''} {'cherchent' if nf > 1 else 'cherche'} une place {lieux}."
+                    if nf else "")
             paras = [("Pourriez-vous transmettre ce message au service enfance-jeunesse ? Je vous écris au sujet des accueils "
-                      "de votre commune (périscolaire, mercredis, vacances)." if mairie else
-                      "Je vous écris au sujet de vos accueils (périscolaire, mercredis, vacances, séjours)."),
-                     "Fil Roug'Anim est un site où les familles cherchent une place pour leur enfant (accueil de loisirs, "
-                     "périscolaire, colo) et où des animateurs BAFA cherchent un poste. Chaque structure peut y avoir sa page."
-                     + fam,
-                     "La créer prend deux minutes et c'est gratuit : vous y présentez vos accueils et un premier séjour, et "
-                     f"les familles vous demandent une place directement. L'abonnement (dès {prix_ab} par an) n'est utile que si "
-                     "vous voulez aller plus loin : toutes les demandes des familles, tous vos séjours en ligne et les profils "
-                     "des animateurs.",
-                     cle]
-        bouton = None if relance else "Créer votre page"  # la relance porte ses liens dans le texte
+                      "de votre commune (périscolaire, mercredis, vacances) et de ses séjours." if mairie else
+                      "Je vous écris au sujet de vos accueils (périscolaire, mercredis, vacances) et de vos séjours."),
+                     "Fil Roug'Anim est un site où les familles cherchent un accueil de loisirs, un périscolaire ou une colo "
+                     "près de chez elles. Vous pouvez y publier gratuitement vos accueils et vos séjours : les familles de "
+                     "votre secteur les trouvent et vous envoient leur demande directement." + fam1]
+            fin = ("Vous verrez aussi, en plus, les animateurs BAFA qui cherchent un poste près de chez vous." if local
+                   else "Vous verrez aussi, en plus, les demandes des animateurs BAFA de votre secteur dès qu'elles arrivent.")
+            cle = fin
+        bouton = None if relance else "Publier vos accueils et séjours (2 minutes, gratuit)"  # la relance porte ses liens dans le texte
         lien = f"{site}/recruter/sejours/"
 
     def para_html(t):
         # les liens écrits dans un paragraphe deviennent cliquables (sans le suivi utm dans le texte affiché)
         return re.sub(r"(https?://\S+)", lambda m: f'<a href="{m.group(1)}">{m.group(1).split("//")[1].split("?")[0]}</a>',
                       html.escape(t, quote=False))
-    texte = ("Bonjour,\n\n" + "\n\n".join(paras) + (f"\n\n{bouton} : {lien}" if bouton else "") + "\n\n"
+    apres = [fin] if (bouton and not ehpad) else []  # premier message : les animateurs en une ligne, après le lien
+    texte = ("Bonjour,\n\n" + "\n\n".join(paras) + (f"\n\n{bouton} : {lien}" if bouton else "")
+             + "".join(f"\n\n{t}" for t in apres) + "\n\n"
              f"Bonne journée,\nRafaël\nFil Roug'Anim · {site}\n\n{STOP}\n")
     corps = ("<p>Bonjour,</p>" + "".join(f"<p>{para_html(t)}</p>" for t in paras)
              + (f'<p>{html.escape(bouton)} : <a href="{lien}">{lien.split("//")[1]}</a></p>' if bouton else "")
+             + "".join(f"<p>{para_html(t)}</p>" for t in apres)
              + f"<p>Bonne journée,<br>Rafaël<br>Fil Roug'Anim · <a href=\"{site}\">filrouganim.fr</a></p>"
              + f'<p style="font-size:12px;color:#6b6f76">{html.escape(STOP)}</p>')
     return sujet, texte, corps, cle
@@ -253,7 +258,7 @@ def traiter(lot, essai=False, relance=False, delai=7, prospects=None):
     envoyes, ignores, trop_tot, deja, copies, vus, stop = 0, 0, 0, 0, 0, set(), 0
     for x in prospects:
         adresse = (x.get("email") or "").strip().lower()
-        if adresse in adresses_refus or adresse.split("@")[-1] in domaines_refus:
+        if adresse in adresses_refus or adresse.split("@")[-1] in domaines_refus | EXCLUS:
             stop += 1
             continue
         d = dep_de(x.get("ville")) or dep_de(x.get("nom"))
