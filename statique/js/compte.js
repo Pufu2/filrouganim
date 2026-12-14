@@ -1208,14 +1208,32 @@
     var joint = false;
     if (!cvAEnvoyer && !(profil && profil.cv_nom) && f.size <= 2 * 1024 * 1024) { cvAEnvoyer = f; joint = true; montrerCv(); }
     F.dispatchEvent(new Event("input", { bubbles: true })); apercuProfil();
-    var NOMS = { prenom: "Prénom", email_contact: "E-mail", poste_recherche: "Poste cherché", activites: "Activités", presentation: "Présentation (à relire)",
-                 annee_naissance: "Année de naissance", diplomes: "Diplômes", experiences: "Expériences", recherche: "Ce que vous cherchez", permis_b: "Permis B",
-                 personnes_agees: "Personnes âgées", qualifications: "Qualifications" };
     var vus = faits.filter(function (x, i) { return faits.indexOf(x) === i; });
     if (!vus.length) return dire([el("p", null, "Votre CV est lu, mais nous n'y avons rien trouvé de plus que ce qui est déjà rempli." + (joint ? " Il est joint à votre profil." : ""))]);
-    var ul = el("ul", "cv-auto-l"); vus.forEach(function (x) { ul.appendChild(el("li", null, NOMS[x] || x)); });
-    dire([el("p", null, "C'est rempli ! Vérifiez chaque étape avant d'enregistrer :"), ul,
-          el("p", "cv-auto-petit", (joint ? "Votre CV est joint à votre profil (envoyé à l'enregistrement). " : "") + "Votre ville et vos dates restent à indiquer.")], "cv-auto-ok");
+    // un récapitulatif par étape, avec ce qui a été trouvé (les mêmes numéros que le plan à gauche)
+    function coches(n) { return Array.prototype.map.call(F.querySelectorAll('input[name="' + n + '"]:checked'), function (x) { var l = x.closest("label"); return l ? (l.querySelector("b") || l).textContent.trim() : x.value; }); }
+    function uniq(l) { var vu = {}; return l.filter(function (x) { var k = String(x).toLowerCase().trim(); if (!k || vu[k]) return false; vu[k] = 1; return true; }); }
+    function court(t, n) { t = String(t || "").trim(); return t.length > n ? t.slice(0, n - 1).replace(/[\s,;·]+\S*$/, "") + "…" : t; }
+    var a = function (n) { return vus.indexOf(n) >= 0; }, lignes = [];
+    var l1 = []; if (a("prenom")) l1.push(F.prenom.value); if (a("annee_naissance")) l1.push("né·e en " + F.annee_naissance.value); if (a("email_contact")) l1.push(F.email_contact.value);
+    if (l1.length) lignes.push([1, "Vous", l1.join(" · ")]);
+    var l2 = []; if (a("diplomes")) l2 = l2.concat(coches("diplomes"));
+    if (a("qualifications")) Array.prototype.forEach.call(document.querySelectorAll("[data-qualif]:checked"), function (x) { l2.push(x.closest("label").textContent.trim()); });
+    if (a("permis_b")) l2.push("permis B"); if (a("personnes_agees")) l2.push("ouvert·e aux personnes âgées");
+    if (l2.length) lignes.push([2, "Diplômes", uniq(l2).join(", ")]);
+    var l3 = []; if (a("poste_recherche")) l3.push(F.poste_recherche.value); if (a("recherche")) l3 = l3.concat(coches("recherche"));
+    if (l3.length) lignes.push([3, "Ce que vous cherchez", court(uniq(l3).join(" · "), 110)]);
+    var l5 = []; if (a("experiences")) l5 = l5.concat(coches("experiences")); if (a("activites")) l5.push(F.activites.value);
+    if (l5.length) lignes.push([5, "Expérience", court(uniq(l5).join(" · "), 110)]);
+    var l7 = []; if (a("presentation")) l7.push("un premier texte, à relire"); if (joint) l7.push("CV joint");
+    if (l7.length) lignes.push([7, "Présentation et CV", l7.join(" · ")]);
+    var tete = el("div", "cv-auto-tete");
+    tete.appendChild(el("b", null, "Votre CV est lu"));
+    tete.appendChild(el("span", null, lignes.length + (lignes.length > 1 ? " étapes pré-remplies : il ne reste qu'à vérifier." : " étape pré-remplie : il ne reste qu'à vérifier.")));
+    var dl = el("dl", "cv-auto-l");
+    lignes.forEach(function (x) { var d = el("div"); var t = el("dt"); t.appendChild(el("i", null, String(x[0]))); t.appendChild(document.createTextNode(x[1])); d.appendChild(t); d.appendChild(el("dd", null, x[2])); dl.appendChild(d); });
+    $("cv-auto").classList.add("lu"); $("cv-auto-b").lastChild.textContent = "Un autre CV";
+    dire([tete, dl, el("p", "cv-auto-petit", "À compléter vous-même : votre ville (ci-dessous) et vos dates (étape 4).")], "cv-auto-ok");
   });
   $("cv-voir").addEventListener("click", function () { ouvrirCv(idEspace()); });
   $("cv-retirer").addEventListener("click", async function () {
