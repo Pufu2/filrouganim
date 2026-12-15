@@ -168,7 +168,7 @@ ecoles:
   - {organisme_nom: "BLUE UP Formation", diplome: BPJEPS, specialite: "asec", ville: "Paris", departement: "75", derniere_rentree: 2026-12-02}
   - {organisme_nom: "GRETA Metehor-Paris", diplome: BPJEPS, specialite: "asec", ville: "Paris", departement: "75", derniere_rentree: 2026-11-09}
   - {organisme_nom: "Ligue de l'enseignement de la région Ile-de-France", diplome: BPJEPS, specialite: "asec", ville: "Paris", departement: "75", derniere_rentree: 2026-10-07}
-  - {organisme_nom: "TRANS-FAIRE Formation", diplome: BPJEPS, specialite: "asec", ville: "Paris", departement: "75", derniere_rentree: 2026-12-14}
+  - {organisme_nom: "TRANS-FAIRE Formation", diplome: BPJEPS, specialite: "asec", ville: "Paris", departement: "75", derniere_rentree: 2026-11-23}
   - {organisme_nom: "UNION REGIONALE DES FRANCAS D'ILE DE France", diplome: BPJEPS, specialite: "asec", ville: "Paris", departement: "75", derniere_rentree: 2026-05-04}
   - {organisme_nom: "Union Francaise Centre Vacances Loisirs", diplome: BPJEPS, specialite: "asec", ville: "Paris", departement: "75", derniere_rentree: 2026-10-08}
   - {organisme_nom: "IRTS-IDS Normandie (ADSCI)", diplome: BPJEPS, specialite: "asec", ville: "Canteleu", departement: "76", derniere_rentree: 2026-11-02}
@@ -205,6 +205,7 @@ ecoles:
   - {organisme_nom: "Ligue de l'enseignement de la région Ile-de-France", diplome: BPJEPS, specialite: "asec", ville: "Évry-Courcouronnes", departement: "91", derniere_rentree: 2026-12-07}
   - {organisme_nom: "IFAC 92", diplome: BPJEPS, specialite: "asec", ville: "Asnières-sur-Seine", departement: "92", derniere_rentree: 2026-11-04}
   - {organisme_nom: "SPOR", diplome: BPJEPS, specialite: "asec", ville: "Courbevoie", departement: "92", derniere_rentree: 2026-10-12}
+  - {organisme_nom: "TRANS-FAIRE Formation", diplome: BPJEPS, specialite: "asec", ville: "Nanterre", departement: "92", derniere_rentree: 2026-12-14}
   - {organisme_nom: "Association Regionale des CEMEA IDF", diplome: BPJEPS, specialite: "asec", ville: "Aubervilliers", departement: "93", derniere_rentree: 2026-11-30}
   - {organisme_nom: "Institut Formation Animation", diplome: BPJEPS, specialite: "asec", ville: "Pantin", departement: "93", derniere_rentree: 2026-04-13}
   - {organisme_nom: "Educaterra", diplome: BPJEPS, specialite: "asec", ville: "Saint-Denis", departement: "93", derniere_rentree: 2026-11-02}
@@ -271,6 +272,7 @@ ecoles:
   - {organisme_nom: "EMSAT", diplome: CC-ACM, specialite: null, ville: "Saleilles", departement: "66", derniere_rentree: 2026-11-19}
   - {organisme_nom: "Centres d'Entraînement aux Méthodes Educatives Actives Grand Est", diplome: CC-ACM, specialite: null, ville: "Strasbourg", departement: "67", derniere_rentree: 2026-04-09}
   - {organisme_nom: "Coordination pour Promouvoir Compétences et Volontariat - Ile de France", diplome: CC-ACM, specialite: null, ville: "Strasbourg", departement: "67", derniere_rentree: 2026-03-09}
+  - {organisme_nom: "Association régionale pour l'initiation à l'environnement et à la nature en Alsace", diplome: CC-ACM, specialite: null, ville: "Sélestat", departement: "67", derniere_rentree: 2026-12-15}
   - {organisme_nom: "Union Française des Centres de Vacances Alsace", diplome: CC-ACM, specialite: null, ville: "Mulhouse", departement: "68", derniere_rentree: 2026-10-08}
   - {organisme_nom: "Ligue de Bourgogne Franche-COMTE de Handball", diplome: CC-ACM, specialite: null, ville: "Le Creusot", departement: "71", derniere_rentree: 2026-11-19}
   - {organisme_nom: "Centre d'Entraînement aux Méthodes d'Education Active", diplome: CC-ACM, specialite: null, ville: "Le Mans", departement: "72", derniere_rentree: 2026-03-27}
@@ -370,7 +372,7 @@ ecoles:
   - {organisme_nom: "PSA Savoie", diplome: CPJEPS, specialite: "aavq", ville: "Bassens", departement: "73", derniere_rentree: 2026-10-12}
   - {organisme_nom: "Maison Familiale Rurale d'Annecy le VIEUX", diplome: CPJEPS, specialite: "aavq", ville: "Annecy", departement: "74", derniere_rentree: 2026-09-28}
   - {organisme_nom: "Animetcom Consultant", diplome: CPJEPS, specialite: "aavq", ville: "Paris", departement: "75", derniere_rentree: 2026-12-07}
-  - {organisme_nom: "TRANS-FAIRE Formation", diplome: CPJEPS, specialite: "aavq", ville: "Paris", departement: "75", derniere_rentree: 2026-11-02}
+  - {organisme_nom: "TRANS-FAIRE Formation", diplome: CPJEPS, specialite: "aavq", ville: "Paris", departement: "75", derniere_rentree: 2026-12-16}
   - {organisme_nom: "Formapi", diplome: CPJEPS, specialite: "aavq", ville: "Bihorel", departement: "76", derniere_rentree: 2026-09-28}
   - {organisme_nom: "C.A.E.N. Training", diplome: CPJEPS, specialite: "aavq", ville: "Le Havre", departement: "76", derniere_rentree: 2026-08-31}
   - {organisme_nom: "Profession Sport et Loisirs 76", diplome: CPJEPS, specialite: "aavq", ville: "Le Petit-Quevilly", departement: "76", derniere_rentree: 2026-11-02}
@@ -415,7 +417,7 @@ ecoles:
   - {organisme_nom: "Union Régionale des Foyers Ruraux Grand Est", diplome: DEJEPS, specialite: "coordination-de-projets", ville: "Vandœuvre-lès-Nancy", departement: "54", derniere_rentree: 2026-09-14}
   - {organisme_nom: "Union Francaise des Centres de Vacances Lorraine", diplome: DEJEPS, specialite: "coordination-de-projets", ville: "Metz", departement: "57", derniere_rentree: 2026-10-12}
   - {organisme_nom: "EPLE FPA du Morvan", diplome: DEJEPS, specialite: "coordination-de-projets", ville: "Challuy", departement: "58", derniere_rentree: 2026-11-13}
-  - {organisme_nom: "CEMEA", diplome: DEJEPS, specialite: "coordination-de-projets", ville: "Lille", departement: "59", derniere_rentree: 2026-10-01}
+  - {organisme_nom: "CEMEA", diplome: DEJEPS, specialite: "coordination-de-projets", ville: "Lille", departement: "59", derniere_rentree: 2026-12-07}
   - {organisme_nom: "CREPS de Wattignies - CFA MSA", diplome: DEJEPS, specialite: "coordination-de-projets", ville: "Wattignies", departement: "59", derniere_rentree: 2026-09-07}
   - {organisme_nom: "CPIE", diplome: DEJEPS, specialite: "coordination-de-projets", ville: "Saint-Laurent-Blangy", departement: "62", derniere_rentree: 2026-12-02}
   - {organisme_nom: "CEMEA 63", diplome: DEJEPS, specialite: "coordination-de-projets", ville: "Clermont-Ferrand", departement: "63", derniere_rentree: 2026-11-24}
