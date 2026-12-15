@@ -187,7 +187,8 @@ def message(x, d, demandes, site, relance, familles=None):
                       ("Et si vous voulez présenter les accueils de votre commune aux familles" if mairie else
                        "Et si vous voulez présenter vos accueils aux familles")
                       + ", votre page reste gratuite. Dès qu'elle est validée, la première demande d'un stagiaire de votre "
-                        f"secteur vous est envoyée en entier : {site}/recruter/sejours/",
+                        f"secteur vous est envoyée en entier : "
+                        f"{site}/recruter/sejours/?utm_source=prospection&utm_medium=email&utm_campaign=relance-sejours",
                       "C'est mon dernier message à ce sujet."]
             cle = chiffres
         else:
@@ -203,7 +204,7 @@ def message(x, d, demandes, site, relance, familles=None):
                    else "Vous verrez aussi, en plus, les demandes des animateurs BAFA de votre secteur dès qu'elles arrivent.")
             cle = fin
         bouton = None if relance else "Publier vos accueils et séjours (2 minutes, gratuit)"  # la relance porte ses liens dans le texte
-        lien = f"{site}/recruter/sejours/"
+        lien = f"{site}/recruter/sejours/?utm_source=prospection&utm_medium=email&utm_campaign=accueils-sejours"
 
     def para_html(t):
         # les liens écrits dans un paragraphe deviennent cliquables (sans le suivi utm dans le texte affiché)
@@ -214,7 +215,7 @@ def message(x, d, demandes, site, relance, familles=None):
              + "".join(f"\n\n{t}" for t in apres) + "\n\n"
              f"Bonne journée,\nRafaël\nFil Roug'Anim · {site}\n\n{STOP}\n")
     corps = ("<p>Bonjour,</p>" + "".join(f"<p>{para_html(t)}</p>" for t in paras)
-             + (f'<p>{html.escape(bouton)} : <a href="{lien}">{lien.split("//")[1]}</a></p>' if bouton else "")
+             + (f'<p>{html.escape(bouton)} : <a href="{html.escape(lien)}">{lien.split("//")[1].split("?")[0]}</a></p>' if bouton else "")
              + "".join(f"<p>{para_html(t)}</p>" for t in apres)
              + f"<p>Bonne journée,<br>Rafaël<br>Fil Roug'Anim · <a href=\"{site}\">filrouganim.fr</a></p>"
              + f'<p style="font-size:12px;color:#6b6f76">{html.escape(STOP)}</p>')
