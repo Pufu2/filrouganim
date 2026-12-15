@@ -176,3 +176,8 @@
 .bp-choix small::before { content: " · "; }
 @media (max-width: 1000px) { .bp-cadre .bp-liste { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } }
 @media (max-width: 700px) { .bp-intro { grid-template-columns: 1fr; } .bp-intro > .bp-tous { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 16px; } }
+/* accueil : les choix d'une carte en pastilles sur une ligne (l'aide reste en info-bulle et sur /bons-plans/) */
+.bp-cadre .bp-choix { display: flex; flex-wrap: wrap; gap: 6px; }
+.bp-cadre .bp-choix a { padding: 6px 12px; border-radius: 999px; gap: 6px; }
+.bp-cadre .bp-choix small { display: none; }
+.bp-cadre .bp-choix b { font-size: .86rem; }

@@ -671,7 +671,7 @@
   <h3 class="bp-titre">{{ mq.sujet or pa.sujet }}</h3>
   {% if mq.texte %}<p class="bp-texte">{{ mq.texte }}</p>{% endif %}
   <ul class="bp-choix">{% for cle, x in meme %}
-    <li><a href="{{ x.url }}" target="_blank" rel="sponsored noopener"><span><b>{{ x.choix or x.sujet }}</b>{% if x.choix_aide %}<small>{{ x.choix_aide }}</small>{% endif %}</span><span class="bp-choix-fl" aria-hidden="true">→</span></a></li>{% endfor %}
+    <li><a href="{{ x.url }}" target="_blank" rel="sponsored noopener"{% if x.choix_aide %} title="{{ x.choix_aide }}"{% endif %}><span><b>{{ x.choix or x.sujet }}</b>{% if x.choix_aide %}<small>{{ x.choix_aide }}</small>{% endif %}</span><span class="bp-choix-fl" aria-hidden="true">→</span></a></li>{% endfor %}
   </ul>
   <p class="bp-choix-plus">En savoir plus : {% for cle, x in meme %}<a href="{{ lien('/bons-plans/' ~ cle ~ '/') }}">{{ (x.choix or x.sujet) | replace("Une ", "") | replace("Un ", "") | lower }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
 </li>
