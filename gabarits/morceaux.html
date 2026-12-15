@@ -660,6 +660,23 @@
 
 {% macro bp_etiquette() %}<span class="partenaire-etiquette">{{ bp_icone("lien") }}Lien affilié</span>{% endmacro %}
 
+{# une liste de bons plans : une seule carte par partenaire (les offres d'un même « nom » deviennent des choix) #}
+{% macro bp_liste(items, lien) %}{% set vus = [] %}{% for cle, pa in items %}{% if pa.nom not in vus %}{% set _ = vus.append(pa.nom) %}{% set meme = items | selectattr("1.nom", "equalto", pa.nom) | list %}{% if meme | length > 1 %}{{ bp_carte_groupe(meme, lien) }}{% else %}{{ bp_carte(pa, cle, lien) }}{% endif %}{% endif %}{% endfor %}{% endmacro %}
+
+{% macro bp_carte_groupe(meme, lien) %}
+{% set pa = meme[0][1] %}{% set mq = (site.affilies_marques or {}).get(pa.nom) or {} %}
+<li class="bp-carte bp-carte-groupe">
+  <p class="bp-tete">{{ bp_logo(pa) }}<span class="bp-nom">{{ pa.nom }}</span>{{ bp_etiquette() }}</p>
+  <p class="partenaire-sur">{{ mq.surtitre or pa.surtitre }}</p>
+  <h3 class="bp-titre">{{ mq.sujet or pa.sujet }}</h3>
+  {% if mq.texte %}<p class="bp-texte">{{ mq.texte }}</p>{% endif %}
+  <ul class="bp-choix">{% for cle, x in meme %}
+    <li><a href="{{ x.url }}" target="_blank" rel="sponsored noopener"><span><b>{{ x.choix or x.sujet }}</b>{% if x.choix_aide %}<small>{{ x.choix_aide }}</small>{% endif %}</span><span class="bp-choix-fl" aria-hidden="true">→</span></a></li>{% endfor %}
+  </ul>
+  <p class="bp-choix-plus">En savoir plus : {% for cle, x in meme %}<a href="{{ lien('/bons-plans/' ~ cle ~ '/') }}">{{ (x.choix or x.sujet) | replace("Une ", "") | replace("Un ", "") | lower }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+</li>
+{% endmacro %}
+
 {# une carte de partenaire : accueil, page des bons plans, « les autres bons plans » #}
 {% macro bp_carte(pa, cle, lien) %}
 <li class="bp-carte">

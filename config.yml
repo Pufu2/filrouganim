@@ -118,6 +118,13 @@ email_connexion: connexion@filrouganim.fr
 # Partenaires affiliés (Affilae) : un encadré « Lien affilié » sur les pages qui les citent (front matter
 # partenaire: <clé>). Règle : jamais sur les formations, les organismes ni les structures (docs/CHARTE.md).
 # Sans url, l'encadré ne s'affiche pas.
+# Un partenaire qui a plusieurs offres (même « nom ») n'a qu'une carte dans les listes : affilies_marques donne son
+# titre et son texte, et chaque offre y devient un choix (choix, choix_aide) avec son propre lien affilié.
+affilies_marques:
+  LegalPlace:
+    surtitre: Le bon plan pour se lancer
+    sujet: Créer sa structure ou son activité
+    texte: "Association, micro-entreprise ou société : LegalPlace fait les démarches en ligne, des statuts à l'immatriculation. Choisissez votre cas."
 affilies:
   legalplace:
     nom: LegalPlace
@@ -126,6 +133,8 @@ affilies:
     sujet: Créer son association
     texte: "Vous n'avez pas encore de structure pour organiser vos accueils ? LegalPlace prépare en ligne les statuts et la déclaration de votre association en préfecture."
     bouton: Créer mon association
+    choix: Une association
+    choix_aide: "Loi 1901, pour organiser vos accueils ou vos séjours"
     logo: illus/partenaires/legalplace.svg
     # ce que LegalPlace inclut, d'après sa page « Création d'association » (vérifiée le 10/12/2026)
     points:
@@ -160,6 +169,8 @@ affilies:
     sujet: Se lancer en micro-entreprise
     texte: "Animateur ou intervenant à votre compte ? LegalPlace crée votre micro-entreprise en ligne : un questionnaire, et la démarche est traitée pour vous."
     bouton: Créer ma micro-entreprise
+    choix: Une micro-entreprise
+    choix_aide: "Animateur ou intervenant à votre compte"
     logo: illus/partenaires/legalplace.svg
     # d'après sa page « Créer une micro-entreprise » (vérifiée le 14/12/2026)
     points:
@@ -193,6 +204,8 @@ affilies:
     sujet: Créer sa société
     texte: "Vous montez un organisme de séjours en société plutôt qu'en association ? LegalPlace crée votre SAS, SASU, SARL ou EURL en ligne, jusqu'au Kbis."
     bouton: Créer ma société
+    choix: Une société
+    choix_aide: "SAS, SASU, SARL ou EURL, jusqu'au Kbis"
     logo: illus/partenaires/legalplace.svg
     # d'après sa page « Création d'entreprise » (vérifiée le 14/12/2026)
     points:

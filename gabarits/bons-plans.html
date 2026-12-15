@@ -25,7 +25,7 @@
         <p>{{ sous }}</p>
       </div>
       <ul class="bp-liste bp-liste-page">
-      {% for cle, pa in liste %}{{ m.bp_carte(pa, cle, lien) }}{% endfor %}
+      {{ m.bp_liste(liste, lien) }}
       </ul>
     </section>
     {% endif %}

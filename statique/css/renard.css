@@ -108,6 +108,18 @@
 .bp-titre a { color: inherit; text-decoration: none; }
 .bp-titre a:hover { color: #d61f35; }
 .bp-tous { margin-top: 20px; }
+/* une carte, plusieurs offres du même partenaire : des choix, chacun avec son lien */
+.bp-choix { list-style: none; margin: 0 0 12px !important; padding: 0; display: grid; gap: 8px; }
+.bp-choix a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 14px; border-radius: 14px;
+  background: #fff; border: 1px solid rgba(23, 25, 29, .12); color: #17191d; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.bp-choix a:hover, .bp-choix a:focus-visible { border-color: #17191d; box-shadow: 0 6px 16px -10px rgba(23, 25, 29, .45); }
+.bp-choix b { display: block; font-weight: 600; font-size: .96rem; }
+.bp-choix small { display: block; margin-top: 1px; font-size: .84rem; color: #6b6f77; }
+.bp-choix-fl { flex: none; font-size: 1.05rem; transition: transform .15s; }
+.bp-choix a:hover .bp-choix-fl { transform: translateX(3px); color: #d61f35; }
+.bp-choix-plus { margin-top: auto !important; font-size: .86rem; color: #6b6f77; }
+.bp-choix-plus a { white-space: nowrap; color: #4a4e56; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.bp-choix-plus a:hover { color: #d61f35; }
 .bp-page { padding: 36px 0 50px; }
 .bp-regle { margin: 0 0 34px; }
 .bp-regle a { color: #d61f35; font-weight: 600; }

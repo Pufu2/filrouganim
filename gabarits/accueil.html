@@ -87,7 +87,7 @@
       <a class="ac-st-bouton bp-tous" href="{{ lien('/bons-plans/') }}">Tous les bons plans <span aria-hidden="true">→</span></a>
     </div>
     <ul class="bp-liste">
-    {% for cle, pa in bons_plans %}{{ m.bp_carte(pa, cle, lien) }}{% endfor %}
+    {{ m.bp_liste(bons_plans, lien) }}
     </ul>
   </div>
 </section>

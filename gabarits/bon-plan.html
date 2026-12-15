@@ -65,7 +65,7 @@
       <div><p class="cb-sur">Bons plans</p><h2 id="t-autres">Les autres <em>bons plans</em></h2></div>
       <a class="ac-st-bouton" href="{{ lien('/bons-plans/') }}">Tous les bons plans <span aria-hidden="true">→</span></a>
     </div>
-    <ul class="bp-liste bp-liste-page">{% for cle, x in autres %}{{ m.bp_carte(x, cle, lien) }}{% endfor %}</ul>
+    <ul class="bp-liste bp-liste-page">{{ m.bp_liste(autres, lien) }}</ul>
   </div>
 </section>
 {% endif %}
