@@ -181,3 +181,14 @@
 .bp-cadre .bp-choix a { padding: 6px 12px; border-radius: 999px; gap: 6px; }
 .bp-cadre .bp-choix small { display: none; }
 .bp-cadre .bp-choix b { font-size: .86rem; }
+/* accueil : cartes de même hauteur, boutons alignés en bas ; pastilles LegalPlace teintées */
+.bp-cadre .bp-liste { align-items: stretch; }
+.bp-cadre .bp-choix { margin-top: auto !important; }
+.bp-cadre .bp-choix a { background: linear-gradient(180deg, #fff8f1, #fdeee2); border: 1px solid rgba(238, 138, 47, .28);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 4px 10px -8px rgba(214, 31, 53, .35); color: #17191d;
+  transition: background .2s, border-color .2s, color .2s, transform .2s; }
+.bp-cadre .bp-choix a:hover, .bp-cadre .bp-choix a:focus-visible { background: #d61f35; border-color: #d61f35; color: #fff;
+  transform: translateY(-1px); box-shadow: 0 8px 16px -10px rgba(214, 31, 53, .6); }
+.bp-cadre .bp-choix a:hover .bp-choix-fl, .bp-cadre .bp-choix a:focus-visible .bp-choix-fl { color: #fff; }
+.bp-cadre .bp-choix-fl { color: #d61f35; font-size: .95rem; }
+.bp-cadre .bp-choix-plus { margin-top: 0 !important; }
