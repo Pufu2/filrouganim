@@ -24,3 +24,10 @@ videos:
       - { haut: Aide de la CAF, valeur: "– 200", unite: "€", bas: après la dernière session, de: 8.0, a: 10.3 }
       - { haut: Reste à payer, valeur: "557", unite: "€", bas: environ, de: 10.4, a: 12.9 }
     fin: { titre: Comparez les sessions, em: près de chez vous }
+  - cle: bafa-delais   # blog/delais-du-bafa-18-mois-30-mois : stage pratique dans les 18 mois, tout le BAFA en 30 mois
+    musique: 158
+    question: { texte: "Le BAFA,", fin: "combien de temps ?", de: 0.1, a: 2.9 }
+    cartes:
+      - { haut: Pour commencer le stage pratique, valeur: "18", unite: "mois", bas: après la formation générale, de: 3.2, a: 6.6 }
+      - { haut: Pour finir tout le BAFA, valeur: "30", unite: "mois", bas: "sinon, on recommence", de: 6.8, a: 11.6 }
+    fin: { titre: Calculez vos dates, em: avec notre outil gratuit }

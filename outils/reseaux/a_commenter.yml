@@ -4,48 +4,48 @@
 # une phrase courte, ton oral, un détail précis de la vidéo, un emoji au plus ; pas de « Merci pour cette vidéo », pas de
 # deux-points ni de phrase qui explique la morale, pas de compliment générique ; sans lien ni pub ; jamais deux fois le même texte. Remplacer la liste « tiktok ».
 createurs: [petitslutinscreatifs, jadoubicyclette, jeux_enfants_sports, lafamillemoliere, synergiefamily, coulissesdelanimation, education_gouv, la.space.educative, fannylanim, lavieencolo, moufiiii_, croqvacances, zigotours]
-semaine: 2026-12-07
+semaine: 2026-12-21
 recherches_threads: [BAFA, animateur colo, animatrice, centre de loisirs, périscolaire, colonie de vacances, stage BAFA, colo, centre aéré, BAFD, directeur de colo, animation enfants]
 tiktok:
-- id: "7716847039941741857"
-  auteur: petitslutinscreatifs
-  sujet: Hommage aux animateurs
-  commentaire: "Tellement vrai 🥹 on voit jamais tout ce qu'il y a derrière une journée"
-- id: "7715835140328475926"
+- id: "7715839533278842134"
   auteur: jeux_enfants_sports
-  sujet: Le jeu Accroche-décroche
-  commentaire: "Zéro matériel, je garde ça pour les jours de pluie 👌"
-- id: "7714800070205639958"
+  sujet: Le relais chaussures
+  commentaire: "Le moment où tout le monde cherche sa paire dans le tas 😂"
+- id: "7712560692854869270"
   auteur: jeux_enfants_sports
-  sujet: Le jeu Béret & Math
-  commentaire: "Le béret avec du calcul mental j'y avais jamais pensé 😄 ça marche avec les petits aussi ?"
-- id: "7712790851658747175"
-  auteur: jadoubicyclette
-  sujet: Le rangement de fin de colo
-  commentaire: "Le rangement de fin de colo, le vrai dernier défi 😅 bravo l'équipe"
-- id: "7715118799367851303"
-  auteur: synergiefamily
-  sujet: Pourquoi travailler chez Synergie Family
-  commentaire: "Ça donne envie de bosser avec vous 🙌"
+  sujet: La piqûre d'abeille
+  commentaire: "Une main bloquée à chaque piqûre, malin ça"
+- id: "7713268243439373590"
+  auteur: jeux_enfants_sports
+  sujet: La bonne couleur, dès 4 ans
+  commentaire: "Parfait pour réveiller les petits le matin, je note 👍"
+- id: "7716180426250898721"
+  auteur: la.space.educative
+  sujet: Grand jeu de Noël clé en main
+  commentaire: "Un grand jeu de Noël tout prêt, ça tombe pile pour la dernière semaine 🎄"
+- id: "7714718591605673238"
+  auteur: zigotours
+  sujet: Les séjours de l'été 2027 en ligne
+  commentaire: "Déjà l'été 2027 en ligne, vous êtes en avance 😮"
 # Threads : 2 réponses le lundi, le mercredi et le vendredi (node outils/reseaux/a_commenter_threads.js pour trouver les posts)
 threads:
-- id: DgsuVpxjmjO
-  auteur: boideux
-  sujet: L'activité du canard en Lego
-  commentaire: "Je connaissais pas le coup du canard en lego, je note 😄"
-- id: DgpAT7skkQA
-  auteur: occitanpixel
-  sujet: Souvenirs de colo et de classe verte
-  commentaire: "Le pull sans propriétaire 😂 il y en a toujours un à la fin"
-- id: DgrwHpID67J
-  auteur: ucpa
-  sujet: Les Jeux Magwagui en Martinique
-  commentaire: "Super projet 👏 la yole ronde ça devait être un sacré moment"
-- id: Df2glWhiTch
-  auteur: decouvertesm
-  sujet: Un défi couleurs pour les petits
-  commentaire: "Tout simple et ça marche à chaque fois, merci pour l'idée"
-- id: Den60lfAlKl
-  auteur: paulineptie
-  sujet: Premier jour de formation BAFA
-  commentaire: "22 ans c'est très bien pour le BAFA 😉 bonne suite !"
+- id: DhA8S4MkXS9
+  auteur: periscolaire.nantes
+  sujet: Soirée de sensibilisation aux handicaps au périscolaire
+  commentaire: "La langue des signes au périscolaire, belle idée 👏"
+- id: DgkJnBjjBDv
+  auteur: francas_82
+  sujet: Séjours de répit pour les jeunes aidants
+  commentaire: "Des séjours de répit pour les jeunes aidants, on en parle pas assez"
+- id: DgiBoWuCEo4
+  auteur: chateauroux36
+  sujet: Sapins décorés par les enfants du périscolaire
+  commentaire: "Les petites maisons en capsules 🎄 les enfants doivent être fiers"
+- id: DgUdVHtEqF1
+  auteur: mimilasouris_et_cie
+  sujet: Le renne dans une boîte de Pringles
+  commentaire: "Le couvercle de Pringles recyclé, je garde l'idée pour décembre"
+- id: DgCaa7-mguc
+  auteur: mimilasouris_et_cie
+  sujet: La planche à verrous
+  commentaire: "La planche à verrous, j'y pensais plus du tout 👌"

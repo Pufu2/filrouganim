@@ -108,3 +108,32 @@
   puces: [Votre projet, "Séjours et accueils", Offres d'emploi, Structure vérifiée]
   bouton: Voir l'exemple
   pied: filrouganim.fr
+
+- cle: 11-budget-equipe
+  etiquette: Directeurs et organisateurs
+  titre: "Votre équipe d'été,"
+  titre_fin: "combien ça coûte ?"
+  liste:
+    - [poignee, "Le nombre d'animateurs, selon l'âge des enfants"]
+    - [euro, "Au moins 53,79 € brut par jour en CEE"]
+    - [memo, "Les jours de préparation, en plus du séjour"]
+  bouton: Calculez votre budget
+  pied: filrouganim.fr
+
+- cle: 12-stagiaires-bafa
+  etiquette: Pour les structures
+  titre: "Ils cherchent"
+  titre_fin: "leur stage BAFA."
+  icone: cartable
+  texte: "14 jours au minimum, à commencer dans les 18 mois après la formation générale. Publiez votre offre de stage pratique : elle est gratuite et vue près de chez vous."
+  bouton: Publiez votre offre de stage
+  pied: filrouganim.fr
+
+- cle: 13-sejours-fevrier
+  etiquette: Organisateurs de séjours
+  titre: "Vos séjours de février"
+  titre_fin: "sont en ligne ?"
+  icone: bus
+  texte: "Pendant les fêtes, les familles regardent déjà les vacances d'hiver. Mettez vos dates, vos prix et vos places restantes en ligne : elles vous écrivent directement."
+  bouton: Publiez vos séjours
+  pied: filrouganim.fr

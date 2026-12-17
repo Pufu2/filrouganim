@@ -67,3 +67,26 @@
     - { type: liste, duree: 4.0, titre: "Sur votre", fin: page, items: ["Votre projet", "Vos séjours et accueils", "Vos offres d'emploi", "Le badge « vérifiée »"] }
     - { type: phrase, duree: 2.4, titre: "Gratuite,", fin: "vérifiée sous 2 jours." }
     - { type: fin, duree: 2.4, texte: "Voir l'exemple sur" }
+
+# 11 : budget de l'équipe (CEE : 4,30 fois le Smic horaire par jour, soit 53,79 € brut depuis le 1er décembre ; taux R227-15 CASF)
+- cle: 11-budget-equipe
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Directeurs et organisateurs, titre: "Votre équipe d'été,", fin: "combien ça coûte ?" }
+    - { type: liste, duree: 4.2, titre: "Les trois", fin: chiffres, items: ["Le nombre d'animateurs", "53,79 € brut par jour au minimum", "Les jours de préparation"] }
+    - { type: phrase, duree: 2.5, titre: "1 animateur pour 12", fin: "à partir de 6 ans.", note: "1 pour 8 avant 6 ans, plus la direction." }
+    - { type: fin, duree: 2.4, texte: "Calculez votre budget, gratuitement, sur" }
+
+# 12 : stage pratique BAFA (14 jours minimum, dans les 18 mois après la formation générale)
+- cle: 12-stagiaires-bafa
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Pour les structures, titre: "Ils cherchent", fin: leur stage BAFA. }
+    - { type: liste, duree: 4.0, titre: "Le stage", fin: pratique, items: ["14 jours au minimum", "Dans les 18 mois après la formation", "Mercredis, vacances ou colo"] }
+    - { type: phrase, duree: 2.5, titre: "Votre offre de stage,", fin: "vue près de chez vous." }
+    - { type: fin, duree: 2.4, texte: "Publiez-la gratuitement sur" }
+
+- cle: 13-sejours-fevrier
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Organisateurs de séjours, titre: "Vos séjours de février", fin: "sont en ligne ?" }
+    - { type: liste, duree: 4.0, titre: "Ce que cherchent", fin: les familles, items: ["Les dates et l'âge", "Le prix et les aides", "Les places restantes"] }
+    - { type: phrase, duree: 2.5, titre: "Elles vous écrivent", fin: "directement." }
+    - { type: fin, duree: 2.4, texte: "Publication gratuite sur" }
