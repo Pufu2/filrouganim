@@ -56,6 +56,26 @@ def envoyer(cle_brevo, de, nom, a, sujet, texte, corps):
         return r.status
 
 
+RESERVE_BREVO = 60  # envois gardés chaque jour pour les e-mails du site (alertes familles, confirmations…)
+
+
+def credits_brevo(cle_brevo):
+    """Envois encore possibles aujourd'hui sur le compte Brevo (offre gratuite : 300 par jour).
+    Au-delà, Brevo accepte la demande mais n'envoie rien : il faut donc s'arrêter avant. None si inconnu."""
+    req = urllib.request.Request("https://api.brevo.com/v3/account",
+                                 headers={"api-key": cle_brevo, "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            compte = json.load(r)
+    except Exception as e:
+        print(f"Prospection : crédit Brevo illisible ({e})", file=sys.stderr)
+        return None
+    for p in compte.get("plan") or []:
+        if p.get("creditsType") == "sendLimit":
+            return int(p.get("credits") or 0)
+    return None
+
+
 def dep_de(texte):
     m = re.search(r"\((\d{2}|2A|2B)[,)]", texte or "")
     if m:
@@ -257,7 +277,17 @@ def traiter(lot, essai=False, relance=False, delai=7, prospects=None):
     adresses_refus = {r["email"].strip().lower() for r in refus}
     domaines_refus = {a.split("@")[1] for a in adresses_refus if "@" in a and a.split("@")[1] not in WEBMAILS}
     envoyes, ignores, trop_tot, deja, copies, vus, stop = 0, 0, 0, 0, 0, set(), 0
+    budget, reportes = None, 0
+    if not essai:
+        credits = credits_brevo(cle_brevo)
+        if credits is not None:
+            budget = max(0, credits - RESERVE_BREVO - 1)  # 1 pour la copie de contrôle
+            print(f"Prospection : crédit Brevo du jour {credits}, {budget} envoi(s) possible(s) pour ce lot "
+                  f"({RESERVE_BREVO} gardés pour les e-mails du site).")
     for x in prospects:
+        if budget is not None and envoyes >= budget:
+            reportes += 1
+            continue
         adresse = (x.get("email") or "").strip().lower()
         if adresse in adresses_refus or adresse.split("@")[-1] in domaines_refus | EXCLUS:
             stop += 1
@@ -321,7 +351,8 @@ def traiter(lot, essai=False, relance=False, delai=7, prospects=None):
     print(f"Prospection lot {lot} : {envoyes} {quoi} {'à envoyer (essai, rien n’est parti aux structures)' if essai else 'envoyés'}, "
           f"{ignores} structures hors secteur laissées de côté, {stop} écartées (« stop » déjà reçu de cette adresse ou de ce domaine)."
           + (f" {trop_tot} contactées depuis moins de {delai} jours, {deja} déjà relancées." if relance else "")
-          + (f" {copies} copie(s) de contrôle envoyée(s)." if copie else " Pas de copie de contrôle (secret COPIE_EMAIL absent)."))
+          + (f" {copies} copie(s) de contrôle envoyée(s)." if copie else " Pas de copie de contrôle (secret COPIE_EMAIL absent).")
+          + (f" {reportes} reportée(s) au prochain passage (crédit Brevo du jour épuisé)." if reportes else ""))
     return envoyes
 
 
