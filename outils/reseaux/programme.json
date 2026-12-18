@@ -1,17 +1,6 @@
 {
- "maj": "2026-12-17T15:57+01:00",
+ "maj": "2026-12-18T12:16+01:00",
  "posts": [
-  {
-   "date": "2026-12-10",
-   "heure": "12:15",
-   "cle": "exemple-fiche",
-   "titre": "Votre séjour, comme les familles le voient.",
-   "lien": "https://filrouganim.fr/sejours/exemple/",
-   "image": "https://raw.githubusercontent.com/Pufu2/filrouganim/annuaire-inverse/outils/reseaux/sortie/05-la-fiche-sejour.jpg",
-   "video": false,
-   "groupes": "À quoi ressemble un séjour sur Fil Roug'Anim ?\n\n📸 Photos, programme et équipe\n🚌 Villes de départ et transport\n💶 Prix, places restantes, et le reste à payer avec le Pass Colo\n📩 Un bouton « Demander une place »\n\nLa famille vous écrit avec l'âge de l'enfant, la date et ses aides. Vous recevez un e-mail, et des réponses toutes prêtes vous attendent dans votre espace.\n\n👉 https://filrouganim.fr/sejours/exemple/?utm_source=facebook-groupes&utm_medium=social&utm_campaign=exemple-fiche",
-   "perso": "À quoi ressemble un séjour sur Fil Roug'Anim ?\n\nOn en parle sur Fil Roug'Anim 👉 https://filrouganim.fr/sejours/exemple/?utm_source=linkedin-perso&utm_medium=social&utm_campaign=exemple-fiche"
-  },
   {
    "date": "2026-12-11",
    "heure": "12:15",
@@ -543,6 +532,22 @@
    "reseau": "telegram",
    "cle": "taux-encadrement",
    "le": "2026-12-14"
+  },
+  {
+   "reseau": "instagram",
+   "cle": "taux-encadrement:reel",
+   "le": "2026-12-18",
+   "lien": "https://www.instagram.com/reel/DhFn8m_TrMT/"
+  },
+  {
+   "reseau": "facebook",
+   "cle": "taux-encadrement:reel",
+   "le": "2026-12-18"
+  },
+  {
+   "reseau": "tiktok",
+   "cle": "taux-encadrement",
+   "le": "2026-12-18"
   },
   {
    "reseau": "bluesky",
