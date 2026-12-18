@@ -20,7 +20,7 @@ ecoles:
   - {organisme_nom: "CEMEA Occitanie", diplome: BPJEPS, specialite: "asec", ville: "Narbonne", departement: "11", derniere_rentree: 2026-11-30}
   - {organisme_nom: "LEAP Emilie de RODAT", diplome: BPJEPS, specialite: "asec", ville: "Pezens", departement: "11", derniere_rentree: 2026-10-05}
   - {organisme_nom: "Montpellier Université Club Omnisport (MUC)", diplome: BPJEPS, specialite: "asec", ville: "Millau", departement: "12", derniere_rentree: 2026-09-14}
-  - {organisme_nom: "Maison Familiale Rurale de Naucelle", diplome: BPJEPS, specialite: "asec", ville: "Naucelle", departement: "12", derniere_rentree: 2026-09-10}
+  - {organisme_nom: "MFR de Naucelle", diplome: BPJEPS, specialite: "asec", ville: "Naucelle", departement: "12", derniere_rentree: 2026-09-10}
   - {organisme_nom: "SPE Formation", diplome: BPJEPS, specialite: "asec", ville: "Onet-le-Château", departement: "12", derniere_rentree: 2026-09-01}
   - {organisme_nom: "Familles Rurales Fédération départementale Aveyron", diplome: BPJEPS, specialite: "asec", ville: "Rodez", departement: "12", derniere_rentree: 2026-10-05}
   - {organisme_nom: "PREPA-Sports a", diplome: BPJEPS, specialite: "asec", ville: "Aix-en-Provence", departement: "13", derniere_rentree: 2026-10-02}
@@ -224,6 +224,7 @@ ecoles:
   - {organisme_nom: "I.F.A.C. 92", diplome: CC-ACM, specialite: null, ville: "Marseille", departement: "13", derniere_rentree: 2026-11-26}
   - {organisme_nom: "LES FRANCAS Union Régionale PACA", diplome: CC-ACM, specialite: null, ville: "Marseille", departement: "13", derniere_rentree: 2026-01-26}
   - {organisme_nom: "U.F.C.V.", diplome: CC-ACM, specialite: null, ville: "Caen", departement: "14", derniere_rentree: 2026-12-14}
+  - {organisme_nom: "Centre Régional Actions Formations Sport et Santé", diplome: CC-ACM, specialite: null, ville: "Colombelles", departement: "14", derniere_rentree: 2026-12-14}
   - {organisme_nom: "FRANCAS DES HAUTS DE France", diplome: CC-ACM, specialite: null, ville: "Hérouville-Saint-Clair", departement: "14", derniere_rentree: 2026-05-11}
   - {organisme_nom: "Union Régionale des FRANCAS Nouvelle Aquitaine", diplome: CC-ACM, specialite: null, ville: "La Rochelle", departement: "17", derniere_rentree: 2026-05-04}
   - {organisme_nom: "CEMEA de Bourgogne Franche-Comté", diplome: CC-ACM, specialite: null, ville: "Besançon", departement: "25", derniere_rentree: 2026-11-30}
@@ -246,7 +247,6 @@ ecoles:
   - {organisme_nom: "CEMEA", diplome: CC-ACM, specialite: null, ville: "Le Pont-de-Claix", departement: "38", derniere_rentree: 2026-03-05}
   - {organisme_nom: "CEMEA", diplome: CC-ACM, specialite: null, ville: "Saint-Martin-d'Hères", departement: "38", derniere_rentree: 2026-03-05}
   - {organisme_nom: "Respire", diplome: CC-ACM, specialite: null, ville: "Blois", departement: "41", derniere_rentree: 2026-02-05}
-  - {organisme_nom: "ADMJC 42", diplome: CC-ACM, specialite: null, ville: "Montrond-les-Bains", departement: "42", derniere_rentree: 2026-03-23}
   - {organisme_nom: "Centre d'Entraînement aux Méthodes d'Education Active", diplome: CC-ACM, specialite: null, ville: "Nantes", departement: "44", derniere_rentree: 2026-04-27}
   - {organisme_nom: "Fédération des Amicales Laïques", diplome: CC-ACM, specialite: null, ville: "Nantes", departement: "44", derniere_rentree: 2026-12-15}
   - {organisme_nom: "Centre d'Entraînement aux Méthodes d'Education Active", diplome: CC-ACM, specialite: null, ville: "Saint-Nazaire", departement: "44", derniere_rentree: 2026-03-28}
@@ -384,7 +384,6 @@ ecoles:
   - {organisme_nom: "Ligue de l'Enseignement Grand Est", diplome: CPJEPS, specialite: "aavq", ville: "Epinal", departement: "88", derniere_rentree: 2026-08-26}
   - {organisme_nom: "FORMATION.S 89", diplome: CPJEPS, specialite: "aavq", ville: "Auxerre", departement: "89", derniere_rentree: 2026-09-14}
   - {organisme_nom: "IRFA Bourgogne Franche-Comté", diplome: CPJEPS, specialite: "aavq", ville: "Avallon", departement: "89", derniere_rentree: 2026-09-21}
-  - {organisme_nom: "Union Francaise Centre Vacances Loisirs", diplome: DEJEPS, specialite: "coordination-de-projets", ville: "Nice", departement: "06", derniere_rentree: 2026-01-19}
   - {organisme_nom: "SPE Formation", diplome: DEJEPS, specialite: "coordination-de-projets", ville: "Onet-le-Château", departement: "12", derniere_rentree: 2026-11-02}
   - {organisme_nom: "CREPS PACA AIX en Provence Antibes Boulouris", diplome: DEJEPS, specialite: "coordination-de-projets", ville: "Aix", departement: "13", derniere_rentree: 2026-09-11}
   - {organisme_nom: "CEMEA PACA", diplome: DEJEPS, specialite: "coordination-de-projets", ville: "Marseille", departement: "13", derniere_rentree: 2026-09-14}
