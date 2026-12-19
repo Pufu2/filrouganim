@@ -2461,6 +2461,51 @@ class Site:
             f"<description>Conseils et chiffres sur le BAFA et l'animation</description><language>fr</language>"
             + "".join(items) + "</channel></rss>\n", encoding="utf-8")
 
+    def ecrire_rss_pinterest(self):
+        """pinterest.xml : les posts déjà parus du calendrier des réseaux, avec leur visuel.
+        Pinterest le lit (publication automatique depuis un flux RSS) et en fait des épingles."""
+        from zoneinfo import ZoneInfo
+        source = RACINE / "outils" / "reseaux" / "calendrier.yml"
+        if not source.exists():
+            return
+        base = self.config["url"].rstrip("/")
+        paris = ZoneInfo("Europe/Paris")
+        maintenant = dt.datetime.now(paris)
+        posts = []
+        for p in yaml.safe_load(source.read_text(encoding="utf-8")) or []:
+            image = RACINE / "outils" / "reseaux" / "sortie" / str(p.get("image", ""))
+            if not (p.get("date") and p.get("lien") and image.suffix == ".jpg" and image.exists()):
+                continue
+            h, m = (int(x) for x in str(p.get("heure", "12:15")).split(":"))
+            quand = dt.datetime.combine(p["date"], dt.time(h, m), tzinfo=paris)
+            if quand <= maintenant:
+                posts.append((quand, p, image))
+        posts.sort(key=lambda x: x[0], reverse=True)
+        (SORTIE / "pinterest").mkdir(parents=True, exist_ok=True)
+        items = []
+        for quand, p, image in posts[:50]:
+            shutil.copyfile(image, SORTIE / "pinterest" / image.name)
+            lien = f"{base}{p['lien']}?utm_source=pinterest&utm_medium=social&utm_campaign={p['cle']}"
+            texte = (p.get("texte_pinterest") or p.get("texte") or "").strip()
+            texte = re.sub(r"\n\s*\n", "\n", texte)
+            if len(texte) > 480:
+                texte = texte[:480].rsplit(" ", 1)[0] + "…"
+            titre = (p.get("titre_image") or texte.split("\n")[0])[:100]
+            url_image = f"{base}/pinterest/{image.name}"
+            items.append(
+                f"<item><title>{html.escape(titre)}</title><link>{html.escape(lien)}</link>"
+                f"<guid isPermaLink=\"false\">filrouganim-{html.escape(p['cle'])}</guid>"
+                f"<pubDate>{quand.astimezone(dt.timezone.utc).strftime('%a, %d %b %Y %H:%M:%S +0000')}</pubDate>"
+                f"<description>{html.escape(texte)}</description>"
+                f"<enclosure url=\"{url_image}\" length=\"{image.stat().st_size}\" type=\"image/jpeg\"/>"
+                f"<media:content url=\"{url_image}\" medium=\"image\" type=\"image/jpeg\"/></item>")
+        (SORTIE / "pinterest.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel>'
+            f"<title>{html.escape(self.config['nom'])}</title><link>{base}/</link>"
+            "<description>BAFA, colos, accueils de loisirs : nos visuels</description><language>fr</language>"
+            + "".join(items) + "</channel></rss>\n", encoding="utf-8")
+
     FAMILLES_GOOGLE = [("bafa", "BAFA"), ("bafd", "BAFD"), ("bsb", "BSB"), ("psc", "PSC"), ("ecoles", "Écoles pros"),
                        ("parent", "Parents"), ("anim", "Emploi animateur"), ("struct", "Recrutement"), ("conseils", "Guides et blog")]
     # les pages locales (pages_locales), rangées par public
@@ -3236,6 +3281,7 @@ class Site:
         if not self.apercu:
             self.ecrire_fichiers_seo()
             self.ecrire_rss()
+            self.ecrire_rss_pinterest()
             if self.config.get("nom_de_domaine"):
                 (SORTIE / "CNAME").write_text(self.config["nom_de_domaine"] + "\n", encoding="utf-8")
         (SORTIE / ".nojekyll").write_text("", encoding="utf-8")
