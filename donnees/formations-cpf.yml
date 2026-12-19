@@ -2,7 +2,7 @@
 # Source : Caisse des Dépôts, catalogue des formations éligibles au CPF (Licence Ouverte Etalab).
 # Fichier écrit par outils/relever_cpf.py : ne pas modifier à la main. Faits seulement : école, diplôme,
 # département, durée moyenne en heures, prix TTC (le plus bas et le plus haut), nombre de sessions ouvertes.
-# Relevé du 2026-12-14.
+# Relevé du 2026-12-19.
 
 formations:
   - {"organisme_nom": "Les Francas Auvergne Rhone Alpes", "siret": "77986880100076", "diplome": "BPJEPS", "specialite": "asec", "departement": "01", "prix_min": 9030, "prix_max": 9030, "heures": null, "sessions": 2, "distance": false}
@@ -61,7 +61,7 @@ formations:
   - {"organisme_nom": "Les Francas Auvergne Rhone Alpes", "siret": "77986880100076", "diplome": "BPJEPS", "specialite": "asec", "departement": "43", "prix_min": 9030, "prix_max": 9030, "heures": null, "sessions": 1, "distance": false}
   - {"organisme_nom": "AFOCAL Pays de la Loire", "siret": "39822063200036", "diplome": "BPJEPS", "specialite": "asec", "departement": "44", "prix_min": 6900, "prix_max": 6900, "heures": 1800, "sessions": 2, "distance": false}
   - {"organisme_nom": "Animaje", "siret": "41235455700024", "diplome": "BPJEPS", "specialite": "asec", "departement": "44", "prix_min": 6500, "prix_max": 6500, "heures": null, "sessions": 1, "distance": false}
-  - {"organisme_nom": "Association Region des CEMEA des Pays de Loire", "siret": "33748609600049", "diplome": "BPJEPS", "specialite": "asec", "departement": "44", "prix_min": 490, "prix_max": 9000, "heures": 169, "sessions": 18, "distance": false}
+  - {"organisme_nom": "Association Region des CEMEA des Pays de Loire", "siret": "33748609600049", "diplome": "BPJEPS", "specialite": "asec", "departement": "44", "prix_min": 490, "prix_max": 9000, "heures": 600, "sessions": 18, "distance": false}
   - {"organisme_nom": "Federation Amicales Laiques", "siret": "78601876200124", "diplome": "BPJEPS", "specialite": "asec", "departement": "44", "prix_min": 6962, "prix_max": 6962, "heures": 1701, "sessions": 2, "distance": false}
   - {"organisme_nom": "IRSS", "siret": "33441214500263", "diplome": "BPJEPS", "specialite": "asec", "departement": "44", "prix_min": 7980, "prix_max": 7980, "heures": 1500, "sessions": 1, "distance": false}
   - {"organisme_nom": "Union Regionale des Francas des Pays de Loire", "siret": "78602077600039", "diplome": "BPJEPS", "specialite": "asec", "departement": "44", "prix_min": 1050, "prix_max": 8715, "heures": null, "sessions": 7, "distance": false}
@@ -89,7 +89,7 @@ formations:
   - {"organisme_nom": "Association FORME", "siret": "42301666600012", "diplome": "BPJEPS", "specialite": "asec", "departement": "60", "prix_min": 6005, "prix_max": 6005, "heures": 1267, "sessions": 1, "distance": false}
   - {"organisme_nom": "Infrep", "siret": "32441928201209", "diplome": "BPJEPS", "specialite": "asec", "departement": "60", "prix_min": 8148, "prix_max": 8148, "heures": 924, "sessions": 1, "distance": false}
   - {"organisme_nom": "ETS Public LOCAL Enseignement Formation Professionnelle Agricole Alencon SEES", "siret": "19610790800010", "diplome": "BPJEPS", "specialite": "asec", "departement": "61", "prix_min": 9053, "prix_max": 9053, "heures": 1689, "sessions": 1, "distance": false}
-  - {"organisme_nom": "Union Francaise Centre Vacances Loisirs", "siret": "77568562100499", "diplome": "BPJEPS", "specialite": "asec", "departement": "63", "prix_min": 1418, "prix_max": 8020, "heures": 574, "sessions": 5, "distance": false}
+  - {"organisme_nom": "Union Francaise Centre Vacances Loisirs", "siret": "77568562100499", "diplome": "BPJEPS", "specialite": "asec", "departement": "63", "prix_min": 1418, "prix_max": 8020, "heures": 2450, "sessions": 5, "distance": false}
   - {"organisme_nom": "Association Education Environnement 64", "siret": "38171996200031", "diplome": "BPJEPS", "specialite": "asec", "departement": "64", "prix_min": 8624, "prix_max": 8624, "heures": 1816, "sessions": 1, "distance": false}
   - {"organisme_nom": "Centre d'Entrainement aux Methodes d'Education Active Nouvelle-Aquitaine", "siret": "48276900700022", "diplome": "BPJEPS", "specialite": "asec", "departement": "64", "prix_min": 6750, "prix_max": 7537, "heures": 931, "sessions": 1, "distance": false}
   - {"organisme_nom": "Etcharry Formation Developpement", "siret": "78229119900027", "diplome": "BPJEPS", "specialite": "asec", "departement": "64", "prix_min": 6762, "prix_max": 6762, "heures": 1484, "sessions": 1, "distance": false}

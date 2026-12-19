@@ -56,6 +56,45 @@ def envoyer(cle_brevo, de, nom, a, sujet, texte, corps):
         return r.status
 
 
+RESERVE_BREVO = 60  # envois gardés chaque jour pour les e-mails du site (alertes familles, confirmations…)
+PLAFOND_JOUR = 300 - RESERVE_BREVO  # offre gratuite Brevo : 300 e-mails par jour, au-delà ils attendent en file
+
+
+def envois_du_jour(base, cle):
+    """Premiers messages et relances de prospection déjà demandés à Brevo aujourd'hui (jour de Paris),
+    comptés dans les étapes : la limite tient même si le crédit Brevo est illisible."""
+    paris = dt.timezone(dt.timedelta(hours=1))
+    debut = dt.datetime.now(paris).replace(hour=0, minute=0, second=0, microsecond=0)
+    lignes = appel(f"{base}/admin_prospects?select=etapes&maj=gte.{urllib.parse.quote(debut.isoformat())}", cle) or []
+    n = 0
+    for l in lignes:
+        for e in l.get("etapes") or []:
+            try:
+                d = dt.datetime.fromisoformat(str(e.get("date")).replace("Z", "+00:00"))
+            except (ValueError, TypeError):
+                continue
+            if d.tzinfo and d >= debut and "reponse" not in e and "reponse_envoyee" not in e:
+                n += 1
+    return n
+
+
+def credits_brevo(cle_brevo):
+    """Envois encore possibles aujourd'hui sur le compte Brevo (offre gratuite : 300 par jour).
+    Au-delà, Brevo accepte la demande mais n'envoie rien : il faut donc s'arrêter avant. None si inconnu."""
+    req = urllib.request.Request("https://api.brevo.com/v3/account",
+                                 headers={"api-key": cle_brevo, "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            compte = json.load(r)
+    except Exception as e:
+        print(f"Prospection : crédit Brevo illisible ({e})", file=sys.stderr)
+        return None
+    for p in compte.get("plan") or []:
+        if p.get("creditsType") == "sendLimit":
+            return int(p.get("credits") or 0)
+    return None
+
+
 def dep_de(texte):
     m = re.search(r"\((\d{2}|2A|2B)[,)]", texte or "")
     if m:
@@ -187,7 +226,8 @@ def message(x, d, demandes, site, relance, familles=None):
                       ("Et si vous voulez présenter les accueils de votre commune aux familles" if mairie else
                        "Et si vous voulez présenter vos accueils aux familles")
                       + ", votre page reste gratuite. Dès qu'elle est validée, la première demande d'un stagiaire de votre "
-                        f"secteur vous est envoyée en entier : {site}/recruter/sejours/",
+                        f"secteur vous est envoyée en entier : "
+                        f"{site}/recruter/sejours/?utm_source=prospection&utm_medium=email&utm_campaign=relance-sejours",
                       "C'est mon dernier message à ce sujet."]
             cle = chiffres
         else:
@@ -203,7 +243,7 @@ def message(x, d, demandes, site, relance, familles=None):
                    else "Vous verrez aussi, en plus, les demandes des animateurs BAFA de votre secteur dès qu'elles arrivent.")
             cle = fin
         bouton = None if relance else "Publier vos accueils et séjours (2 minutes, gratuit)"  # la relance porte ses liens dans le texte
-        lien = f"{site}/recruter/sejours/"
+        lien = f"{site}/recruter/sejours/?utm_source=prospection&utm_medium=email&utm_campaign=accueils-sejours"
 
     def para_html(t):
         # les liens écrits dans un paragraphe deviennent cliquables (sans le suivi utm dans le texte affiché)
@@ -214,7 +254,7 @@ def message(x, d, demandes, site, relance, familles=None):
              + "".join(f"\n\n{t}" for t in apres) + "\n\n"
              f"Bonne journée,\nRafaël\nFil Roug'Anim · {site}\n\n{STOP}\n")
     corps = ("<p>Bonjour,</p>" + "".join(f"<p>{para_html(t)}</p>" for t in paras)
-             + (f'<p>{html.escape(bouton)} : <a href="{lien}">{lien.split("//")[1]}</a></p>' if bouton else "")
+             + (f'<p>{html.escape(bouton)} : <a href="{html.escape(lien)}">{lien.split("//")[1].split("?")[0]}</a></p>' if bouton else "")
              + "".join(f"<p>{para_html(t)}</p>" for t in apres)
              + f"<p>Bonne journée,<br>Rafaël<br>Fil Roug'Anim · <a href=\"{site}\">filrouganim.fr</a></p>"
              + f'<p style="font-size:12px;color:#6b6f76">{html.escape(STOP)}</p>')
@@ -256,7 +296,20 @@ def traiter(lot, essai=False, relance=False, delai=7, prospects=None):
     adresses_refus = {r["email"].strip().lower() for r in refus}
     domaines_refus = {a.split("@")[1] for a in adresses_refus if "@" in a and a.split("@")[1] not in WEBMAILS}
     envoyes, ignores, trop_tot, deja, copies, vus, stop = 0, 0, 0, 0, 0, set(), 0
+    budget, reportes = None, 0
+    if not essai:
+        deja_jour = envois_du_jour(base, cle)
+        budget = max(0, PLAFOND_JOUR - deja_jour)
+        credits = credits_brevo(cle_brevo)
+        if credits is not None:
+            budget = min(budget, max(0, credits - RESERVE_BREVO - 1))  # 1 pour la copie de contrôle
+        print(f"Prospection : {deja_jour} envoi(s) de prospection déjà faits aujourd'hui, crédit Brevo "
+              f"{credits if credits is not None else 'illisible'} : {budget} envoi(s) possible(s) pour ce lot "
+              f"(plafond {PLAFOND_JOUR} par jour, {RESERVE_BREVO} gardés pour les e-mails du site).")
     for x in prospects:
+        if budget is not None and envoyes >= budget:
+            reportes += 1
+            continue
         adresse = (x.get("email") or "").strip().lower()
         if adresse in adresses_refus or adresse.split("@")[-1] in domaines_refus | EXCLUS:
             stop += 1
@@ -320,7 +373,8 @@ def traiter(lot, essai=False, relance=False, delai=7, prospects=None):
     print(f"Prospection lot {lot} : {envoyes} {quoi} {'à envoyer (essai, rien n’est parti aux structures)' if essai else 'envoyés'}, "
           f"{ignores} structures hors secteur laissées de côté, {stop} écartées (« stop » déjà reçu de cette adresse ou de ce domaine)."
           + (f" {trop_tot} contactées depuis moins de {delai} jours, {deja} déjà relancées." if relance else "")
-          + (f" {copies} copie(s) de contrôle envoyée(s)." if copie else " Pas de copie de contrôle (secret COPIE_EMAIL absent)."))
+          + (f" {copies} copie(s) de contrôle envoyée(s)." if copie else " Pas de copie de contrôle (secret COPIE_EMAIL absent).")
+          + (f" {reportes} reportée(s) au prochain passage (crédit Brevo du jour épuisé)." if reportes else ""))
     return envoyes
 
 
