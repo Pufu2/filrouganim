@@ -57,6 +57,25 @@ def envoyer(cle_brevo, de, nom, a, sujet, texte, corps):
 
 
 RESERVE_BREVO = 60  # envois gardés chaque jour pour les e-mails du site (alertes familles, confirmations…)
+PLAFOND_JOUR = 300 - RESERVE_BREVO  # offre gratuite Brevo : 300 e-mails par jour, au-delà ils attendent en file
+
+
+def envois_du_jour(base, cle):
+    """Premiers messages et relances de prospection déjà demandés à Brevo aujourd'hui (jour de Paris),
+    comptés dans les étapes : la limite tient même si le crédit Brevo est illisible."""
+    paris = dt.timezone(dt.timedelta(hours=1))
+    debut = dt.datetime.now(paris).replace(hour=0, minute=0, second=0, microsecond=0)
+    lignes = appel(f"{base}/admin_prospects?select=etapes&maj=gte.{urllib.parse.quote(debut.isoformat())}", cle) or []
+    n = 0
+    for l in lignes:
+        for e in l.get("etapes") or []:
+            try:
+                d = dt.datetime.fromisoformat(str(e.get("date")).replace("Z", "+00:00"))
+            except (ValueError, TypeError):
+                continue
+            if d.tzinfo and d >= debut and "reponse" not in e and "reponse_envoyee" not in e:
+                n += 1
+    return n
 
 
 def credits_brevo(cle_brevo):
@@ -279,11 +298,14 @@ def traiter(lot, essai=False, relance=False, delai=7, prospects=None):
     envoyes, ignores, trop_tot, deja, copies, vus, stop = 0, 0, 0, 0, 0, set(), 0
     budget, reportes = None, 0
     if not essai:
+        deja_jour = envois_du_jour(base, cle)
+        budget = max(0, PLAFOND_JOUR - deja_jour)
         credits = credits_brevo(cle_brevo)
         if credits is not None:
-            budget = max(0, credits - RESERVE_BREVO - 1)  # 1 pour la copie de contrôle
-            print(f"Prospection : crédit Brevo du jour {credits}, {budget} envoi(s) possible(s) pour ce lot "
-                  f"({RESERVE_BREVO} gardés pour les e-mails du site).")
+            budget = min(budget, max(0, credits - RESERVE_BREVO - 1))  # 1 pour la copie de contrôle
+        print(f"Prospection : {deja_jour} envoi(s) de prospection déjà faits aujourd'hui, crédit Brevo "
+              f"{credits if credits is not None else 'illisible'} : {budget} envoi(s) possible(s) pour ce lot "
+              f"(plafond {PLAFOND_JOUR} par jour, {RESERVE_BREVO} gardés pour les e-mails du site).")
     for x in prospects:
         if budget is not None and envoyes >= budget:
             reportes += 1
