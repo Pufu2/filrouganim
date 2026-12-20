@@ -393,7 +393,9 @@ def exporter_programme(calendrier, journal):
     (ICI / "programme.json").write_text(json.dumps({"maj": datetime.datetime.now(PARIS).isoformat(timespec="minutes"),
                                                    "posts": posts, "faites": faites, "commentaires_pour_toi": pour_toi,
                                                    "commentaires_repondus": repondus, "abonnements": abonnements,
-                                                   "groupe": groupe, "notre_groupe": ng}, ensure_ascii=False, indent=1) + "\n")
+                                                   "groupe": groupe, "notre_groupe": ng,
+                                                   # groupes rejoints dont je n'ai pas encore les règles : le tableau de bord les demande
+                                                   "groupes_sans_fiche": [str(x).rstrip("… ").strip() for x in (gr or {}).get("a_suivre") or []]}, ensure_ascii=False, indent=1) + "\n")
 
 
 def main(args):

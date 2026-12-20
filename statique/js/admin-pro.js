@@ -1635,7 +1635,10 @@
                { id: "abonnements", f: "jour", abo: true, t: "Suivre des pages du secteur", pourquoi: "Une Page qui ne suit personne fait vide. En suivant les fédérations et les organismes, la Page a un fil d'actualité à partager, et ces pages voient passer Fil Roug'Anim.",
                  etapes: ["En haut à droite de Facebook, passez sur la Page Fil Roug'Anim (cliquez sur votre photo, puis sur la Page).", "Cliquez sur « Ouvrir » à côté d'une page : c'est son adresse officielle.", "Cliquez sur « Suivre » (ou « J'aime »), puis revenez ici et cliquez sur « Abonné » : la page suivante apparaît."] },
                { id: "rejoindre", f: "jour", jours: [1], n: 1, abo: true, liste: "facebook_groupes", t: "Rejoindre un groupe de plus", pourquoi: "Chaque nouveau groupe, c'est un public de plus pour le message du jour.",
-                 etapes: ["Passez sur la Page Fil Roug'Anim, puis cliquez sur « Ouvrir » : la recherche Facebook du groupe s'ouvre.", "Demandez à rejoindre le groupe en tant que Page et répondez aux questions d'entrée.", "Envoyez-moi une capture de l'onglet « À propos » (avec les règles) : j'écrirai des messages qui les respectent."] },
+                 etapes: ["Passez sur la Page Fil Roug'Anim, puis cliquez sur « Ouvrir » : la recherche Facebook du groupe s'ouvre.", "Demandez à rejoindre le groupe en tant que Page et répondez aux questions d'entrée.", "Les groupes acceptent en général sous 1 à 3 jours : je vous demanderai ensuite ses règles, ici même."] },
+               { id: "regles", f: "jour", regles: true, quandTxt: "3 jours après votre demande d'adhésion", t: "M'envoyer les règles d'un groupe", pourquoi: "Chaque groupe a ses règles (liens interdits, jours de promotion, délai avant de publier). Je les lis pour écrire des messages que les admins laissent passer.",
+                 etapes: ["Ouvrez le groupe (bouton en bas), en tant que Page Fil Roug'Anim.", "Allez dans l'onglet « À propos » et faites défiler jusqu'aux règles.", "Envoyez-moi une capture (ou plusieurs) dans notre conversation, puis cliquez sur « Envoyé ». Si le groupe ne vous a pas encore accepté, revenez demain."],
+                 bouton: "Ouvrir le groupe" },
                { id: "messages", f: "jour", t: "Répondre aux messages privés", pourquoi: "Je réponds aux commentaires, pas aux messages privés : Meta ne donne pas encore cet accès à mon outil. Cette boîte regroupe Facebook et Instagram.",
                  etapes: ["Ouvrez la boîte de réception de Meta Business Suite.", "Lisez les nouveaux messages (Facebook et Instagram sont au même endroit).", "Répondez en vouvoyant. Une question sur une offre ou une inscription : donnez le lien de la page du site."],
                  lien: INBOX, bouton: "Ouvrir la boîte de réception" }] },
@@ -1744,11 +1747,22 @@
       var restants = liste.filter(function (x) { return !x.fait && !deja["suivi:" + k + ":" + x.id]; });
       return { k: k, n: n, faits: faitsP, restants: restants, fini: faitsP >= n || !restants.length };
     };
+    // règles à m'envoyer : un groupe rejoint depuis au moins 3 jours, sans fiche (groupes.yml, a_suivre) ni capture déjà envoyée
+    var reglesDe = function () {
+      var sansFiche = (PROG && PROG.groupes_sans_fiche) || [], envoye = {}; (PUB || []).forEach(function (x) { envoye[x.cle] = 1; });
+      var limite = joursAvant(3);
+      return suivis.filter(function (x) { var nom = x.cle.slice("suivi:facebook_groupes:".length);
+        return x.cle.indexOf("suivi:facebook_groupes:") === 0 && iso(x.publie_le) <= limite && sansFiche.indexOf(nom) >= 0 && !envoye["regles:" + nom]; })
+        .sort(function (a, b) { return a.publie_le.localeCompare(b.publie_le); })
+        .map(function (x) { var nom = x.cle.slice("suivi:facebook_groupes:".length);
+          var it = ((AB.facebook_groupes || []).filter(function (g) { return g.id === nom; })[0]) || {};
+          return { nom: nom, lien: it.url || it.lien || "https://www.facebook.com/search/groups/?q=" + encodeURIComponent(nom) }; })[0] || null;
+    };
     var groupePlusTard = function (t) { return t.groupe && (!G || G.date > AUJ); };
     var faitVraiment = function (r, t) { return !!fait[cleTache(r.k, t)]; };
     var estFait = function (r, t) { return t.abo ? aboEtat(r, t).fini : groupePlusTard(t) || faitVraiment(r, t); };
     var JN = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"], jAuj = new Date(AUJ + "T12:00:00").getDay();
-    var duJour = function (t) { return !t.jours || t.jours.indexOf(jAuj) >= 0; };
+    var duJour = function (t) { return t.regles ? !!reglesDe() : !t.jours || t.jours.indexOf(jAuj) >= 0; };
     var quand = function (t) { return t.quandTxt ? t.quandTxt : !t.jours ? "Chaque jour" : t.jours.length === 5 && t.jours.indexOf(0) < 0 && t.jours.indexOf(6) < 0 ? "Du lundi au vendredi" : "Le " + t.jours.map(function (x) { return JN[x]; }).join(", le ").replace(/, le ([a-z]+)$/, " et le $1"); };
     var reste = function (r) { return r.taches.filter(function (t) { return duJour(t) && !estFait(r, t); }).length; };
     var nReste = 0; COMPTES.forEach(function (r) { nReste += reste(r); });
@@ -1822,6 +1836,15 @@
           if (x.commentaire) { var cpc = el("div", "ap-copie"); cpc.appendChild(el("p", null, x.commentaire)); cpc.appendChild(boutonCopier(x.commentaire, "Copier le commentaire")); g.appendChild(cpc); }
         });
         s.appendChild(g); return;
+      }
+      if (t.regles) {
+        var RG = reglesDe(); gt.firstChild.textContent = "M'envoyer les règles de « " + RG.nom + " »";
+        var br = el("div", "ap-boutons"); var ar = el("a", "ap-lien-b", t.bouton); ar.href = RG.lien; ar.target = "_blank"; ar.rel = "noopener"; br.appendChild(ar);
+        var env = el("button", "ap-bouton", "Envoyé"); env.type = "button"; br.appendChild(env);
+        env.addEventListener("click", async function () {
+          var q = await E.sb.from("admin_posts").upsert({ cle: "regles:" + RG.nom, reseau: r.nom, titre: "Règles envoyées : " + RG.nom, texte: RG.lien, publie_le: new Date().toISOString() });
+          if (q.error) return E.message(E.erreur(q.error), true); await lirePosts(); reseaux(); });
+        g.appendChild(br); s.appendChild(g); return;
       }
       var G0 = t.groupe ? (PROG && PROG.groupe) : null;
       if (t.groupe) {
