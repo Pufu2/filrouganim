@@ -124,7 +124,6 @@
 /enfants/centre-de-loisirs/morbihan/malansac/
 /enfants/centre-de-loisirs/morbihan/questembert/
 /enfants/centre-de-loisirs/morbihan/saint-pierre-quiberon/
-/enfants/centre-de-loisirs/moselle/montigny-les-metz/
 /enfants/centre-de-loisirs/nord/armentieres/
 /enfants/centre-de-loisirs/nord/cambrai/
 /enfants/centre-de-loisirs/nord/genech/
@@ -159,6 +158,7 @@
 /enfants/centre-de-loisirs/val-d-oise/
 /enfants/centre-de-loisirs/vendee/
 /enfants/centre-de-loisirs/yvelines/
+/enfants/centre-de-loisirs/yvelines/maisons-laffitte/
 /enfants/centre-de-loisirs/yvelines/maule/
 /enfants/centre-de-loisirs/yvelines/saint-germain-en-laye/
 /enfants/centre-de-loisirs/yvelines/versailles/
@@ -906,6 +906,7 @@
 /se-former/sessions/ain/bregnier-cordon/
 /se-former/sessions/ain/formation-generale/
 /se-former/sessions/ain/jasseron/
+/se-former/sessions/ain/psc1/
 /se-former/sessions/ain/vacances-ete-2027/
 /se-former/sessions/ain/vacances-hiver-2027/
 /se-former/sessions/ain/vacances-printemps-2027/
@@ -915,6 +916,8 @@
 /se-former/sessions/aisne/cuffies/
 /se-former/sessions/aisne/laon/
 /se-former/sessions/aisne/monampteuil/
+/se-former/sessions/aisne/psc1/
+/se-former/sessions/aisne/psc1/laon/
 /se-former/sessions/aisne/saint-erme-outre-et-ramecourt/
 /se-former/sessions/aisne/saint-quentin/
 /se-former/sessions/aisne/sorbais/
@@ -957,6 +960,7 @@
 /se-former/sessions/alpes-maritimes/saint-laurent-du-var/
 /se-former/sessions/alpes-maritimes/vacances-ete-2027/
 /se-former/sessions/alpes-maritimes/vacances-hiver-2027/
+/se-former/sessions/alpes-maritimes/vacances-noel-2026/
 /se-former/sessions/alpes-maritimes/vacances-printemps-2027/
 /se-former/sessions/approfondissement/
 /se-former/sessions/approfondissement/6-12-ans/
@@ -1072,7 +1076,6 @@
 /se-former/sessions/bafd/
 /se-former/sessions/bafd/aout-2027/
 /se-former/sessions/bafd/avril-2027/
-/se-former/sessions/bafd/decembre-2026/
 /se-former/sessions/bafd/fevrier-2027/
 /se-former/sessions/bafd/janvier-2027/
 /se-former/sessions/bafd/juillet-2027/
@@ -1114,6 +1117,7 @@
 /se-former/sessions/bouches-du-rhone/plan-de-cuques/
 /se-former/sessions/bouches-du-rhone/port-saint-louis-du-rhone/
 /se-former/sessions/bouches-du-rhone/psc1/
+/se-former/sessions/bouches-du-rhone/psc1/aix-en-provence/
 /se-former/sessions/bouches-du-rhone/psc1/arles/
 /se-former/sessions/bouches-du-rhone/psc1/la-ciotat/
 /se-former/sessions/bouches-du-rhone/psc1/marseille/
@@ -1135,7 +1139,6 @@
 /se-former/sessions/bourgogne-franche-comte/bafd/
 /se-former/sessions/bourgogne-franche-comte/bsb/
 /se-former/sessions/bourgogne-franche-comte/vacances-ete-2027/
-/se-former/sessions/bourgogne-franche-comte/vacances-noel-2026/
 /se-former/sessions/bourgogne-franche-comte/vacances-printemps-2027/
 /se-former/sessions/bpjeps/
 /se-former/sessions/bretagne/
@@ -1159,7 +1162,6 @@
 /se-former/sessions/bretagne/psc1/
 /se-former/sessions/bretagne/vacances-ete-2027/
 /se-former/sessions/bretagne/vacances-hiver-2027/
-/se-former/sessions/bretagne/vacances-noel-2026/
 /se-former/sessions/bretagne/vacances-printemps-2027/
 /se-former/sessions/bsb/
 /se-former/sessions/calvados/
@@ -1174,7 +1176,6 @@
 /se-former/sessions/calvados/thury-harcourt-le-hom/
 /se-former/sessions/calvados/vacances-ete-2027/
 /se-former/sessions/calvados/vacances-hiver-2027/
-/se-former/sessions/calvados/vacances-noel-2026/
 /se-former/sessions/calvados/vacances-printemps-2027/
 /se-former/sessions/cantal/
 /se-former/sessions/cantal/approfondissement/
@@ -1220,7 +1221,6 @@
 /se-former/sessions/charente-maritime/saintes/
 /se-former/sessions/charente-maritime/vacances-ete-2027/
 /se-former/sessions/charente-maritime/vacances-hiver-2027/
-/se-former/sessions/charente-maritime/vacances-noel-2026/
 /se-former/sessions/charente-maritime/vacances-printemps-2027/
 /se-former/sessions/charente/
 /se-former/sessions/charente/formation-generale/
@@ -1322,9 +1322,6 @@
 /se-former/sessions/doubs/montbeliard/
 /se-former/sessions/doubs/morre/
 /se-former/sessions/doubs/pontarlier/
-/se-former/sessions/doubs/psc1/
-/se-former/sessions/doubs/psc1/besancon/
-/se-former/sessions/doubs/psc1/pontarlier/
 /se-former/sessions/doubs/rochejean/
 /se-former/sessions/doubs/vacances-ete-2027/
 /se-former/sessions/doubs/vacances-hiver-2027/
@@ -1335,6 +1332,9 @@
 /se-former/sessions/drome/approfondissement/
 /se-former/sessions/drome/die/
 /se-former/sessions/drome/formation-generale/
+/se-former/sessions/drome/psc1/
+/se-former/sessions/drome/psc1/romans-sur-isere/
+/se-former/sessions/drome/psc1/valence/
 /se-former/sessions/drome/vacances-ete-2027/
 /se-former/sessions/drome/vacances-hiver-2027/
 /se-former/sessions/drome/valence/
@@ -1349,7 +1349,6 @@
 /se-former/sessions/essonne/evry-courcouronnes/
 /se-former/sessions/essonne/fontenay-les-briis/
 /se-former/sessions/essonne/formation-generale/
-/se-former/sessions/essonne/grigny/
 /se-former/sessions/essonne/itteville/
 /se-former/sessions/essonne/juvisy-sur-orge/
 /se-former/sessions/essonne/maisse/
@@ -1363,7 +1362,6 @@
 /se-former/sessions/essonne/psc1/lisses/
 /se-former/sessions/essonne/psc1/massy/
 /se-former/sessions/essonne/savigny-sur-orge/
-/se-former/sessions/essonne/tigery/
 /se-former/sessions/essonne/vacances-ete-2027/
 /se-former/sessions/essonne/vacances-hiver-2027/
 /se-former/sessions/essonne/vacances-noel-2026/
@@ -1371,7 +1369,6 @@
 /se-former/sessions/essonne/vigneux-sur-seine/
 /se-former/sessions/eure-et-loir/
 /se-former/sessions/eure-et-loir/approfondissement/
-/se-former/sessions/eure-et-loir/luce/
 /se-former/sessions/eure-et-loir/vacances-ete-2027/
 /se-former/sessions/eure-et-loir/vacances-printemps-2027/
 /se-former/sessions/eure/
@@ -1417,7 +1414,6 @@
 /se-former/sessions/gard/approfondissement/
 /se-former/sessions/gard/bafd/
 /se-former/sessions/gard/bafd/nimes/
-/se-former/sessions/gard/bagard/
 /se-former/sessions/gard/bellegarde/
 /se-former/sessions/gard/formation-generale/
 /se-former/sessions/gard/nimes/
@@ -1426,6 +1422,7 @@
 /se-former/sessions/gard/psc1/aramon/
 /se-former/sessions/gard/psc1/bagnols-sur-ceze/
 /se-former/sessions/gard/psc1/nimes/
+/se-former/sessions/gard/psc1/vauvert/
 /se-former/sessions/gard/vacances-hiver-2027/
 /se-former/sessions/gard/vacances-noel-2026/
 /se-former/sessions/gard/vacances-printemps-2027/
@@ -1455,7 +1452,6 @@
 /se-former/sessions/gironde/lanton/
 /se-former/sessions/gironde/merignac/
 /se-former/sessions/gironde/psc1/
-/se-former/sessions/gironde/psc1/begles/
 /se-former/sessions/gironde/psc1/libourne/
 /se-former/sessions/gironde/saint-laurent-medoc/
 /se-former/sessions/gironde/saint-macaire/
@@ -1464,7 +1460,6 @@
 /se-former/sessions/gironde/talence/
 /se-former/sessions/gironde/vacances-ete-2027/
 /se-former/sessions/gironde/vacances-hiver-2027/
-/se-former/sessions/gironde/vacances-noel-2026/
 /se-former/sessions/grand-est/
 /se-former/sessions/grand-est/approfondissement/
 /se-former/sessions/grand-est/approfondissement/6-12-ans/
@@ -1488,8 +1483,6 @@
 /se-former/sessions/grand-est/vacances-printemps-2027/
 /se-former/sessions/haut-rhin/
 /se-former/sessions/haut-rhin/approfondissement/
-/se-former/sessions/haut-rhin/bafd/
-/se-former/sessions/haut-rhin/bafd/mulhouse/
 /se-former/sessions/haut-rhin/formation-generale/
 /se-former/sessions/haut-rhin/luttenbach-pres-munster/
 /se-former/sessions/haut-rhin/mulhouse/
@@ -1516,7 +1509,6 @@
 /se-former/sessions/haute-garonne/toulouse/
 /se-former/sessions/haute-garonne/vacances-ete-2027/
 /se-former/sessions/haute-garonne/vacances-hiver-2027/
-/se-former/sessions/haute-garonne/vacances-noel-2026/
 /se-former/sessions/haute-garonne/vacances-printemps-2027/
 /se-former/sessions/haute-loire/
 /se-former/sessions/haute-loire/approfondissement/
@@ -1571,13 +1563,14 @@
 /se-former/sessions/haute-vienne/le-vigen/
 /se-former/sessions/haute-vienne/limoges/
 /se-former/sessions/haute-vienne/nedde/
+/se-former/sessions/haute-vienne/psc1/
+/se-former/sessions/haute-vienne/psc1/isle/
+/se-former/sessions/haute-vienne/psc1/limoges/
 /se-former/sessions/haute-vienne/vacances-ete-2027/
 /se-former/sessions/haute-vienne/vacances-hiver-2027/
 /se-former/sessions/haute-vienne/vacances-printemps-2027/
 /se-former/sessions/haute-vienne/verneuil-sur-vienne/
 /se-former/sessions/hautes-alpes/
-/se-former/sessions/hautes-alpes/ancelle/
-/se-former/sessions/hautes-alpes/approfondissement/
 /se-former/sessions/hautes-alpes/baratier/
 /se-former/sessions/hautes-alpes/formation-generale/
 /se-former/sessions/hautes-alpes/gap/
@@ -1585,7 +1578,6 @@
 /se-former/sessions/hautes-alpes/psc1/briancon/
 /se-former/sessions/hautes-alpes/psc1/embrun/
 /se-former/sessions/hautes-alpes/vacances-hiver-2027/
-/se-former/sessions/hautes-alpes/vacances-noel-2026/
 /se-former/sessions/hautes-alpes/vacances-printemps-2027/
 /se-former/sessions/hautes-pyrenees/
 /se-former/sessions/hautes-pyrenees/approfondissement/
@@ -1613,7 +1605,6 @@
 /se-former/sessions/hauts-de-france/psc1/
 /se-former/sessions/hauts-de-france/vacances-ete-2027/
 /se-former/sessions/hauts-de-france/vacances-hiver-2027/
-/se-former/sessions/hauts-de-france/vacances-noel-2026/
 /se-former/sessions/hauts-de-seine/
 /se-former/sessions/hauts-de-seine/approfondissement/
 /se-former/sessions/hauts-de-seine/asnieres-sur-seine/
@@ -1632,6 +1623,7 @@
 /se-former/sessions/hauts-de-seine/psc1/clamart/
 /se-former/sessions/hauts-de-seine/psc1/clichy/
 /se-former/sessions/hauts-de-seine/psc1/gennevilliers/
+/se-former/sessions/hauts-de-seine/psc1/issy-les-moulineaux/
 /se-former/sessions/hauts-de-seine/psc1/levallois-perret/
 /se-former/sessions/hauts-de-seine/psc1/meudon/
 /se-former/sessions/hauts-de-seine/psc1/rueil-malmaison/
@@ -1641,7 +1633,6 @@
 /se-former/sessions/hauts-de-seine/sceaux/
 /se-former/sessions/hauts-de-seine/vacances-ete-2027/
 /se-former/sessions/hauts-de-seine/vacances-hiver-2027/
-/se-former/sessions/hauts-de-seine/vacances-noel-2026/
 /se-former/sessions/hauts-de-seine/vacances-printemps-2027/
 /se-former/sessions/hauts-de-seine/vanves/
 /se-former/sessions/hauts-de-seine/ville-d-avray/
@@ -1654,7 +1645,6 @@
 /se-former/sessions/herault/bafd/palavas-les-flots/
 /se-former/sessions/herault/bafd/vendres/
 /se-former/sessions/herault/beziers/
-/se-former/sessions/herault/ceyras/
 /se-former/sessions/herault/florensac/
 /se-former/sessions/herault/formation-generale/
 /se-former/sessions/herault/frontignan/
@@ -1678,7 +1668,6 @@
 /se-former/sessions/herault/sete/
 /se-former/sessions/herault/vacances-ete-2027/
 /se-former/sessions/herault/vacances-hiver-2027/
-/se-former/sessions/herault/vacances-noel-2026/
 /se-former/sessions/herault/vacances-printemps-2027/
 /se-former/sessions/herault/vendres/
 /se-former/sessions/ile-de-france/
@@ -1719,13 +1708,11 @@
 /se-former/sessions/ille-et-vilaine/montgermont/
 /se-former/sessions/ille-et-vilaine/noyal-chatillon-sur-seiche/
 /se-former/sessions/ille-et-vilaine/psc1/
-/se-former/sessions/ille-et-vilaine/psc1/redon/
 /se-former/sessions/ille-et-vilaine/psc1/saint-malo/
 /se-former/sessions/ille-et-vilaine/rennes/
 /se-former/sessions/ille-et-vilaine/saint-lunaire/
 /se-former/sessions/ille-et-vilaine/vacances-ete-2027/
 /se-former/sessions/ille-et-vilaine/vacances-hiver-2027/
-/se-former/sessions/ille-et-vilaine/vacances-noel-2026/
 /se-former/sessions/ille-et-vilaine/vacances-printemps-2027/
 /se-former/sessions/ille-et-vilaine/vitre-erbree/
 /se-former/sessions/indre-et-loire/
@@ -1832,7 +1819,6 @@
 /se-former/sessions/loire-atlantique/saint-nazaire/
 /se-former/sessions/loire-atlantique/vacances-ete-2027/
 /se-former/sessions/loire-atlantique/vacances-hiver-2027/
-/se-former/sessions/loire-atlantique/vacances-noel-2026/
 /se-former/sessions/loire-atlantique/vacances-printemps-2027/
 /se-former/sessions/loire/
 /se-former/sessions/loire/apinac/
@@ -1937,6 +1923,7 @@
 /se-former/sessions/marne/chalons-en-champagne/
 /se-former/sessions/marne/epernay/
 /se-former/sessions/marne/psc1/
+/se-former/sessions/marne/psc1/epernay/
 /se-former/sessions/marne/psc1/reims/
 /se-former/sessions/marne/reims/
 /se-former/sessions/marne/vacances-ete-2027/
@@ -1995,11 +1982,11 @@
 /se-former/sessions/morbihan/penestin/
 /se-former/sessions/morbihan/pontivy/
 /se-former/sessions/morbihan/psc1/
+/se-former/sessions/morbihan/psc1/lorient/
 /se-former/sessions/morbihan/psc1/sene/
 /se-former/sessions/morbihan/saint-pierre-quiberon/
 /se-former/sessions/morbihan/vacances-ete-2027/
 /se-former/sessions/morbihan/vacances-hiver-2027/
-/se-former/sessions/morbihan/vacances-noel-2026/
 /se-former/sessions/morbihan/vacances-printemps-2027/
 /se-former/sessions/morbihan/vannes/
 /se-former/sessions/moselle/
@@ -2014,11 +2001,11 @@
 /se-former/sessions/moselle/psc1/
 /se-former/sessions/moselle/psc1/augny/
 /se-former/sessions/moselle/psc1/stiring-wendel/
+/se-former/sessions/moselle/psc1/thionville/
 /se-former/sessions/moselle/sarrebourg/
 /se-former/sessions/moselle/thionville/
 /se-former/sessions/moselle/vacances-ete-2027/
 /se-former/sessions/moselle/vacances-hiver-2027/
-/se-former/sessions/moselle/vacances-noel-2026/
 /se-former/sessions/moselle/vacances-printemps-2027/
 /se-former/sessions/nievre/
 /se-former/sessions/nievre/saxi-bourdon/
@@ -2028,6 +2015,7 @@
 /se-former/sessions/nord/approfondissement/
 /se-former/sessions/nord/armentieres/
 /se-former/sessions/nord/auberchicourt/
+/se-former/sessions/nord/aulnoy-lez-valenciennes/
 /se-former/sessions/nord/bafd/
 /se-former/sessions/nord/bafd/armentieres/
 /se-former/sessions/nord/bafd/bouvines/
@@ -2044,12 +2032,10 @@
 /se-former/sessions/nord/bsb/mons-en-barul/
 /se-former/sessions/nord/cambrai/
 /se-former/sessions/nord/caudry/
-/se-former/sessions/nord/comines/
 /se-former/sessions/nord/coudekerque-branche/
 /se-former/sessions/nord/denain/
 /se-former/sessions/nord/douai/
 /se-former/sessions/nord/dunkerque/
-/se-former/sessions/nord/escaudain/
 /se-former/sessions/nord/faches-thumesnil/
 /se-former/sessions/nord/formation-generale/
 /se-former/sessions/nord/genech/
@@ -2060,9 +2046,9 @@
 /se-former/sessions/nord/le-cateau-cambresis/
 /se-former/sessions/nord/le-quesnoy/
 /se-former/sessions/nord/lille/
-/se-former/sessions/nord/loon-plage/
 /se-former/sessions/nord/marquillies/
 /se-former/sessions/nord/mons-en-barul/
+/se-former/sessions/nord/morbecque/
 /se-former/sessions/nord/mouvaux/
 /se-former/sessions/nord/neuville-saint-remy/
 /se-former/sessions/nord/orchies/
@@ -2072,6 +2058,7 @@
 /se-former/sessions/nord/psc1/douai/
 /se-former/sessions/nord/psc1/douchy-les-mines/
 /se-former/sessions/nord/psc1/dunkerque/
+/se-former/sessions/nord/psc1/lezennes/
 /se-former/sessions/nord/psc1/lille/
 /se-former/sessions/nord/psc1/loos/
 /se-former/sessions/nord/psc1/roubaix/
@@ -2082,7 +2069,6 @@
 /se-former/sessions/nord/roubaix/
 /se-former/sessions/nord/saint-andre-lez-lille/
 /se-former/sessions/nord/saint-pol-sur-mer/
-/se-former/sessions/nord/seclin/
 /se-former/sessions/nord/somain/
 /se-former/sessions/nord/templemars/
 /se-former/sessions/nord/tourcoing/
@@ -2092,7 +2078,6 @@
 /se-former/sessions/nord/vacances-noel-2026/
 /se-former/sessions/nord/vacances-printemps-2027/
 /se-former/sessions/nord/valenciennes/
-/se-former/sessions/nord/wasquehal/
 /se-former/sessions/nord/wattignies/
 /se-former/sessions/nord/wattrelos/
 /se-former/sessions/nord/willems/
@@ -2103,7 +2088,6 @@
 /se-former/sessions/normandie/approfondissement/expression-spectacle/
 /se-former/sessions/normandie/approfondissement/handicap/
 /se-former/sessions/normandie/approfondissement/jeux/
-/se-former/sessions/normandie/approfondissement/multi-activites/
 /se-former/sessions/normandie/approfondissement/nature-plein-air/
 /se-former/sessions/normandie/approfondissement/petite-enfance/
 /se-former/sessions/normandie/approfondissement/sejours/
@@ -2135,7 +2119,6 @@
 /se-former/sessions/nouvelle-aquitaine/psc1/
 /se-former/sessions/nouvelle-aquitaine/vacances-ete-2027/
 /se-former/sessions/nouvelle-aquitaine/vacances-hiver-2027/
-/se-former/sessions/nouvelle-aquitaine/vacances-noel-2026/
 /se-former/sessions/nouvelle-aquitaine/vacances-printemps-2027/
 /se-former/sessions/occitanie/
 /se-former/sessions/occitanie/approfondissement/
@@ -2211,10 +2194,11 @@
 /se-former/sessions/paris/paris-13e/
 /se-former/sessions/paris/paris-15e/
 /se-former/sessions/paris/paris-17e/
-/se-former/sessions/paris/paris-18e/
 /se-former/sessions/paris/paris-19e/
 /se-former/sessions/paris/paris-7e/
 /se-former/sessions/paris/psc1/
+/se-former/sessions/paris/psc1/paris-16e/
+/se-former/sessions/paris/psc1/paris-2e/
 /se-former/sessions/paris/vacances-ete-2027/
 /se-former/sessions/paris/vacances-hiver-2027/
 /se-former/sessions/paris/vacances-noel-2026/
@@ -2227,7 +2211,6 @@
 /se-former/sessions/pas-de-calais/bafd/
 /se-former/sessions/pas-de-calais/bafd/agny/
 /se-former/sessions/pas-de-calais/bafd/arras/
-/se-former/sessions/pas-de-calais/bafd/coulogne/
 /se-former/sessions/pas-de-calais/boulogne-sur-mer/
 /se-former/sessions/pas-de-calais/bsb/
 /se-former/sessions/pas-de-calais/bsb/arras/
@@ -2254,7 +2237,6 @@
 /se-former/sessions/pas-de-calais/samer/
 /se-former/sessions/pas-de-calais/vacances-ete-2027/
 /se-former/sessions/pas-de-calais/vacances-hiver-2027/
-/se-former/sessions/pas-de-calais/vacances-noel-2026/
 /se-former/sessions/pas-de-calais/vacances-printemps-2027/
 /se-former/sessions/pays-de-la-loire/
 /se-former/sessions/pays-de-la-loire/approfondissement/
@@ -2280,7 +2262,6 @@
 /se-former/sessions/provence-alpes-cote-d-azur/approfondissement/
 /se-former/sessions/provence-alpes-cote-d-azur/approfondissement/6-12-ans/
 /se-former/sessions/provence-alpes-cote-d-azur/approfondissement/ados/
-/se-former/sessions/provence-alpes-cote-d-azur/approfondissement/expression-spectacle/
 /se-former/sessions/provence-alpes-cote-d-azur/approfondissement/handicap/
 /se-former/sessions/provence-alpes-cote-d-azur/approfondissement/jeux/
 /se-former/sessions/provence-alpes-cote-d-azur/approfondissement/petite-enfance/
@@ -2320,7 +2301,6 @@
 /se-former/sessions/puy-de-dome/thiers/
 /se-former/sessions/puy-de-dome/vacances-ete-2027/
 /se-former/sessions/puy-de-dome/vacances-hiver-2027/
-/se-former/sessions/puy-de-dome/vacances-noel-2026/
 /se-former/sessions/puy-de-dome/vacances-printemps-2027/
 /se-former/sessions/puy-de-dome/viscomtat/
 /se-former/sessions/pyrenees-atlantiques/
@@ -2355,11 +2335,9 @@
 /se-former/sessions/rhone/bafd/lyon/
 /se-former/sessions/rhone/bafd/rue-bellecombe-lyon/
 /se-former/sessions/rhone/bafd/villeurbanne/
-/se-former/sessions/rhone/bron/
 /se-former/sessions/rhone/bsb/
 /se-former/sessions/rhone/bsb/lyon/
 /se-former/sessions/rhone/bsb/meyzieu/
-/se-former/sessions/rhone/decines/
 /se-former/sessions/rhone/formation-generale/
 /se-former/sessions/rhone/lyon/
 /se-former/sessions/rhone/mornant/
@@ -2418,7 +2396,6 @@
 /se-former/sessions/savoie/chambery/
 /se-former/sessions/savoie/formation-generale/
 /se-former/sessions/savoie/jacob-bellecombette/
-/se-former/sessions/savoie/la-motte-servolex/
 /se-former/sessions/savoie/modane/
 /se-former/sessions/savoie/plancherine-faverges/
 /se-former/sessions/savoie/psc1/
@@ -2536,7 +2513,6 @@
 /se-former/sessions/tarn/
 /se-former/sessions/tarn/albi/
 /se-former/sessions/tarn/approfondissement/
-/se-former/sessions/tarn/busque/
 /se-former/sessions/tarn/castres/
 /se-former/sessions/tarn/mazamet/
 /se-former/sessions/tarn/montdurausse/
@@ -2575,14 +2551,12 @@
 /se-former/sessions/val-d-oise/deuil-la-barre/
 /se-former/sessions/val-d-oise/eaubonne/
 /se-former/sessions/val-d-oise/enghien-les-bains/
-/se-former/sessions/val-d-oise/ermont/
 /se-former/sessions/val-d-oise/formation-generale/
 /se-former/sessions/val-d-oise/franconville/
 /se-former/sessions/val-d-oise/garges-les-gonesse/
 /se-former/sessions/val-d-oise/herblay-sur-seine/
 /se-former/sessions/val-d-oise/nucourt/
 /se-former/sessions/val-d-oise/osny/
-/se-former/sessions/val-d-oise/piscop/
 /se-former/sessions/val-d-oise/psc1/
 /se-former/sessions/val-d-oise/psc1/cergy/
 /se-former/sessions/val-d-oise/psc1/pontoise/
@@ -2651,9 +2625,11 @@
 /se-former/sessions/vaucluse/monteux/
 /se-former/sessions/vaucluse/psc1/
 /se-former/sessions/vaucluse/psc1/avignon/
+/se-former/sessions/vaucluse/psc1/orange/
 /se-former/sessions/vaucluse/richerenches/
 /se-former/sessions/vaucluse/vacances-ete-2027/
 /se-former/sessions/vaucluse/vacances-hiver-2027/
+/se-former/sessions/vaucluse/vacances-noel-2026/
 /se-former/sessions/vaucluse/vacances-printemps-2027/
 /se-former/sessions/vaucluse/vaison-la-romaine/
 /se-former/sessions/vendee/
@@ -2681,6 +2657,7 @@
 /se-former/sessions/vendee/talmont-saint-hilaire/
 /se-former/sessions/vendee/vacances-ete-2027/
 /se-former/sessions/vendee/vacances-hiver-2027/
+/se-former/sessions/vendee/vacances-noel-2026/
 /se-former/sessions/vendee/venansault/
 /se-former/sessions/vienne/
 /se-former/sessions/vienne/approfondissement/
@@ -2694,10 +2671,8 @@
 /se-former/sessions/vienne/psc1/
 /se-former/sessions/vienne/psc1/chatellerault/
 /se-former/sessions/vienne/psc1/civray/
-/se-former/sessions/vienne/psc1/poitiers/
 /se-former/sessions/vienne/vacances-ete-2027/
 /se-former/sessions/vienne/vacances-hiver-2027/
-/se-former/sessions/vienne/vacances-noel-2026/
 /se-former/sessions/vienne/vacances-printemps-2027/
 /se-former/sessions/vosges/
 /se-former/sessions/vosges/approfondissement/
@@ -2732,7 +2707,6 @@
 /se-former/sessions/yvelines/bafd/jambville/
 /se-former/sessions/yvelines/bafd/voisins-le-bretonneux/
 /se-former/sessions/yvelines/formation-generale/
-/se-former/sessions/yvelines/jouars-pontchartrain/
 /se-former/sessions/yvelines/jouy-en-josas/
 /se-former/sessions/yvelines/les-mureaux/
 /se-former/sessions/yvelines/maisons-laffitte/
@@ -2744,7 +2718,6 @@
 /se-former/sessions/yvelines/rambouillet/
 /se-former/sessions/yvelines/saint-germain-en-laye/
 /se-former/sessions/yvelines/sartrouville/
-/se-former/sessions/yvelines/trappes/
 /se-former/sessions/yvelines/vacances-ete-2027/
 /se-former/sessions/yvelines/vacances-hiver-2027/
 /se-former/sessions/yvelines/vacances-noel-2026/
@@ -2855,7 +2828,6 @@
 /trouver-un-poste/emploi-animateur/rhone/lyon/
 /trouver-un-poste/emploi-animateur/rhone/villeurbanne/
 /trouver-un-poste/emploi-animateur/sarthe/le-mans/
-/trouver-un-poste/emploi-animateur/seine-maritime/angerville-l-orcher/
 /trouver-un-poste/emploi-animateur/seine-maritime/bolbec/
 /trouver-un-poste/emploi-animateur/seine-maritime/darnetal/
 /trouver-un-poste/emploi-animateur/seine-maritime/mesnieres-en-bray/
@@ -2864,6 +2836,7 @@
 /trouver-un-poste/emploi-animateur/vaucluse/
 /trouver-un-poste/emploi-animateur/vienne/
 /trouver-un-poste/emploi-animateur/yvelines/coignieres/
+/trouver-un-poste/emploi-animateur/yvelines/maisons-laffitte/
 /trouver-un-poste/emploi-animateur/yvelines/mantes-la-jolie/
 /trouver-un-poste/emploi-animateur/yvelines/maule/
 /trouver-un-poste/emploi-animateur/yvelines/saint-germain-en-laye/
