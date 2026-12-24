@@ -31,3 +31,10 @@ videos:
       - { haut: Pour commencer le stage pratique, valeur: "18", unite: "mois", bas: après la formation générale, de: 3.2, a: 6.6 }
       - { haut: Pour finir tout le BAFA, valeur: "30", unite: "mois", bas: "sinon, on recommence", de: 6.8, a: 11.6 }
     fin: { titre: Calculez vos dates, em: avec notre outil gratuit }
+  - cle: sans-bafa   # blog/etre-animateur-sans-bafa : au plus 20 % sans qualification, au moins la moitié avec le BAFA
+    musique: 158
+    question: { texte: "Sans le BAFA,", fin: "c'est possible ?", de: 0.1, a: 3.3 }
+    cartes:
+      - { haut: Sans diplôme, valeur: "20", unite: "%", bas: "de l'équipe, au maximum", de: 3.5, a: 6.8 }
+      - { haut: Avec le BAFA, valeur: "50", unite: "%", bas: "de l'équipe, au minimum", de: 7.0, a: 11.0 }
+    fin: { titre: Toutes les règles, em: dans notre guide }

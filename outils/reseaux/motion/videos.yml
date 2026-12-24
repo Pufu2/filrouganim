@@ -90,3 +90,33 @@
     - { type: liste, duree: 4.0, titre: "Ce que cherchent", fin: les familles, items: ["Les dates et l'âge", "Le prix et les aides", "Les places restantes"] }
     - { type: phrase, duree: 2.5, titre: "Elles vous écrivent", fin: "directement." }
     - { type: fin, duree: 2.4, texte: "Publication gratuite sur" }
+
+# 14 : BAFA dès 16 ans, stage pratique 14 jours, CEE identique pour les mineurs (blog/premier-job-animateur-a-16-ans)
+- cle: 14-animateur-16-ans
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Pour les lycéens, titre: "Animateur à 16 ans ?", fin: "C'est possible." }
+    - { type: liste, duree: 4.2, titre: "Le premier", fin: job, items: ["Le BAFA dès 16 ans", "14 jours de stage pratique", "Payé comme un majeur"] }
+    - { type: phrase, duree: 2.5, titre: "Les vacances,", fin: "le bon moment pour se former." }
+    - { type: fin, duree: 2.4, texte: "Le guide du premier job sur" }
+
+# 15 : déclaration ACM sur TAM (fiche initiale 2 mois avant, complémentaire 8 jours avant ; recruter/declarer-son-accueil)
+- cle: 15-declarer-acm
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Organisateurs d'accueils, titre: "Votre déclaration,", fin: "2 dates à retenir." }
+    - { type: liste, duree: 4.2, titre: "Sur", fin: TAM, items: ["Fiche initiale, 2 mois avant", "Fiche complémentaire, 8 jours avant", "Avec toute l'équipe"] }
+    - { type: phrase, duree: 2.5, titre: "8 jours de retard,", fin: "c'est un accueil qui n'ouvre pas." }
+    - { type: fin, duree: 2.4, texte: "Le guide pas à pas sur" }
+
+- cle: 16-veille-secteur
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Pour les structures, titre: "Qui cherche", fin: "près de chez vous ?" }
+    - { type: liste, duree: 4.0, titre: "Chaque", fin: semaine, items: ["Les stagiaires BAFA", "Les animateurs", "Les familles"] }
+    - { type: phrase, duree: 2.5, titre: "Une adresse e-mail,", fin: "sans compte." }
+    - { type: fin, duree: 2.4, texte: "Recevez les chiffres sur" }
+
+- cle: 17-vivier-bafa
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Pour les structures, titre: "Vos futurs animateurs", fin: "se forment près de chez vous." }
+    - { type: liste, duree: 4.0, titre: "Dans votre", fin: département, items: ["Les sessions BAFA à venir", "Les organismes de formation", "Les stagiaires qui cherchent"] }
+    - { type: phrase, duree: 2.5, titre: "Tout sur", fin: "une seule page." }
+    - { type: fin, duree: 2.4, texte: "Voir votre département sur" }
