@@ -309,6 +309,29 @@ def publier(post, essai):
 TELEGRAM_DEPUIS = "2026-12-09"  # la route Telegram du scénario Make existe depuis ce jour-là
 
 
+
+ZONE_PUFU2 = "C"  # zone de vacances scolaires de Pufu2 (Île-de-France)
+
+
+def seance_semaine(auj):
+    """Pufu2 fait tous les réseaux en une séance par semaine : le lundi, ou le dimanche qui précède une semaine de
+    vacances scolaires (zone C, dates de donnees/territoire.yml). Renvoie la séance en cours : semaine (lundi), date, vacances."""
+    periodes = yaml.safe_load((ICI.parent.parent / "donnees" / "territoire.yml").read_text()).get("periodes", [])
+    def en_vacances(lundi):
+        for p in periodes:
+            z = (p.get("zones") or {}).get(ZONE_PUFU2) or p
+            if datetime.date.fromisoformat(str(z["debut"])) <= lundi + datetime.timedelta(days=2) < datetime.date.fromisoformat(str(z["fin"])):
+                return True
+        return False
+    def seance(lundi):
+        v = en_vacances(lundi)
+        return {"semaine": str(lundi), "date": str(lundi - datetime.timedelta(days=1) if v else lundi), "vacances": v}
+    lundi = auj - datetime.timedelta(days=auj.weekday())
+    suivante = seance(lundi + datetime.timedelta(days=7))
+    s = suivante if suivante["date"] == str(auj) else seance(lundi)
+    s["prochaine"] = seance(datetime.date.fromisoformat(s["semaine"]) + datetime.timedelta(days=7))["date"]
+    return s
+
 def exporter_programme(calendrier, journal):
     """programme.json, lu par le tableau de bord (onglet Réseaux sociaux) : posts de la quinzaine et publications faites."""
     auj = datetime.datetime.now(PARIS).date()
@@ -354,9 +377,9 @@ def exporter_programme(calendrier, journal):
     profils = {"instagram": "https://www.instagram.com/{}/", "threads": "https://www.threads.com/@{}",
                "tiktok": "https://www.tiktok.com/@{}", "bluesky": "https://bsky.app/profile/{}", "x": "https://x.com/{}"}
     ab = yaml.safe_load((ICI / "abonnements.yml").read_text()) if (ICI / "abonnements.yml").exists() else {}
-    abonnements = {"par_jour": ab.get("par_jour", {})}
+    abonnements = {"par_jour": ab.get("par_jour", {}), "par_semaine": ab.get("par_semaine", {})}
     for reseau, liste in ab.items():
-        if reseau == "par_jour":
+        if reseau in ("par_jour", "par_semaine"):
             continue
         abonnements[reseau] = [{"id": x.get("compte") or x["nom"], "nom": x.get("nom") or x["compte"],
                                 "compte": x.get("compte"), "fait": str(x["fait"]) if x.get("fait") else None,
@@ -377,6 +400,13 @@ def exporter_programme(calendrier, journal):
     gr = yaml.safe_load((ICI / "groupes.yml").read_text()) if (ICI / "groupes.yml").exists() else {}
     plan = [x for x in (gr or {}).get("plan", []) if str(x.get("date")) >= str(auj) and not x.get("fait")]
     groupe = plan[0] if plan else None
+    seance = seance_semaine(auj)
+    fin_semaine = str(datetime.date.fromisoformat(seance["semaine"]) + datetime.timedelta(days=6))
+    def entree(x):
+        return {"date": str(x["date"]), "groupe": x["groupe"], "url": x.get("url"), "message": x["message"], "conseil": x.get("conseil"),
+                "image": ("https://raw.githubusercontent.com/Pufu2/filrouganim/annuaire-inverse/outils/reseaux/" + x["image"]) if x.get("image") else None}
+    # tous les messages de groupe de la semaine de la séance (déjà postés compris : le tableau de bord les coche)
+    groupes_semaine = [entree(x) for x in (gr or {}).get("plan", []) if seance["date"] <= str(x.get("date")) <= fin_semaine]
     if groupe:
         groupe = {"date": str(groupe["date"]), "groupe": groupe["groupe"], "url": groupe.get("url"),
                   "message": groupe["message"], "conseil": groupe.get("conseil"),
@@ -393,7 +423,7 @@ def exporter_programme(calendrier, journal):
     (ICI / "programme.json").write_text(json.dumps({"maj": datetime.datetime.now(PARIS).isoformat(timespec="minutes"),
                                                    "posts": posts, "faites": faites, "commentaires_pour_toi": pour_toi,
                                                    "commentaires_repondus": repondus, "abonnements": abonnements,
-                                                   "groupe": groupe, "notre_groupe": ng,
+                                                   "groupe": groupe, "notre_groupe": ng, "seance": seance, "groupes_semaine": groupes_semaine,
                                                    # groupes rejoints dont je n'ai pas encore les règles : le tableau de bord les demande
                                                    "groupes_sans_fiche": [str(x).rstrip("… ").strip() for x in (gr or {}).get("a_suivre") or []]}, ensure_ascii=False, indent=1) + "\n")
 

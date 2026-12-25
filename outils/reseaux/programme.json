@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-25T12:16+01:00",
+ "maj": "2026-12-25T17:45+01:00",
  "posts": [
   {
    "date": "2026-12-19",
@@ -929,6 +929,14 @@
    "linkedin": 3,
    "x": 3,
    "facebook": 3
+  },
+  "par_semaine": {
+   "instagram": 10,
+   "threads": 10,
+   "tiktok": 10,
+   "linkedin": 10,
+   "x": 10,
+   "facebook": 10
   },
   "instagram": [
    {
@@ -5221,6 +5229,13 @@
    }
   ]
  },
+ "seance": {
+  "semaine": "2026-12-21",
+  "date": "2026-12-20",
+  "vacances": true,
+  "prochaine": "2026-12-27"
+ },
+ "groupes_semaine": [],
  "groupes_sans_fiche": [
   "Animateurs et Directeurs : Jobs & Réseau",
   "Job animation : Recrutement",

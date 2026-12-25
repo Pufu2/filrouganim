@@ -4,6 +4,8 @@
 # Quand un lien est une recherche (« cherche: »), la personne choisit le bon compte dans les résultats.
 # Bluesky : je m'abonne seul (scénario Make 9066180, action suivre_bsky), « fait » = date.
 par_jour: {instagram: 3, threads: 3, tiktok: 3, linkedin: 3, x: 3, facebook: 3}
+# depuis le 25/12 : Pufu2 fait tout en une séance par semaine (lundi, ou dimanche avant une semaine de vacances)
+par_semaine: {instagram: 10, threads: 10, tiktok: 10, linkedin: 10, x: 10, facebook: 10}
 instagram:
 - {nom: Ceméa France, compte: cemeafrance}
 - {nom: Ceméa Île-de-France, compte: cemea_idf}
