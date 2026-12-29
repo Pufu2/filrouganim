@@ -1,16 +1,15 @@
 {
   "permissions": {
     "allow": [
+      "Bash",
+      "WebSearch",
+      "WebFetch",
       "mcp__Supabase__execute_sql",
       "mcp__Gmail__search_threads",
       "mcp__Gmail__get_thread",
       "mcp__Brevo__campaign_analytics_get_email_event_report",
-      "WebSearch",
-      "WebFetch",
-      "Bash(gh api:*)",
-      "Bash(curl:*)",
-      "Bash(pdftotext:*)",
-      "Bash(grep:*)"
+      "mcp__claude-code-remote__get_trigger",
+      "mcp__claude-code-remote__read_documentation"
     ]
   }
 }
