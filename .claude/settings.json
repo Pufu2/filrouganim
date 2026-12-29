@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Make__scenario_run",
+      "mcp__Make__data_store_record_list",
+      "mcp__Make__data_store_record_delete",
+      "mcp__Make__scenario_get",
+      "mcp__Make__scenario_execution_list",
+      "mcp__Make__scenario_execution_inspect",
+      "mcp__Canva__create-video",
+      "mcp__Canva__get-video-generation-status",
+      "mcp__Canva__get-video-production-guide",
+      "mcp__Supabase__execute_sql",
+      "mcp__Supabase__list_tables",
+      "Bash(git *)",
+      "Bash(python3 *)",
+      "Bash(node *)",
+      "Bash(curl *)",
+      "Bash(gh api *)",
+      "Bash(ffmpeg *)",
+      "Bash(cd *)",
+      "Bash(sed *)",
+      "Bash(grep *)",
+      "Bash(sleep *)",
+      "Bash(for *)",
+      "Bash(timeout *)"
+    ]
+  }
+}
