@@ -38,3 +38,10 @@ videos:
       - { haut: Sans diplôme, valeur: "20", unite: "%", bas: "de l'équipe, au maximum", de: 3.5, a: 6.8 }
       - { haut: Avec le BAFA, valeur: "50", unite: "%", bas: "de l'équipe, au minimum", de: 7.0, a: 11.0 }
     fin: { titre: Toutes les règles, em: dans notre guide }
+  - cle: cee-80-jours   # guides/contrat-d-engagement-educatif : 80 jours au plus sur 12 mois consécutifs, repos de 11 h par jour
+    musique: 158
+    question: { texte: "Le CEE, combien", fin: "de jours par an ?", de: 0.1, a: 3.3 }
+    cartes:
+      - { haut: Au maximum, valeur: "80", unite: "jours", bas: "sur 12 mois, tous contrats CEE", de: 3.5, a: 7.0 }
+      - { haut: Au minimum, valeur: "11", unite: "h", bas: "de repos par jour", de: 7.2, a: 11.0 }
+    fin: { titre: Vos droits en CEE, em: dans notre guide }

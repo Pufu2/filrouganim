@@ -178,3 +178,55 @@
   texte: "Les sessions BAFA de votre département, les organismes de formation et les stagiaires qui cherchent leur stage pratique : tout est sur une seule page."
   bouton: Voir votre département
   pied: filrouganim.fr
+
+- cle: 18-bafa-non-valide
+  etiquette: Pour les stagiaires BAFA
+  titre: "BAFA non validé ?"
+  titre_fin: "Rien n'est perdu."
+  liste:
+    - [memo, "Demandez un retour précis à l'équipe"]
+    - [coche, "Refaites seulement l'étape concernée"]
+    - [cartable, "Le jury regarde tout votre parcours"]
+  bouton: Que faire, étape par étape
+  pied: filrouganim.fr
+
+- cle: 19-sans-commission
+  etiquette: Pour les structures
+  titre: "Zéro commission."
+  titre_fin: "Ni sur l'équipe, ni sur les séjours."
+  taille: 84
+  icone: poignee
+  texte: "Les animateurs et les familles vous contactent directement. Votre page est gratuite, vérifiée à la main sous 2 jours ouvrés, sans carte bancaire."
+  bouton: Créer la page de ma structure
+  pied: filrouganim.fr
+
+- cle: 20-demandes-familles
+  etiquette: Colos et accueils de loisirs
+  titre: "Les familles demandent"
+  titre_fin: "une place en ligne."
+  telephone: https://filrouganim.fr/sejours/exemple/
+  texte: "Sans compte, depuis la fiche de votre séjour. Vous recevez leurs coordonnées, et elles voient ce que les aides leur laissent à payer."
+  bouton: Publiez vos séjours
+  pied: filrouganim.fr
+
+- cle: 21-aides-colo
+  etiquette: Pour les parents
+  titre: "Une colo moins chère ?"
+  taille: 80
+  titre_fin: "Les aides se cumulent."
+  liste:
+    - [soleil, "Pass Colo, l'année des 11 ans"]
+    - [maison, "CAF et mairie, selon le quotient familial"]
+    - [euro, "CSE et chèques-vacances"]
+  bouton: Toutes les aides
+  pied: filrouganim.fr
+
+- cle: 22-equipe-hiver
+  etiquette: Pour les structures
+  titre: "Vacances d'hiver :"
+  titre_fin: "votre équipe est complète ?"
+  taille: 84
+  icone: cerf-volant
+  texte: "Zone C dès le 6 février. Votre offre s'affiche là où les stagiaires BAFA de votre département cherchent leur stage."
+  bouton: Publier mon offre
+  pied: filrouganim.fr

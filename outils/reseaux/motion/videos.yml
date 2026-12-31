@@ -120,3 +120,43 @@
     - { type: liste, duree: 4.0, titre: "Dans votre", fin: département, items: ["Les sessions BAFA à venir", "Les organismes de formation", "Les stagiaires qui cherchent"] }
     - { type: phrase, duree: 2.5, titre: "Tout sur", fin: "une seule page." }
     - { type: fin, duree: 2.4, texte: "Voir votre département sur" }
+
+# 18 : BAFA non validé (blog/bafa-non-valide-que-faire, en ligne le 1/01)
+- cle: 18-bafa-non-valide
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Pour les stagiaires BAFA, titre: "Pas validé ?", fin: "Rien n'est perdu." }
+    - { type: liste, duree: 4.2, titre: "Ce qu'il faut", fin: faire, items: ["Demander un retour précis", "Refaire la seule étape concernée", "Le jury voit tout le parcours"] }
+    - { type: phrase, duree: 2.5, titre: "Une étape à refaire,", fin: "pas tout le BAFA." }
+    - { type: fin, duree: 2.4, texte: "Étape par étape sur" }
+
+# 19 : aucune commission, page gratuite vérifiée sous 2 jours ouvrés (page recruter)
+- cle: 19-sans-commission
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Pour les structures, titre: "Zéro commission.", fin: "Ni sur l'équipe, ni sur les séjours." }
+    - { type: liste, duree: 4.0, titre: "Votre page", fin: gratuite, items: ["Vérifiée sous 2 jours ouvrés", "Sans carte bancaire", "Contacts en direct"] }
+    - { type: phrase, duree: 2.5, titre: "Ils vous écrivent,", fin: "sans intermédiaire." }
+    - { type: fin, duree: 2.4, texte: "Créez votre page sur" }
+
+# 20 : demande de place en ligne sans compte, aides affichées (page recruter)
+- cle: 20-demandes-familles
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Colos et accueils de loisirs, titre: "Les familles demandent", fin: "une place en ligne." }
+    - { type: liste, duree: 4.0, titre: "Depuis votre", fin: fiche, items: ["Sans compte", "Leurs coordonnées chez vous", "Les aides déjà calculées"] }
+    - { type: phrase, duree: 2.5, titre: "Vous leur répondez,", fin: "en direct." }
+    - { type: fin, duree: 2.4, texte: "Publiez vos séjours sur" }
+
+# 21 : aides pour partir en colo (blog/aides-pour-partir-en-colo)
+- cle: 21-aides-colo
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Pour les parents, titre: "Une colo moins chère ?", fin: "Les aides se cumulent." }
+    - { type: liste, duree: 4.2, titre: "Qui", fin: aide, items: ["Le Pass Colo, à 11 ans", "La CAF et la mairie", "Le CSE, les chèques-vacances"] }
+    - { type: phrase, duree: 2.5, titre: "Demandez-les", fin: "avant l'inscription." }
+    - { type: fin, duree: 2.4, texte: "Toutes les aides sur" }
+
+# 22 : vacances d'hiver (zone C dès le 6/02), offres sur les pages des sessions BAFA
+- cle: 22-equipe-hiver
+  scenes:
+    - { type: titre, duree: 2.5, pastille: Pour les structures, titre: "Vacances d'hiver :", fin: "votre équipe est complète ?" }
+    - { type: liste, duree: 4.0, titre: "Les", fin: dates, items: ["Zone C, dès le 6 février", "Zone A, dès le 13 février", "Zone B, dès le 20 février"] }
+    - { type: phrase, duree: 2.5, titre: "Votre offre devant", fin: "les stagiaires BAFA." }
+    - { type: fin, duree: 2.4, texte: "Publiez votre offre sur" }

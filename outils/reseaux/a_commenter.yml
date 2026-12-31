@@ -3,49 +3,53 @@
 # écrire pour chacune un commentaire comme le ferait une vraie personne (avis de Pufu2 le 11/12 : les premiers « faisaient trop IA ») :
 # une phrase courte, ton oral, un détail précis de la vidéo, un emoji au plus ; pas de « Merci pour cette vidéo », pas de
 # deux-points ni de phrase qui explique la morale, pas de compliment générique ; sans lien ni pub ; jamais deux fois le même texte. Remplacer la liste « tiktok ».
-createurs: [petitslutinscreatifs, jadoubicyclette, jeux_enfants_sports, lafamillemoliere, synergiefamily, coulissesdelanimation, education_gouv, la.space.educative, fannylanim, lavieencolo, moufiiii_, croqvacances, zigotours]
-semaine: 2026-12-28
-recherches_threads: [BAFA, animateur colo, animatrice, centre de loisirs, périscolaire, colonie de vacances, stage BAFA, colo, centre aéré, BAFD, directeur de colo, animation enfants]
+createurs: [petitslutinscreatifs, jadoubicyclette, jeux_enfants_sports, lafamillemoliere, synergiefamily, coulissesdelanimation, education_gouv, la.space.educative, fannylanim, moufiiii_, croqvacances, zigotours]
+semaine: 2027-01-04
+recherches_threads: [BAFA, animateur colo, animatrice, centre de loisirs, périscolaire, colonie de vacances, stage BAFA, colo, centre aéré, BAFD, directeur de colo, animation enfants, veillée, grand jeu, animateur périscolaire, stage pratique]
 tiktok:
-- id: "7722803838230482215"
-  auteur: petitslutinscreatifs
-  sujet: Le jeu de la maison, sans matériel
-  commentaire: "Mouliner les bras pour changer de pièce, les petits vont adorer 😄"
-- id: "7722205369748983079"
-  auteur: petitslutinscreatifs
-  sujet: Les animateurs en gilet jaune
-  commentaire: "Le sifflet autour du cou pour aller au parc, c'est tellement ça"
-- id: "7719216137057291523"
-  auteur: jeux_enfants_sports
-  sujet: La Conquête des planètes
-  commentaire: "Attraper le ballon sans sortir du cerceau, ça doit faire des sacrés plongeons"
-- id: "7715935288635215126"
-  auteur: jeux_enfants_sports
-  sujet: Le Blob
-  commentaire: "Le blob qui se coupe en deux à quatre, j'avais jamais joué avec cette règle 👀"
-- id: "7722532280807197991"
+- id: "7724749056974621974"
   auteur: synergiefamily
-  sujet: Le centre sans les enfants
-  commentaire: "Plus calme oui, mais le centre vide c'est un peu triste"
+  sujet: Le bêtisier de l'équipe
+  commentaire: "Un bêtisier d'animateurs, je savais que ça allait être du lourd 🙈"
+- id: "7725485309764324630"
+  auteur: synergiefamily
+  sujet: Leur année 2026 en quelques secondes
+  commentaire: "Des crèches aux stages BAFA, vous avez pas chômé cette année"
+- id: "7724648739104771361"
+  auteur: croqvacances
+  sujet: Les meilleurs moments de l'été 2026
+  commentaire: "Ça donne déjà envie d'être en juillet ☀️"
+- id: "7719846674000055585"
+  auteur: croqvacances
+  sujet: Le catalogue des colos été 2027
+  commentaire: "Le catalogue 2027 déjà sorti, vous êtes en avance vous"
+- id: "7718133828228844822"
+  auteur: jeux_enfants_sports
+  sujet: Le tchoukball expliqué
+  commentaire: "Pas le droit de piquer le ballon, ça calme direct les plus costauds 😂"
 # Threads : 2 réponses le lundi, le mercredi et le vendredi (node outils/reseaux/a_commenter_threads.js pour trouver les posts)
 threads:
-- id: DhSbCaZE-JU
-  auteur: vampi_la_haute_marnaise
-  sujet: L'activité calme qui sauve les fins de journée
-  commentaire: "Ici c'est les perles à repasser, silence total pendant une demi-heure 😅"
-- id: DgsuVpxjmjO
-  auteur: boideux
-  sujet: Le canard en 6 briques Lego
-  commentaire: "Six briques et chacun fait un canard différent, c'est ça le plus drôle"
-- id: DhCjM8_G2U3
-  auteur: zi_acid_queen
-  sujet: Les étiquettes cousues avant la colo
-  commentaire: "Les étiquettes cousues sur chaque chaussette, ma mère y passait des soirées entières"
-- id: DglKUrAoM3Z
-  auteur: my_mummy_brain
-  sujet: L'anniversaire à la maison, la flemme cette année
-  commentaire: "Une boum avec trois copines et des crêpes, ça marche très bien aussi à 8 ans"
-- id: DgmYBTjFcaB
-  auteur: les_pieds_dans_le_tapis
-  sujet: Le BAFA pour organiser un anniversaire
-  commentaire: "Un gâteau et une chasse aux bonbons dans le jardin, ils en parlent encore des années après"
+- id: DhQczEWEtNP
+  auteur: ucpa
+  sujet: La valise du premier séjour au ski
+  commentaire: "Première fois au ski, le plus dur c'est de tout faire rentrer dans la valise"
+- id: DhTAl99EqyN
+  auteur: ucpa
+  sujet: Les duos de 2026
+  commentaire: "À dix c'est encore mieux, surtout en colo 🫶"
+- id: DhLtqTiigSH
+  auteur: mimilasouris_et_cie
+  sujet: La veilleuse la nuit
+  commentaire: "En colo on laisse souvent une petite lumière dans le couloir, ça rassure pas mal de monde"
+- id: DhRAQqQFGvn
+  auteur: mimilasouris_et_cie
+  sujet: La vie sentimentale du lutin
+  commentaire: "La vie sentimentale du lutin 😂 il manquait plus que ça"
+- id: DgkJnBjjBDv
+  auteur: francas_82
+  sujet: Les séjours de répit pour jeunes aidants
+  commentaire: "Un séjour juste pour souffler du 5 au 9 avril, ils vont l'apprécier"
+- id: Df2glWhiTch
+  auteur: decouvertesm
+  sujet: Le défi des couleurs
+  commentaire: "Décoller et trier par couleur, presque rien comme matériel, je note 👌"
